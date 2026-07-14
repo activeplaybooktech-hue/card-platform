@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HumanReviewDecision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_id",
+    "subject_type",
+    "subject_id",
+    "decision",
+    "reviewer_role",
+    "reviewer_id",
+    "decided_at",
+    "expected_version"
+  ],
+  "properties": {
+    "review_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "subject_type": {
+      "type": "string",
+      "enum": [
+        "CARD_MASTER",
+        "VISUAL_CANDIDATE",
+        "VISUAL_MASTER",
+        "MOTION_CANDIDATE",
+        "DYNAMIC_EPISODE",
+        "PHYSICAL_PROOF",
+        "TWIN_MANIFEST",
+        "RELEASE",
+        "SAFETY_CLAIM"
+      ]
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "APPROVE",
+        "REJECT",
+        "REQUEST_REVISION",
+        "SUSPEND"
+      ]
+    },
+    "reviewer_role": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "reviewer_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "decided_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "uniqueItems": true
+    },
+    "expected_version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

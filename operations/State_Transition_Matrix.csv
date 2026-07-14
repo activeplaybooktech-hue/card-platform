@@ -1,0 +1,97 @@
+﻿state_machine,from_state,trigger,to_state,authorized_actor,guard_condition,side_effects,invalid_transition_behavior
+PLAY_SESSION,NONE,create_session,CREATED,CAREGIVER,valid SessionPlan,persist session/version; event PlaySessionCreated,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,CREATED,configure_context,CONTEXT_CONFIGURED,CAREGIVER,context valid,persist context,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,CONTEXT_CONFIGURED,confirm_materials,MATERIALS_READY,CAREGIVER,safety acknowledged if required,event MaterialsPrepared,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,MATERIALS_READY,invite_child,CHILD_INVITED,CAREGIVER,prompt available,event ChildChoiceOffered,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,CHILD_INVITED,record_choice_or_skip,CARD_SELECTION,CAREGIVER,choice signal/skip valid,append session event,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,CARD_SELECTION,submit_cards,CARD_RECOGNITION,CAREGIVER,1..max cards selected,lock selection version,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,CARD_RECOGNITION,resolve,COMBINATION_RESOLVED,SYSTEM,cards active/released,store resolution,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,COMBINATION_RESOLVED,prepare_episode,EPISODE_READY,SYSTEM,asset/fallback compatible,bind episode,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,EPISODE_READY,play,EPISODE_PLAYING,CAREGIVER,entitlement and checksum valid,event EpisodeStarted,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,EPISODE_PLAYING,complete,SCREEN_HANDOFF,SYSTEM,episode ended/skipped-to-handoff,event EpisodeCompleted + Handoff,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,SCREEN_HANDOFF,start_activity,REAL_WORLD_PLAY,CAREGIVER,safety requirements met,event RealWorldActivityStarted,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,REAL_WORLD_PLAY,respond_continue,OPTIONAL_EXPANSION,CAREGIVER,expansion count/time allow,offer max 2,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,REAL_WORLD_PLAY,respond_change,CARD_SELECTION,CAREGIVER,session active,clear current selection,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,REAL_WORLD_PLAY,respond_stop,CLOSING,CAREGIVER,none,build summary,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,OPTIONAL_EXPANSION,select_option,CARD_SELECTION,CAREGIVER,option approved,patch plan,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,OPTIONAL_EXPANSION,stop,CLOSING,CAREGIVER,none,build summary,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,CLOSING,complete,COMPLETED,SYSTEM,summary built or fallback,event SessionCompleted,409 SESSION_STATE_CONFLICT; return current version
+PLAY_SESSION,CREATED,caregiver_close,CLOSING,CAREGIVER,safe to close,completion_reason set,idempotent if already closing/closed
+PLAY_SESSION,CONTEXT_CONFIGURED,caregiver_close,CLOSING,CAREGIVER,safe to close,completion_reason set,idempotent if already closing/closed
+PLAY_SESSION,MATERIALS_READY,caregiver_close,CLOSING,CAREGIVER,safe to close,completion_reason set,idempotent if already closing/closed
+PLAY_SESSION,CHILD_INVITED,caregiver_close,CLOSING,CAREGIVER,safe to close,completion_reason set,idempotent if already closing/closed
+PLAY_SESSION,CARD_SELECTION,caregiver_close,CLOSING,CAREGIVER,safe to close,completion_reason set,idempotent if already closing/closed
+PLAY_SESSION,CARD_RECOGNITION,caregiver_close,CLOSING,CAREGIVER,safe to close,completion_reason set,idempotent if already closing/closed
+PLAY_SESSION,COMBINATION_RESOLVED,caregiver_close,CLOSING,CAREGIVER,safe to close,completion_reason set,idempotent if already closing/closed
+PLAY_SESSION,EPISODE_READY,caregiver_close,CLOSING,CAREGIVER,safe to close,completion_reason set,idempotent if already closing/closed
+PLAY_SESSION,SCREEN_HANDOFF,caregiver_close,CLOSING,CAREGIVER,safe to close,completion_reason set,idempotent if already closing/closed
+PLAY_SESSION,REAL_WORLD_PLAY,caregiver_close,CLOSING,CAREGIVER,safe to close,completion_reason set,idempotent if already closing/closed
+PLAY_SESSION,OPTIONAL_EXPANSION,caregiver_close,CLOSING,CAREGIVER,safe to close,completion_reason set,idempotent if already closing/closed
+PLAY_SESSION,EPISODE_PLAYING,caregiver_close,SCREEN_HANDOFF,CAREGIVER,media can stop safely,stop media; handoff/close option,must not jump direct to next episode
+CARD_MASTER,NONE,create,DRAFT,PRODUCT_OWNER,topic active,stable code reserved,deny; list unmet gate/actor
+CARD_MASTER,DRAFT,submit_review,SUBMITTED,PRODUCT_OWNER,schema/content gates complete,create review tasks,deny; list unmet gate/actor
+CARD_MASTER,SUBMITTED,domain_approve,DOMAIN_REVIEWED,DEVELOPMENT_REVIEWER,independent reviewer,record approval,deny; list unmet gate/actor
+CARD_MASTER,DOMAIN_REVIEWED,language_approve,LANGUAGE_REVIEWED,VI_EDITOR/EN_EDITOR,required languages approved,record approvals,deny; list unmet gate/actor
+CARD_MASTER,LANGUAGE_REVIEWED,safety_approve,SAFETY_REVIEWED,SAFETY_REVIEWER,claims/safety pass,record approval,deny; list unmet gate/actor
+CARD_MASTER,SAFETY_REVIEWED,approve,APPROVED,AUTHORIZED_APPROVER,all gates valid,lock version; emit event,deny; list unmet gate/actor
+CARD_MASTER,APPROVED,stage_release,STAGING,RELEASE_SERVICE,downstream assets/twin ready,include in release candidate,deny; list unmet gate/actor
+CARD_MASTER,STAGING,publish,RELEASED,RELEASE_SERVICE,release approved/published,immutable,deny; list unmet gate/actor
+CARD_MASTER,RELEASED,create_revision,DRAFT,PRODUCT_OWNER,new version id,do not mutate released,deny; list unmet gate/actor
+CARD_MASTER,DRAFT,archive,ARCHIVED,PRODUCT_OWNER,not released/dependent,archive,deny; list unmet gate/actor
+CARD_MASTER,SUBMITTED,request_revision,DRAFT,REVIEWER,reason required,invalidate dependent approvals,version/diff required
+CARD_MASTER,DOMAIN_REVIEWED,request_revision,DRAFT,REVIEWER,reason required,invalidate dependent approvals,version/diff required
+CARD_MASTER,LANGUAGE_REVIEWED,request_revision,DRAFT,REVIEWER,reason required,invalidate dependent approvals,version/diff required
+CARD_MASTER,SAFETY_REVIEWED,request_revision,DRAFT,REVIEWER,reason required,invalidate dependent approvals,version/diff required
+GENERATION_JOB,CREATED,queue,QUEUED,FACTORY_SERVICE,brief approved; budget ok,enqueue workflow,deny or return current job
+GENERATION_JOB,QUEUED,submit_provider,SUBMITTED,MEDIA_WORKER,provider/model approved,create attempt,deny or return current job
+GENERATION_JOB,SUBMITTED,provider_running,GENERATING,MEDIA_WORKER,job accepted,poll/callback,deny or return current job
+GENERATION_JOB,GENERATING,download_outputs,DOWNLOADING,MEDIA_WORKER,provider complete,store private candidates,deny or return current job
+GENERATION_JOB,DOWNLOADING,run_qa,AUTOMATED_QA,QA_SERVICE,checksums valid,QA results,deny or return current job
+GENERATION_JOB,AUTOMATED_QA,pass_candidates,HUMAN_REVIEW,SYSTEM,at least one threshold pass,review queue,deny or return current job
+GENERATION_JOB,HUMAN_REVIEW,approve_candidate,APPROVED,ART/MOTION_REVIEWER,human; not author policy,create master,deny or return current job
+GENERATION_JOB,HUMAN_REVIEW,reject_all,REJECTED,ART/MOTION_REVIEWER,reason required,close or revise,deny or return current job
+GENERATION_JOB,CREATED,budget_block,BUDGET_BLOCKED,SYSTEM,estimate > hard cap,no provider call,deny or return current job
+GENERATION_JOB,QUEUED,cancel,CANCELLED,OPERATOR,not irreversible,cancel workflow,deny or return current job
+GENERATION_JOB,SUBMITTED,cancel,CANCELLED,OPERATOR,provider cancel supported/best effort,record provider status,deny or return current job
+PHYSICAL_EDITION,NONE,create,DESIGN,MANUFACTURING_OPERATOR,Card/Visual approved,edition ID assigned,deny; require new edition or gate
+PHYSICAL_EDITION,DESIGN,build_artwork,ARTWORK_READY,PREPRESS_WORKER,template data complete,SVG/PDF/checksum,deny; require new edition or gate
+PHYSICAL_EDITION,ARTWORK_READY,preflight_pass,PROOF_READY,PREPRESS_WORKER,all checks pass,report,deny; require new edition or gate
+PHYSICAL_EDITION,PROOF_READY,approve_proof,APPROVED_FOR_PRODUCTION,ART/SAFETY_APPROVER,human approvals complete,lock design manifest,deny; require new edition or gate
+PHYSICAL_EDITION,APPROVED_FOR_PRODUCTION,create_work_order,IN_PRODUCTION,MANUFACTURING_OPERATOR,Twin precheck; supplier package signed,work order,deny; require new edition or gate
+PHYSICAL_EDITION,IN_PRODUCTION,batch_qa_pass,RELEASED,QUALITY_OPERATOR,first article/batch QA pass,batch release,deny; require new edition or gate
+PHYSICAL_EDITION,RELEASED,suspend,SUSPENDED,INCIDENT_COMMANDER,incident decision,runtime warning/block,deny; require new edition or gate
+PHYSICAL_EDITION,SUSPENDED,recall,RECALLED,INCIDENT_COMMANDER,recall approved,customer action,deny; require new edition or gate
+PHYSICAL_EDITION,RELEASED,retire,RETIRED,PRODUCT_OWNER,support policy satisfied,no new sales,deny; require new edition or gate
+PHYSICAL_EDITION,ARTWORK_READY,preflight_fail,DESIGN,PREPRESS_WORKER,defects exist,attach report,cannot approve
+PHYSICAL_EDITION,PROOF_READY,reject_proof,DESIGN,APPROVER,reason required,new artwork version,cannot work order
+RELEASE,NONE,create,DRAFT,RELEASE_MANAGER,items exact versions,snapshot dependencies,deny; show gates/current state
+RELEASE,DRAFT,evaluate_gates,GATES_EVALUATED,RELEASE_SERVICE,all reports available,gate matrix,deny; show gates/current state
+RELEASE,GATES_EVALUATED,gates_pass,READY_FOR_APPROVAL,SYSTEM,required gates pass,freeze item set,deny; show gates/current state
+RELEASE,READY_FOR_APPROVAL,approve,APPROVED,INDEPENDENT_APPROVER,SoD pass,approval ID,deny; show gates/current state
+RELEASE,APPROVED,sign,SIGNED,RELEASE_SERVICE,KMS available,immutable manifest,deny; show gates/current state
+RELEASE,SIGNED,publish_canary,CANARY,RELEASE_MANAGER,cohort configured,route canary,deny; show gates/current state
+RELEASE,CANARY,canary_pass,LIVE,RELEASE_MANAGER/AUTOMATION,SLO/integrity pass,expand GA,deny; show gates/current state
+RELEASE,CANARY,canary_fail,HALTED,SYSTEM,threshold fail,halt,deny; show gates/current state
+RELEASE,LIVE,rollback,ROLLBACK_IN_PROGRESS,RELEASE_MANAGER/INCIDENT_COMMANDER,valid LKG,create rollback manifest,deny; show gates/current state
+RELEASE,ROLLBACK_IN_PROGRESS,complete,ROLLED_BACK,RELEASE_SERVICE,routing/pack restored,emit event,deny; show gates/current state
+RELEASE,HALTED,rollback,ROLLBACK_IN_PROGRESS,RELEASE_MANAGER/INCIDENT_COMMANDER,valid LKG,restore,deny; show gates/current state
+RELEASE,DRAFT,gates_fail,DRAFT,SYSTEM,one or more fail,record failed gates,cannot submit
+SUPPORT_TICKET,NEW,classify,OPEN,SUPPORT_SYSTEM,category/severity set,SLA starts,deny; return current status
+SUPPORT_TICKET,OPEN,assign,IN_PROGRESS,SUPPORT_LEAD,agent available,owner assigned,deny; return current status
+SUPPORT_TICKET,IN_PROGRESS,request_customer_info,WAITING_CUSTOMER,SUPPORT_AGENT,message sent,pause/adjust SLA per policy,deny; return current status
+SUPPORT_TICKET,WAITING_CUSTOMER,customer_reply,IN_PROGRESS,ACCOUNT_OWNER,ticket open,resume,deny; return current status
+SUPPORT_TICKET,IN_PROGRESS,resolve,RESOLVED,SUPPORT_AGENT,resolution/action complete,notify,deny; return current status
+SUPPORT_TICKET,RESOLVED,customer_accept_or_timeout,CLOSED,SYSTEM/ACCOUNT_OWNER,policy condition,close,deny; return current status
+SUPPORT_TICKET,RESOLVED,reopen,OPEN,ACCOUNT_OWNER,within window,SLA restart,deny; return current status
+ENTITLEMENT,NONE,grant,ACTIVE,ENTITLEMENT_SERVICE,valid payment/activation,ledger GRANT,deny; append-only ledger required
+ENTITLEMENT,ACTIVE,expire_subscription,EXPIRED,SYSTEM,time reached; type subscription,ledger EXPIRE; owned core unaffected,deny; append-only ledger required
+ENTITLEMENT,ACTIVE,suspend,SUSPENDED,SECURITY/INCIDENT,risk/chargeback/incident,ledger SUSPEND,deny; append-only ledger required
+ENTITLEMENT,SUSPENDED,reinstate,ACTIVE,AUTHORIZED_OPERATOR,issue resolved,ledger REINSTATE,deny; append-only ledger required
+ENTITLEMENT,ACTIVE,revoke,REVOKED,AUTHORIZED_SERVICE,refund/fraud/policy,ledger REVOKE,deny; append-only ledger required
+ENTITLEMENT,ACTIVE,transfer,TRANSFERRED,AUTHORIZED_OPERATOR,verified policy,ledger TRANSFER,deny; append-only ledger required
+PRIVACY_REQUEST,NONE,create,NEW,ACCOUNT_OWNER,scope valid,deadline assigned,deny; require current state/verification
+PRIVACY_REQUEST,NEW,verify_identity,VERIFIED,PRIVACY_OFFICER,identity/authority pass,evidence,deny; require current state/verification
+PRIVACY_REQUEST,VERIFIED,approve,IN_PROGRESS,PRIVACY_OFFICER,legal holds known,execute plan,deny; require current state/verification
+PRIVACY_REQUEST,IN_PROGRESS,complete,COMPLETED,PRIVACY_OFFICER,actions verified,deliver result,deny; require current state/verification
+PRIVACY_REQUEST,IN_PROGRESS,partial,PARTIAL,PRIVACY_OFFICER,retention/legal exception,explain retained data,deny; require current state/verification
+PRIVACY_REQUEST,NEW,reject,REJECTED,PRIVACY_OFFICER,invalid authority/scope,reason,deny; require current state/verification

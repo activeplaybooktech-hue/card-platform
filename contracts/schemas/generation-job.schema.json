@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MediaGenerationJob",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "generation_job_id",
+    "job_type",
+    "subject_id",
+    "status",
+    "provider_policy",
+    "candidate_count",
+    "budget_limit_usd",
+    "idempotency_key",
+    "created_at"
+  ],
+  "properties": {
+    "generation_job_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "job_type": {
+      "type": "string",
+      "enum": [
+        "IMAGE",
+        "VIDEO",
+        "AUDIO",
+        "DERIVATIVE",
+        "PREPRESS"
+      ]
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "CREATED",
+        "QUEUED",
+        "SUBMITTED",
+        "GENERATING",
+        "DOWNLOADING",
+        "AUTOMATED_QA",
+        "HUMAN_REVIEW",
+        "APPROVED",
+        "REJECTED",
+        "FAILED",
+        "CANCELLED",
+        "BUDGET_BLOCKED"
+      ]
+    },
+    "provider_policy": {
+      "type": "string",
+      "enum": [
+        "PRIMARY_ONLY",
+        "PRIMARY_WITH_FALLBACK",
+        "MANUAL_PROVIDER_SELECTION"
+      ]
+    },
+    "candidate_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "budget_limit_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "estimated_cost_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "actual_cost_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 128
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "format": "uuid"
+    }
+  }
+}

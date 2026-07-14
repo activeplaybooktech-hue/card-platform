@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PackActivated",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pack_id",
+    "account_id",
+    "entitlement_id"
+  ],
+  "properties": {
+    "pack_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "account_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "entitlement_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    }
+  }
+}

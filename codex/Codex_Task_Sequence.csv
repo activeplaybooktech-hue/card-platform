@@ -1,0 +1,16 @@
+task_id,sequence,title,depends_on,deliverable,gate
+CODEX-000,0,Repository bootstrap,,Monorepo CI local Supabase contract validation,FOUNDATION
+CODEX-010,1,Contracts package,CODEX-000,OpenAPI JSON Schema event validators generated types,FOUNDATION
+CODEX-020,2,Database and RLS,CODEX-010,Migrations RLS policies DB tests,FOUNDATION
+CODEX-030,3,Identity family and child profile,CODEX-020,Core API family module and negative isolation tests,RUNTIME
+CODEX-040,4,Knowledge Card Master and Linker,CODEX-020,Knowledge modules golden-set resolver,RUNTIME
+CODEX-050,5,Factory workflow skeleton,CODEX-010|CODEX-020,Temporal mock provider candidate QA review workflow,FACTORY
+CODEX-060,6,Release and offline pack,CODEX-040|CODEX-050,Signed pack build publish rollback,RELEASE
+CODEX-070,7,Flutter runtime shell,CODEX-030|CODEX-040|CODEX-060,Scan/manual resolve player handoff offline,RUNTIME
+CODEX-075,8,Operator console,CODEX-050|CODEX-060,Review queues Card Master generation jobs release,FACTORY
+CODEX-080,9,Commerce and payOS adapter,CODEX-030|CODEX-020,Orders webhook reconciliation entitlement,COMMERCE
+CODEX-090,10,Physical edition and twin,CODEX-050|CODEX-060,SVG proof preflight twin validation,PHYSICAL
+CODEX-100,11,Security SRE and IaC,CODEX-020|CODEX-060,Threat controls OTel Terraform backup runbooks,PRODUCTION
+CODEX-110,12,End-to-end DOG JUMP,CODEX-070|CODEX-075|CODEX-090,Complete mocked vertical slice and rollback,PILOT
+CODEX-120,13,Real AI provider adapters,CODEX-110,Google image video and fallback behind gateway,PILOT
+CODEX-130,14,Production hardening,CODEX-080|CODEX-100|CODEX-120,Load pentest restore legal supplier and release readiness,PRODUCTION

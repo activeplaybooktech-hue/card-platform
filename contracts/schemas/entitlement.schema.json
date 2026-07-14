@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entitlement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "entitlement_id",
+    "account_id",
+    "entitlement_type",
+    "resource_id",
+    "status",
+    "granted_at",
+    "source"
+  ],
+  "properties": {
+    "entitlement_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "account_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "entitlement_type": {
+      "type": "string",
+      "enum": [
+        "OWNED_DIGITAL_CORE",
+        "OWNED_PHYSICAL_TWIN",
+        "SUBSCRIPTION_LIBRARY",
+        "TRIAL_ACCESS",
+        "SCHOOL_LICENSE",
+        "CAREGIVER_SHARED_ACCESS"
+      ]
+    },
+    "resource_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "ACTIVE",
+        "SUSPENDED",
+        "EXPIRED",
+        "REFUNDED",
+        "REVOKED"
+      ]
+    },
+    "granted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "PURCHASE",
+        "PACK_ACTIVATION",
+        "SUBSCRIPTION",
+        "GIFT",
+        "SCHOOL_ASSIGNMENT",
+        "ADMIN_ADJUSTMENT"
+      ]
+    },
+    "source_reference": {
+      "type": "string",
+      "maxLength": 200
+    }
+  }
+}

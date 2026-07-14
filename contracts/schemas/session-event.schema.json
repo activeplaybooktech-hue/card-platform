@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PlayLearnSessionEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session_event_id",
+    "session_id",
+    "event_type",
+    "occurred_at",
+    "source",
+    "payload"
+  ],
+  "properties": {
+    "session_event_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "SESSION_STARTED",
+        "CARD_RECOGNIZED",
+        "COMBINATION_RESOLVED",
+        "EPISODE_STARTED",
+        "EPISODE_COMPLETED",
+        "SCREEN_HANDOFF_TRIGGERED",
+        "REAL_WORLD_PLAY_CONFIRMED",
+        "CAREGIVER_CONTINUE",
+        "CAREGIVER_CHANGE",
+        "CAREGIVER_STOP",
+        "OFFLINE_FALLBACK_USED",
+        "TECHNICAL_ERROR",
+        "SESSION_COMPLETED"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "FAMILY_APP",
+        "CORE_API",
+        "CAREGIVER"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

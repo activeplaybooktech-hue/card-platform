@@ -1,0 +1,4 @@
+﻿case_id,cards,age_band,mode,expected_resolution,expected_episode,expected_prompt
+GOLD-001,PC.ANIMAL.DOG|PC.ACTION.JUMP,24_35_MONTHS,FACT,FACTUAL,EPISODE.DOG.JUMP.V1,Con chó đang nhảy.
+GOLD-002,PC.ANIMAL.DOG|PC.ACTION.FLY,36_47_MONTHS,FACT,IMAGINARY,,"Trong đời thật, chó không bay như chim. Hãy mở câu chuyện tưởng tượng."
+GOLD-003,PC.ANIMAL.DOG|PC.RESOURCE.WATER,24_35_MONTHS,FACT,CONTEXTUAL,,Chó có thể cần hoặc uống nước. Hãy chọn thêm thẻ hành động.

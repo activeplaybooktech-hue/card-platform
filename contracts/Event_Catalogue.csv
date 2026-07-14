@@ -1,0 +1,11 @@
+event_type,producer,consumer,payload_schema,delivery,ordering,idempotency
+CardMasterApproved,MOD-CARD,MOD-FACTORY|MOD-RELEASE,schemas/events/CardMasterApproved.payload.schema.json,Outbox->Temporal,Per aggregate,event_id
+VisualMasterApproved,MOD-FACTORY,MOD-MEDIA|MOD-PHYSICAL|MOD-TWIN,schemas/events/VisualMasterApproved.payload.schema.json,Outbox->Temporal,Per aggregate,event_id
+DynamicEpisodeApproved,MOD-FACTORY,MOD-TWIN|MOD-RELEASE,schemas/events/DynamicEpisodeApproved.payload.schema.json,Outbox->Temporal,Per aggregate,event_id
+PhysicalProofApproved,MOD-PHYSICAL,MOD-TWIN|MOD-RELEASE,schemas/events/PhysicalProofApproved.payload.schema.json,Outbox->Temporal,Per aggregate,event_id
+TwinParityPassed,MOD-TWIN,MOD-RELEASE,schemas/events/TwinParityPassed.payload.schema.json,Outbox->Temporal,Per manifest,event_id
+ReleasePublished,MOD-RELEASE,MOD-PACK|MOD-LINKER|MOD-AUDIT,schemas/events/ReleasePublished.payload.schema.json,Outbox->Queue,Per release,event_id
+PackActivated,MOD-ENT,MOD-AUDIT|MOD-CATALOG,schemas/events/PackActivated.payload.schema.json,Outbox->Queue,Per activation,event_id
+CardCombinationResolved,MOD-LINKER,MOD-SESSION|MOD-AUDIT,schemas/events/CardCombinationResolved.payload.schema.json,Runtime/audit,Per session,event_id
+SafetyIssueRaised,MOD-SUPPORT,Incident Workflow,schemas/events/SafetyIssueRaised.payload.schema.json,Outbox->Temporal,Per issue,event_id
+ContentRolledBack,MOD-RELEASE,MOD-PACK|MOD-SUPPORT|MOD-AUDIT,schemas/events/ContentRolledBack.payload.schema.json,Outbox->Queue,Per release,event_id

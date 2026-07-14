@@ -1,0 +1,115 @@
+﻿rule_id,domain,title,statement,rationale,severity,source,owner
+BR-IAM-001,Identity,Người dùng đăng nhập phải là người lớn,Chỉ người dùng người lớn được tạo tài khoản xác thực; trẻ chỉ tồn tại dưới dạng hồ sơ phụ thuộc trong family.,Giảm rủi ro quyền riêng tư và phù hợp mô hình caregiver-led.,MUST,Product baseline 8.0,Product Owner
+BR-IAM-002,Identity,Không tạo auth account cho trẻ,Không có API hoặc UI tạo credential đăng nhập trực tiếp cho child_profile.,Trẻ 0-5 tuổi không phải chủ thể vận hành tài khoản.,MUST,Product baseline 8.0,Product Owner
+BR-IAM-003,Identity,Xác minh email/điện thoại trước hành động nhạy cảm,"Chuyển quyền, thay phương thức thanh toán, xóa family hoặc export dữ liệu yêu cầu recent authentication.",Chống chiếm quyền.,MUST,Product baseline 8.0,Product Owner
+BR-IAM-004,Identity,Family membership có vai trò rõ,"Mỗi thành viên family có một vai trò ACCOUNT_OWNER, FAMILY_ADMIN hoặc CAREGIVER; quyền được tính theo vai trò và trạng thái membership.",Tránh quyền ngầm.,MUST,Product baseline 8.0,Product Owner
+BR-IAM-005,Identity,Mời caregiver có thời hạn,Lời mời caregiver hết hạn sau thời gian cấu hình và chỉ dùng một lần.,Giảm rủi ro link bị chia sẻ.,MUST,Product baseline 8.0,Product Owner
+BR-IAM-006,Identity,Thu hồi caregiver có hiệu lực ngay,"Khi family admin thu hồi membership, refresh token và offline authorization tương ứng phải bị vô hiệu theo cơ chế revocation.",Bảo vệ dữ liệu gia đình.,MUST,Product baseline 8.0,Product Owner
+BR-IAM-007,Identity,Hồ sơ trẻ tối thiểu,"Hồ sơ trẻ chỉ yêu cầu biệt danh tùy chọn, age_band và language mode; không bắt buộc ngày sinh chính xác, ảnh hoặc giọng nói.",Data minimization.,MUST,Product baseline 8.0,Product Owner
+BR-IAM-008,Identity,Không dùng hồ sơ trẻ để quảng cáo,Dữ liệu child_profile và session không được dùng cho quảng cáo hành vi hoặc bán dữ liệu.,Nguyên tắc tin cậy.,MUST,Product baseline 8.0,Product Owner
+BR-CAT-001,Catalogue,Hiển thị quyền sở hữu và thuê bao tách biệt,"Mỗi product detail phải nêu rõ nội dung mua lâu dài, nội dung thuê theo thời hạn, quyền còn lại khi hết thuê bao.",Tránh gây nhầm lẫn.,MUST,Product baseline 8.0,Product Owner
+BR-CAT-002,Catalogue,Giá và điều kiện có phiên bản,"Mọi giá, bundle, quyền và điều khoản phải gắn effective_from/effective_to và không thay đổi đơn đã tạo.",Audit giao dịch.,MUST,Product baseline 8.0,Product Owner
+BR-COM-001,Commerce,Tạo đơn idempotent,Cùng Idempotency-Key và cùng payload chỉ tạo một order; payload khác với key cũ trả lỗi conflict.,Chống đơn trùng.,MUST,Product baseline 8.0,Product Owner
+BR-COM-002,Commerce,Không cấp quyền chỉ từ redirect phía client,Entitlement chỉ được cấp sau webhook đã xác minh hoặc reconciliation xác nhận thanh toán.,Chống giả mạo.,MUST,Product baseline 8.0,Product Owner
+BR-COM-003,Commerce,Webhook phải xác minh chữ ký và chống replay,"Webhook provider chỉ được xử lý khi chữ ký hợp lệ, timestamp trong ngưỡng và provider_event_id chưa được xử lý.",Bảo mật thanh toán.,MUST,Product baseline 8.0,Product Owner
+BR-COM-004,Commerce,Trạng thái thanh toán có state machine,Order không được chuyển trực tiếp từ CREATED sang REFUNDED; mọi chuyển trạng thái phải hợp lệ và audit.,Tính nhất quán.,MUST,Product baseline 8.0,Product Owner
+BR-COM-005,Commerce,Refund ảnh hưởng entitlement theo loại quyền,Refund toàn phần trước kích hoạt thu hồi quyền chưa sử dụng; refund sau kích hoạt áp dụng policy được phê duyệt và không xóa audit.,Quyền sở hữu minh bạch.,MUST,Product baseline 8.0,Product Owner
+BR-COM-006,Commerce,Không lưu dữ liệu thẻ thanh toán,Hệ thống không lưu PAN/CVV; chỉ lưu token/reference và metadata tối thiểu từ provider.,Giảm phạm vi PCI.,MUST,Product baseline 8.0,Product Owner
+BR-COM-007,Commerce,Đơn vật lý tách fulfillment,"Thanh toán thành công không đồng nghĩa đã giao hàng; fulfillment, shipment, delivery và return có trạng thái riêng.",Đúng vòng đời.,MUST,Product baseline 8.0,Product Owner
+BR-COM-008,Commerce,Đối soát bắt buộc,"Giao dịch thanh toán phải được đối soát định kỳ; chênh lệch tạo incident tài chính, không tự điều chỉnh im lặng.",Kiểm soát doanh thu.,MUST,Product baseline 8.0,Product Owner
+BR-ENT-001,Entitlement,Public card ID không cấp quyền,QR/Data Matrix công khai chỉ nhận diện thẻ; quyền sở hữu chỉ được cấp bằng activation code riêng hoặc order fulfillment đáng tin cậy.,Chống sao chép.,MUST,Product baseline 8.0,Product Owner
+BR-ENT-002,Entitlement,Activation code dùng một lần,"Mã kích hoạt pack chỉ được claim một lần, trừ quy trình support transfer được phê duyệt.",Chống gian lận.,MUST,Product baseline 8.0,Product Owner
+BR-ENT-003,Entitlement,Owned core sống sau thuê bao,Nội dung số cốt lõi đi kèm sản phẩm đã mua không bị vô hiệu khi subscription hết hạn.,Lời hứa thương hiệu.,MUST,Product baseline 8.0,Product Owner
+BR-ENT-004,Entitlement,Grace period offline có giới hạn,"Offline entitlement token có thời hạn; app phải tái xác thực khi có mạng trong khoảng policy, nhưng không làm mất phiên chơi đang diễn ra.",Cân bằng offline và gian lận.,MUST,Product baseline 8.0,Product Owner
+BR-ENT-005,Entitlement,Entitlement append-only,Thay đổi quyền tạo ledger entry GRANT/REVOKE/EXPIRE/TRANSFER; không cập nhật đè lịch sử.,Audit.,MUST,Product baseline 8.0,Product Owner
+BR-ENT-006,Entitlement,Family sharing theo phạm vi,Caregiver trong cùng family chỉ dùng nội dung account owner cho phép; quyền mua không tự chuyển sang tài khoản riêng của caregiver.,Quản trị quyền.,MUST,Product baseline 8.0,Product Owner
+BR-ENT-007,Entitlement,Chuyển quà chưa kích hoạt,Pack chưa kích hoạt có thể tặng; pack đã kích hoạt chỉ chuyển theo policy support và xác minh chủ sở hữu.,Tránh tranh chấp.,MUST,Product baseline 8.0,Product Owner
+BR-ENT-008,Entitlement,Edition recall chặn nội dung nguy hiểm,"Nếu physical edition bị recalled vì safety, runtime phải hiển thị thông báo và chặn episode liên quan theo mức incident.",An toàn.,MUST,Product baseline 8.0,Product Owner
+BR-PACK-001,Offline Pack,Pack phải được ký và có checksum,App chỉ activate pack khi signature hợp lệ và tất cả asset checksum khớp manifest.,Chống tampering.,MUST,Product baseline 8.0,Product Owner
+BR-PACK-002,Offline Pack,Atomic activation,"Pack mới chỉ trở thành active sau khi download, verify và index hoàn tất; pack cũ vẫn active đến lúc đó.",Không làm gián đoạn.,MUST,Product baseline 8.0,Product Owner
+BR-PACK-003,Offline Pack,Hỗ trợ resume,"Download pack phải tiếp tục từ phần đã tải khi mạng gián đoạn, không bắt đầu lại toàn bộ nếu provider hỗ trợ range.",Trải nghiệm mạng yếu.,MUST,Product baseline 8.0,Product Owner
+BR-PACK-004,Offline Pack,Last-known-good rollback,"Nếu pack mới lỗi sau activate, app có thể quay lại bản gần nhất còn checksum và entitlement hợp lệ.",Khả năng phục hồi.,MUST,Product baseline 8.0,Product Owner
+BR-PACK-005,Offline Pack,Không chứa dữ liệu gia đình,Content pack là nội dung phát hành chung; không đóng gói PII hoặc session history.,Giảm rủi ro.,MUST,Product baseline 8.0,Product Owner
+BR-PACK-006,Offline Pack,Min app version,"Manifest có min_app_version; nếu app quá cũ, không activate pack nhưng vẫn giữ pack cũ và giải thích rõ.",Tương thích.,MUST,Product baseline 8.0,Product Owner
+BR-PACK-007,Offline Pack,Asset fallback có thứ tự,Fallback chuẩn: local dynamic asset -> local static sequence -> caregiver prompt -> graceful close.,Không gọi AI runtime.,MUST,Product baseline 8.0,Product Owner
+BR-PACK-008,Offline Pack,Xóa cache không xóa quyền,"Dọn media cache chỉ xóa file tái tải được, không xóa entitlement hoặc activation ledger.",Bảo toàn quyền.,MUST,Product baseline 8.0,Product Owner
+BR-SCAN-001,Scan,Không lưu camera frame mặc định,Camera frame chỉ xử lý tạm thời trên thiết bị; không lưu/upload trừ khi người lớn chủ động gửi báo lỗi với consent riêng.,Privacy.,MUST,Product baseline 8.0,Product Owner
+BR-SCAN-002,Scan,Luôn có manual selection,Mọi luồng quét phải có phương án chọn thủ công trong tối đa hai thao tác sau lỗi.,Khả dụng.,MUST,Product baseline 8.0,Product Owner
+BR-SCAN-003,Scan,Debounce duplicate scan,Cùng PhysicalCardID nhận liên tục trong cửa sổ ngắn chỉ tạo một selection event.,Tránh tổ hợp trùng.,MUST,Product baseline 8.0,Product Owner
+BR-SCAN-004,Scan,Kiểm tra edition và recall,"Sau nhận diện, resolver kiểm tra edition state, compatibility và recall trước khi cho dùng.",An toàn/tương thích.,MUST,Product baseline 8.0,Product Owner
+BR-LINK-001,Linker,Chỉ dùng graph đã phát hành,Runtime chỉ phân giải từ relation projection thuộc release active/pack verified.,Không dùng draft.,MUST,Product baseline 8.0,Product Owner
+BR-LINK-002,Linker,Kết quả có loại rõ,"Resolution phải là FACTUAL, CONTEXTUAL, IMAGINARY, UNRESOLVED hoặc SAFETY_BLOCKED.",Không mơ hồ.,MUST,Product baseline 8.0,Product Owner
+BR-LINK-003,Linker,Không dùng similarity làm sự thật,Vector similarity có thể gợi ý cho operator nhưng không quyết định relation runtime.,Đúng khoa học.,MUST,Product baseline 8.0,Product Owner
+BR-LINK-004,Linker,Age routing sau truth validation,"Hệ thống xác định tính đúng/safety trước, sau đó mới chọn lời dẫn theo age_band.",Không biến nội dung sai thành phù hợp tuổi.,MUST,Product baseline 8.0,Product Owner
+BR-LINK-005,Linker,Imaginary phải gắn nhãn,Tổ hợp hư cấu được phép trong mode tưởng tượng nhưng UI/ngôn ngữ phải phân biệt với thế giới thật.,Phân biệt thật-tưởng tượng.,MUST,Product baseline 8.0,Product Owner
+BR-LINK-006,Linker,Safety block không có override phía client,Client không thể bỏ qua SAFETY_BLOCKED; chỉ release mới có thể thay đổi rule.,An toàn.,MUST,Product baseline 8.0,Product Owner
+BR-LINK-007,Linker,UNRESOLVED không kích hoạt generation runtime,Tổ hợp chưa có episode không gọi model; trả caregiver prompt hoặc đề nghị đổi thẻ.,Không sinh AI cho trẻ.,MUST,Product baseline 8.0,Product Owner
+BR-LINK-008,Linker,Resolution idempotent theo release,"Cùng combination, age band, mode và release phải cho kết quả xác định.",Khả năng test.,MUST,Product baseline 8.0,Product Owner
+BR-PLAY-001,Play,Một phiên ngắn có một mục tiêu chính,SessionPlan chỉ có một primary_target; secondary_target là tùy chọn và không hiển thị đồng thời nếu gây quá tải.,Thiết kế phát triển trẻ.,MUST,Product baseline 8.0,Product Owner
+BR-PLAY-002,Play,Trẻ có cơ hội lựa chọn,Session phải có ít nhất một choice opportunity hoặc ghi lý do skip phù hợp tuổi/bối cảnh.,Quyền chủ động.,MUST,Product baseline 8.0,Product Owner
+BR-PLAY-003,Play,Không autoplay episode kế tiếp,Dynamic player không tự chuyển episode; chỉ caregiver chủ động chọn replay/expand.,Sứ mệnh màn hình.,MUST,Product baseline 8.0,Product Owner
+BR-PLAY-004,Play,Screen handoff bắt buộc,"Sau episode tuyến tính, state phải chuyển SCREEN_HANDOFF trước mọi mở rộng.",Đưa hoạt động ra đời thật.,MUST,Product baseline 8.0,Product Owner
+BR-PLAY-005,Play,Không có trạng thái wrong answer,Session state machine không chứa FAILED_CHILD/WRONG_ANSWER; phản hồi ngoài dự kiến dẫn đến FOLLOW/CHANGE/CLOSE.,Không chấm điểm.,MUST,Product baseline 8.0,Product Owner
+BR-PLAY-006,Play,Replay do người lớn chủ động,Replay chỉ xảy ra do caregiver action và sau replay vẫn trở lại handoff.,Không lặp vô tận.,MUST,Product baseline 8.0,Product Owner
+BR-PLAY-007,Play,Có thể dừng từ mọi trạng thái an toàn,Caregiver có thể close session; hệ thống không gây mất streak hoặc cảnh báo tiêu cực.,Tôn trọng nhịp trẻ.,MUST,Product baseline 8.0,Product Owner
+BR-PLAY-008,Play,"Tóm tắt mô tả, không suy luận năng lực","Summary mô tả thẻ, hoạt động, handoff và phản hồi nhập; không dùng từ thành thạo/chậm/vượt chuẩn.",Không chẩn đoán.,MUST,Product baseline 8.0,Product Owner
+BR-PLAY-009,Play,Telemetry tối thiểu,Chỉ ghi event cần vận hành/trải nghiệm; không thu audio/video/biometric mặc định.,Privacy.,MUST,Product baseline 8.0,Product Owner
+BR-PLAY-010,Play,No network không chặn phiên đang chơi,Mất mạng sau khi session bắt đầu phải dùng dữ liệu local hoặc đóng nhẹ; không làm mất event local.,Offline-first.,MUST,Product baseline 8.0,Product Owner
+BR-PLAY-011,Play,Safety prompt ưu tiên,"Nếu activity có safety requirement, prompt an toàn hiển thị trước khi bắt đầu hoạt động thật.",An toàn.,MUST,Product baseline 8.0,Product Owner
+BR-PLAY-012,Play,Ngôn ngữ không tự chuyển giữa phiên,Language mode giữ ổn định trong session trừ khi caregiver chủ động đổi.,Tránh quá tải.,MUST,Product baseline 8.0,Product Owner
+BR-CONT-001,Card Master,Card Master là nguồn sự thật,"Mọi Visual Master, MotionSpec, Episode và Physical Edition phải tham chiếu CardMasterVersion đã duyệt.",Twin integrity.,MUST,Product baseline 8.0,Product Owner
+BR-CONT-002,Card Master,Released version bất biến,CardMasterVersion đã release không sửa đè; chỉnh sửa tạo version mới và impact analysis.,Audit/compatibility.,MUST,Product baseline 8.0,Product Owner
+BR-CONT-003,Card Master,Mỗi claim có provenance,"Claim không phải common label phải có evidence source, scope và reviewer.",Tin cậy.,MUST,Product baseline 8.0,Product Owner
+BR-CONT-004,Card Master,Separation of duties,Tác giả không được là người duy nhất duyệt cùng artifact; high-risk content cần hai chuyên môn độc lập.,Quản trị.,MUST,Product baseline 8.0,Product Owner
+BR-CONT-005,Card Master,Age band không là chẩn đoán,"Age band dùng routing nội dung, không tạo kết luận cá nhân về trẻ.",Giới hạn khoa học.,MUST,Product baseline 8.0,Product Owner
+BR-CONT-006,Card Master,Reality mode rõ,Nội dung factual và imaginary có metadata và UI treatment khác nhau.,Không dạy sai.,MUST,Product baseline 8.0,Product Owner
+BR-CONT-007,Card Master,Vietnamese is canonical editorial language,Nội dung tiếng Việt được biên tập gốc; tiếng Anh là localization có reviewer riêng.,Định vị Việt-first.,MUST,Product baseline 8.0,Product Owner
+BR-CONT-008,Card Master,Không publish khi review invalidated,"Nếu source/parent version thay đổi sau review, approval liên quan bị invalid và phải review lại.",Không dùng duyệt cũ.,MUST,Product baseline 8.0,Product Owner
+BR-CONT-009,Card Master,Status transition có actor guard,DRAFT -> SUBMITTED -> DOMAIN_REVIEWED -> SAFETY_REVIEWED -> APPROVED; không bỏ qua gate.,Kiểm soát.,MUST,Product baseline 8.0,Product Owner
+BR-CONT-010,Card Master,Claims policy blocklist,"Các claim tăng IQ, chữa chậm nói, bảo đảm song ngữ, ngăn tự kỷ hoặc tương đương bị chặn nếu không có policy exception hợp pháp.",An toàn thương hiệu.,MUST,Product baseline 8.0,Product Owner
+BR-MEDIA-001,Media,Candidate không phải master,Output từ provider luôn ở CANDIDATE; chỉ human-approved output mới trở thành Visual/Motion Master.,Human governance.,MUST,Product baseline 8.0,Product Owner
+BR-MEDIA-002,Media,Provider call qua gateway,Business workflow không gọi model trực tiếp; mọi request qua Provider Gateway và Model Registry.,Chống lock-in.,MUST,Product baseline 8.0,Product Owner
+BR-MEDIA-003,Media,Budget hard cap,"Generation job có estimated_cost, hard_limit, retry_limit; vượt limit chuyển BUDGET_BLOCKED.",Quản lý chi phí.,MUST,Product baseline 8.0,Product Owner
+BR-MEDIA-004,Media,Provenance bắt buộc,"Mỗi asset lưu provider, model, prompt version, reference checksums, cost, QA và reviewer.",Traceability.,MUST,Product baseline 8.0,Product Owner
+BR-MEDIA-005,Media,Không sinh chữ/QR bằng image model,"Text, logo, ID, QR/Data Matrix, bleed và crop mark do template code tạo.",Độ chính xác.,MUST,Product baseline 8.0,Product Owner
+BR-MEDIA-006,Media,Asset release immutable,Released asset có content-addressed path/checksum; update tạo asset/version mới.,Rollback.,MUST,Product baseline 8.0,Product Owner
+BR-MEDIA-007,Media,Audio tách video,Video master ưu tiên không gắn voice; localization/audio là asset riêng.,Tái sử dụng.,MUST,Product baseline 8.0,Product Owner
+BR-MEDIA-008,Media,Motion action accuracy gate,"Episode hành động chỉ duyệt khi start-middle-end rõ, identity ổn định và không extra motion gây nhiễu.",Chất lượng giáo dục.,MUST,Product baseline 8.0,Product Owner
+BR-MEDIA-009,Media,Preview model không mặc định production,Model preview chỉ dùng production khi legal/technical owner chấp thuận bằng decision record.,Rủi ro lifecycle.,MUST,Product baseline 8.0,Product Owner
+BR-MEDIA-010,Media,No runtime generation,Family runtime không có credential hoặc route gọi generative provider.,Safety.,MUST,Product baseline 8.0,Product Owner
+BR-PHY-001,Physical,Một lá không mặc nhiên là SKU,PhysicalCardID quản lý lá; PackSKU quản lý sản phẩm bán; BOM liên kết thành phần.,Quản trị sản xuất.,MUST,Product baseline 8.0,Product Owner
+BR-PHY-002,Physical,Proof approval trước work order,Không tạo lệnh sản xuất hàng loạt khi proof/preflight chưa được người có quyền duyệt.,Chống lỗi in.,MUST,Product baseline 8.0,Product Owner
+BR-PHY-003,Physical,Edition bất biến khi phát hành,"Thay đổi phá vỡ artwork, ID, safety hoặc meaning tạo PhysicalEdition mới.",Tương thích.,MUST,Product baseline 8.0,Product Owner
+BR-PHY-004,Physical,Batch traceable,"Mỗi batch gắn supplier, proof, material spec, inspection và serial range.",Recall.,MUST,Product baseline 8.0,Product Owner
+BR-PHY-005,Physical,Public identifier không chứa secret,Mã trên lá chỉ định danh; activation code nằm riêng và không suy ra được từ public ID.,Chống gian lận.,MUST,Product baseline 8.0,Product Owner
+BR-PHY-006,Physical,Replacement không tạo quyền mới,Thẻ thay thế giữ cùng entitlement/edition mapping và được audit; không cấp thêm pack ownership.,Chống abuse.,MUST,Product baseline 8.0,Product Owner
+BR-PHY-007,Physical,Recall có mức độ,"Recall có scope card/edition/batch/pack và hành động runtime tương ứng: warn, block, replace.",An toàn.,MUST,Product baseline 8.0,Product Owner
+BR-TWIN-001,Twin,Twin parity là release gate,"Release chứa thẻ vật lý phải pass mapping về Card Master, Visual Master, Episode, language, edition và compatibility.",Nhất quán.,MUST,Product baseline 8.0,Product Owner
+BR-TWIN-002,Twin,Classify change,"Mọi update được phân loại COMPATIBLE, COMPATIBLE_WITH_NOTICE hoặc BREAKING.",Quản lý edition.,MUST,Product baseline 8.0,Product Owner
+BR-TWIN-003,Twin,Breaking change tạo edition mới,Không cập nhật mapping cũ để che thay đổi phá vỡ; tạo new edition và migration/communication plan.,Bảo vệ khách hàng.,MUST,Product baseline 8.0,Product Owner
+BR-TWIN-004,Twin,Old edition support,Runtime duy trì resolver cho edition cũ trong support period hoặc cung cấp replacement/retirement policy rõ.,Quyền sở hữu.,MUST,Product baseline 8.0,Product Owner
+BR-REL-001,Release,Approve và publish tách biệt,Người/agent tạo release không được tự thực hiện cả approve và publish nếu policy yêu cầu dual control.,Separation of duties.,MUST,Product baseline 8.0,Product Owner
+BR-REL-002,Release,Release manifest ký và bất biến,Manifest có checksum/signature và danh sách version cụ thể; publish không dùng alias mutable.,Reproducibility.,MUST,Product baseline 8.0,Product Owner
+BR-REL-003,Release,Canary trước general availability,"Release production theo cohort nhỏ hoặc internal family trước khi mở rộng, trừ emergency rollback.",Giảm blast radius.,MUST,Product baseline 8.0,Product Owner
+BR-REL-004,Release,Rollback chỉ về last-known-good,Rollback target phải từng active và pass integrity; không rollback về draft.,An toàn.,MUST,Product baseline 8.0,Product Owner
+BR-REL-005,Release,Rollback không xóa audit,"Rollback tạo release event mới, giữ đầy đủ lịch sử.",Traceability.,MUST,Product baseline 8.0,Product Owner
+BR-REL-006,Release,Critical safety có quyền suspend khẩn cấp,Incident Commander có thể suspend asset/episode/edition theo break-glass; publish thay thế cần review sau containment.,An toàn.,MUST,Product baseline 8.0,Product Owner
+BR-REL-007,Release,Compatibility check bắt buộc,"Release không publish nếu min app, pack, entitlement, twin hoặc DB migration không tương thích.",Ổn định.,MUST,Product baseline 8.0,Product Owner
+BR-REL-008,Release,Production content approval count,Không có item direct-to-child thiếu approval ID hợp lệ.,Zero tolerance.,MUST,Product baseline 8.0,Product Owner
+BR-SUP-001,Support,Ticket có loại và severity,"Ticket được phân TECHNICAL, CONTENT, PHYSICAL, REFUND, PRIVACY hoặc SAFETY và có severity.",SLA.,MUST,Product baseline 8.0,Product Owner
+BR-SUP-002,Support,Safety ticket escalation ngay,"Ticket SAFETY severity critical tạo incident và thông báo on-call, không chờ queue thông thường.",An toàn.,MUST,Product baseline 8.0,Product Owner
+BR-SUP-003,Support,Support không tự sửa production,"Support chỉ thu thập, workaround và escalate; mọi content fix qua release workflow.",Kiểm soát.,MUST,Product baseline 8.0,Product Owner
+BR-SUP-004,Support,Replacement xác minh quyền,Yêu cầu thay thẻ phải xác minh pack ownership/batch và lý do; quyết định có audit.,Chống gian lận.,MUST,Product baseline 8.0,Product Owner
+BR-PRIV-001,Privacy,DSR xác minh người yêu cầu,Access/export/delete/correct cần xác minh account owner hoặc đại diện hợp pháp.,Bảo vệ dữ liệu.,MUST,Product baseline 8.0,Product Owner
+BR-PRIV-002,Privacy,Xóa có ngoại lệ pháp lý,"Deletion workflow phân biệt dữ liệu có thể xóa, phải giữ theo pháp lý và audit pseudonymized.",Tuân thủ.,MUST,Product baseline 8.0,Product Owner
+BR-PRIV-003,Privacy,Export máy đọc được,"Data export cung cấp dữ liệu family/child/session thuộc phạm vi, không lộ dữ liệu nội bộ hoặc người khác.",Quyền dữ liệu.,MUST,Product baseline 8.0,Product Owner
+BR-SEC-001,Security,Least privilege,Mỗi service/agent có identity riêng và chỉ quyền cần thiết; không dùng shared omnipotent key.,Giảm blast radius.,MUST,Product baseline 8.0,Product Owner
+BR-SEC-002,Security,Service role không ở client,Mobile/web client không nhận service-role/admin credential.,Critical.,MUST,Product baseline 8.0,Product Owner
+BR-SEC-003,Security,Audit append-only,Audit log không sửa/xóa bởi app/agent thông thường; correction tạo event bổ sung.,Forensics.,MUST,Product baseline 8.0,Product Owner
+BR-SEC-004,Security,Break-glass có thời hạn,"Quyền khẩn cấp cần lý do, approval/alert, tự hết hạn và post-review.",Kiểm soát.,MUST,Product baseline 8.0,Product Owner
+BR-SEC-005,Security,Secrets ngoài repo,"Provider keys, signing keys, payment secrets lưu Secret Manager và rotate.",Bảo mật.,MUST,Product baseline 8.0,Product Owner
+BR-SEC-006,Security,Prompt/tool input không đáng tin,Nội dung web/user/provider được coi untrusted; agent chỉ dùng tool allowlist và structured schema.,Chống injection.,MUST,Product baseline 8.0,Product Owner
+BR-OBS-001,Observability,Correlation ID xuyên suốt,Mọi request/job/workflow/event có correlation_id để truy vết end-to-end.,Vận hành.,MUST,Product baseline 8.0,Product Owner
+BR-OBS-002,Observability,Không log PII nhạy cảm,"Log không ghi token, activation secret, payment secret, raw child data hoặc camera frame.",Privacy.,MUST,Product baseline 8.0,Product Owner
+BR-OBS-003,Observability,Cost ledger theo artifact,Generation cost gắn topic/Card Master/job/asset để tính cost per approved output.,Unit economics.,MUST,Product baseline 8.0,Product Owner
+BR-OBS-004,Observability,SLO và alert có owner,"Mỗi critical capability có SLI/SLO, threshold, owner và runbook.",SRE.,MUST,Product baseline 8.0,Product Owner

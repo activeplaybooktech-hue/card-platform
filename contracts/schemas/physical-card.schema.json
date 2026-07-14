@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PhysicalCardEdition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "physical_card_id",
+    "card_master_id",
+    "edition",
+    "status",
+    "public_identifier",
+    "activation_mode",
+    "artwork",
+    "manufacturing",
+    "compatibility"
+  ],
+  "properties": {
+    "physical_card_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "card_master_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "edition": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DESIGN",
+        "PREFLIGHTED",
+        "PROOFED",
+        "TESTED",
+        "APPROVED_FOR_PRODUCTION",
+        "IN_PRODUCTION",
+        "RELEASED",
+        "SUSPENDED",
+        "RECALLED",
+        "RETIRED"
+      ]
+    },
+    "public_identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "QR",
+            "DATA_MATRIX"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 240
+        }
+      }
+    },
+    "activation_mode": {
+      "type": "string",
+      "enum": [
+        "PRIVATE_PACK_CODE",
+        "ACCOUNT_PURCHASE",
+        "SCHOOL_LICENSE"
+      ]
+    },
+    "artwork": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "front_asset_id",
+        "back_asset_id",
+        "proof_asset_id"
+      ],
+      "properties": {
+        "front_asset_id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+        },
+        "back_asset_id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+        },
+        "proof_asset_id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+        }
+      }
+    },
+    "manufacturing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width_mm",
+        "height_mm",
+        "corner_radius_mm",
+        "bleed_mm",
+        "material_spec_id"
+      ],
+      "properties": {
+        "width_mm": {
+          "type": "number",
+          "minimum": 30,
+          "maximum": 300
+        },
+        "height_mm": {
+          "type": "number",
+          "minimum": 30,
+          "maximum": 300
+        },
+        "corner_radius_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "bleed_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "material_spec_id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_digital_release",
+        "max_digital_release_exclusive"
+      ],
+      "properties": {
+        "min_digital_release": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+        },
+        "max_digital_release_exclusive": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+        }
+      }
+    }
+  }
+}

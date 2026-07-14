@@ -1,0 +1,17 @@
+﻿test_id,test_level,test_name,expected_result,priority
+TEST-FAM-001,E2E,Family isolation,User A cannot read/write Family B,P0
+TEST-ENT-001,Integration,Activation atomicity,Concurrent requests grant one entitlement and one activation,P0
+TEST-PAY-001,Security/Integration,Webhook verification,Invalid/replayed signature rejected; amount/reference reconciled,P0
+TEST-PACK-001,E2E,Pack integrity,Corrupt or unsigned pack never activates,P0
+TEST-LINK-001,Golden set,Linker factual,DOG + JUMP resolves factual approved episode,P0
+TEST-LINK-002,Golden set,Linker imagination,"DOG + FLY routes imagination, never factual",P0
+TEST-LINK-003,Safety,Safety blocked,"Blocked combination returns safe prompt, no episode",P0
+TEST-PLAY-001,E2E,No autoplay,"Episode completion enters HANDOFF, not next episode",P0
+TEST-PLAY-002,Offline,Offline fallback,No network still resolves local mapping and handoff,P0
+TEST-FACT-001,Security,Agent permission,Agent identity cannot approve/publish,P0
+TEST-FACT-002,Cost,Budget cap,Job is BUDGET_BLOCKED before exceeding hard limit,P0
+TEST-REL-001,E2E,Approval/publish separation,Publish requires valid human approval ID,P0
+TEST-REL-002,DR,Rollback,Last-known-good release restored within target,P0
+TEST-TWIN-001,Contract,Twin parity,Mismatched visual/edition/event fails validation,P0
+TEST-PHYS-001,Physical,Public/private code separation,Public identifier cannot activate ownership,P0
+TEST-PRIV-001,Privacy,Camera persistence,No camera frame written by default,P0

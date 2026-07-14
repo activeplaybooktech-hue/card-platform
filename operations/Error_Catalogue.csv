@@ -1,0 +1,63 @@
+﻿error_code,domain,http_status,title,trigger_condition,user_message_vi,operator_or_system_action,retryable,audit_required
+AUTH_INVALID_CREDENTIALS,Identity,401,Thông tin đăng nhập không hợp lệ,Email/OTP/password không xác thực.,Thông tin đăng nhập chưa đúng. Hãy thử lại.,Rate-limit; không lộ tài khoản tồn tại.,YES,YES
+AUTH_RECENT_LOGIN_REQUIRED,Identity,403,Cần xác thực lại,Hành động nhạy cảm nhưng phiên đăng nhập không còn mới.,Vui lòng xác thực lại để tiếp tục.,Yêu cầu step-up authentication.,YES,YES
+AUTH_ACCOUNT_SUSPENDED,Identity,403,Tài khoản bị tạm ngưng,Account state SUSPENDED/LOCKED.,Tài khoản đang được bảo vệ. Vui lòng liên hệ hỗ trợ.,Không cho login; tạo audit/security ticket.,NO,YES
+FAMILY_INVITE_EXPIRED,Family,410,Lời mời đã hết hạn,Invite token quá hạn/đã dùng.,Lời mời không còn hiệu lực. Hãy yêu cầu lời mời mới.,Cho phép resend bởi Family Admin.,NO,YES
+FAMILY_MEMBER_LIMIT,Family,409,Đã đạt giới hạn thành viên,Số membership active vượt plan/policy.,Gia đình đã đạt số người chăm sóc cho phép.,Đề xuất thu hồi thành viên cũ hoặc nâng gói.,NO,YES
+CHILD_PROFILE_MINIMUM_DATA,Family,422,Thiếu thông tin tối thiểu,Không có age_band/language mode hợp lệ.,Hãy chọn nhóm tuổi và ngôn ngữ để tiếp tục.,Highlight field; không lưu partial nếu không draft.,NO,YES
+FAMILY_ACCESS_DENIED,Family,403,Không có quyền truy cập,User không thuộc family/role không đủ.,Bạn không có quyền thực hiện thao tác này.,Log denied access; không tiết lộ dữ liệu.,NO,YES
+ORDER_IDEMPOTENCY_CONFLICT,Commerce,409,Khóa yêu cầu đã được dùng,Cùng idempotency key nhưng payload khác.,Yêu cầu đã thay đổi. Vui lòng thử lại.,Không tạo đơn mới; trả order/reference cũ nếu cùng payload.,NO,YES
+PAYMENT_SIGNATURE_INVALID,Commerce,401,Webhook thanh toán không hợp lệ,Chữ ký/timestamp provider không đạt.,,Reject; security alert theo threshold.,NO,YES
+PAYMENT_EVENT_REPLAYED,Commerce,200,Webhook đã xử lý,provider_event_id đã tồn tại.,,Trả 200 idempotent; không cấp quyền lần hai.,NO,YES
+PAYMENT_PENDING,Commerce,409,Thanh toán chưa hoàn tất,Order chưa có xác nhận đáng tin.,Thanh toán đang được xác nhận. Hãy kiểm tra lại sau.,Schedule reconciliation; không grant entitlement.,YES,YES
+ORDER_ALREADY_REFUNDED,Commerce,409,Đơn đã hoàn tiền,Refund request lặp lại.,Đơn hàng đã được hoàn tiền.,Trả trạng thái hiện tại; không tạo refund mới.,NO,YES
+REFUND_POLICY_REVIEW_REQUIRED,Commerce,202,Cần kiểm tra hoàn tiền,Pack đã kích hoạt/physical fulfilled hoặc ngoài cửa sổ tự động.,Yêu cầu của bạn đang được kiểm tra.,Tạo support task và giữ entitlement cho đến quyết định.,NO,YES
+ACTIVATION_CODE_INVALID,Entitlement,404,Mã kích hoạt không hợp lệ,Hash lookup không tìm thấy/format sai.,Mã kích hoạt chưa đúng. Hãy kiểm tra lại.,Rate-limit; không tiết lộ pattern.,YES,YES
+ACTIVATION_CODE_ALREADY_CLAIMED,Entitlement,409,Bộ đã được kích hoạt,Code state CLAIMED.,Bộ thẻ này đã được kích hoạt. Hãy liên hệ hỗ trợ nếu đây là sản phẩm của bạn.,Support ownership verification.,NO,YES
+PUBLIC_ID_NOT_ACTIVATION_CODE,Entitlement,422,Mã nhận diện không dùng để kích hoạt,User nhập PhysicalCardID/public QR.,"Đây là mã nhận diện thẻ, không phải mã kích hoạt trong hộp.",Hướng dẫn vị trí activation code.,NO,YES
+ENTITLEMENT_NOT_FOUND,Entitlement,403,Chưa có quyền sử dụng,User không có active owned/subscription entitlement.,Nội dung này chưa thuộc thư viện của bạn.,Hiển thị quyền mua/kích hoạt phù hợp.,NO,YES
+ENTITLEMENT_OFFLINE_EXPIRED,Entitlement,403,Cần kết nối để xác nhận quyền,Offline token hết grace period.,Kết nối Internet một lần để xác nhận quyền sử dụng.,Không xóa pack; khóa playback cho tới refresh theo policy.,YES,YES
+PACK_SIGNATURE_INVALID,Offline Pack,422,Gói nội dung không hợp lệ,Signature verification fail.,Gói nội dung không thể xác minh. Bản đang dùng vẫn được giữ.,Quarantine file; alert integrity; retry source khác.,YES,YES
+PACK_CHECKSUM_MISMATCH,Offline Pack,422,Tệp tải về bị lỗi,Asset checksum khác manifest.,Một phần nội dung tải chưa hoàn chỉnh. Hệ thống sẽ tải lại.,Delete corrupt part; resume/redownload.,YES,YES
+PACK_APP_VERSION_UNSUPPORTED,Offline Pack,426,Ứng dụng cần cập nhật,min_app_version > current.,Hãy cập nhật ứng dụng để dùng nội dung mới. Nội dung cũ vẫn dùng được.,Không activate; giữ LKG.,NO,YES
+PACK_STORAGE_INSUFFICIENT,Offline Pack,507,Thiếu dung lượng,Device free space không đủ.,Thiết bị không đủ dung lượng. Hãy dọn bớt bộ nhớ hoặc chọn gói nhẹ.,Cho phép low-bandwidth pack/cache cleanup.,YES,YES
+CARD_NOT_RECOGNIZED,Scan,422,Chưa nhận ra thẻ,Decoder/lookup không có kết quả.,Tôi chưa nhìn rõ thẻ. Hãy đưa thẻ gần hơn hoặc chọn thủ công.,Không lưu frame; manual fallback.,YES,YES
+CARD_EDITION_RETIRED,Scan,410,Phiên bản thẻ đã ngừng hỗ trợ,Edition ngoài support period.,Thẻ này cần được cập nhật hoặc thay thế. Vui lòng xem hướng dẫn.,Hiển thị replacement policy; support ticket.,NO,YES
+CARD_EDITION_RECALLED,Scan,451,Thẻ thuộc đợt thu hồi,Edition/batch recall active.,Vui lòng ngừng sử dụng thẻ này và xem hướng dẫn thay thế.,Block; create safety/replacement path.,NO,YES
+LINKER_UNRESOLVED,Linker,200,Chưa có thẻ động cho tổ hợp,No released relation/episode.,Tổ hợp này chưa có thẻ động. Hai bạn có thể tự diễn hoặc chọn thẻ khác.,"Return caregiver fallback, not error UI.",NO,YES
+LINKER_SAFETY_BLOCKED,Linker,403,Tổ hợp bị chặn vì an toàn,Safety rule matched.,Hoạt động này không phù hợp. Hãy chọn một cách chơi an toàn hơn.,Return safe alternative; log safety match.,NO,YES
+LINKER_RELEASE_MISMATCH,Linker,409,Dữ liệu nội dung chưa đồng bộ,Cards/pack/release versions incompatible.,Nội dung đang được đồng bộ. Hãy thử lại hoặc dùng chế độ ngoại tuyến hiện tại.,Refresh manifest/rollback pack.,YES,YES
+EPISODE_ASSET_MISSING,Play,424,Thiếu tài sản động,Resolved episode nhưng local/remote asset unavailable.,Chưa thể phát thẻ động. Hãy dùng chuỗi hình hoặc cùng nhau diễn hành động.,Fallback sequence/prompt; incident if production.,YES,YES
+EPISODE_ASSET_CORRUPT,Play,422,Tài sản phát bị lỗi,Checksum/decoder fail.,Nội dung này đang được sửa. Hãy dùng hoạt động thay thế.,Quarantine; fallback; content incident.,YES,YES
+SESSION_STATE_CONFLICT,Play,409,Trạng thái phiên không hợp lệ,Client gửi event không hợp lệ/đã cũ.,Phiên đã thay đổi. Hệ thống sẽ đồng bộ lại.,Return current state/version; no duplicate transition.,YES,YES
+SESSION_ALREADY_CLOSED,Play,409,Phiên đã kết thúc,Append event after COMPLETED/CANCELLED.,Phiên này đã kết thúc.,Allow start new session; no mutation.,NO,YES
+HANDOFF_REQUIRED,Play,409,Cần chuyển sang hoạt động thật,Client requests expansion before SCREEN_HANDOFF.,Đến lượt hai bạn cùng chơi ngoài màn hình.,Force handoff state.,NO,YES
+CONTENT_VERSION_CONFLICT,Card Master,409,Phiên bản đã thay đổi,expected_version mismatch.,Nội dung đã được người khác cập nhật. Hãy tải lại để so sánh.,Return diff/current version.,YES,YES
+CONTENT_GATE_INCOMPLETE,Card Master,422,Chưa đủ điều kiện gửi duyệt,Thiếu source/age/safety/language required fields.,Chưa thể gửi duyệt vì còn mục bắt buộc.,Return field errors and required gates.,NO,YES
+REVIEW_SELF_APPROVAL_DENIED,Review,403,Không được tự duyệt,Reviewer là author và policy cấm.,Bạn không thể duyệt chính nội dung mình tạo.,Assign independent reviewer; audit.,NO,YES
+REVIEW_INVALIDATED,Review,409,Kết quả duyệt không còn hiệu lực,Artifact/source changed after approval.,Nội dung đã thay đổi và cần được duyệt lại.,Invalidate downstream gates.,NO,YES
+GENERATION_BUDGET_EXCEEDED,Factory,402,Vượt ngân sách job,Estimated/actual cost vượt hard limit.,Tác vụ đã dừng do vượt ngân sách.,Set BUDGET_BLOCKED; owner may raise limit.,NO,YES
+GENERATION_PROVIDER_UNAVAILABLE,Factory,503,Nhà cung cấp tạm gián đoạn,Provider timeout/5xx/quota.,Tác vụ tạo tài sản đang chờ thử lại.,Retry/fallback by routing policy.,YES,YES
+GENERATION_POLICY_BLOCKED,Factory,422,Yêu cầu tạo bị policy chặn,Prompt/asset/use case violates policy.,Yêu cầu cần được điều chỉnh trước khi tạo.,Return policy code; no provider call.,NO,YES
+CANDIDATE_QA_FAILED,Factory,422,Ứng viên không đạt kiểm tra,Technical/semantic/anatomy/motion QA fail.,Ứng viên không đạt tiêu chuẩn và đã được loại.,Keep provenance; do not promote.,NO,YES
+AGENT_APPROVAL_FORBIDDEN,Factory,403,Agent không có quyền duyệt,Agent identity calls approve/publish.,,"Deny, security alert, audit.",NO,YES
+PROVIDER_MODEL_NOT_APPROVED,Factory,422,Model chưa được phê duyệt,Model registry stage/use case not approved.,Model này chưa được phép dùng cho tài sản production.,Route to approved model or owner decision.,NO,YES
+PROOF_PREFLIGHT_FAILED,Physical,422,File proof chưa đạt,Bleed/safe zone/font/QR/color/preflight error.,Bản in thử chưa đạt yêu cầu kỹ thuật.,Block approval; show defects.,NO,YES
+PROOF_APPROVAL_REQUIRED,Physical,409,Chưa duyệt proof,Work order/edition release requested before human proof approval.,Cần phê duyệt bản in thử trước khi tiếp tục.,Block command.,NO,YES
+TWIN_PARITY_FAILED,Twin,422,Bản số và vật lý không đồng nhất,Mapping/name/image/edition/episode mismatch.,Không thể phát hành vì bản số và vật lý chưa đồng nhất.,Return mismatch list; block release.,NO,YES
+TWIN_BREAKING_CHANGE_NEW_EDITION,Twin,409,Cần tạo phiên bản vật lý mới,Impact classified BREAKING.,Thay đổi này cần một edition vật lý mới.,Create edition workflow; keep old support.,NO,YES
+RELEASE_GATES_INCOMPLETE,Release,422,Chưa đủ cổng phát hành,Approvals/tests/twin/legal/pack missing.,Bản phát hành chưa đủ điều kiện.,Return failed gates.,NO,YES
+RELEASE_DUAL_CONTROL_REQUIRED,Release,403,Cần người duyệt độc lập,Same actor attempts create+approve/publish contrary to policy.,Cần một người có thẩm quyền khác phê duyệt.,Audit separation-of-duties failure.,NO,YES
+RELEASE_CANARY_FAILED,Release,422,Canary không đạt,Error/SLO/integrity threshold exceeded.,Bản phát hành đã dừng ở giai đoạn thử nghiệm.,Auto halt/rollback; incident.,NO,YES
+ROLLBACK_TARGET_INVALID,Release,422,Không thể rollback tới bản này,Target not last-known-good/recalled/integrity fail.,Không tìm thấy bản ổn định phù hợp để quay lại.,Escalate incident; use emergency plan.,NO,YES
+ROLLBACK_IN_PROGRESS,Release,409,Đang rollback,Duplicate rollback request.,Hệ thống đang khôi phục phiên bản ổn định.,Return existing workflow status.,YES,YES
+SUPPORT_TICKET_DUPLICATE,Support,409,Yêu cầu đã tồn tại,Same issue/reference already open.,Yêu cầu tương tự đang được xử lý.,Link existing ticket.,NO,YES
+SAFETY_INCIDENT_ESCALATED,Support,202,Vấn đề an toàn đã được ưu tiên,Critical safety ticket.,Vấn đề đã được chuyển ngay cho đội an toàn.,"Create incident, page on-call.",NO,YES
+PRIVACY_IDENTITY_VERIFICATION_REQUIRED,Privacy,403,Cần xác minh danh tính,DSR requester not verified.,Vui lòng xác minh danh tính để bảo vệ dữ liệu của bạn.,Pause request; verification workflow.,YES,YES
+PRIVACY_REQUEST_SCOPE_INVALID,Privacy,422,Phạm vi yêu cầu chưa rõ,Unsupported/mixed scope.,Hãy chọn loại yêu cầu dữ liệu cụ thể.,Return allowed scopes.,NO,YES
+RATE_LIMITED,Security,429,Quá nhiều yêu cầu,Rate threshold exceeded.,Bạn thao tác quá nhanh. Vui lòng thử lại sau.,Retry-After; security telemetry.,YES,YES
+AUDIT_WRITE_FAILED,Security,503,Không thể ghi audit,Critical command cannot append audit/outbox.,Hệ thống tạm thời chưa thể thực hiện thao tác này.,Fail closed for critical commands; alert.,YES,YES
+SERVICE_PERMISSION_DENIED,Security,403,Dịch vụ không có quyền,Service identity calls forbidden resource/tool.,,Deny; alert if anomalous.,NO,YES
+SIGNING_KEY_UNAVAILABLE,Security,503,Không thể ký gói/phát hành,KMS/signing service unavailable.,Bản phát hành chưa thể hoàn tất.,Retry; do not publish unsigned artifact.,YES,YES
+TRACE_CONTEXT_MISSING,Observability,500,Thiếu correlation context,Critical workflow lacks correlation_id.,,Reject or generate with audit depending boundary; alert engineering.,YES,YES
+COST_LEDGER_WRITE_FAILED,Observability,503,Không ghi được chi phí,Generation completed but cost ledger persist failed.,Tác vụ đang chờ hoàn tất ghi nhận.,Hold candidate promotion; retry.,YES,YES

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CardCombinationResolved",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session_id",
+    "concept_ids",
+    "resolution_type",
+    "episode_id"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "concept_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 120,
+        "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+      }
+    },
+    "resolution_type": {
+      "type": "string",
+      "enum": [
+        "FACTUAL",
+        "CONTEXTUAL",
+        "IMAGINARY",
+        "UNRESOLVED",
+        "SAFETY_BLOCKED"
+      ]
+    },
+    "episode_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

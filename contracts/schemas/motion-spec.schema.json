@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MotionSpec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "motion_spec_id",
+    "event_id",
+    "version",
+    "status",
+    "delivery_policy",
+    "duration_seconds",
+    "start_state",
+    "phases",
+    "end_state",
+    "camera",
+    "forbidden"
+  ],
+  "properties": {
+    "motion_spec_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "REVIEW_REQUIRED",
+        "APPROVED",
+        "STAGING",
+        "RELEASED",
+        "SUSPENDED",
+        "RETIRED"
+      ]
+    },
+    "delivery_policy": {
+      "type": "string",
+      "enum": [
+        "GENERATIVE_VIDEO",
+        "DETERMINISTIC_2D",
+        "LOTTIE_MOTION",
+        "RIVE_INTERACTIVE",
+        "THREE_D_RENDER",
+        "STATIC_SEQUENCE"
+      ]
+    },
+    "duration_seconds": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "start_state": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order",
+          "name",
+          "observable_cue"
+        ],
+        "properties": {
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "observable_cue": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "hold_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          }
+        }
+      }
+    },
+    "end_state": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "movement",
+        "framing"
+      ],
+      "properties": {
+        "movement": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "framing": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    },
+    "forbidden": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "maxLength": 160
+      }
+    },
+    "safety_note_vi": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "review_required": {
+      "type": "boolean",
+      "const": true
+    }
+  }
+}

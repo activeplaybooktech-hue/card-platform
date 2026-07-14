@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DigitalPhysicalTwinManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "twin_manifest_id",
+    "card_master_id",
+    "version",
+    "visual_master_version",
+    "physical_editions",
+    "dynamic_episodes",
+    "compatibility_status",
+    "validated_at",
+    "validated_by"
+  ],
+  "properties": {
+    "twin_manifest_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "card_master_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "visual_master_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "physical_editions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "physical_card_id",
+          "edition",
+          "compatible_release_range"
+        ],
+        "properties": {
+          "physical_card_id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120,
+            "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+          },
+          "edition": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+          },
+          "compatible_release_range": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 120
+          }
+        }
+      }
+    },
+    "dynamic_episodes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 120,
+        "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+      },
+      "uniqueItems": true
+    },
+    "compatibility_status": {
+      "type": "string",
+      "enum": [
+        "COMPATIBLE",
+        "COMPATIBLE_WITH_NOTICE",
+        "BREAKING_NEW_EDITION_REQUIRED"
+      ]
+    },
+    "validated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validated_by": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "validation_report_asset_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    }
+  }
+}

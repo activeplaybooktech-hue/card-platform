@@ -1,0 +1,19 @@
+﻿role_id,role_name,plane,description
+R-OWNER,Household Owner,Family,"Người mua/chủ sở hữu; billing, ownership, family governance."
+R-COADMIN,Household Co-admin,Family,Quản lý thành viên và child profiles; không tự chuyển ownership/refund lớn.
+R-CAREGIVER,Caregiver,Family,"Khởi tạo play session, xem child profiles được cấp, tải pack được cấp."
+R-TEMP,Temporary Caregiver,Family P1,"Quyền thời hạn ngắn, không billing/offline dài hạn."
+R-SUPPORT,Customer Support,Operations,"Ticket, replacement, transfer intake, không tự grant ownership ngoài workflow."
+R-PRODUCT,Product Owner,Factory,"Topic scope, backlog, commercial decisions."
+R-RESEARCH,Evidence Researcher,Factory,Nguồn/claim proposal.
+R-DEVREV,Development Reviewer,Factory,Age/mode/development review.
+R-VIEDIT,Vietnamese Editor,Factory,Nội dung Việt.
+R-ENEDIT,English Editor,Factory,Nội dung Anh.
+R-ART,Art Director,Factory,Visual Master approval.
+R-MOTION,Motion Reviewer,Factory,MotionSpec/episode review.
+R-SAFETY,Safety & Legal Reviewer,Factory/Trust,"Claims, safety, privacy/legal gate."
+R-MFG,Manufacturing Operator,Physical,"Proof, BOM, batch, work order."
+R-RELEASE,Release Manager,Factory,Release approval/publish/rollback theo dual control.
+R-SECURITY,Security/Privacy Officer,Trust,"Risk, DSR, incident, access review."
+R-PLATFORM,Platform Admin,Trust,"Infra, deployment, secrets; không content approval."
+R-AGENT,AI Agent,Factory,Proposal/candidate/eval; không approve/publish/grant rights.

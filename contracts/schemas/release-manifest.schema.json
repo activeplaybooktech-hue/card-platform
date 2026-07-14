@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReleaseManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "release_id",
+    "version",
+    "status",
+    "approved_by",
+    "approved_at",
+    "published_at",
+    "items",
+    "rollback_target"
+  ],
+  "properties": {
+    "release_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "REVIEW_REQUIRED",
+        "APPROVED",
+        "PUBLISHING",
+        "PUBLISHED",
+        "ROLLED_BACK",
+        "SUSPENDED"
+      ]
+    },
+    "approved_by": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "published_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_type",
+          "item_id",
+          "version",
+          "sha256"
+        ],
+        "properties": {
+          "item_type": {
+            "type": "string",
+            "enum": [
+              "CARD_MASTER",
+              "VISUAL_MASTER",
+              "DYNAMIC_EPISODE",
+              "PHYSICAL_EDITION",
+              "CONTENT_PACK",
+              "POLICY"
+            ]
+          },
+          "item_id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120,
+            "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "rollback_target": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "legal_gate_passed": {
+      "type": "boolean"
+    },
+    "security_gate_passed": {
+      "type": "boolean"
+    },
+    "content_gate_passed": {
+      "type": "boolean"
+    }
+  }
+}

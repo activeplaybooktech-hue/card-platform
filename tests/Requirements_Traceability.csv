@@ -1,0 +1,22 @@
+﻿requirement_id,source,module,api_or_contract,test_id,release_gate,status
+FAM-001,Feature_Catalogue,Family App,See OpenAPI/JSON Schema,TEST-FAM-001,PR-0,BASELINED
+FAM-002,Feature_Catalogue,Family App,See OpenAPI/JSON Schema,TEST-FAM-002,PR-0,BASELINED
+CAT-001,Feature_Catalogue,Catalogue,See OpenAPI/JSON Schema,TEST-CAT-001,PR-0,BASELINED
+COM-001,Feature_Catalogue,Commerce,See OpenAPI/JSON Schema,TEST-COM-001,PR-0,BASELINED
+ENT-001,Feature_Catalogue,Entitlement,See OpenAPI/JSON Schema,TEST-ENT-001,PR-0,BASELINED
+PACK-001,Feature_Catalogue,Offline,See OpenAPI/JSON Schema,TEST-PACK-001,PR-0,BASELINED
+SCAN-001,Feature_Catalogue,Runtime,See OpenAPI/JSON Schema,TEST-SCAN-001,PR-0,BASELINED
+LINK-001,Feature_Catalogue,Runtime,See OpenAPI/JSON Schema,TEST-LINK-001,PR-0,BASELINED
+PLAY-001,Feature_Catalogue,Runtime,See OpenAPI/JSON Schema,TEST-PLAY-001,PR-0,BASELINED
+PLAY-002,Feature_Catalogue,Runtime,See OpenAPI/JSON Schema,TEST-PLAY-002,PR-0,BASELINED
+PLAY-003,Feature_Catalogue,Runtime,See OpenAPI/JSON Schema,TEST-PLAY-003,PR-0,BASELINED
+PLAY-004,Feature_Catalogue,Runtime,See OpenAPI/JSON Schema,TEST-PLAY-004,PR-0,BASELINED
+SUP-001,Feature_Catalogue,Support,See OpenAPI/JSON Schema,TEST-SUP-001,PR-0,BASELINED
+OPS-001,Feature_Catalogue,Operator,See OpenAPI/JSON Schema,TEST-OPS-001,PR-0,BASELINED
+OPS-002,Feature_Catalogue,Operator,See OpenAPI/JSON Schema,TEST-OPS-002,PR-0,BASELINED
+OPS-003,Feature_Catalogue,Operator,See OpenAPI/JSON Schema,TEST-OPS-003,PR-0,BASELINED
+OPS-004,Feature_Catalogue,Operator,See OpenAPI/JSON Schema,TEST-OPS-004,PR-0,BASELINED
+SEC-001,Feature_Catalogue,Trust,See OpenAPI/JSON Schema,TEST-SEC-001,PR-0,BASELINED
+OBS-001,Feature_Catalogue,SRE,See OpenAPI/JSON Schema,TEST-OBS-001,PR-0,BASELINED
+SCHOOL-001,Feature_Catalogue,School,See OpenAPI/JSON Schema,TEST-SCHOOL-001,BACKLOG,BASELINED
+RIVE-001,Feature_Catalogue,Media,See OpenAPI/JSON Schema,TEST-RIVE-001,BACKLOG,BASELINED

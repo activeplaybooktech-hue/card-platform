@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DynamicEpisode",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "episode_id",
+    "event_id",
+    "version",
+    "status",
+    "delivery",
+    "asset_id",
+    "language_assets",
+    "handoff",
+    "age_bands",
+    "no_autoplay"
+  ],
+  "properties": {
+    "episode_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "REVIEW_REQUIRED",
+        "APPROVED",
+        "STAGING",
+        "RELEASED",
+        "SUSPENDED",
+        "RETIRED"
+      ]
+    },
+    "delivery": {
+      "type": "string",
+      "enum": [
+        "VIDEO",
+        "LOTTIE",
+        "RIVE",
+        "THREE_D",
+        "STATIC_SEQUENCE"
+      ]
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "language_assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "language",
+          "text",
+          "audio_asset_id"
+        ],
+        "properties": {
+          "language": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "en"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "audio_asset_id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120,
+            "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+          }
+        }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "caregiver_prompt_vi",
+        "real_world_activity_id",
+        "screen_state"
+      ],
+      "properties": {
+        "caregiver_prompt_vi": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "caregiver_prompt_en": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "real_world_activity_id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+        },
+        "screen_state": {
+          "type": "string",
+          "enum": [
+            "STATIC_FRAME",
+            "DIMMED",
+            "AUDIO_ONLY"
+          ]
+        }
+      }
+    },
+    "age_bands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "0_5_MONTHS",
+          "6_11_MONTHS",
+          "12_17_MONTHS",
+          "18_23_MONTHS",
+          "24_35_MONTHS",
+          "36_47_MONTHS",
+          "48_59_MONTHS"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "no_autoplay": {
+      "type": "boolean",
+      "const": true
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "release_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

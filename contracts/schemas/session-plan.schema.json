@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PlayLearnSessionPlan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session_plan_id",
+    "age_band",
+    "mode",
+    "duration_profile",
+    "primary_target",
+    "language_mode",
+    "physical_cards",
+    "dynamic_episode",
+    "caregiver_invitation",
+    "handoff_activity",
+    "stop_rule"
+  ],
+  "properties": {
+    "session_plan_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "age_band": {
+      "type": "string",
+      "enum": [
+        "0_5_MONTHS",
+        "6_11_MONTHS",
+        "12_17_MONTHS",
+        "18_23_MONTHS",
+        "24_35_MONTHS",
+        "36_47_MONTHS",
+        "48_59_MONTHS"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "CONNECT_RESPOND",
+        "LOOK_IMITATE",
+        "FIND_BRING",
+        "LINK_COMBINE",
+        "COMPARE_CLASSIFY",
+        "STORY_ROLEPLAY",
+        "ROUTINE_SELFCARE",
+        "CONTEXTUAL_BILINGUAL"
+      ]
+    },
+    "duration_profile": {
+      "type": "string",
+      "enum": [
+        "TWO_TO_THREE_MIN",
+        "FIVE_MIN",
+        "TEN_MIN"
+      ]
+    },
+    "primary_target": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "secondary_target": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "language_mode": {
+      "type": "string",
+      "enum": [
+        "VI",
+        "BRIDGE_VI_EN",
+        "EN"
+      ]
+    },
+    "physical_cards": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 120,
+        "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+      },
+      "uniqueItems": true
+    },
+    "dynamic_episode": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "caregiver_invitation": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "handoff_activity": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "expansion_options": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 120,
+        "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+      },
+      "uniqueItems": true
+    },
+    "stop_rule": {
+      "type": "string",
+      "enum": [
+        "AFTER_ONE_INTERACTION",
+        "AFTER_ONE_EXPANSION_OR_DISENGAGEMENT",
+        "CAREGIVER_DECIDES"
+      ]
+    },
+    "offline_fallback": {
+      "type": "string",
+      "enum": [
+        "LOCAL_EPISODE",
+        "STATIC_SEQUENCE",
+        "CAREGIVER_PROMPT_ONLY"
+      ]
+    }
+  }
+}

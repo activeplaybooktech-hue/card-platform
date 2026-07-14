@@ -1,0 +1,24 @@
+﻿use_case_id,feature_ids,title,plane,priority,primary_actor,main_steps,alternative_flows,exception_flows,business_rules,acceptance_scenarios,owner_decisions,status
+UC-FAM-001,FAM-001,"Đăng ký, đăng nhập và khôi phục tài khoản người lớn",Family Runtime,P0,ACCOUNT_OWNER,9,4,4,6,5,3,REVIEW
+UC-FAM-002,FAM-002,"Tạo gia đình, hồ sơ trẻ tối thiểu và quản lý người chăm sóc",Family Runtime,P0,FAMILY_ADMIN,11,4,4,6,5,3,REVIEW
+UC-CAT-001,CAT-001,"Xem danh mục, chi tiết sản phẩm và quyền đi kèm",Family Runtime,P0,ACCOUNT_OWNER,8,4,2,4,4,3,REVIEW
+UC-COM-001,COM-001,"Tạo đơn, thanh toán, fulfillment, hoàn tiền và đối soát",Commerce & Operations,P0,ACCOUNT_OWNER,13,6,5,9,6,4,REVIEW
+UC-ENT-001,ENT-001,Kích hoạt pack và quản lý quyền sở hữu,Family Runtime + Commerce,P0,ACCOUNT_OWNER,7,5,5,8,5,3,REVIEW
+UC-PACK-001,"PACK-001,PLAY-003","Tải, xác minh, kích hoạt và rollback gói nội dung ngoại tuyến",Family Runtime + Release,P0,CAREGIVER,8,5,5,8,5,3,REVIEW
+UC-SCAN-001,SCAN-001,Nhận diện thẻ vật lý và chọn thẻ thủ công,Family Runtime,P0,CAREGIVER,7,5,4,5,5,3,REVIEW
+UC-LINK-001,LINK-001,"Phân giải tổ hợp thẻ theo sự thật, độ tuổi, bối cảnh và an toàn",Family Runtime + Knowledge,P0,CAREGIVER,9,5,4,8,5,3,REVIEW
+UC-PLAY-001,"PLAY-001,PLAY-002",Lập kế hoạch và khởi tạo phiên chơi-học,Family Runtime,P0,CAREGIVER,10,5,4,7,5,3,REVIEW
+UC-PLAY-002,"PLAY-001,PLAY-002",Phát thẻ số động một lần và bàn giao bắt buộc ra đời thật,Family Runtime,P0,CAREGIVER,10,6,5,8,5,3,REVIEW
+UC-PLAY-003,PLAY-003,"Fallback ngoại tuyến, thiếu episode và tổ hợp chưa hỗ trợ",Family Runtime,P0,CAREGIVER,7,4,3,5,5,3,REVIEW
+UC-PLAY-004,PLAY-004,"Mở rộng, kết thúc và tóm tắt phiên không chẩn đoán",Family Runtime,P0,CAREGIVER,8,5,3,5,5,3,REVIEW
+UC-SUP-001,SUP-001,"Tạo và xử lý ticket kỹ thuật, nội dung, vật lý, refund và an toàn",Family Runtime + Operations,P0,ACCOUNT_OWNER,9,5,5,7,5,3,REVIEW
+UC-PRIV-001,"SUP-001,SEC-001","Yêu cầu truy cập, xuất, sửa và xóa dữ liệu cá nhân",Family Runtime + Trust,P0,ACCOUNT_OWNER,9,5,4,6,5,3,REVIEW
+UC-OPS-001,OPS-001,"Tạo Topic, Evidence, Relation và Card Master qua các cổng duyệt",Operator & Factory,P0,PRODUCT_OWNER,13,5,5,10,5,3,REVIEW
+UC-OPS-002,OPS-002,"Tạo, đánh giá và khóa Visual Master bằng API Media Factory",Operator & Factory,P0,ART_DIRECTOR,11,5,6,8,6,3,REVIEW
+UC-OPS-003,OPS-002,"Tạo MotionSpec, Dynamic Episode và audio đa ngôn ngữ",Operator & Factory,P0,MOTION_REVIEWER,11,5,5,8,5,3,REVIEW
+UC-OPS-004,OPS-003,"Tạo thiết kế thẻ vật lý, proof, edition, BOM và work order",Physical Factory,P0,MANUFACTURING_OPERATOR,11,5,5,7,5,3,REVIEW
+UC-TWIN-001,OPS-003,Xác thực Digital–Physical Twin và quản lý tương thích edition,Core Domain + Factory,P0,RELEASE_MANAGER,10,5,4,6,5,3,REVIEW
+UC-REL-001,OPS-004,"Tạo, duyệt, canary, publish và rollback release",Operator & Runtime,P0,RELEASE_MANAGER,11,5,6,8,6,3,REVIEW
+UC-SAF-001,"SUP-001,OPS-004,SEC-001",Xử lý sự cố an toàn/nội dung và thu hồi vật lý,Trust & Operations,P0,INCIDENT_COMMANDER,10,5,4,6,5,3,REVIEW
+UC-SEC-001,SEC-001,"Thực thi xác thực, phân quyền, RLS, service identity và audit",Trust & Platform,P0,SECURITY_OPERATOR,8,5,5,8,5,3,REVIEW
+UC-OBS-001,OBS-001,"Quan sát hệ thống, truy vết, SLO, cảnh báo và chi phí",Trust & Platform,P0,PLATFORM_ADMIN,9,5,4,6,5,3,REVIEW

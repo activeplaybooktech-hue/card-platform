@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CardMaster",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "card_master_id",
+    "stable_code",
+    "type",
+    "version",
+    "status",
+    "names",
+    "age_bands",
+    "development_domains",
+    "truth_scope",
+    "created_at"
+  ],
+  "properties": {
+    "card_master_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "stable_code": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "ENTITY",
+        "ACTION",
+        "ATTRIBUTE",
+        "STATE",
+        "RELATION",
+        "EVENT",
+        "PROCESS",
+        "SEQUENCE",
+        "SOCIAL_SITUATION",
+        "STORY",
+        "SYMBOL",
+        "IMAGINATION"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "REVIEW_REQUIRED",
+        "APPROVED",
+        "STAGING",
+        "RELEASED",
+        "SUSPENDED",
+        "RETIRED"
+      ]
+    },
+    "names": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vi",
+        "en"
+      ],
+      "properties": {
+        "vi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "regional_variants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "age_bands": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "0_5_MONTHS",
+          "6_11_MONTHS",
+          "12_17_MONTHS",
+          "18_23_MONTHS",
+          "24_35_MONTHS",
+          "36_47_MONTHS",
+          "48_59_MONTHS"
+        ]
+      }
+    },
+    "development_domains": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "PHYSICAL",
+          "COGNITIVE",
+          "LANGUAGE_COMMUNICATION",
+          "SOCIAL_EMOTIONAL",
+          "AESTHETIC_CREATIVE"
+        ]
+      }
+    },
+    "topic_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 120,
+        "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+      },
+      "uniqueItems": true
+    },
+    "truth_scope": {
+      "type": "string",
+      "enum": [
+        "DEFINITIONAL",
+        "TYPICAL",
+        "POSSIBLE",
+        "CONDITIONAL",
+        "CONTEXTUAL",
+        "IMAGINARY",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "content_summary_vi": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "caregiver_principles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    },
+    "safety_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "uniqueItems": true
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 120,
+        "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+      },
+      "uniqueItems": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "approved_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "approved_by": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "payload_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}
