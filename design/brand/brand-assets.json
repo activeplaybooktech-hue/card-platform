@@ -1,0 +1,47 @@
+{
+  "brand": "Active Playbook",
+  "status": "PROVISIONAL_RASTER_MASTERS",
+  "assets": [
+    {
+      "id": "AP-MARK",
+      "file": "active-playbook-mark.png",
+      "width": 1254,
+      "height": 1254,
+      "use": [
+        "app_icon_reference",
+        "compact_brand_mark",
+        "scan_signature"
+      ]
+    },
+    {
+      "id": "AP-LOCKUP-H",
+      "file": "active-playbook-lockup-horizontal.png",
+      "width": 2048,
+      "height": 682,
+      "use": [
+        "website_header",
+        "product_page",
+        "checkout",
+        "parent_trust_surface"
+      ]
+    },
+    {
+      "id": "AP-LOCKUP-V",
+      "file": "active-playbook-lockup-vertical.png",
+      "width": 1122,
+      "height": 1402,
+      "use": [
+        "splash",
+        "onboarding",
+        "packaging_presentation"
+      ]
+    }
+  ],
+  "restrictions": [
+    "no_ai_redraw",
+    "no_typeset_recreation",
+    "no_recolor",
+    "no_distortion",
+    "light_background_only_until_inverse_asset_approved"
+  ]
+}

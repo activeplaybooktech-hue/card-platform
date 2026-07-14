@@ -7,16 +7,17 @@
 | Chương trình | Nền tảng Thẻ Tri thức Động Số–Vật lý |
 | Loại tài liệu | BA / chương trình xây dựng yêu cầu chức năng |
 | Trạng thái | `PROGRAMME_BASELINE_DRAFT` |
-| Phạm vi | Chỉ lập kế hoạch chương trình và truy vết |
-| Cổng hiện tại | Cổng Quyết định của Product Owner / Rà soát Chương trình Yêu cầu |
+| Phạm vi | Lập kế hoạch chương trình, truy vết và tích hợp chuẩn UI/UX Active Playbook Calm Wonder |
+| Cổng hiện tại | Cổng Quyết định của Product Owner / Rà soát Chương trình Yêu cầu / Rà soát trực quan bởi con người |
 | Đường cơ sở sản phẩm | Final Production Pack |
-| Yêu cầu chi tiết theo module | Không được tạo trong giai đoạn này |
+| Đường cơ sở thiết kế | Active Playbook Calm Wonder — “Tin cậy trước, kỳ diệu sau” |
+| Yêu cầu chi tiết theo module | Chỉ được tạo trong task module được duyệt; nếu có giao diện thì tự động bao gồm bộ deliverable màn hình liên quan |
 
 ## 1. Mục đích
 
 Chương trình này quy định cách xây dựng yêu cầu chức năng chi tiết, có thể kiểm thử và truy vết cho toàn bộ nền tảng. Chương trình thiết lập danh mục capability, feature và Use Case; các file yêu cầu và Gherkin dự kiến; quan hệ phụ thuộc; mức bao phủ nguồn; khoảng trống Quyết định của Product Owner (Owner Decision); cùng các cổng rà soát.
 
-Chương trình không phê duyệt hành vi sản phẩm, không thay thế Product Owner, không triển khai code production và không tạo yêu cầu chi tiết theo module.
+Chương trình không phê duyệt hành vi sản phẩm, không thay thế Product Owner và không triển khai code production. Việc tích hợp chuẩn thiết kế ở đây chỉ đặt nghĩa vụ cho các task requirement tương lai; không tự triển khai hàng loạt màn hình, không tự phê duyệt visual và không biến prototype BA thành implementation production.
 
 ## 2. Thẩm quyền biên soạn và xử lý xung đột
 
@@ -31,6 +32,19 @@ Chương trình không phê duyệt hành vi sản phẩm, không thay thế Pro
 7. Test và tài liệu truy vết là bằng chứng xác minh; dữ liệu fixture không tạo ra hành vi sản phẩm.
 8. API Gap Matrix, migration, RLS, seed, sơ đồ và bản mô tả task Codex là đầu vào chẩn đoán hoặc triển khai. Các nguồn này không được dùng để tự đóng Quyết định của Product Owner.
 
+### 2.1 Thứ tự source of truth cho màn hình và bằng chứng trực quan
+
+Chuẩn thiết kế không được ghi đè business rule, permission, privacy, security hoặc Owner Decision. Với mỗi màn hình/trạng thái, áp dụng thứ tự sau:
+
+1. Functional Requirement và Use Case đã được người có thẩm quyền duyệt.
+2. Business Rule, Permission Matrix, State/Error Catalogue và Owner Decision đã được duyệt.
+3. `docs/design/ACTIVE_PLAYBOOK_CALM_WONDER_DESIGN_STANDARD.md`, design token canonical và brand asset đã được cung cấp.
+4. Prototype/component chạy được, dùng fixture xác định và không dùng dữ liệu production.
+5. Screenshot PNG được render xác định từ chính prototype/component đó.
+6. Visual regression/golden baseline chỉ sau khi có phê duyệt trực quan của con người và bằng chứng người duyệt.
+
+Ảnh UI tạo sinh độc lập không phải source of truth. Nếu được task cho phép dùng làm ý tưởng, ảnh đó phải nằm ngoài acceptance evidence, mang trạng thái `CONCEPT_ONLY` và không được dùng để nghiệm thu implementation.
+
 Nếu các nguồn có thẩm quyền mâu thuẫn và chưa có quyết định đã phê duyệt để xử lý, requirement phải ghi `[OWNER DECISION REQUIRED]`. Giả thuyết làm việc tạm thời phải ghi `[ASSUMPTION]` và không được trình bày như hành vi đã phê duyệt.
 
 ## 3. Phạm vi được phép
@@ -43,7 +57,17 @@ Công việc của chương trình chỉ được tạo hoặc cập nhật tron
 - `docs/reviews/**`
 - `tests/acceptance/**`
 
-Giai đoạn này chỉ tạo mười artifact chương trình đã được duyệt. Không tạo file yêu cầu chi tiết hoặc file Gherkin thực thi; đường dẫn dự kiến của các file đó được ghi trong Use Case Index.
+Phạm vi tích hợp UI/UX đã được duyệt cho task hiện tại còn bao gồm:
+
+- `docs/design/**`;
+- `design/brand/**` và `design/tokens/**`;
+- `templates/**`;
+- `.agents/skills/active-playbook-screen-design/**`;
+- root `AGENTS.md` trong đúng block marker và root `Codex_UI_UX_Master_Prompt.md`.
+
+Trong task requirement module tương lai có UI, artefact của màn hình được tạo/cập nhật tại `docs/design/**`, `docs/traceability/**` và `tests/acceptance/**`. Brand, token, Skill và template là nguồn chỉ đọc, trừ khi task phê duyệt riêng việc bảo trì chuẩn. Không ngoại lệ nào ở đây cho phép sửa code, component, contract, migration, RLS hoặc hạ tầng production.
+
+Đường cơ sở programme vẫn gồm mười artefact đã được duyệt. Phạm vi tích hợp hiện tại bổ sung design standard, template, backlog và traceability trực quan mà không thay Capability Map, Feature Map hoặc Use Case Index. Không tạo requirement module chi tiết, file Gherkin thực thi hay hàng loạt prototype/screenshot trong bước tích hợp chuẩn này.
 
 ### 3.1 Mười artefact đầu ra
 
@@ -60,6 +84,26 @@ Giai đoạn này chỉ tạo mười artifact chương trình đã được duy
 | 9 | `docs/traceability/Initial_Traceability_Matrix.csv` | Seed traceability từ nguồn tới Use Case, contract, test và artefact dự kiến |
 | 10 | `docs/reviews/Requirement_Programme_Review.md` | Self-review sáu chiều và phán quyết có điều kiện |
 
+### 3.2 Artefact UI/UX đồng hành
+
+- `docs/design/ACTIVE_PLAYBOOK_CALM_WONDER_DESIGN_STANDARD.md`: chuẩn tâm lý–thị giác chính thức.
+- `docs/design/SCREEN_DESIGN_DELIVERABLE_CONTRACT.md`: hợp đồng đầu ra của từng màn hình.
+- `docs/design/SCREEN_REQUIREMENT_TEMPLATE.md`: mẫu chi tiết ở cấp màn hình.
+- `docs/design/SCREEN_VISUAL_DELIVERY_BACKLOG.csv`: backlog visual, trạng thái render, blocker và người rà soát.
+- `docs/traceability/Screen_Visual_Traceability.csv`: truy vết chi tiết từ Use Case đến bằng chứng trực quan.
+- `.agents/skills/active-playbook-screen-design/`: quy trình bắt buộc khi task tạo hoặc sửa màn hình/trạng thái.
+- `design/brand/` và `design/tokens/`: asset và token canonical; không phải nguồn quyết định hành vi nghiệp vụ.
+
+Khi một Functional Requirement có bất kỳ màn hình hoặc trạng thái người dùng/người vận hành nào, task requirement phải tự động đọc và áp dụng các artefact trên. Không cần người giao task nhắc lại nghĩa vụ UI/UX; tuy nhiên plan-only gate và cổng phê duyệt trực quan bởi con người vẫn bắt buộc.
+
+### 3.3 Wave visual hiện tại — Identity & Household
+
+- `SCREEN_VISUAL_DELIVERY_BACKLOG.csv` có 22 màn hình hoặc screen candidate thuộc Identity & Household cùng các dependency Security/Privacy trực tiếp.
+- Ba candidate chưa có Screen ID canonical được giữ bằng placeholder có hậu tố `ID-REQUIRED`; không cấp ID mới để bỏ qua `ODG-009`.
+- `Screen_Visual_Traceability.csv` có 330 dòng, tương ứng 22 màn hình × 15 state; mỗi state đã được đánh dấu `APPLICABLE` hoặc `NOT APPLICABLE` ở cấp lập kế hoạch.
+- Chưa có prototype, PNG, screen-manifest instance hoặc human visual approval. Trạng thái chỉ là `PLANNED`, `BLOCKED` hoặc `NOT_APPLICABLE` ở cấp delivery; không có visual `APPROVED`.
+- Các module ngoài wave này phải ghi `NOT_ASSESSED_CURRENT_WAVE` trong coverage/traceability cho đến khi task requirement của module lập screen inventory; không được suy diễn là không có UI.
+
 ## 4. Hành động bị cấm
 
 - Không sửa ứng dụng, service, worker, contract, migration, RLS hoặc hạ tầng production.
@@ -71,6 +115,10 @@ Giai đoạn này chỉ tạo mười artifact chương trình đã được duy
 - Không để AI Agent phê duyệt, publish, cấp entitlement, hoàn tiền, thay đổi chính sách/ngân sách hoặc phát hành work order sản xuất hàng loạt.
 - Không làm suy yếu authorization ở backend, RLS, chữ ký, checksum, audit hoặc cổng phê duyệt.
 - Không xem việc hoàn thành code là phê duyệt ra mắt thương mại.
+- Không dùng ảnh UI tạo sinh độc lập, mockup “đẹp” hoặc screenshot thủ công không truy được về source chạy được làm bằng chứng nghiệm thu.
+- Không tự vẽ lại, typeset, đổi màu, bóp méo, xoay, cắt, thêm hiệu ứng hoặc tách logo Active Playbook. Nếu cần SVG, nền trong hoặc bản đảo màu thì ghi `[OWNER DECISION REQUIRED]`.
+- Không tự tạo giá, review, trust badge, scarcity, privacy claim, nội dung sản phẩm hoặc dữ liệu người dùng để làm prototype.
+- Không tự đánh dấu visual là `APPROVED`, không tự tạo danh tính người duyệt và không tạo golden baseline trước human visual review.
 
 ## 5. Hệ phân loại của chương trình
 
@@ -162,6 +210,15 @@ School/Partner và Research/Validation vẫn phải được thể hiện vì đ
 
 Các phụ thuộc có thể cho phép biên soạn song song trong cùng một đợt, nhưng không tài liệu nào được ngầm giả định một quyết định chưa xử lý ở đợt khác.
 
+### 8.1 Hai lớp giao diện bắt buộc
+
+Mọi màn hình phải khai báo lớp/plane và áp dụng đúng ngôn ngữ Calm Wonder:
+
+- **Trust Layer**: phụ huynh, tài khoản, Household, thanh toán, ownership, thiết bị, privacy và Operator Console. Giao diện sạch, rõ, chính xác, minh bạch, tiết chế màu; hiển thị đúng status, consequence, recovery và auditability; không dark pattern, khẩn cấp giả, mascot thừa hoặc tuyên bố tin cậy không có căn cứ. Giá, chu kỳ, gia hạn, hủy và xử lý dữ liệu chỉ được hiển thị theo hành vi đã duyệt.
+- **Wonder Layer**: Child Play, Scan, Card Portal, Learning Stage, Object Alive và Journey Constellation. Trẻ có lựa chọn phù hợp, một hành động chính, phản hồi hỗ trợ năng lực và điểm dừng tự nhiên; không quảng cáo, paywall trong Play Mode, streak gây áp lực, leaderboard, autoplay, infinite feed hoặc phản hồi gây xấu hổ. `SCREEN_HANDOFF` luôn bắt buộc.
+
+Tỷ trọng cảm xúc định hướng là 70% bình tĩnh, 20% rõ ràng, 8% tò mò và 2% kỳ diệu. Đây là tiêu chí thiết kế phải được kiểm chứng với người dùng mục tiêu, không phải công thức tự động chứng minh hiệu quả.
+
 ## 9. Cấu trúc bắt buộc của file requirement chi tiết
 
 Mỗi requirement Use Case trong tương lai phải dùng `Functional_Requirement_Template.md` và bao gồm:
@@ -176,6 +233,37 @@ Mỗi requirement Use Case trong tương lai phải dùng `Functional_Requiremen
 - Gherkin acceptance và truy vết đầu cuối;
 - Owner Decision, assumption, Definition of Ready và Definition of Done.
 
+Nếu Use Case có UI, mỗi màn hình phải có đủ 20 nội dung sau:
+
+1. Screen ID.
+2. Mục đích màn hình.
+3. Actor.
+4. Điểm vào.
+5. Điểm thoát.
+6. Primary CTA.
+7. Hành động phụ.
+8. Authorization tại backend.
+9. Dữ liệu đọc/ghi.
+10. Business Rule.
+11. Ánh xạ lỗi.
+12. Telemetry.
+13. Quy tắc responsive.
+14. Component inventory.
+15. State Matrix.
+16. `EMOTIONAL AND TRUST DESIGN`.
+17. Visual Design Evidence.
+18. Acceptance accessibility.
+19. Phê duyệt trực quan bởi con người.
+20. Traceability.
+
+Mỗi màn hình phải có Functional Screen Requirement, prototype/component chạy được, `screen-manifest.json`, PNG render từ source cho mọi state áp dụng, ảnh nhúng trong requirement, review accessibility/trust/child-safety/ethical-conversion và bằng chứng human visual approval. Trong BA phase ưu tiên static HTML dùng token thật và fixture tổng hợp; chỉ render bằng Playwright nếu công cụ đã có. Nếu thiếu công cụ, ghi blocker và không tự cài package.
+
+Mọi màn hình phải đánh giá đủ 15 state và ghi đúng `APPLICABLE` hoặc `NOT APPLICABLE` kèm lý do:
+
+`DEFAULT`, `LOADING`, `EMPTY`, `SUCCESS`, `ERROR_RECOVERABLE`, `ERROR_BLOCKING`, `OFFLINE`, `PERMISSION_REQUIRED`, `PERMISSION_DENIED`, `SESSION_EXPIRED`, `READ_ONLY`, `CONFIRMATION`, `DESTRUCTIVE_CONFIRMATION`, `REDUCED_MOTION`, `LARGE_TEXT`.
+
+Workflow nền không có UI không cần ảnh màn hình nhưng phải có sequence/state/data-flow hoặc operational diagram phù hợp; không được dùng lý do “không có UI” để bỏ qua traceability.
+
 ## 10. Mô hình bao phủ
 
 Đánh giá mức bao phủ theo các chuỗi sau:
@@ -185,6 +273,12 @@ Mỗi requirement Use Case trong tương lai phải dùng `Functional_Requiremen
 và:
 
 `Use Case -> Actor -> Permission -> Màn hình/Trạng thái -> Business Rule -> API/Schema -> Event -> Dữ liệu -> Error -> Test -> Owner Decision`.
+
+Đối với Use Case có UI, phải có thêm chuỗi bằng chứng chi tiết:
+
+`Use Case -> Business Rule -> Screen -> State -> Prototype/component -> Screenshot PNG -> Acceptance Test -> Codex implementation task -> Human visual approval`.
+
+Screenshot không có source chạy được, state không có trạng thái áp dụng, hoặc approval không có người duyệt đều được coi là trace gap.
 
 Một hạng mục không được coi là đã bao phủ chỉ vì được nhắc đến. Hạng mục đó phải có ID ổn định hoặc bản ghi khoảng trống rõ ràng, đồng thời có mục tiêu xác minh dự kiến.
 
@@ -221,6 +315,15 @@ Một hạng mục không được coi là đã bao phủ chỉ vì được nh�
 - Không có file bị cấm nào bị thay đổi.
 - Đã yêu cầu Product Owner rà soát các điểm chặn chưa xử lý của chương trình.
 
+### Cổng RP-5: mức sẵn sàng của screen deliverable
+
+- Screen Requirement có đủ 20 nội dung và đủ 15 state được đánh dấu áp dụng/không áp dụng.
+- Plane được xác định là Trust Layer hoặc Wonder Layer; trường hợp khác phải có giải trình.
+- Prototype/component, manifest, render và acceptance có đường dẫn truy vết; thiếu tooling phải được ghi blocker.
+- Accessibility, trust, child-safety và ethical-conversion có tiêu chí kiểm thử.
+- Visual chỉ có thể chuyển `APPROVED` khi có bằng chứng human reviewer; AI Agent không có quyền tự approve.
+- Baseline/golden chỉ được lập sau human approval và phải truy được về đúng source/version/token/asset.
+
 ## 12. Xử lý Owner Decision
 
 - `OD-001` đến `OD-070` giữ nguyên trạng thái `OPEN` cho đến khi Product Owner thay đổi sổ đăng ký có thẩm quyền.
@@ -247,6 +350,8 @@ Tài liệu cũng phải báo cáo ID trùng lặp, tham chiếu hỏng, vòng l
 - Kế hoạch chương trình đã được Product Owner phê duyệt để tạo mười artifact.
 - Phạm vi và danh sách file được phép đã rõ ràng.
 - Khoảng trống nguồn đã được nhận diện và sẽ không bị âm thầm tự xử lý.
+- Chuẩn thiết kế, Screen Design Deliverable Contract, template, token, brand asset, backlog và trace model trực quan đã được tích hợp hoặc blocker được ghi rõ.
+- Đã thiết lập quy tắc tự động: Functional Requirement có UI phải bao gồm screen deliverable liên quan.
 
 ## 15. Definition of Done của chương trình
 
@@ -256,7 +361,9 @@ Tài liệu cũng phải báo cáo ID trùng lặp, tham chiếu hỏng, vòng l
 - Owner Decision và truy vết ban đầu đã được ánh xạ mà không thay đổi nguồn production.
 - Đã hoàn tất tự rà soát và các phát hiện chưa xử lý vẫn được ghi rõ.
 - Không tạo requirement chi tiết theo module, Gherkin thực thi, code production, contract, migration hoặc thay đổi RLS.
+- Các template và gate đã bắt buộc đủ 20 nội dung màn hình, đủ 15 state, `## EMOTIONAL AND TRUST DESIGN`, prototype/manifest/render/evidence/accessibility và human visual approval.
+- Không visual nào được AI Agent tự đánh dấu `APPROVED`; không screenshot hoặc golden baseline giả được tạo để đóng coverage.
 
 ## 16. Điều kiện dừng
 
-Chương trình dừng sau khi hoàn tất các artifact đã được duyệt và tự rà soát. Việc biên soạn requirement chi tiết theo module cần một task tiếp theo được phê duyệt rõ ràng.
+Chương trình dừng sau khi hoàn tất các artefact programme và tích hợp chuẩn UI/UX đã được duyệt, rồi tự rà soát. Việc biên soạn requirement chi tiết theo module cần task tiếp theo được phê duyệt rõ ràng; khi task đó có UI, bộ deliverable màn hình là một phần tự động của phạm vi requirement nhưng vẫn phải qua plan-only gate và human visual approval.

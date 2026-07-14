@@ -23,6 +23,8 @@ Ký hiệu `A -> B` có nghĩa B cần đầu ra hoặc quyết định từ A. 
 | `SECURITY_CONTROL` | B phải qua backend authorization, audit và isolation do control nền tảng áp dụng |
 | `TEST_TRACE` | B cần acceptance/evidence từ A để đóng traceability |
 | `DOWNSTREAM_CONSUMER` | A tạo artifact mà B phát hành, đóng gói hoặc sử dụng |
+| `VISUAL_EVIDENCE` | B có UI và cần Screen Requirement, source chạy được, manifest, render xác định và acceptance evidence |
+| `HUMAN_APPROVAL_GATE` | B không được có visual baseline/golden ở trạng thái `APPROVED` nếu chưa có người rà soát trực quan có thẩm quyền |
 
 ## 3. Phụ thuộc xuyên suốt không được đánh đổi
 
@@ -39,10 +41,36 @@ Các ranh giới sau không phải Owner Decision có thể nới lỏng:
 - `SCREEN_HANDOFF` là trạng thái bắt buộc;
 - content platform phải dùng chung cho nhiều chủ đề và loại tri thức.
 
+### 3.1 Phụ thuộc thiết kế xuyên suốt
+
+Mỗi Use Case có giao diện tự động phụ thuộc vào:
+
+1. Functional Requirement, Business Rule, Permission/State/Error Catalogue và Owner Decision áp dụng.
+2. `docs/design/ACTIVE_PLAYBOOK_CALM_WONDER_DESIGN_STANDARD.md` và `docs/design/SCREEN_DESIGN_DELIVERABLE_CONTRACT.md`.
+3. Token canonical tại `design/tokens/` và brand asset được cung cấp tại `design/brand/`.
+4. Screen Requirement có đủ 20 nội dung bắt buộc và đủ 15 state được đánh dấu `APPLICABLE` hoặc `NOT APPLICABLE` kèm lý do.
+5. Prototype/component chạy được dùng fixture xác định; trong BA phase dùng static HTML, chỉ render bằng Playwright nếu công cụ đã tồn tại.
+6. `screen-manifest.json`, PNG render từ đúng source, acceptance evidence và traceability.
+7. Phê duyệt trực quan bởi con người trước visual baseline/golden; AI Agent không được tự approve.
+
+Screen phải khai báo **Trust Layer** hoặc **Wonder Layer**. Trust Layer bao gồm phụ huynh, account, Household, commerce, ownership, device, privacy và Operator Console; Wonder Layer bao gồm Child Play, Scan, Card Portal, Learning Stage, Object Alive và Journey Constellation. `SCREEN_HANDOFF`, không autoplay, không child-directed commerce và không dark pattern là các ràng buộc không được nới lỏng.
+
+Chuỗi đóng bằng chứng UI là:
+
+`Use Case -> Business Rule -> Screen -> State -> Prototype/component -> Screenshot PNG -> Acceptance Test -> Codex implementation task -> Human visual approval`.
+
+Nếu workflow không có UI, nhánh `Screen -> State -> Screenshot` được thay bằng sequence/state/data-flow hoặc operational diagram có truy vết; không được bỏ toàn bộ nhánh bằng chứng.
+
 ## 4. Chuỗi phụ thuộc chính
 
 ```mermaid
 flowchart LR
+  DESIGN["Calm Wonder standard<br/>token + brand + contract"] -. VISUAL_EVIDENCE .-> FAM1
+  DESIGN -. VISUAL_EVIDENCE .-> CAT
+  DESIGN -. VISUAL_EVIDENCE .-> OPS1
+  DESIGN -. VISUAL_EVIDENCE .-> PLAY2
+  HUMAN["Human visual review"] -. HUMAN_APPROVAL_GATE .-> DESIGN
+
   SEC["UC-SEC-001<br/>Kiểm soát bảo mật"] --> FAM1["UC-FAM-001<br/>Tài khoản người lớn"]
   FAM1 --> FAM2["UC-FAM-002<br/>Household và care circle"]
   FAM1 --> FAM3["UC-FAM-003<br/>Device và session trust"]
@@ -126,6 +154,17 @@ Sơ đồ chỉ thể hiện các chuỗi chính. Bảng dưới đây là ngu�
 
 W2 và W4 có thể chạy song song sau W1. Không được coi việc song song là quyền bỏ qua hard dependency.
 
+Trong mọi sóng W2..W7, một Use Case có UI chỉ được coi là đủ bằng chứng trực quan khi:
+
+- đã xác định Screen ID và plane;
+- có đủ 15 state applicability;
+- Screen Requirement có đủ 20 nội dung;
+- source, manifest, render, acceptance và Codex task có đường dẫn truy vết;
+- mọi render đến từ source chạy được;
+- human reviewer đã được chỉ định và approval được ghi bởi chính con người đó.
+
+Nếu Playwright/render tooling chưa có, task không được tự cài package. Prototype và requirement có thể tiếp tục ở trạng thái draft, nhưng visual evidence phải ghi `BLOCKED_TOOLING` và không được coi là `DONE` hoặc `APPROVED`.
+
 ## 7. Ánh xạ Codex task
 
 | Task | Vùng requirement liên quan | Brief hiện có | Ghi chú chương trình |
@@ -175,3 +214,7 @@ W2 và W4 có thể chạy song song sau W1. Không được coi việc song son
 - Task vertical slice hiện tại chưa khai báo dependency commerce và không đủ để chứng minh platform đa chủ đề.
 - CAP-19, CAP-20, risk response và platform recovery chưa có accountable owner chuyên biệt.
 - Bất kỳ chu trình phụ thuộc mới nào phát hiện khi viết chi tiết phải được ghi gap; không được tự phá vòng bằng giả định.
+- Pattern Screen ID trong manifest và hai Screen Catalogue `F-*`/`FA-*` chưa có precedence; không tự cấp ID canonical để đóng xung đột.
+- Logo hiện chỉ có raster nền sáng. Nhu cầu SVG, nền trong hoặc bản đảo màu phải ghi `[OWNER DECISION REQUIRED]`; không tự vẽ lại hoặc biến đổi logo.
+- Chưa có Playwright/render harness trong repository; đây là blocker của PNG evidence, không phải quyền cài package.
+- Chưa có human visual reviewer canonical; AI Agent không được điền tên giả, tự phê duyệt hoặc tạo visual baseline/golden.

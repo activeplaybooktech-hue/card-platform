@@ -1,0 +1,757 @@
+Định hướng thiết kế cuối cùng: Active Playbook Calm Wonder
+
+Sau khi đánh giá lại dưới góc nhìn đồ họa, UI/UX, tâm lý nhận thức, giáo dục, bán hàng và trải nghiệm thực tế của phụ huynh, tôi đề xuất nâng cấp ngôn ngữ Active Playbook Horizon thành:
+
+Calm Wonder — Tin cậy trước, kỳ diệu sau
+
+Người lớn nhìn thấy an toàn, rõ ràng, có chất lượng.
+Trẻ nhìn thấy tò mò, vui thích và muốn khám phá.
+Cả hai đều cảm thấy mình đang kiểm soát trải nghiệm, không bị dụ dỗ hoặc gây áp lực.
+
+Không có một màu sắc, hình dạng hay “mẹo não bộ” nào bảo đảm người dùng sẽ thích. Những tuyên bố kiểu “màu xanh chắc chắn tạo niềm tin” hoặc “màu đỏ luôn làm tăng chuyển đổi” là quá đơn giản; liên tưởng màu sắc còn phụ thuộc văn hóa, ngữ cảnh và trải nghiệm cá nhân. Thiết kế phải dựa trên các nguyên lý có bằng chứng, sau đó kiểm chứng với đúng phụ huynh và trẻ em mục tiêu.
+
+1. Mục tiêu cảm xúc của hệ thống
+
+Active Playbook không nên chỉ “đẹp” hoặc “nhiều màu”. Nó phải tạo ra một chuỗi cảm xúc được kiểm soát.
+
+Trong 3 giây đầu tiên
+
+Người dùng cần cảm thấy:
+
+Sản phẩm chuyên nghiệp.
+Không phải ứng dụng trẻ em rẻ tiền.
+Không có dấu hiệu lừa đảo hoặc bán hàng quá mức.
+Có thương hiệu rõ ràng.
+Có một hành động chính dễ hiểu.
+Trong 15 giây tiếp theo
+
+Người dùng cần hiểu:
+
+Đây là hệ sinh thái kết nối thẻ thật với nội dung số.
+Trẻ sẽ học bằng nghe, nhìn, nói, chạm và chơi.
+Phụ huynh có quyền kiểm soát.
+Không cần tìm hiểu một giao diện phức tạp.
+Trong lần sử dụng đầu tiên
+
+Người dùng cần trải nghiệm một khoảnh khắc “wow” thực sự:
+
+Đưa thẻ vào camera → ứng dụng nhận diện → vật thể trên thẻ tách ra → mở thành không gian học tập.
+
+Khi kết thúc
+
+Người dùng cần cảm thấy:
+
+Trẻ vừa học được điều cụ thể.
+Không bị ép học tiếp.
+Tiến bộ được ghi nhận.
+Dễ quay lại vào ngày hôm sau.
+
+Con người thường đánh giá giao diện đẹp là dễ sử dụng hơn; đồng thời, hình ảnh dễ xử lý về mặt nhận thức—phân cấp rõ, tương phản tốt, bố cục có trật tự—thường tạo cảm giác tích cực hơn. Vì vậy, “wow” của Active Playbook phải đến từ sự rõ ràng kết hợp với một khoảnh khắc kỳ diệu, không phải từ việc nhồi nhiều hiệu ứng.
+
+2. Hai lớp tâm lý khác nhau
+2.1. Lớp dành cho phụ huynh: Trust Layer
+
+Phụ huynh không chỉ đánh giá giao diện. Họ đang đánh giá các rủi ro:
+
+Sản phẩm có thật không?
+Nội dung có phù hợp với trẻ không?
+Camera đang ghi gì?
+Dữ liệu của trẻ được dùng thế nào?
+Có tự động gia hạn không?
+Có phát sinh phí không?
+Có dễ hủy không?
+Trẻ có bị nghiện hoặc bị ép quay lại không?
+
+Do đó, giao diện phụ huynh phải giảm sự bất định trước khi cố tăng chuyển đổi.
+
+Các tín hiệu tin cậy phải được thể hiện bằng sản phẩm thật:
+
+Giá và chu kỳ thanh toán rõ.
+Quyền lợi từng gói rõ.
+Ngày gia hạn cụ thể.
+Nút hủy dễ tìm.
+Mô tả dữ liệu camera được xử lý thế nào.
+Kiểm soát phụ huynh rõ.
+Thông tin đơn vị vận hành, hỗ trợ và chính sách.
+Trạng thái đơn hàng, kích hoạt và đồng bộ luôn nhìn thấy.
+Không sử dụng các huy hiệu bảo mật tự tạo không có căn cứ.
+
+Nghiên cứu về giao diện minh bạch cho thấy việc giải thích dữ liệu theo từng bước có thể tăng cảm nhận tin cậy và giảm cảm giác “đáng ngờ” mà không nhất thiết kéo dài đáng kể quá trình onboarding.
+
+2.2. Lớp dành cho trẻ: Wonder Layer
+
+Trẻ không cần xem dashboard, giá bán, lịch gia hạn hay biểu đồ.
+
+Trẻ cần cảm thấy:
+
+“Con chọn được.”
+“Con làm được.”
+“Có người đồng hành với con.”
+“Mỗi thao tác mở ra điều thú vị.”
+
+Ba nhu cầu này tương ứng khá sát với tự chủ, năng lực và kết nối trong Self-Determination Theory. Môi trường học hỗ trợ lựa chọn, thử thách vừa sức và phản hồi tích cực có lợi hơn việc phụ thuộc quá mức vào phần thưởng, áp lực hoặc trừng phạt.
+
+Áp dụng vào Active Playbook:
+
+Cho trẻ chọn một trong 2–3 chủ đề phù hợp, không mở cả kho nội dung.
+Phản hồi bằng tiến bộ cụ thể, không chỉ bằng sao và điểm.
+Không so sánh trẻ với trẻ khác.
+Không dùng streak để làm trẻ hoặc phụ huynh thấy tội lỗi.
+Không dùng lời như “Con bỏ lỡ rồi!”.
+Không có bảng xếp hạng mặc định.
+Cho phép dừng bài học ở điểm hợp lý mà không bị phạt.
+3. Công thức cảm xúc thiết kế
+70% bình tĩnh + 20% rõ ràng + 8% tò mò + 2% kỳ diệu
+70% bình tĩnh
+Nền sáng trung tính.
+Khoảng trắng rộng.
+Ít đối tượng trên một màn hình.
+Không có chuyển động vô cớ.
+Không có quá nhiều biểu tượng màu.
+20% rõ ràng
+Một CTA chính.
+Nội dung quan trọng có phân cấp.
+Trạng thái hệ thống được nhìn thấy.
+Thao tác tiếp theo luôn dễ hiểu.
+Người dùng biết đang ở đâu và chuyện gì sắp xảy ra.
+8% tò mò
+Một phần nội dung mới.
+Một vật thể 3D.
+Một chi tiết chuyển động.
+Một câu hỏi ngắn.
+Một chủ đề đề xuất.
+2% kỳ diệu
+
+Chỉ xuất hiện tại những thời điểm có giá trị:
+
+Quét thẻ thành công.
+Vật thể mở ra khỏi thẻ.
+Hoàn thành một hành trình.
+Mở khóa một bộ sưu tập.
+Kết nối bộ vật lý lần đầu.
+
+Nếu toàn bộ giao diện đều “wow”, không còn điểm nào thực sự wow.
+
+4. Hệ thống thị giác đề xuất
+4.1. Màu sắc
+
+Giữ nguyên màu thương hiệu Active Playbook nhưng giảm đáng kể mật độ sử dụng.
+
+Nền tảng
+Horizon Canvas       #F4F7FB
+Warm Canvas          #FFF9F3
+Surface              #FFFFFF
+Horizon Ink          #081A36
+Ink Soft             #52637B
+Border               #DDE5F0
+Horizon Night        #06142D
+Màu thương hiệu
+Active Navy          #01235E
+Active Teal          #01AAA6
+Active Coral         #FD5149
+Active Orange        #FDA504
+Active Blue          #018BFD
+Active Purple        #896BFC
+Tỷ lệ sử dụng trên giao diện
+65–70% Canvas, Surface và khoảng trắng.
+18–22% Navy.
+6–8% Teal hoặc Blue.
+3–5% tổng Coral, Orange và Purple.
+Vai trò tâm lý
+Navy: cấu trúc, sự ổn định, khu vực phụ huynh và thanh toán.
+Teal: hành động khám phá, quét thẻ và trạng thái tích cực.
+Blue: thông tin và nội dung số.
+Orange: tiến trình và điểm nhấn ấm áp.
+Coral: chú ý, nhưng không dùng như màu “sai”.
+Purple: sáng tạo hoặc nội dung đặc biệt.
+
+Màu không được sử dụng như công cụ thao túng. Coral hoặc Orange không được dùng để giả sự khẩn cấp, đếm ngược hoặc gây áp lực mua hàng.
+
+4.2. Hình khối
+
+Nghiên cứu cho thấy con người thường có thái độ tích cực hơn với các đối tượng có đường cong so với góc nhọn, dù đây không phải quy luật tuyệt đối cho mọi trường hợp. Active Playbook nên tận dụng đường cong của biểu tượng AP để tạo cảm giác mềm mại và dễ tiếp cận.
+
+Áp dụng:
+
+Card chính: bo 24–28 px.
+Learning Stage: bo 32–36 px.
+Nút: bo 14–16 px.
+Input: bo 14–16 px.
+Không bo tròn toàn bộ thành viên thuốc.
+Không dùng quá nhiều góc nhọn.
+Cảnh báo và vùng nguy hiểm có thể dùng hình khối chắc hơn để phân biệt.
+
+Tạo một AP Opening Shape độc quyền:
+
+Một cạnh cong mở ra.
+Có khoảng lõm lấy cảm hứng từ logo.
+Dùng cho khung quét, hero, learning stage và portal.
+Không dùng cho mọi card nhỏ.
+4.3. Typography
+
+Giữ Be Vietnam Pro Variable làm font giao diện chính.
+
+Đây là lựa chọn phù hợp vì:
+
+Dấu tiếng Việt rõ.
+Không quá “trẻ con”.
+Không quá lạnh như font doanh nghiệp.
+Dùng được cho người học, phụ huynh và quản trị viên.
+
+Nguyên tắc:
+
+Tiêu đề lớn nhưng không quá béo.
+Nội dung chính 16–18 px.
+Nhãn 14–16 px.
+Không dùng quá bốn trọng lượng trên một màn hình.
+Không dùng chữ nhiều màu.
+Không đặt text quan trọng trong hình ảnh.
+Hạn chế chữ viết hoa.
+4.4. Hình ảnh
+
+Loại bỏ hình minh họa stock kiểu:
+
+Trẻ mắt lớn.
+Đầu to.
+Miệng cười quá mức.
+Hộp phát sáng.
+Tên lửa, cầu vồng và ngôi sao xuất hiện khắp nơi.
+
+Phong cách mới:
+
+Soft Physical Reality
+Vật thể 3D có tỷ lệ tương đối chính xác.
+Chất liệu giấy, gỗ sơn, cao su mờ hoặc polymer mềm.
+Ánh sáng studio ấm.
+Bóng đổ mềm.
+Vật thể được đặt trong không gian thoáng.
+Hình ảnh đủ thật để hỗ trợ nhận biết.
+Không biến mọi động vật thành nhân vật hoạt hình.
+
+Ảnh bán hàng cần sử dụng:
+
+Bộ thẻ thật.
+Tay phụ huynh hoặc trẻ đang sử dụng.
+Điện thoại đang quét đúng bộ thẻ.
+Hộp sản phẩm thật.
+Chi tiết chất liệu và kích thước.
+Không dùng mockup thiếu thực tế làm ảnh chính.
+5. Bố cục làm người dùng thấy dễ chịu
+Quy tắc thị giác
+
+Mỗi màn hình chỉ nên có:
+
+Một điểm nhìn chính.
+Một CTA chính.
+Tối đa hai hành động phụ gần điểm nhìn.
+Một nhóm thông tin bổ sung.
+
+Không nên có cùng lúc:
+
+Hero.
+Thống kê tuần.
+Sáu chủ đề.
+Cửa hàng.
+Thành tích.
+Banner Premium.
+Thông báo.
+Bộ sưu tập.
+
+Điều này làm người dùng phải xử lý quá nhiều lựa chọn. Choice overload không xảy ra trong mọi hoàn cảnh, nhưng nguy cơ tăng khi lựa chọn phức tạp, khó so sánh hoặc người dùng chưa biết rõ mình muốn gì. Vì vậy, vấn đề không chỉ là số lượng gói hoặc sản phẩm, mà là độ khó của quyết định.
+
+Quy tắc khoảng trắng
+Mobile: mép 20 px.
+Khoảng giữa các nhóm lớn: 28–36 px.
+Trong card: 16–24 px.
+Khoảng CTA và nội dung giải thích: 12–16 px.
+Không để card chạm sát nhau.
+Không dùng border cho mọi vùng nếu khoảng trắng đã phân tách đủ.
+
+Khoảng trắng không phải vùng trống; nó là tín hiệu cho não biết các nhóm nội dung khác nhau.
+
+6. Thiết kế từng khu vực chính
+6.1. Trang giới thiệu và bán hàng
+Hero
+
+Bên trái hoặc phía trên:
+
+Chạm một thẻ. Mở một thế giới.
+
+Dòng phụ:
+
+Active Playbook kết nối bộ thẻ vật lý với trải nghiệm nghe, nói, chạm và khám phá dành cho trẻ.
+
+CTA:
+
+Khám phá bộ thẻ
+Xem cách hoạt động
+
+Bên phải hoặc bên dưới:
+
+Một bộ thẻ thật.
+Điện thoại đang quét.
+Một vật thể đang mở ra khỏi thẻ.
+Không dùng nhiều nhân vật hoạt hình.
+Trust Strip
+
+Đặt ngay sau hero:
+
+Không quảng cáo trong khu vực của trẻ.
+Phụ huynh kiểm soát tài khoản và thanh toán.
+Giá và thời hạn hiển thị rõ.
+Nội dung phù hợp theo độ tuổi.
+
+Chỉ sử dụng các tuyên bố mà hệ thống thực sự đáp ứng.
+
+Trình tự nội dung
+Sản phẩm làm được gì.
+Hoạt động thế nào qua ba bước.
+Trẻ học được gì.
+Trong hộp có gì.
+Ứng dụng đi kèm.
+Ý kiến người mua đã xác minh.
+Chính sách đổi trả và hỗ trợ.
+Câu hỏi thường gặp.
+Thông tin quyền riêng tư.
+
+Thiết kế tin cậy đến từ chất lượng hình ảnh, công khai thông tin và nội dung đầy đủ, không phải từ việc gắn hàng loạt badge “uy tín”.
+
+6.2. Onboarding
+
+Onboarding chia thành hai nhánh.
+
+Phụ huynh
+Active Playbook hoạt động thế nào.
+Camera và dữ liệu được sử dụng ra sao.
+Tạo hồ sơ trẻ.
+Chọn độ tuổi và ngôn ngữ.
+Bắt đầu với trải nghiệm mẫu.
+
+Mỗi quyền hệ thống phải được yêu cầu đúng lúc:
+
+Camera: khi người dùng chuẩn bị quét.
+Microphone: khi chuẩn bị nói.
+Notification: sau khi người dùng hiểu giá trị.
+
+Không yêu cầu tất cả quyền ngay lần mở đầu tiên.
+
+Trẻ
+
+Không có onboarding dài.
+
+Hiển thị tên hoặc avatar.
+Một lời mời: “Mình mở thẻ đầu tiên nhé.”
+Một nút quét lớn.
+Có giọng hướng dẫn nếu cần.
+6.3. Trang chủ người học
+Vùng đầu
+“Chào An”
+Avatar nhỏ.
+Không hiển thị streak đáng sợ.
+Không hiển thị giá hoặc Premium.
+Journey Hero
+
+Một stage lớn:
+
+Chủ đề hiện tại.
+Vật thể đại diện.
+Tiến độ dạng quỹ đạo.
+Một CTA: Tiếp tục.
+Quét thẻ
+
+Nút teal rõ ràng:
+
+Icon quét độc quyền.
+Nhãn “Quét thẻ”.
+Kích thước tối thiểu 56 px.
+Không chỉ là icon nổi không nhãn.
+Phần dưới
+
+Chỉ nên gồm:
+
+Tiếp tục học.
+Khám phá phù hợp.
+Bộ sưu tập của con.
+
+Không biến trang chủ thành feed vô tận.
+
+6.4. Camera quét thẻ
+
+Đây là khoảnh khắc nhận diện mạnh nhất của thương hiệu.
+
+Trạng thái chờ
+Camera toàn màn hình.
+Overlay tối rất nhẹ.
+Khung AP Opening Shape.
+Dòng hướng dẫn: “Đưa thẻ vào vùng sáng.”
+Toolbar dưới dạng lớp vật liệu nhẹ.
+Minh bạch
+
+Phải cho người dùng biết chính xác:
+
+Camera chỉ bật khi đang quét.
+Ảnh có được lưu hay không.
+Nhận diện diễn ra trên máy hay máy chủ.
+
+Chỉ hiển thị nội dung đúng với kiến trúc kỹ thuật thực tế.
+
+Nhận diện thành công
+
+Không chuyển trang đột ngột.
+
+Khung ôm sát thẻ.
+Đường sáng chạy quanh cạnh.
+Nền camera mờ dần.
+Vật thể tách khỏi thẻ.
+Learning Stage mở rộng.
+
+Đây là signature wow moment của Active Playbook.
+
+6.5. Learning Stage
+
+Nguyên lý học đa phương tiện cho thấy nội dung không liên quan, hình trang trí hoặc âm thanh thừa có thể làm tăng gánh nặng nhận thức; tín hiệu, chữ và hình liên quan nên được đặt gần nhau. Vì vậy, màn hình học phải rất tập trung.
+
+Cấu trúc
+65%: đối tượng học tập.
+10%: tiến độ và điều hướng.
+10%: từ hoặc câu hỏi.
+15%: hành động.
+Ví dụ thẻ Elephant
+Voi 3D trung tâm.
+“Elephant” đặt sát đối tượng.
+Nút nghe gần từ.
+Nút nói là hành động chính.
+Dịch nghĩa chỉ xuất hiện theo cấp độ.
+Không có bốn banner và nhiều hình trang trí.
+Phản hồi
+
+Không dùng:
+
+Toàn màn hình đỏ.
+“Sai rồi!”
+Âm thanh thất bại gay gắt.
+Trừ điểm.
+
+Dùng:
+
+“Thử chậm hơn một chút.”
+“Nghe lại rồi mình thử nhé.”
+Minh họa âm cần luyện.
+Một chuyển động nhỏ của vật thể.
+Cơ hội thử lại ngay.
+6.6. Màn hình hoàn thành
+
+Không dùng cúp lớn làm trung tâm.
+
+Hiển thị:
+
+Con vừa khám phá 8 thẻ
+
+5 từ đã nói rõ.
+1 từ mới.
+2 thẻ nên luyện lại.
+
+Hình ảnh:
+
+Các thẻ vừa học tạo thành một chòm nhỏ.
+Thẻ mới sáng nhẹ.
+Không bắn pháo hoa toàn màn hình.
+
+Hành động:
+
+Tiếp tục hành trình
+Ôn lại 2 thẻ
+
+Khoảnh khắc kết thúc cần yên tâm, tích cực và có thông tin; không nên kích thích trẻ tiếp tục vô hạn.
+
+6.7. Parent Dashboard
+
+Ngôn ngữ hoàn toàn khác khu vực trẻ.
+
+Cảm giác
+Sạch.
+Chính xác.
+Không nhiều màu.
+Không mascot.
+Không huy hiệu game.
+Nội dung đầu trang
+Thời lượng học tuần.
+Số hoạt động hoàn thành.
+Kỹ năng nổi bật.
+Nội dung cần hỗ trợ.
+Insight bằng ngôn ngữ tự nhiên
+
+Ví dụ:
+
+“An nhớ tốt nhóm Động vật. Phần phát âm âm /θ/ cần thêm vài lần luyện ngắn.”
+
+Trung tâm an toàn
+
+Phải có một khu vực dễ tìm:
+
+Quyền camera.
+Quyền microphone.
+Dữ liệu trẻ.
+Thiết bị đang đăng nhập.
+Thời gian sử dụng.
+Nội dung tải offline.
+Xuất hoặc xóa dữ liệu.
+Quản lý thông báo.
+
+Các dịch vụ dành cho trẻ nên đặt lợi ích, quyền riêng tư và an toàn của trẻ lên trước lợi ích thương mại, đồng thời mặc định giảm thiểu việc thu thập và sử dụng dữ liệu.
+
+7. Thiết kế bán hàng không gây đề phòng
+Nguyên tắc số một
+
+Giảm rủi ro cảm nhận trước khi yêu cầu thanh toán.
+
+Người dùng không mua chỉ vì nút CTA đẹp. Họ mua khi hiểu:
+
+Sản phẩm giải quyết điều gì.
+Trong bộ có gì.
+Dùng thế nào.
+Trẻ có phù hợp không.
+Phải trả bao nhiêu.
+Có phí tiếp theo không.
+Nếu không phù hợp thì làm gì.
+Gói dịch vụ
+
+Không cần ba card quá nhiều thông tin trên mobile.
+
+Dùng selector:
+
+○ Digital
+● Family — Phù hợp cho gia đình
+○ Premium
+
+Khi chọn, quyền lợi tương ứng xuất hiện phía dưới.
+
+Hiển thị rõ:
+
+Giá phải trả hôm nay.
+Chu kỳ.
+Ngày gia hạn tiếp theo.
+Tự động gia hạn hay không.
+Cách hủy.
+Điều gì xảy ra sau khi hủy.
+
+Có thể đánh dấu “Phù hợp nhất”, nhưng không được:
+
+Tự chọn gói đắt nhất mà người dùng không biết.
+Làm nút từ chối mờ khó thấy.
+Giấu giá sau trial.
+Tạo đếm ngược giả.
+Dùng “Chỉ còn 2 suất” không có thật.
+Làm đăng ký một bước nhưng hủy nhiều bước.
+
+FTC và OECD đều xác định các mô hình như giấu điều khoản, gây khó khi hủy, tạo khẩn cấp giả hoặc đánh lừa người dùng chia sẻ dữ liệu là dark patterns có thể gây hại và làm mất quyền tự chủ của khách hàng.
+
+Social proof
+
+Chỉ sử dụng:
+
+Đánh giá từ giao dịch đã xác minh.
+Ảnh thật có sự đồng ý.
+Số liệu có nguồn.
+Nhận xét cụ thể.
+
+Không sử dụng:
+
+Avatar AI giả.
+Đánh giá năm sao tự viết.
+Logo trường học khi chưa có hợp tác.
+Số lượng người dùng không kiểm chứng.
+8. “Wow” đúng cách
+
+Active Playbook chỉ cần ba khoảnh khắc đặc trưng.
+
+Wow 1 — Card Portal
+
+Thẻ vật lý biến thành trải nghiệm số.
+
+Đây là wow mạnh nhất và phải được đầu tư tốt nhất.
+
+Wow 2 — Object Alive
+
+Đối tượng học tập phản hồi nhẹ:
+
+Xoay.
+Nhìn theo tương tác.
+Phát âm.
+Tách thành các bộ phận.
+Thể hiện trạng thái.
+
+Không cần nhảy múa liên tục.
+
+Wow 3 — Journey Constellation
+
+Khi hoàn thành:
+
+Các thẻ trở thành một bản đồ hành trình.
+Chủ đề mới mở ra.
+Người học thấy mình đang xây một thế giới kiến thức.
+
+Các hiệu ứng còn lại phải tiết chế để ba khoảnh khắc này giữ được giá trị.
+
+9. Motion và âm thanh
+Motion
+Press                 90–120ms
+Micro interaction     160–220ms
+Component change      240–320ms
+Page transition       320–400ms
+Card Portal           650–850ms
+
+Nguyên tắc:
+
+Chuyển động phải có điểm bắt đầu và kết thúc hợp lý.
+Không vật thể nào bay vào từ vị trí không liên quan.
+Không chuyển động lặp lại vô hạn.
+Không làm người dùng phải chờ animation kết thúc.
+Có Reduce Motion.
+
+Material 3 Expressive cũng tập trung vào việc dùng hình khối, màu và chuyển động để hướng sự chú ý và tạo cảm xúc, nhưng Active Playbook cần dùng có chọn lọc, không sao chép toàn bộ tính biểu cảm của Android.
+
+Âm thanh
+
+Hệ âm thanh gồm:
+
+Scan ready.
+Scan success.
+Correct response.
+Gentle retry.
+Session complete.
+
+Âm thanh:
+
+Ngắn.
+Mềm.
+Không quá cao.
+Không giống máy đánh bạc.
+Không phát sau mọi thao tác.
+Có điều khiển riêng cho giọng đọc, hiệu ứng và nhạc.
+10. Các yếu tố phá hủy niềm tin phải cấm
+Chữ tiếng Việt sai hoặc biến dạng.
+Logo bị dựng lại bằng font.
+Màu logo không nhất quán.
+Mỗi màn hình một phong cách.
+Ảnh AI có đồ vật sai.
+Giá không hiển thị đầy đủ.
+Nút hủy khó tìm.
+Camera bật mà không giải thích.
+Loading không cho biết trạng thái.
+Lỗi chỉ ghi “Có lỗi xảy ra”.
+Quảng cáo chen vào khu vực của trẻ.
+Thông báo gây tội lỗi.
+Tự động phát âm thanh không kiểm soát.
+Feed cuộn vô tận.
+Quá nhiều pop-up.
+Review giả.
+Huy hiệu bảo mật tự tạo.
+Nội dung “giúp con thông minh vượt trội” không có căn cứ.
+Thiết kế đẹp nhưng không có trạng thái lỗi, offline và permission.
+11. Chuẩn khoa học phải kiểm chứng bằng người thật
+
+Không được duyệt giao diện chỉ vì đội thiết kế thấy đẹp.
+
+Nhóm phụ huynh cần đo
+Sau 5 giây, họ nghĩ sản phẩm làm gì?
+Mức độ tin cậy từ 1–7.
+Mức độ cảm thấy an toàn cho trẻ.
+Họ có tìm được giá và ngày gia hạn không?
+Họ có tìm được cách hủy trong dưới 30 giây không?
+Họ có hiểu camera dùng để làm gì không?
+Họ có phân biệt được bộ vật lý và gói số không?
+Nhóm trẻ cần đo
+Thời gian đến hành động thành công đầu tiên.
+Có hiểu cách quét thẻ không?
+Có biết nút chính là nút nào không?
+Có cần người lớn trợ giúp không?
+Phản ứng khi trả lời chưa đúng.
+Có muốn khám phá tiếp vì tò mò hay vì bị thúc ép?
+Có thể dừng mà không khó chịu không?
+Tiêu chuẩn accessibility
+Text thông thường đạt tương phản tối thiểu 4.5:1.
+Text lớn tối thiểu 3:1.
+Touch target nội bộ tối thiểu 44 × 44 px.
+Focus rõ.
+Không dựa vào màu duy nhất.
+Hỗ trợ phóng to chữ và Reduce Motion.
+12. Bổ sung bắt buộc vào tài liệu Codex
+
+Trong đặc tả mỗi màn hình, thêm phần sau:
+
+## EMOTIONAL AND TRUST DESIGN
+
+Desired emotional state:
+- Người dùng cần cảm thấy gì khi vào màn hình?
+
+Primary perceived risk:
+- Người dùng có thể lo lắng điều gì?
+
+Trust evidence:
+- Màn hình cung cấp bằng chứng hoặc sự minh bạch nào?
+
+Cognitive load budget:
+- Có bao nhiêu nhóm thông tin?
+- Có bao nhiêu lựa chọn chính?
+- Hành động quan trọng nhất là gì?
+
+Autonomy:
+- Người dùng có quyền chọn, bỏ qua, quay lại hoặc hủy thế nào?
+
+Competence:
+- Giao diện giúp người dùng biết mình đang làm đúng thế nào?
+
+Relatedness:
+- Ngôn ngữ và phản hồi thể hiện sự hỗ trợ thế nào?
+
+Delight moment:
+- Có cần khoảnh khắc bất ngờ không?
+- Nếu có, nó phục vụ mục tiêu gì?
+
+Ethical conversion:
+- Màn hình có liên quan mua hàng không?
+- Giá, thời hạn, gia hạn và hủy đã rõ chưa?
+- Có bất kỳ dark pattern nào không?
+
+Child safety:
+- Có dữ liệu trẻ em không?
+- Có parent gate không?
+- Có quảng cáo hoặc thúc đẩy thương mại hướng tới trẻ không?
+
+Exit feeling:
+- Người dùng cần cảm thấy gì khi rời màn hình?
+
+Definition of Done của mỗi màn hình phải bổ sung:
+
+- Đã kiểm tra perceived trust.
+- Đã kiểm tra cognitive load.
+- Đã kiểm tra emotional tone.
+- Không có dark pattern.
+- Không gây áp lực hoặc cảm giác tội lỗi cho trẻ.
+- Quyền riêng tư và dữ liệu được giải thích đúng thời điểm.
+- Chỉ có một hành động chính rõ ràng.
+- Delight không che khuất chức năng.
+- Có bằng chứng thử nghiệm với người dùng mục tiêu.
+Kết luận chốt
+
+Active Playbook không nên là một ứng dụng trẻ em nhiều màu. Nó phải được cảm nhận là một sản phẩm giáo dục vật lý–số cao cấp, an toàn và có chiều sâu.
+
+Chuẩn cuối cùng là:
+
+Phụ huynh tin vì mọi thứ minh bạch.
+Trẻ thích vì được tự mình khám phá.
+Người dùng wow vì thẻ thật mở thành một thế giới số.
+Người dùng quay lại vì cảm thấy tiến bộ, không phải vì bị thao túng.
+
+Thiết kế cốt lõi cần được triển khai theo thứ tự ưu tiên:
+
+Card Portal.
+Learner Home.
+Learning Stage.
+Session Summary.
+Parent Trust Center.
+Trang sản phẩm và checkout minh bạch.
+Design system và toàn bộ trạng thái production.
+
+Đây nên được coi là định hướng tâm lý–thị giác chính thức của Active Playbook để Codex áp dụng vào Functional Requirement, Screen Specification, prototype và nghiệm thu từng màn hình.

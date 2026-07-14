@@ -12,6 +12,14 @@ Chỉ được sửa:
 - docs/reviews/**
 - tests/acceptance/**
 
+Khi Functional Requirement có UI, phạm vi BA/documentation tự động được mở rộng cho artefact của chính màn hình đó tại:
+
+- `docs/design/**` — Screen Requirement, static HTML prototype BA, fixture tổng hợp, manifest, render thực tế, gallery và visual backlog;
+- `docs/traceability/**` — traceability màn hình/state/bằng chứng;
+- `tests/acceptance/**` — acceptance/Gherkin liên quan.
+
+`design/brand/**`, `design/tokens/**`, `.agents/skills/active-playbook-screen-design/**` và `templates/**` mặc định là nguồn chỉ đọc trong task viết requirement. Chỉ được sửa các nguồn này khi task phê duyệt rõ việc tích hợp hoặc bảo trì chuẩn UI/UX. Ngoại lệ BA/UI không cấp quyền sửa production component hoặc mở rộng sang các đường dẫn bị cấm bên dưới.
+
 Không được sửa:
 
 - apps/**
@@ -42,6 +50,83 @@ Không được sửa:
 17. Authorization phải được thực thi ở backend.
 18. Không được tự thay đổi quyết định đã được đánh dấu APPROVED.
 
+## Active Playbook Calm Wonder UI/UX
+
+Khi một Functional Requirement có màn hình hoặc trạng thái cho người dùng/người vận hành, task requirement **tự động** bao gồm việc đọc và tạo/cập nhật bộ deliverable giao diện liên quan. Không chờ người giao task nhắc lại. Trước khi làm phải đọc:
+
+- `docs/design/ACTIVE_PLAYBOOK_CALM_WONDER_DESIGN_STANDARD.md`;
+- `docs/design/SCREEN_DESIGN_DELIVERABLE_CONTRACT.md`;
+- `docs/design/SCREEN_REQUIREMENT_TEMPLATE.md`;
+- `.agents/skills/active-playbook-screen-design/SKILL.md`;
+- `design/tokens/active-playbook.tokens.json`;
+- `design/brand/README.md`;
+- Functional Requirement, Business Rule, Permission/State/Error Catalogue, Owner Decision và traceability áp dụng.
+
+Nghĩa vụ UI/UX này không cho phép sửa `apps/**`, production component, service, contract, migration, RLS hoặc hạ tầng nếu task không cấp quyền riêng. Chỉ tạo/cập nhật artefact requirement, design documentation, prototype/evidence BA và acceptance tại các đường dẫn được root `AGENTS.md`, task và backlog cho phép. Phải qua plan-only gate trước khi tạo hoặc sửa màn hình.
+
+### Lớp trải nghiệm
+
+- **Trust Layer**: phụ huynh, tài khoản, Household, commerce, ownership, device, privacy và Operator Console. Phải sạch, rõ, chính xác, minh bạch, tiết chế màu; không dark pattern, khẩn cấp giả, claim/badge/review giả. Giá, chu kỳ, gia hạn, hủy và dữ liệu chỉ được trình bày theo hành vi đã duyệt.
+- **Wonder Layer**: Child Play, Scan, Card Portal, Learning Stage, Object Alive và Journey Constellation. Phải có lựa chọn phù hợp, một hành động chính và điểm dừng tự nhiên; không quảng cáo, paywall trong Play Mode, streak gây áp lực, leaderboard, autoplay, infinite feed hoặc phản hồi gây xấu hổ. `SCREEN_HANDOFF` bắt buộc.
+
+Định hướng cảm xúc là 70% bình tĩnh, 20% rõ ràng, 8% tò mò và 2% kỳ diệu. Không dùng tỷ lệ này thay cho kiểm chứng với người dùng mục tiêu.
+
+### 20 nội dung bắt buộc cho mỗi màn hình
+
+1. Screen ID.
+2. Mục đích màn hình.
+3. Actor.
+4. Điểm vào.
+5. Điểm thoát.
+6. Primary CTA.
+7. Hành động phụ.
+8. Authorization tại backend.
+9. Dữ liệu đọc/ghi.
+10. Business Rule.
+11. Ánh xạ lỗi.
+12. Telemetry.
+13. Quy tắc responsive.
+14. Component inventory.
+15. State Matrix.
+16. `## EMOTIONAL AND TRUST DESIGN`.
+17. Visual Design Evidence.
+18. Acceptance accessibility.
+19. Phê duyệt trực quan bởi con người.
+20. Traceability.
+
+### State bắt buộc đánh giá
+
+Mỗi màn hình phải có đủ 15 state sau và đánh dấu chính xác `APPLICABLE` hoặc `NOT APPLICABLE` kèm lý do:
+
+- `DEFAULT`;
+- `LOADING`;
+- `EMPTY`;
+- `SUCCESS`;
+- `ERROR_RECOVERABLE`;
+- `ERROR_BLOCKING`;
+- `OFFLINE`;
+- `PERMISSION_REQUIRED`;
+- `PERMISSION_DENIED`;
+- `SESSION_EXPIRED`;
+- `READ_ONLY`;
+- `CONFIRMATION`;
+- `DESTRUCTIVE_CONFIRMATION`;
+- `REDUCED_MOTION`;
+- `LARGE_TEXT`.
+
+### Source, render và phê duyệt
+
+Thứ tự source of truth là: Functional Requirement đã duyệt → Business Rule và quyết định đã duyệt → token/brand asset canonical → prototype/component chạy được → screenshot render xác định từ source → human-approved visual baseline.
+
+- BA phase dùng static HTML, token thật và fixture tổng hợp; chỉ dùng Playwright nếu đã có. Không tự cài package.
+- Mỗi màn hình cần Functional Screen Requirement, source chạy được, `screen-manifest.json`, PNG của mọi state áp dụng, ảnh nhúng trong requirement, review accessibility/trust/child-safety/ethical-conversion và traceability.
+- Ảnh UI tạo sinh độc lập không phải source of truth. Concept được cho phép phải ghi `CONCEPT_ONLY` và không được dùng để nghiệm thu.
+- Không tự vẽ lại hoặc biến đổi logo. Nhu cầu SVG, nền trong hoặc bản đảo màu phải ghi `[OWNER DECISION REQUIRED]`.
+- Không tự tạo giá, dữ liệu thật, review, trust badge, scarcity hoặc privacy claim.
+- AI Agent không được tự ghi visual `APPROVED`, tự tạo người duyệt hoặc tạo visual regression/golden baseline trước human review.
+- Chuỗi truy vết bắt buộc: `Use Case -> Business Rule -> Screen -> State -> Prototype/component -> Screenshot PNG -> Acceptance Test -> Codex implementation task -> Human visual approval`.
+- Workflow nền không có UI phải có sequence/state/data-flow hoặc operational diagram được truy vết.
+
 ## Required use-case contents
 
 Mỗi Use Case phải có:
@@ -57,6 +142,9 @@ Mỗi Use Case phải có:
 - business rules;
 - permissions;
 - UI states;
+- screen requirement, prototype/component, manifest và visual evidence khi có UI;
+- `EMOTIONAL AND TRUST DESIGN` khi có UI;
+- accessibility, trust, child-safety, ethical-conversion và human visual approval gate khi có UI;
 - validations;
 - data changes;
 - transaction boundary;

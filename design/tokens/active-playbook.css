@@ -1,0 +1,44 @@
+:root {
+  --ap-canvas-horizon: #F4F7FB;
+  --ap-canvas-warm: #FFF9F3;
+  --ap-surface: #FFFFFF;
+  --ap-ink: #081A36;
+  --ap-ink-soft: #52637B;
+  --ap-border: #DDE5F0;
+  --ap-night: #06142D;
+  --ap-navy: #01235E;
+  --ap-teal: #01AAA6;
+  --ap-coral: #FD5149;
+  --ap-orange: #FDA504;
+  --ap-blue: #018BFD;
+  --ap-purple: #896BFC;
+
+  --ap-radius-button: 16px;
+  --ap-radius-input: 16px;
+  --ap-radius-card: 28px;
+  --ap-radius-stage: 36px;
+
+  --ap-space-mobile: 20px;
+  --ap-space-card-sm: 16px;
+  --ap-space-card-lg: 24px;
+  --ap-space-group-sm: 28px;
+  --ap-space-group-lg: 36px;
+  --ap-space-cta-gap: 16px;
+
+  --ap-motion-press: 110ms;
+  --ap-motion-micro: 200ms;
+  --ap-motion-component: 280ms;
+  --ap-motion-page: 360ms;
+  --ap-motion-portal: 750ms;
+
+  --ap-font-family: "Be Vietnam Pro Variable", system-ui, sans-serif;
+  --ap-font-body-min: 16px;
+  --ap-font-body-max: 18px;
+  --ap-font-label-min: 14px;
+  --ap-font-label-max: 16px;
+
+  --ap-touch-target-min: 44px;
+  --ap-touch-target-preferred: 48px;
+  --ap-contrast-normal: 4.5;
+  --ap-contrast-large: 3;
+}
