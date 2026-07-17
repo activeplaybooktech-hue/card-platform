@@ -1,6 +1,41 @@
 # Identity & Household — Independent Senior BA Review
 
-## 1. Phạm vi và kết luận
+> Current status (2026-07-17): `SUPERSEDED_BY_APPROVED_BASELINE_1_1`. Nội dung từ mục “Historical review snapshot” trở xuống được giữ làm audit trail của lần review trước khi Owner phê duyệt; không còn là kết luận hiện hành.
+
+## 0. Current re-review after Owner approval
+
+**Kết luận hiện hành: CONTRACT/DATA READY — APPLICATION CODE, RUNTIME DB TESTS VÀ HUMAN VISUAL APPROVAL PENDING.**
+
+Baseline `IDENTITY-HOUSEHOLD-1.1` đã đủ chi tiết để bắt đầu triển khai Core API/domain/data cho `UC-FAM-001..003` và dependency `UC-SEC-001`. Không được diễn giải trạng thái này thành code đã hoàn thành hoặc visual baseline đã được duyệt.
+
+| Finding cũ | Trạng thái 2026-07-17 | Bằng chứng đóng / giới hạn còn lại |
+|---|---|---|
+| IH-B01 | CLOSED | Ba Functional Requirement và Gherkin `UC-FAM-001..003` đã tồn tại; UC-SEC-001 dependency cũng đã phát hành. |
+| IH-B02 | CLOSED | Coverage matrix phân biệt `REQUIREMENT_APPROVED`, `CONTRACT_DATA_RELEASED_CODE_PENDING` và `EVIDENCE_INVENTORIED_HUMAN_REVIEW_PENDING`. |
+| IH-B03 | CLOSED FOR 1.1 | Actor Catalogue và Identity/Household command-permission matrix là nguồn canonical, deny-by-default. |
+| IH-M01 | CLOSED BY ODG-014 | Giữ ba Use Case; recovery, ownership, child archive và device/session là subflow có contract/task riêng, không phát minh UC mới. |
+| IH-M02 | CLOSED FOR 1.1 | Error Catalogue phát hành lỗi OTP/replay/race/invite/member/child/device/session/audit; member-limit recovery không tạo upsell. |
+| IH-M03 | CLOSED | State-transition contract 1.0 có trigger/from/to/actor/guard/invalid-transition behavior. |
+| IH-M04 | CLOSED AT CONTRACT LEVEL | Expected-version, one-terminal invite, authorization-version và transaction guards đã đặc tả; runtime race tests còn phải triển khai. |
+| IH-M05 | CLOSED AT CONTRACT LEVEL | Mọi POST trong OpenAPI 1.1 yêu cầu Idempotency-Key và X-Correlation-ID; replay/conflict semantics có error mapping. |
+| IH-M06 | CLOSED AT DATA CONTRACT LEVEL | Migration 004 và state contract xác định atomic business write + audit + outbox; runtime DB integration còn phải chạy. |
+| IH-M07 | CLOSED FOR 1.1 | Chín event schema Identity/Household, audit allowlist và correlation/idempotency linkage đã phát hành. |
+| IH-M08 | PARTIAL — VISUAL GATE | Requirement–manifest–trace–task đã đồng bộ; 21 manifest/315 states/801 PNG. F-053/F-054/F-055 renderer và human visual approval còn pending. |
+| IH-N01 | CLOSED | `ADULT_PUBLIC`, `ADULT_AUTHENTICATED`, `INVITED_ADULT`, Household roles và service identities đã canonical. |
+| IH-N02 | CLOSED | FAM-003 được duyệt `P0` và là release gate theo ODG-007/015. |
+| IH-N03 | CLOSED | OD-004 chốt quota không phụ thuộc plan; user copy không dùng upgrade/commerce recovery. |
+| IH-N04 | CLOSED AT CONTRACT LEVEL | Logical model/constraints chỉ cho phép nickname, age band và language mode; cấm child credential và dữ liệu nhạy cảm; runtime tests pending. |
+
+### Residual gates
+
+- Core API, domain, mobile và worker implementation vẫn là `CODE_PENDING` theo task package.
+- Môi trường review không có PostgreSQL runtime; migration/RLS/rollback mới `PASS_STATIC`, phải chạy `db:reset`, migration/integration và RLS tests trước merge.
+- Active Playbook không cho AI tự đánh dấu human visual approval. 801 PNG là review candidate, không phải approved regression baseline.
+- `F-053`, `F-054`, `F-055` chưa có renderer/PNG; `F-008` mới có first-direction render. Các quyết định privacy/alert/offline ngoài phạm vi 1.1 vẫn theo Owner Decision Register.
+
+## Historical review snapshot — before baseline 1.1 approval
+
+### 1. Phạm vi và kết luận tại thời điểm cũ
 
 - Vai trò review: Senior BA Reviewer độc lập.
 - Phạm vi change set: `master..HEAD` (`f3d8170`, `a2b8e56`), chỉ các artefact liên quan `MOD-IAM`, `FAM-001..003`, `UC-FAM-001..003` và dependency Security/Privacy trực tiếp.
@@ -8,7 +43,7 @@
 - Nguồn đối chiếu chính: Final Production Baseline, `operations/Identity_Household_Entitlement_Architecture.md`, Business Rules, Permission Matrix, Error Catalogue, Owner Decision Register, Screen/State Catalogue, programme maps và traceability mới.
 - Giới hạn bằng chứng: môi trường không có Poppler/Python để trích PDF; nội dung semantic của `FINAL_End_to_End_Production_Specification.docx` cùng tên được dùng để đối chiếu. Không thực hiện review layout PDF.
 
-**Kết luận: BLOCKED FOR REQUIREMENT APPROVAL.** Programme inventory có giá trị như backlog/coverage draft, nhưng chưa đủ để coi Identity & Household là requirement có thể triển khai hoặc nghiệm thu. Có **3 BLOCKER, 8 MAJOR, 4 MINOR và 2 OBSERVATION**.
+**Kết luận lịch sử: BLOCKED FOR REQUIREMENT APPROVAL.** Programme inventory tại thời điểm đó có giá trị như backlog/coverage draft, nhưng chưa đủ để coi Identity & Household là requirement có thể triển khai hoặc nghiệm thu. Có **3 BLOCKER, 8 MAJOR, 4 MINOR và 2 OBSERVATION**.
 
 ## 2. Findings
 

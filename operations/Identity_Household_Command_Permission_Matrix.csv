@@ -1,0 +1,32 @@
+command_id,http_operation,resource,ADULT_PUBLIC,ADULT_AUTHENTICATED,INVITED_ADULT,R-OWNER,R-COADMIN,R-CAREGIVER,R-SUPPORT,R-SECURITY,recent_auth,resource_guard,audit,decision_source
+IH_AUTH_CHALLENGE_REQUEST,POST /v1/auth/challenges,identity,ALLOW,ALLOW,DENY,DENY,DENY,DENY,DENY,DENY,NONE,Uniform acknowledgement and rate policy,REQUIRED,OD-001;ODG-013
+IH_AUTH_CHALLENGE_VERIFY,POST /v1/auth/challenges/{challengeId}/verify,identity,ALLOW,ALLOW,DENY,DENY,DENY,DENY,DENY,DENY,NONE,Purpose subject TTL attempts and replay guard,REQUIRED,OD-001;ODG-013
+IH_AUTH_STEP_UP_CREATE,POST /v1/auth/step-up-intents,own_identity,DENY,ALLOW,DENY,ALLOW,ALLOW,ALLOW,DENY,DENY,NONE,Own active session and approved purpose,REQUIRED,OD-001;OD-002;ODG-013
+IH_AUTH_LOGOUT_CURRENT,POST /v1/me/sessions/current/revoke,own_session,DENY,ALLOW,DENY,ALLOW,ALLOW,ALLOW,DENY,DENY,EXEMPT,Own current session,REQUIRED,OD-002;ODG-013
+IH_AUTH_REVOKE_ALL,POST /v1/me/sessions/revoke-all,own_sessions,DENY,ALLOW,DENY,ALLOW,ALLOW,ALLOW,DENY,DENY,5M,Own account and current authorization version,REQUIRED,OD-002;ODG-013
+IH_IDENTITY_FACTOR_CHANGE,POST /v1/me/authentication-factors,own_identity,DENY,ALLOW,DENY,ALLOW,ALLOW,ALLOW,DENY,DENY,5M,Own account and safe recovery path retained,REQUIRED,OD-001;OD-002;ODG-013
+IH_IDENTITY_RECOVERY_COMPLETE,POST /v1/account-recovery/{recoveryId}/complete,own_identity,ALLOW,ALLOW,DENY,DENY,DENY,DENY,DENY,DENY,PURPOSE_BOUND,Verified recovery challenge and version guard,REQUIRED,OD-001;OD-002;ODG-013
+IH_HOUSEHOLD_CREATE,POST /v1/families,household,DENY,ALLOW,DENY,ALLOW,DENY,DENY,DENY,DENY,NONE,Caller owns no Household and active membership count below five,REQUIRED,OD-003;ODG-013
+IH_HOUSEHOLD_READ,GET /v1/families/{familyId},household,DENY,DENY,DENY,ALLOW,ALLOW,ALLOW,DENY,DENY,NONE,Active membership and allowed projection,REQUIRED,ODG-013
+IH_HOUSEHOLD_UPDATE,PATCH /v1/families/{familyId},household,DENY,DENY,DENY,ALLOW,ALLOW,DENY,DENY,DENY,15M,Active role and expected resource version,REQUIRED,OD-002;ODG-013
+IH_INVITE_CREATE,POST /v1/families/{familyId}/invites,household_invite,DENY,DENY,DENY,ALLOW,ALLOW,DENY,DENY,DENY,15M,Active role quota and explicit requested role scope,REQUIRED,OD-002;OD-004;OD-005;ODG-013
+IH_INVITE_READ,GET /v1/family-invites/{inviteId},household_invite,DENY,DENY,ALLOW,DENY,DENY,DENY,DENY,DENY,NONE,Purpose-bound token digest and nonterminal invite,REQUIRED,ODG-013
+IH_INVITE_ACCEPT,POST /v1/family-invites/{inviteId}/accept,household_invite,DENY,DENY,ALLOW,DENY,DENY,DENY,DENY,DENY,NONE,Invite subject binding expiry one-time terminal and membership quota,REQUIRED,OD-003;OD-004;ODG-013
+IH_INVITE_DECLINE,POST /v1/family-invites/{inviteId}/decline,household_invite,DENY,DENY,ALLOW,DENY,DENY,DENY,DENY,DENY,NONE,Invite subject binding and one-time terminal guard,REQUIRED,ODG-013
+IH_INVITE_REVOKE,POST /v1/families/{familyId}/invites/{inviteId}/revoke,household_invite,DENY,DENY,DENY,ALLOW,ALLOW,DENY,DENY,DENY,15M,Same Household active role and pending invite,REQUIRED,OD-002;ODG-013
+IH_MEMBER_LIST,GET /v1/families/{familyId}/members,membership,DENY,DENY,DENY,ALLOW,ALLOW,SELF_ONLY,DENY,DENY,NONE,Active membership and field projection,REQUIRED,ODG-013
+IH_MEMBER_UPDATE,PATCH /v1/families/{familyId}/members/{memberId},membership,DENY,DENY,DENY,ALLOW,LIMITED,DENY,DENY,DENY,15M,Owner may change Co-admin or Caregiver; Co-admin may change Caregiver only; expected version,REQUIRED,OD-002;OD-005;ODG-013
+IH_MEMBER_REVOKE,POST /v1/families/{familyId}/members/{memberId}/revoke,membership,DENY,DENY,DENY,ALLOW,LIMITED,DENY,DENY,DENY,5M,Owner may revoke non-owner; Co-admin may revoke Caregiver only; last Owner protected,REQUIRED,OD-002;OD-005;ODG-013
+IH_OWNER_TRANSFER_INITIATE,POST /v1/families/{familyId}/ownership-transfers,ownership_transfer,DENY,DENY,DENY,ALLOW,DENY,DENY,DENY,DENY,5M,Target active adult and no other pending transfer,REQUIRED,OD-002;OD-005;OD-006;ODG-013
+IH_OWNER_TRANSFER_ACCEPT,POST /v1/families/{familyId}/ownership-transfers/{transferId}/accept,ownership_transfer,DENY,DENY,ALLOW,DENY,DENY,DENY,DENY,DENY,5M,Target binding one-time acceptance and atomic role swap,REQUIRED,OD-002;OD-005;OD-006;ODG-013
+IH_CHILD_CREATE,POST /v1/families/{familyId}/child-profiles,child_profile,DENY,DENY,DENY,ALLOW,ALLOW,DENY,DENY,DENY,NONE,Allowed fields only and active Household,REQUIRED,ODG-013
+IH_CHILD_READ,GET /v1/families/{familyId}/child-profiles/{childId},child_profile,DENY,DENY,DENY,ALLOW,ALLOW,LIMITED,DENY,DENY,NONE,Caregiver requires explicit child scope,REQUIRED,ODG-013
+IH_CHILD_UPDATE,PATCH /v1/families/{familyId}/child-profiles/{childId},child_profile,DENY,DENY,DENY,ALLOW,ALLOW,DENY,DENY,DENY,NONE,Allowed fields expected version and active profile,REQUIRED,ODG-013
+IH_CHILD_ARCHIVE,POST /v1/families/{familyId}/child-profiles/{childId}/archive,child_profile,DENY,DENY,DENY,ALLOW,ALLOW,DENY,DENY,DENY,15M,Expected version and archive without deleting audit history,REQUIRED,OD-002;ODG-013
+IH_DEVICE_LIST,GET /v1/me/devices,device,DENY,ALLOW,DENY,ALLOW,ALLOW,ALLOW,DENY,DENY,NONE,Own account only,REQUIRED,ODG-013
+IH_DEVICE_REGISTER,POST /v1/me/devices,device,DENY,ALLOW,DENY,ALLOW,ALLOW,ALLOW,DENY,DENY,NONE,Own installation risk check and device quotas,REQUIRED,OD-003;ODG-013
+IH_DEVICE_REVOKE,POST /v1/me/devices/{deviceId}/revoke,device,DENY,ALLOW,DENY,ALLOW,ALLOW,ALLOW,DENY,DENY,5M,Own account target and expected authorization version,REQUIRED,OD-002;ODG-013
+IH_SESSION_LIST,GET /v1/me/sessions,session,DENY,ALLOW,DENY,ALLOW,ALLOW,ALLOW,DENY,DENY,NONE,Own account only,REQUIRED,ODG-013
+IH_SESSION_REVOKE,POST /v1/me/sessions/{sessionId}/revoke,session,DENY,ALLOW,DENY,ALLOW,ALLOW,ALLOW,DENY,DENY,15M,Own account target and expected authorization version,REQUIRED,OD-002;ODG-013
+IH_SUPPORT_OWNER_RECOVERY,POST /v1/support/owner-recovery-cases,owner_recovery,DENY,DENY,DENY,DENY,DENY,DENY,ALLOW,DENY,DUAL_WORKFLOW,Verified support case; support cannot execute transfer,REQUIRED,OD-006;ODG-013
+IH_BREAK_GLASS_GRANT,POST /v1/break-glass/grants,privileged_access,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DUAL_CONTROL,5M,R-SECURITY and independent R-PLATFORM approval; max 30 minutes; exact resource command and ticket,REQUIRED,OD-067;ODG-013

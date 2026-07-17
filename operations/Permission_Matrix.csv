@@ -1,4 +1,4 @@
-﻿role_id,view_catalog,purchase,manage_billing,activate_pack,start_play,download_offline,view_child_history,manage_child_profiles,invite_members,change_member_permissions,manage_devices,transfer_pack_ownership,request_refund,create_content,review_science,review_language,approve_visual,approve_motion,approve_safety,create_proof,approve_proof,validate_twin,approve_release,publish_release,manage_entitlement_support,security_investigation,view_audit,change_policy
+role_id,view_catalog,purchase,manage_billing,activate_pack,start_play,download_offline,view_child_history,manage_child_profiles,invite_members,change_member_permissions,manage_devices,transfer_pack_ownership,request_refund,create_content,review_science,review_language,approve_visual,approve_motion,approve_safety,create_proof,approve_proof,validate_twin,approve_release,publish_release,manage_entitlement_support,security_investigation,view_audit,change_policy
 R-OWNER,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,DUAL_CONTROL,ALLOW,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY
 R-COADMIN,ALLOW,DENY,DENY,DENY,ALLOW,ALLOW,ALLOW,ALLOW,ALLOW,LIMITED,ALLOW,DENY,LIMITED,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY
 R-CAREGIVER,ALLOW,DENY,DENY,DENY,ALLOW,ALLOW,LIMITED,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY
@@ -16,4 +16,4 @@ R-MFG,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY
 R-RELEASE,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DUAL_CONTROL,DUAL_CONTROL,DENY,DENY,ALLOW,DENY
 R-SECURITY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,LIMITED,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,LIMITED,ALLOW,ALLOW,ALLOW
 R-PLATFORM,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,LIMITED,ALLOW,DENY
-R-AGENT,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,LIMITED,LIMITED,LIMITED,LIMITED,LIMITED,DENY,LIMITED,DENY,LIMITED,DENY,DENY,DENY,DENY,DENY,DENY
+R-AGENT,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY,LIMITED,LIMITED,LIMITED,DENY,DENY,DENY,LIMITED,DENY,DENY,DENY,DENY,DENY,DENY,DENY,DENY

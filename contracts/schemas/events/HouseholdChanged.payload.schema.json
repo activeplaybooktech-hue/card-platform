@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HouseholdChanged",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["family_id", "change_type", "version", "authorization_version"],
+  "properties": {
+    "family_id": {"type": "string", "format": "uuid"},
+    "change_type": {"type": "string", "enum": ["CREATED", "UPDATED", "OWNER_TRANSFERRED"]},
+    "version": {"type": "integer", "minimum": 1},
+    "authorization_version": {"type": "integer", "minimum": 1},
+    "previous_owner_id": {"type": "string", "format": "uuid"},
+    "new_owner_id": {"type": "string", "format": "uuid"}
+  }
+}

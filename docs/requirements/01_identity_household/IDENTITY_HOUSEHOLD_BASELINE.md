@@ -1,13 +1,13 @@
 # Identity & Household Requirement Baseline
 
 - Status: `APPROVED`
-- Baseline: `IDENTITY-HOUSEHOLD-1.0`
-- Approved by: `Product Owner`
-- Approval date: `2026-07-15`
+- Baseline: `IDENTITY-HOUSEHOLD-1.1`
+- Approved by: `Product/Security/UX Owner via task directive`
+- Approval date: `2026-07-17`
 - Scope: `UC-FAM-001`, `UC-FAM-002`, `UC-FAM-003`
 - Review source: `docs/reviews/Identity_Household_Independent_Review.md`
 
-Approval of this baseline approves the requirement structure, invariants and resolution controls below. It does **not** close `OD-001..006`, `ODG-007`, `ODG-009` or any other row in `docs/decisions/Owner_Decision_Gaps.csv`. Text marked `[OWNER DECISION REQUIRED]` is not production behaviour.
+Revision 1.1 incorporates the approved `OD-001..006`, `OD-065..067`, `ODG-007`, `ODG-009`, `ODG-010` and `ODG-013..015` decisions recorded on 2026-07-17. Decisions explicitly listed as deferred in that record remain outside this release; unrelated open decisions are not production behaviour.
 
 ## Status vocabulary
 
@@ -56,7 +56,7 @@ Required event families are `IdentityAccountChanged`, `AuthenticationFactorChang
 - Device: `UNTRUSTED -> TRUST_PENDING -> TRUSTED -> REVOKED`.
 - Session: `ACTIVE -> REVOKED | EXPIRED`; a revoked session cannot refresh.
 
-Every transition requires a server-side actor/permission guard. Canonical actor vocabulary, command permissions, FAM-003 triage and Screen ID authority remain `[OWNER DECISION REQUIRED]`.
+Every transition requires a server-side actor/permission guard. Canonical actors and command permissions are defined in `operations/Actor_Catalogue.csv` and `operations/Identity_Household_Command_Permission_Matrix.csv`. UC-FAM-003 is P0, and `F-*` is the canonical Family App Screen ID namespace.
 
 ## Child-data allowlist
 
@@ -64,7 +64,7 @@ Allowed child-profile inputs are an optional nickname, `age_band` and `language_
 
 ## UI evidence gate
 
-Identity, Household and Device surfaces are Trust Layer screens. Screen IDs remain `PROVISIONAL_PENDING_ODG_009`. Prototype source, manifests, PNG renders and human visual approval are `NOT_STARTED` until the related Functional Requirement, actor/permission decisions and state transitions are ready. No visual baseline is approved by this document.
+Identity, Household and Device surfaces are Trust Layer screens with `CANONICAL_APPROVED` IDs. Existing prototype/manifest/PNG evidence is catalogued by the gallery and machine validator; missing states stay `NOT_STARTED`. Human visual approval remains a separate gate, and no visual baseline is approved by this document.
 
 ## Resolution trace
 
@@ -73,7 +73,6 @@ Identity, Household and Device surfaces are Trust Layer screens. Screen IDs rema
 | IH-B01, IH-M04..M07, IH-N04 | FR/Gherkin plus the command, transaction, audit, state and minimization contracts in this baseline. |
 | IH-B02 | Status vocabulary above; programme matrices must use it instead of completion-like inventory labels. |
 | IH-B03, IH-M01, IH-N01, IH-N02 | Kept blocked and recorded in Owner Decision gaps. |
-| IH-M02, IH-N03 | Negative cases are testable; commerce/limit copy remains blocked by OD-004. |
+| IH-M02, IH-N03 | Negative cases are testable; Caregiver limit is four and the recovery copy must not create an upsell path. |
 | IH-M03, IH-M08 | State/trace contracts are defined; visual evidence remains honestly blocked. |
 | IH-O01, IH-O02 | Retained as governance and negative-test controls. |
-

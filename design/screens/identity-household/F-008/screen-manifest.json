@@ -1,0 +1,538 @@
+{
+  "screen_id": "F-008",
+  "screen_id_authority": "CANONICAL_APPROVED",
+  "name": "Tạo Household",
+  "module": "MOD-IAM",
+  "actor": "R-OWNER",
+  "feature_ids": [
+    "FAM-002"
+  ],
+  "use_case_ids": [
+    "UC-FAM-002"
+  ],
+  "business_rule_ids": [
+    "BR-IAM-004"
+  ],
+  "plane": "PARENT",
+  "layer": "TRUST",
+  "source": {
+    "requirement_file": "docs/requirements/01_identity_household/screens/F-008.md",
+    "prototype_source": "prototypes/identity-household/index.html?screen=F-008&state=<STATE_ID>&captureWidth=<WIDTH>",
+    "render_method": "STATIC_HTML_CHROME_HEADLESS"
+  },
+  "token_version": "1.0.0",
+  "brand_assets": [
+    "design/brand/active-playbook-mark.png"
+  ],
+  "logo_variant": "MARK",
+  "states": {
+    "DEFAULT": {
+      "applicability": "APPLICABLE",
+      "reason": "Form ổn định trước create; tên tùy chọn, khu vực/ngôn ngữ và tác động được giải thích mà không quyết định quota hoặc owner policy.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-008&state=DEFAULT&captureWidth=390"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-008/F-008__DEFAULT__390x844__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "LOADING": {
+      "applicability": "APPLICABLE",
+      "reason": "State được inventory; reachability phải xác nhận với contract.",
+      "delivery_status": "NOT_STARTED",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "EMPTY": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập theo inventory hiện tại.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "SUCCESS": {
+      "applicability": "APPLICABLE",
+      "reason": "State được inventory; reachability phải xác nhận với contract.",
+      "delivery_status": "NOT_STARTED",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "ERROR_RECOVERABLE": {
+      "applicability": "APPLICABLE",
+      "reason": "State được inventory; reachability phải xác nhận với contract.",
+      "delivery_status": "NOT_STARTED",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "ERROR_BLOCKING": {
+      "applicability": "APPLICABLE",
+      "reason": "State được inventory; reachability phải xác nhận với contract.",
+      "delivery_status": "NOT_STARTED",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "OFFLINE": {
+      "applicability": "APPLICABLE",
+      "reason": "State được inventory; reachability phải xác nhận với contract.",
+      "delivery_status": "NOT_STARTED",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "PERMISSION_REQUIRED": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập theo inventory hiện tại.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "PERMISSION_DENIED": {
+      "applicability": "APPLICABLE",
+      "reason": "State được inventory; reachability phải xác nhận với contract.",
+      "delivery_status": "NOT_STARTED",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "SESSION_EXPIRED": {
+      "applicability": "APPLICABLE",
+      "reason": "State được inventory; reachability phải xác nhận với contract.",
+      "delivery_status": "NOT_STARTED",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "READ_ONLY": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập theo inventory hiện tại.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "CONFIRMATION": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập theo inventory hiện tại.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "DESTRUCTIVE_CONFIRMATION": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập theo inventory hiện tại.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "REDUCED_MOTION": {
+      "applicability": "APPLICABLE",
+      "reason": "State được inventory; reachability phải xác nhận với contract.",
+      "delivery_status": "NOT_STARTED",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "LARGE_TEXT": {
+      "applicability": "APPLICABLE",
+      "reason": "State được inventory; reachability phải xác nhận với contract.",
+      "delivery_status": "NOT_STARTED",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    }
+  },
+  "emotional_trust_design": {
+    "desired_emotional_state": "Bình tĩnh, có chủ đích và hiểu đây là bước tạo một nơi chung, không phải bước cung cấp dữ liệu trẻ.",
+    "primary_perceived_risk": "Tạo trùng, hiểu sai quyền quản lý ban đầu hoặc nghĩ hồ sơ trẻ và lời mời đã được tạo.",
+    "trust_evidence": "Tên hiển thị được ghi rõ là tùy chọn; khu vực, ngôn ngữ và điều chưa xảy ra được trình bày trước CTA.",
+    "cognitive_load_budget": "Tối đa ba nhóm thông tin, một CTA chính và hai hành động phụ.",
+    "autonomy": "Có thể quay lại, hủy hoặc dừng an toàn.",
+    "competence": "Label, ví dụ và tóm tắt giúp kiểm tra thông tin trước khi tạo; màu không phải tín hiệu duy nhất.",
+    "relatedness": "Ngôn ngữ Việt bình tĩnh, không đổ lỗi.",
+    "delight_moment": "Minh họa home blueprint có hai điểm nhấn nhỏ, không dùng wow hoặc motion chặn thao tác.",
+    "ethical_conversion": "Không commerce, upgrade, urgency, scarcity hoặc dark pattern.",
+    "child_safety": "Bước này không tạo child account/profile và không lấy dữ liệu trẻ.",
+    "exit_feeling": "Biết mình sắp tạo gì, dữ liệu nào đang được dùng và điều gì chưa thay đổi."
+  },
+  "traceability": [
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "DEFAULT",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-008&state=DEFAULT&captureWidth=390",
+      "screenshot": "design/screens/identity-household/F-008/F-008__DEFAULT__390x844__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature; Scenario: F-008 creation screen explains the atomic result",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "LOADING",
+      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_STARTED"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "EMPTY",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "SUCCESS",
+      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_STARTED"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "ERROR_RECOVERABLE",
+      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_STARTED"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "ERROR_BLOCKING",
+      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_STARTED"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "OFFLINE",
+      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_STARTED"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "PERMISSION_REQUIRED",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "PERMISSION_DENIED",
+      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_STARTED"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "SESSION_EXPIRED",
+      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_STARTED"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "READ_ONLY",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "CONFIRMATION",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "DESTRUCTIVE_CONFIRMATION",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "REDUCED_MOTION",
+      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_STARTED"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "F-008",
+      "state_id": "LARGE_TEXT",
+      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_STARTED"
+    }
+  ],
+  "review_evidence": {
+    "accessibility": {
+      "applicability": "APPLICABLE",
+      "reason": "Mọi screen phải kiểm tra accessibility.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/IDENTITY_HOUSEHOLD_VISUAL_REVIEW.md"
+      ]
+    },
+    "trust": {
+      "applicability": "APPLICABLE",
+      "reason": "Identity/Household là Trust Layer.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/IDENTITY_HOUSEHOLD_VISUAL_REVIEW.md"
+      ]
+    },
+    "child_safety": {
+      "applicability": "APPLICABLE",
+      "reason": "Có dữ liệu hồ sơ trẻ phụ thuộc.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/IDENTITY_HOUSEHOLD_VISUAL_REVIEW.md"
+      ]
+    },
+    "ethical_conversion": {
+      "applicability": "APPLICABLE",
+      "reason": "Xác nhận không dark pattern hoặc upsell.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/IDENTITY_HOUSEHOLD_VISUAL_REVIEW.md"
+      ]
+    }
+  },
+  "human_visual_approval": {
+    "approval_authority": "HUMAN_ONLY",
+    "status": "PENDING",
+    "reviewer": null,
+    "reviewed_at": null,
+    "evidence": [
+      "design/screens/identity-household/F-008/F-008__DEFAULT__390x844__v1.png"
+    ],
+    "approved_baseline_files": []
+  },
+  "owner_decisions": [
+    "OD-004",
+    "OD-005",
+    "OD-006",
+    "ODG-009",
+    "ODG-013"
+  ],
+  "blockers": [
+    "Only the DEFAULT 390x844 first-direction render exists; other applicable states and viewports are not started.",
+    "Human visual reviewer is unassigned."
+  ],
+  "status": "PENDING_HUMAN_REVIEW"
+}

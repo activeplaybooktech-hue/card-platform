@@ -93,6 +93,7 @@
         "render_method": {
           "enum": [
             "STATIC_HTML_PLAYWRIGHT",
+            "STATIC_HTML_CHROME_HEADLESS",
             "STORYBOOK_PLAYWRIGHT",
             "FLUTTER_GOLDEN",
             "PLAYWRIGHT_PENDING_TOOLING",

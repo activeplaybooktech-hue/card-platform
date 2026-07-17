@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SessionRevoked",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["account_id", "session_id", "authorization_version", "reason_code"],
+  "properties": {
+    "account_id": {"type": "string", "format": "uuid"},
+    "session_id": {"type": "string", "format": "uuid"},
+    "device_id": {"type": "string", "format": "uuid"},
+    "authorization_version": {"type": "integer", "minimum": 1},
+    "reason_code": {"type": "string", "enum": ["CURRENT_LOGOUT", "DEVICE_REVOKED", "REVOKE_ALL", "MEMBERSHIP_REVOKED", "RECOVERY_ROTATION", "SECURITY_ACTION"]}
+  }
+}

@@ -106,19 +106,19 @@ Sơ đồ chỉ thể hiện các chuỗi chính. Bảng dưới đây là ngu�
 
 | Use Case đích | Phụ thuộc trực tiếp | Loại chính | Lý do | Gate quyết định | Tình trạng |
 |---|---|---|---|---|---|
-| UC-SEC-001 | Nền tảng | SECURITY_CONTROL | Control gốc cho authentication, authorization, service identity và audit | OD-065..OD-067 | OPEN |
-| UC-FAM-001 | UC-SEC-001 | SECURITY_CONTROL | Tài khoản và recovery phải được bảo vệ ở backend | OD-001..OD-003 | OPEN |
-| UC-FAM-002 | UC-FAM-001; UC-SEC-001 | DATA_STATE; SECURITY_CONTROL | Household cần người lớn đã xác thực và permission scope | OD-004..OD-006 | OPEN |
-| UC-FAM-003 | UC-FAM-001; UC-SEC-001 | DATA_STATE; SECURITY_CONTROL; DECISION_GATE | Device/session trust gắn với account và security policy | OD-002; OD-003; ODG-007 | GAP REVIEW |
-| UC-MKT-001 | Baseline chương trình | DECISION_GATE | Portfolio là đầu vào quản trị cho catalogue nhưng chưa có workflow nguồn đầy đủ | ODG-007 | SOURCE GAP |
+| UC-SEC-001 | Nền tảng | SECURITY_CONTROL | Control gốc cho authentication, authorization, service identity và audit | OD-065..OD-067; ODG-010; ODG-013 | APPROVED BASELINE 1.1 |
+| UC-FAM-001 | UC-SEC-001 | SECURITY_CONTROL | Tài khoản và recovery phải được bảo vệ ở backend | OD-001..OD-003 | REQUIREMENT APPROVED |
+| UC-FAM-002 | UC-FAM-001; UC-SEC-001 | DATA_STATE; SECURITY_CONTROL | Household cần người lớn đã xác thực và permission scope | OD-004..OD-006 | REQUIREMENT APPROVED |
+| UC-FAM-003 | UC-FAM-001; UC-SEC-001 | DATA_STATE; SECURITY_CONTROL | Device/session trust gắn với account và security policy | OD-002; OD-003; ODG-007; ODG-015 | P0 REQUIREMENT APPROVED |
+| UC-MKT-001 | Baseline chương trình | DECISION_GATE | Portfolio không thuộc baseline hiện tại | ODG-007 | DEFERRED |
 | UC-CAT-001 | UC-MKT-001 | HARD_BEHAVIOURAL; DECISION_GATE | Offering và disclosure phải dựa trên portfolio được chốt | OD-007..OD-009 | OPEN |
 | UC-COM-001 | UC-FAM-001; UC-CAT-001; UC-SEC-001 | DATA_STATE; CONTRACT; SECURITY_CONTROL | Order cần buyer, product/price snapshot và callback an toàn | OD-010..OD-013; ODG-011 | OPEN |
 | UC-ENT-001 | UC-FAM-002; UC-COM-001; UC-REL-001; UC-SEC-001 | DATA_STATE; CONTRACT; DECISION_GATE | Ownership cần purchaser/household context, fulfillment và released pack | OD-014..OD-016; ODG-003 | OPEN |
-| UC-ENT-002 | UC-FAM-002; UC-ENT-001; UC-PACK-001; UC-SEC-001 | DATA_STATE; DECISION_GATE | Access grant không được thay đổi ownership core và phải chi phối offline access | OD-014; OD-016; ODG-003; ODG-007 | GAP REVIEW |
+| UC-ENT-002 | UC-FAM-002; UC-ENT-001; UC-PACK-001; UC-SEC-001 | DATA_STATE; DECISION_GATE | Access grant không được thay đổi ownership core và phải chi phối offline access | OD-014; OD-016; ODG-003; ODG-007 | DEFERRED |
 | UC-OPS-001 | UC-SEC-001 | SECURITY_CONTROL; DECISION_GATE | Human review, evidence và immutable version cần separation of duties | OD-044..OD-046 | OPEN |
 | UC-OPS-002 | UC-OPS-001; UC-SEC-001 | DATA_STATE; DOWNSTREAM_CONSUMER; DECISION_GATE | Visual Master chỉ xuất phát từ Card Master đã duyệt | OD-047..OD-049; ODG-010 | OPEN |
 | UC-OPS-003 | UC-OPS-001; UC-OPS-002; UC-SEC-001 | DATA_STATE; DOWNSTREAM_CONSUMER; DECISION_GATE | Motion/episode/audio cần approved masters và human review | OD-050..OD-052; ODG-010 | OPEN |
-| UC-MEDIA-001 | UC-OPS-003; UC-SEC-001 | DATA_STATE; CONTRACT; TEST_TRACE | Interactive artifact cần MotionSpec đã duyệt và QA tương thích | ODG-007 | P2 GAP |
+| UC-MEDIA-001 | UC-OPS-003; UC-SEC-001 | DATA_STATE; CONTRACT; TEST_TRACE | Interactive artifact cần MotionSpec đã duyệt và QA tương thích | ODG-007 | P2 DEFERRED |
 | UC-OPS-004 | UC-OPS-001; UC-OPS-002; UC-SEC-001 | DATA_STATE; DECISION_GATE | Physical edition cần approved content/visual và controlled work order | OD-053..OD-055 | OPEN |
 | UC-TWIN-001 | UC-OPS-003; UC-OPS-004; UC-SEC-001 | DATA_STATE; CONTRACT; DECISION_GATE | Twin parity cần cả digital artifact và physical edition | OD-056..OD-058 | OPEN |
 | UC-REL-001 | UC-OPS-001; UC-OPS-002; UC-OPS-003; UC-OPS-004; UC-TWIN-001; UC-SEC-001 | DATA_STATE; HARD_BEHAVIOURAL; DECISION_GATE | Release chỉ được lập từ approved immutable artifacts và parity evidence | OD-059..OD-061 | OPEN |
@@ -133,10 +133,10 @@ Sơ đồ chỉ thể hiện các chuỗi chính. Bảng dưới đây là ngu�
 | UC-PRIV-001 | UC-FAM-001; UC-SEC-001; UC-SUP-001 | SECURITY_CONTROL; DATA_STATE; DECISION_GATE | DSR cần identity verification, legal workflow và record linkage | OD-041..OD-043 | OPEN |
 | UC-SAF-001 | UC-SUP-001; UC-REL-001; UC-TWIN-001; UC-OPS-004; UC-SEC-001 | HARD_BEHAVIOURAL; DATA_STATE; DECISION_GATE | Incident/recall cần trace release, batch, support và containment | OD-062..OD-064 | OPEN |
 | UC-OBS-001 | UC-SEC-001 | SECURITY_CONTROL; CONTRACT | Telemetry phải có redaction, access control và correlation | OD-068..OD-070 | OPEN |
-| UC-SEC-002 | UC-FAM-003; UC-ENT-001; UC-SUP-001; UC-OBS-001 | DATA_STATE; SECURITY_CONTROL; DECISION_GATE | Risk response cần signals, ownership context, support và human review | ODG-007 | SOURCE GAP |
-| UC-PLAT-001 | UC-SEC-001; UC-OBS-001; UC-REL-001 | SECURITY_CONTROL; CONTRACT; TEST_TRACE | Backup/restore và DR cần control, evidence và release/config baseline | ODG-007 | SOURCE GAP |
-| UC-SCHOOL-001 | UC-CAT-001; UC-FAM-002; UC-ENT-001; UC-PACK-001; UC-SEC-001 | DATA_STATE; DECISION_GATE | Partner licensing tái sử dụng catalogue, tenant, entitlement và offline capability | ODG-005; ODG-007 | P2 GAP |
-| UC-RES-001 | UC-PRIV-001; UC-SEC-001; UC-OBS-001 | SECURITY_CONTROL; DATA_STATE; DECISION_GATE | Research cần consent/privacy, controlled access và provenance | ODG-006; ODG-007 | SOURCE GAP |
+| UC-SEC-002 | UC-FAM-003; UC-ENT-001; UC-SUP-001; UC-OBS-001 | DATA_STATE; SECURITY_CONTROL; DECISION_GATE | Risk response cần signals, ownership context, support và human review | ODG-007 | DEFERRED |
+| UC-PLAT-001 | UC-SEC-001; UC-OBS-001; UC-REL-001 | SECURITY_CONTROL; CONTRACT; TEST_TRACE | Backup/restore và DR cần control, evidence và release/config baseline | ODG-007 | DEFERRED |
+| UC-SCHOOL-001 | UC-CAT-001; UC-FAM-002; UC-ENT-001; UC-PACK-001; UC-SEC-001 | DATA_STATE; DECISION_GATE | Partner licensing tái sử dụng catalogue, tenant, entitlement và offline capability | ODG-005; ODG-007 | P2 DEFERRED |
+| UC-RES-001 | UC-PRIV-001; UC-SEC-001; UC-OBS-001 | SECURITY_CONTROL; DATA_STATE; DECISION_GATE | Research cần consent/privacy, controlled access và provenance | ODG-006; ODG-007 | DEFERRED |
 
 ## 6. Sóng biên soạn requirement
 

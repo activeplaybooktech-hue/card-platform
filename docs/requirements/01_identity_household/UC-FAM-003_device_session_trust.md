@@ -1,13 +1,13 @@
 # UC-FAM-003 — Device and Session Trust
 
-- Status: `REQUIREMENT_APPROVED_WITH_BLOCKERS`
-- Baseline: `IDENTITY-HOUSEHOLD-1.0`
-- Candidate status: programme-derived, pending `ODG-007`
-- Owner Decisions: `OD-002`, `OD-003`, canonical device/support permissions and priority `[OWNER DECISION REQUIRED]`
+- Status: `REQUIREMENT_APPROVED`
+- Baseline: `IDENTITY-HOUSEHOLD-1.1`
+- Priority: `P0 — mandatory Identity/Household release gate`
+- Owner Decisions: `OD-002`, `OD-003`, `ODG-007`, `ODG-013`, `ODG-015` approved
 
 ## Goal and boundaries
 
-Register, inspect and revoke a device or session and invalidate related offline authorization. This requirement does not treat IP/GPS as a hard ownership key, approve device limits, assign release priority or authorize support/security actors beyond an approved permission mapping.
+Register, inspect and revoke a device or session and invalidate related offline authorization. This requirement does not treat IP/GPS as an ownership key. Limits are three trusted devices/account and ten/Household. Support has no direct device/session command permission; security access requires the approved workflow.
 
 ## Preconditions and outcomes
 
@@ -32,9 +32,13 @@ Device and session transitions follow the shared baseline. Required errors inclu
 
 ## UI and operational evidence
 
-Device/session control is Trust Layer. Screen IDs remain provisional under ODG-009. Prototype/render/manifest are `NOT_STARTED`; human approval is `NOT_REQUESTED`. The non-UI revocation path requires a sequence/data-flow diagram before implementation evidence is complete.
+Device/session control is Trust Layer with canonical Screen IDs. F-041, F-042 and F-044 have deterministic evidence recorded in their manifests; F-055 remains `NOT_STARTED` and is also blocked by OD-016 for offline grace behavior. Human visual approval remains `PENDING`.
 
 ## Traceability and readiness
 
-Acceptance: `tests/acceptance/01_identity_household/UC-FAM-003_device_session_trust.feature`. Implementation and release planning remain blocked on ODG-007, OD-002/003 and canonical permissions.
+Acceptance: `tests/acceptance/01_identity_household/UC-FAM-003_device_session_trust.feature`. Product/security/priority blockers are closed. Contract, migration and RLS artefacts are released; executable service code and human visual approval remain downstream gates.
+## Screen design documentation
 
+Screen Requirements: `F-041`, `F-042`, `F-044`, `F-055` tại `docs/requirements/01_identity_household/screens/`.
+
+Prototype shell: `prototypes/identity-household/index.html`. Gallery: `docs/design/galleries/IDENTITY_HOUSEHOLD_SCREEN_GALLERY.md`. F-041 render method: `STATIC_HTML_CHROME_HEADLESS`; visual status: `PENDING_HUMAN_REVIEW`. Human visual approval: `PENDING`.

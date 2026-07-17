@@ -1,14 +1,14 @@
 # UC-FAM-001 — Adult Account Lifecycle
 
-- Status: `REQUIREMENT_APPROVED_WITH_BLOCKERS`
-- Baseline: `IDENTITY-HOUSEHOLD-1.0`
+- Status: `REQUIREMENT_APPROVED`
+- Baseline: `IDENTITY-HOUSEHOLD-1.1`
 - Actor: authenticated or prospective adult; support/security only through separately authorized workflows
 - Rules: `BR-IAM-001..003`
-- Owner Decisions: `OD-001..003`; canonical command permissions `[OWNER DECISION REQUIRED]`
+- Owner Decisions: `OD-001..003` approved; canonical command permissions: `IH-SEC-1.0.0`
 
 ## Goal and boundaries
 
-Allow an adult to register, authenticate, recover access, manage factors and end sessions without creating child credentials or exposing whether an account exists. Provider choice, factor matrix and recent-auth TTL are not selected by this requirement.
+Allow an adult to register, authenticate, recover access, manage factors and end sessions without creating child credentials or exposing whether an account exists. Passkey is primary and email OTP is fallback; provider integration remains behind a Core API adapter/registry. Recent-auth TTL follows OD-002.
 
 ## Preconditions and postconditions
 
@@ -34,7 +34,7 @@ The shared contract in `IDENTITY_HOUSEHOLD_BASELINE.md` applies. Concurrent iden
 
 ## UI/state requirement
 
-Candidate screens include registration, login, verification, recovery, factor management and step-up. They are Trust Layer and `PROVISIONAL_PENDING_ODG_009`. All 15 mandatory states must be reassessed against the approved transition and error contracts. Prototype/render/manifest are `NOT_STARTED`; human approval is `NOT_REQUESTED`.
+Screens include registration, login, verification, recovery, factor management and step-up. They are Trust Layer with canonical IDs. Existing prototype/render/manifest evidence is retained per screen; F-053 remains `NOT_STARTED`. Human visual approval remains `PENDING`.
 
 ## Errors and telemetry
 
@@ -42,5 +42,9 @@ Required errors include `AUTH_OTP_EXPIRED`, `AUTH_OTP_REPLAYED`, `RATE_LIMITED`,
 
 ## Traceability and readiness
 
-Acceptance: `tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature`. Implementation remains blocked on OD-001..003 and canonical permission approval. This document does not approve a provider, TTL or UI baseline.
+Acceptance: `tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature`. Product/security blockers OD-001..003 and ODG-013 are closed. Code implementation and human visual approval remain downstream gates; no provider ID or visual baseline is approved here.
+## Screen design documentation
 
+Screen Requirements: `F-001`, `F-003`, `F-004`, `F-005`, `F-006`, `F-053`, `F-043`, `F-051` tại `docs/requirements/01_identity_household/screens/`.
+
+Prototype shell: `prototypes/identity-household/index.html`. Gallery: `docs/design/galleries/IDENTITY_HOUSEHOLD_SCREEN_GALLERY.md`. Render status: `[BLOCKED: SCREENSHOT_RENDER_TOOL_REQUIRED]`. Human visual approval: `PENDING`.

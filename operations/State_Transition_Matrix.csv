@@ -1,4 +1,4 @@
-﻿state_machine,from_state,trigger,to_state,authorized_actor,guard_condition,side_effects,invalid_transition_behavior
+state_machine,from_state,trigger,to_state,authorized_actor,guard_condition,side_effects,invalid_transition_behavior
 PLAY_SESSION,NONE,create_session,CREATED,CAREGIVER,valid SessionPlan,persist session/version; event PlaySessionCreated,409 SESSION_STATE_CONFLICT; return current version
 PLAY_SESSION,CREATED,configure_context,CONTEXT_CONFIGURED,CAREGIVER,context valid,persist context,409 SESSION_STATE_CONFLICT; return current version
 PLAY_SESSION,CONTEXT_CONFIGURED,confirm_materials,MATERIALS_READY,CAREGIVER,safety acknowledged if required,event MaterialsPrepared,409 SESSION_STATE_CONFLICT; return current version
@@ -95,3 +95,36 @@ PRIVACY_REQUEST,VERIFIED,approve,IN_PROGRESS,PRIVACY_OFFICER,legal holds known,e
 PRIVACY_REQUEST,IN_PROGRESS,complete,COMPLETED,PRIVACY_OFFICER,actions verified,deliver result,deny; require current state/verification
 PRIVACY_REQUEST,IN_PROGRESS,partial,PARTIAL,PRIVACY_OFFICER,retention/legal exception,explain retained data,deny; require current state/verification
 PRIVACY_REQUEST,NEW,reject,REJECTED,PRIVACY_OFFICER,invalid authority/scope,reason,deny; require current state/verification
+AUTH_SESSION,NONE,request_challenge,CHALLENGE_PENDING,ADULT_PUBLIC|ADULT_AUTHENTICATED,rate policy and provider-neutral method,store digest purpose expiry and attempt limit,429 RATE_LIMITED or uniform acknowledgement
+AUTH_SESSION,CHALLENGE_PENDING,verify_challenge,AUTHENTICATED,ADULT_PUBLIC|ADULT_AUTHENTICATED,purpose subject TTL attempts and unconsumed digest,consume challenge and issue adult session atomically,401 AUTH_INVALID_CREDENTIALS or 410 AUTH_OTP_EXPIRED
+AUTH_SESSION,AUTHENTICATED,revoke_current,REVOKED,ADULT_AUTHENTICATED,own current session,commit response then deny refresh,401 SESSION_REVOKED
+RECOVERY,NONE,start,RECOVERY_PENDING,ADULT_PUBLIC|ADULT_AUTHENTICATED,uniform non-enumerating request,store purpose-bound digest and version,429 RATE_LIMITED
+RECOVERY,RECOVERY_PENDING,verify,RECOVERY_VERIFIED,ADULT_PUBLIC|ADULT_AUTHENTICATED,valid unconsumed recovery challenge,consume challenge,410 AUTH_OTP_EXPIRED or 409 AUTH_OTP_REPLAYED
+RECOVERY,RECOVERY_VERIFIED,complete,RECOVERED,ADULT_PUBLIC|ADULT_AUTHENTICATED,expected account version and verified recovery,rotate factor/session plus audit/outbox atomically,409 AUTH_RECOVERY_CONFLICT
+RECOVERY,RECOVERY_PENDING,reject,RECOVERY_REJECTED,SYSTEM,expired replayed locked or invalid challenge,record reason without secret,return catalogue error
+HOUSEHOLD_INVITE,NONE,create,PENDING,R-OWNER|R-COADMIN,active role quota explicit scope and recent auth,store token digest expiry version plus audit/outbox,403 FAMILY_ACCESS_DENIED or 409 FAMILY_MEMBER_LIMIT
+HOUSEHOLD_INVITE,PENDING,accept,ACCEPTED,INVITED_ADULT,subject-bound unexpired token and membership quota,consume invite and create one membership atomically,409 FAMILY_INVITE_ALREADY_USED or 410 FAMILY_INVITE_EXPIRED
+HOUSEHOLD_INVITE,PENDING,decline,DECLINED,INVITED_ADULT,subject-bound unexpired token,consume invite and audit terminal state,409 FAMILY_INVITE_ALREADY_USED
+HOUSEHOLD_INVITE,PENDING,revoke,REVOKED,R-OWNER|R-COADMIN,same Household role and recent auth,commit terminal state and outbox,409 FAMILY_INVITE_ALREADY_USED
+HOUSEHOLD_INVITE,PENDING,expire,EXPIRED,SYSTEM,expires_at reached,mark terminal idempotently,return 410 FAMILY_INVITE_EXPIRED
+MEMBERSHIP,NONE,activate,ACTIVE,SYSTEM,accepted invite or atomic Household creation,increment authorization version and outbox,deny duplicate active membership
+MEMBERSHIP,ACTIVE,change_role_or_scope,ACTIVE,R-OWNER|R-COADMIN,command matrix target guard recent auth and expected version,update allowlisted fields increment versions audit/outbox,409 STALE_RESOURCE_VERSION or 403 FAMILY_ACCESS_DENIED
+MEMBERSHIP,ACTIVE,revoke,REVOKED,R-OWNER|R-COADMIN,target is not Owner and target guard passes,increment authorization version revoke refresh/offline paths,409 FAMILY_LAST_OWNER_REQUIRED or 403 FAMILY_ACCESS_DENIED
+OWNER_TRANSFER,NONE,initiate,PENDING,R-OWNER,target active adult no pending transfer and 5-minute recent auth,store expiring target-bound transfer,409 state conflict
+OWNER_TRANSFER,PENDING,accept,ACCEPTED,INVITED_ADULT,target binding and 5-minute recent auth,atomic owner swap version audit/outbox,409 STALE_RESOURCE_VERSION or 410 expired
+OWNER_TRANSFER,PENDING,cancel,CANCELLED,R-OWNER,source binding and pending state,terminal audit event,409 state conflict
+OWNER_TRANSFER,PENDING,expire,EXPIRED,SYSTEM,expires_at reached,terminal audit event,410 expired
+CHILD_PROFILE,NONE,create,ACTIVE,R-OWNER|R-COADMIN,active Household and exact allowlist,create dependent profile without auth account,422 CHILD_PROFILE_MINIMUM_DATA
+CHILD_PROFILE,ACTIVE,update,ACTIVE,R-OWNER|R-COADMIN,allowlist and expected version,increment version audit/outbox,409 STALE_RESOURCE_VERSION
+CHILD_PROFILE,ACTIVE,archive,ARCHIVED,R-OWNER|R-COADMIN,15-minute recent auth and expected version,set archived_at preserve history audit/outbox,409 STALE_RESOURCE_VERSION
+DEVICE,NONE,register,UNTRUSTED,ADULT_AUTHENTICATED,own installation minimal metadata and quota,store hashed reference and risk state,409 DEVICE_LIMIT_REACHED
+DEVICE,UNTRUSTED,request_trust,TRUST_PENDING,ADULT_AUTHENTICATED,approved purpose-bound challenge,record pending trust without raw integrity token,403 SERVICE_PERMISSION_DENIED
+DEVICE,TRUST_PENDING,verify_trust,TRUSTED,ADULT_AUTHENTICATED,challenge and risk guard pass,increment device and authorization versions,409 STALE_RESOURCE_VERSION
+DEVICE,TRUSTED,revoke,REVOKED,ADULT_AUTHENTICATED,own target 5-minute recent auth and expected authorization version,revoke sessions/offline path audit/outbox atomically,409 DEVICE_ALREADY_REVOKED
+ADULT_SESSION,NONE,issue,ACTIVE,CORE_API_IDENTITY,verified adult challenge and current authorization version,store session digest metadata only,deny stale authorization version
+ADULT_SESSION,ACTIVE,revoke,REVOKED,ADULT_AUTHENTICATED,own target and approved recent-auth purpose,increment authorization version and outbox,409 SESSION_ALREADY_REVOKED
+ADULT_SESSION,ACTIVE,expire,EXPIRED,SYSTEM,expires_at reached,deny refresh without new authorization,401 SESSION_REVOKED
+BREAK_GLASS,NONE,request,PENDING_APPROVAL,R-SECURITY,ticket reason exact command/resource and max 30 minutes,alert and append audit,403 SERVICE_PERMISSION_DENIED
+BREAK_GLASS,PENDING_APPROVAL,approve,ACTIVE,R-PLATFORM,independent approver and prohibited-command guard,activate exact scope and expiry alert/audit,403 SERVICE_PERMISSION_DENIED
+BREAK_GLASS,ACTIVE,expire,EXPIRED,SYSTEM,expires_at reached,remove effective grant and alert/audit,deny further use
+BREAK_GLASS,ACTIVE,revoke,REVOKED,R-SECURITY|R-PLATFORM,requester or approver with reason,remove effective grant and alert/audit,deny further use

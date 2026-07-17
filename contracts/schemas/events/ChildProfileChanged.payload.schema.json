@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChildProfileChanged",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["family_id", "child_profile_id", "change_type", "version"],
+  "properties": {
+    "family_id": {"type": "string", "format": "uuid"},
+    "child_profile_id": {"type": "string", "format": "uuid"},
+    "change_type": {"type": "string", "enum": ["CREATED", "UPDATED", "ARCHIVED"]},
+    "version": {"type": "integer", "minimum": 1}
+  }
+}

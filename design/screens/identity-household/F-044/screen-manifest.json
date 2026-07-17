@@ -1,0 +1,643 @@
+{
+  "screen_id": "F-044",
+  "screen_id_authority": "CANONICAL_APPROVED",
+  "name": "Cảnh báo bảo mật",
+  "module": "MOD-IAM;MOD-AUDIT",
+  "actor": "R-OWNER",
+  "feature_ids": [
+    "FAM-003",
+    "SEC-001"
+  ],
+  "use_case_ids": [
+    "UC-FAM-003",
+    "UC-SEC-001"
+  ],
+  "business_rule_ids": [
+    "BR-SEC-001",
+    "BR-SEC-003"
+  ],
+  "plane": "PARENT",
+  "layer": "TRUST",
+  "source": {
+    "requirement_file": "docs/requirements/01_identity_household/screens/F-044.md",
+    "prototype_source": "prototypes/identity-household/index.html?screen=F-044&state=<STATE_ID>&captureWidth=<WIDTH>",
+    "render_method": "STATIC_HTML_CHROME_HEADLESS"
+  },
+  "token_version": "1.0.0",
+  "brand_assets": [
+    "design/brand/active-playbook-mark.png"
+  ],
+  "logo_variant": "MARK",
+  "states": {
+    "DEFAULT": {
+      "applicability": "APPLICABLE",
+      "reason": "Hiển thị nội dung chính và một hành động nổi bật.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-044&state=DEFAULT&captureWidth=<WIDTH>"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-044/F-044__DEFAULT__360x800__v1.png",
+        "design/screens/identity-household/F-044/F-044__DEFAULT__390x844__v1.png",
+        "design/screens/identity-household/F-044/F-044__DEFAULT__430x932__v1.png",
+        "design/screens/identity-household/F-044/F-044__DEFAULT__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    },
+    "LOADING": {
+      "applicability": "APPLICABLE",
+      "reason": "Giữ cấu trúc ổn định, không lộ dữ liệu cũ.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-044&state=LOADING&captureWidth=<WIDTH>"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-044/F-044__LOADING__360x800__v1.png",
+        "design/screens/identity-household/F-044/F-044__LOADING__390x844__v1.png",
+        "design/screens/identity-household/F-044/F-044__LOADING__430x932__v1.png",
+        "design/screens/identity-household/F-044/F-044__LOADING__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    },
+    "EMPTY": {
+      "applicability": "APPLICABLE",
+      "reason": "Giải thích rõ chưa có gì và không tạo cảm giác lỗi.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-044&state=EMPTY&captureWidth=<WIDTH>"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-044/F-044__EMPTY__360x800__v1.png",
+        "design/screens/identity-household/F-044/F-044__EMPTY__390x844__v1.png",
+        "design/screens/identity-household/F-044/F-044__EMPTY__430x932__v1.png",
+        "design/screens/identity-household/F-044/F-044__EMPTY__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    },
+    "SUCCESS": {
+      "applicability": "APPLICABLE",
+      "reason": "Nói rõ điều đã đổi và điều vẫn được giữ nguyên.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-044&state=SUCCESS&captureWidth=<WIDTH>"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-044/F-044__SUCCESS__360x800__v1.png",
+        "design/screens/identity-household/F-044/F-044__SUCCESS__390x844__v1.png",
+        "design/screens/identity-household/F-044/F-044__SUCCESS__430x932__v1.png",
+        "design/screens/identity-household/F-044/F-044__SUCCESS__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    },
+    "ERROR_RECOVERABLE": {
+      "applicability": "APPLICABLE",
+      "reason": "Nói rõ chưa có thay đổi và cho phép thử lại.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-044&state=ERROR_RECOVERABLE&captureWidth=<WIDTH>"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-044/F-044__ERROR_RECOVERABLE__360x800__v1.png",
+        "design/screens/identity-household/F-044/F-044__ERROR_RECOVERABLE__390x844__v1.png",
+        "design/screens/identity-household/F-044/F-044__ERROR_RECOVERABLE__430x932__v1.png",
+        "design/screens/identity-household/F-044/F-044__ERROR_RECOVERABLE__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    },
+    "ERROR_BLOCKING": {
+      "applicability": "APPLICABLE",
+      "reason": "Ẩn dữ liệu không cần thiết và không khẳng định đã thay đổi.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-044&state=ERROR_BLOCKING&captureWidth=<WIDTH>"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-044/F-044__ERROR_BLOCKING__360x800__v1.png",
+        "design/screens/identity-household/F-044/F-044__ERROR_BLOCKING__390x844__v1.png",
+        "design/screens/identity-household/F-044/F-044__ERROR_BLOCKING__430x932__v1.png",
+        "design/screens/identity-household/F-044/F-044__ERROR_BLOCKING__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    },
+    "OFFLINE": {
+      "applicability": "APPLICABLE",
+      "reason": "Nói rõ yêu cầu chưa được gửi hoặc dữ liệu có thể chưa mới.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-044&state=OFFLINE&captureWidth=<WIDTH>"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-044/F-044__OFFLINE__360x800__v1.png",
+        "design/screens/identity-household/F-044/F-044__OFFLINE__390x844__v1.png",
+        "design/screens/identity-household/F-044/F-044__OFFLINE__430x932__v1.png",
+        "design/screens/identity-household/F-044/F-044__OFFLINE__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    },
+    "PERMISSION_REQUIRED": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có ngữ nghĩa độc lập cho PERMISSION_REQUIRED theo Screen/State Catalogue hiện tại.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    },
+    "PERMISSION_DENIED": {
+      "applicability": "APPLICABLE",
+      "reason": "Không lộ dữ liệu bị bảo vệ; nói rõ không có thay đổi.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-044&state=PERMISSION_DENIED&captureWidth=<WIDTH>"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-044/F-044__PERMISSION_DENIED__360x800__v1.png",
+        "design/screens/identity-household/F-044/F-044__PERMISSION_DENIED__390x844__v1.png",
+        "design/screens/identity-household/F-044/F-044__PERMISSION_DENIED__430x932__v1.png",
+        "design/screens/identity-household/F-044/F-044__PERMISSION_DENIED__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    },
+    "SESSION_EXPIRED": {
+      "applicability": "APPLICABLE",
+      "reason": "Nói rõ thao tác trước chưa được ghi nhận.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-044&state=SESSION_EXPIRED&captureWidth=<WIDTH>"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-044/F-044__SESSION_EXPIRED__360x800__v1.png",
+        "design/screens/identity-household/F-044/F-044__SESSION_EXPIRED__390x844__v1.png",
+        "design/screens/identity-household/F-044/F-044__SESSION_EXPIRED__430x932__v1.png",
+        "design/screens/identity-household/F-044/F-044__SESSION_EXPIRED__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    },
+    "READ_ONLY": {
+      "applicability": "APPLICABLE",
+      "reason": "Vô hiệu hóa thay đổi và giữ thông tin giải thích.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-044&state=READ_ONLY&captureWidth=<WIDTH>"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-044/F-044__READ_ONLY__360x800__v1.png",
+        "design/screens/identity-household/F-044/F-044__READ_ONLY__390x844__v1.png",
+        "design/screens/identity-household/F-044/F-044__READ_ONLY__430x932__v1.png",
+        "design/screens/identity-household/F-044/F-044__READ_ONLY__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    },
+    "CONFIRMATION": {
+      "applicability": "APPLICABLE",
+      "reason": "Tóm tắt điều sẽ đổi và điều không đổi.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-044&state=CONFIRMATION&captureWidth=<WIDTH>"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-044/F-044__CONFIRMATION__360x800__v1.png",
+        "design/screens/identity-household/F-044/F-044__CONFIRMATION__390x844__v1.png",
+        "design/screens/identity-household/F-044/F-044__CONFIRMATION__430x932__v1.png",
+        "design/screens/identity-household/F-044/F-044__CONFIRMATION__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    },
+    "DESTRUCTIVE_CONFIRMATION": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có ngữ nghĩa độc lập cho DESTRUCTIVE_CONFIRMATION theo Screen/State Catalogue hiện tại.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    },
+    "REDUCED_MOTION": {
+      "applicability": "APPLICABLE",
+      "reason": "Giữ nguyên nội dung, thứ bậc và thao tác; loại chuyển động không cần thiết.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-044&state=REDUCED_MOTION&captureWidth=<WIDTH>"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-044/F-044__REDUCED_MOTION__360x800__v1.png",
+        "design/screens/identity-household/F-044/F-044__REDUCED_MOTION__390x844__v1.png",
+        "design/screens/identity-household/F-044/F-044__REDUCED_MOTION__430x932__v1.png",
+        "design/screens/identity-household/F-044/F-044__REDUCED_MOTION__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    },
+    "LARGE_TEXT": {
+      "applicability": "APPLICABLE",
+      "reason": "Nội dung reflow theo một cột và vẫn cuộn được.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-044&state=LARGE_TEXT&captureWidth=<WIDTH>"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-044/F-044__LARGE_TEXT__360x800__v1.png",
+        "design/screens/identity-household/F-044/F-044__LARGE_TEXT__390x844__v1.png",
+        "design/screens/identity-household/F-044/F-044__LARGE_TEXT__430x932__v1.png",
+        "design/screens/identity-household/F-044/F-044__LARGE_TEXT__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-003"
+      ]
+    }
+  },
+  "emotional_trust_design": {
+    "desired_emotional_state": "Được thông báo có trọng tâm mà không bị gây hoảng sợ.",
+    "primary_perceived_risk": "Cảnh báo giả, mức độ nghiêm trọng không có căn cứ hoặc hành động tiếp theo không rõ.",
+    "trust_evidence": "Thời gian, thiết bị, giới hạn thông tin vị trí, trạng thái đã xem và tác động của thao tác được nói rõ.",
+    "cognitive_load_budget": "Tối đa ba nhóm thông tin, một hành động chính và tối đa hai lối đi phụ.",
+    "autonomy": "Người dùng có thể quay lại, hủy hoặc để sau trước khi gửi thay đổi.",
+    "competence": "Phản hồi nói rõ điều đã xảy ra, bước tiếp theo và điều chưa bị thay đổi.",
+    "relatedness": "Ngôn ngữ tiếng Việt bình tĩnh, không đổ lỗi và không tạo khẩn cấp giả.",
+    "delight_moment": "Wonder được tiết chế; điểm nhấn hình học chỉ hỗ trợ định hướng trên Trust Layer.",
+    "ethical_conversion": "Không upsell, scarcity, urgency, quảng cáo hoặc dark pattern.",
+    "child_safety": "Không child auth, dữ liệu trẻ, commerce hướng tới trẻ, score, ranking hoặc nội dung tự phát.",
+    "exit_feeling": "Biết trạng thái hiện tại, tác động thật và có lối thoát an toàn."
+  },
+  "traceability": [
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "DEFAULT",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-044&state=DEFAULT&captureWidth=<WIDTH>",
+      "screenshot": "design/screens/identity-household/F-044/F-044__DEFAULT__360x800__v1.png;design/screens/identity-household/F-044/F-044__DEFAULT__390x844__v1.png;design/screens/identity-household/F-044/F-044__DEFAULT__430x932__v1.png;design/screens/identity-household/F-044/F-044__DEFAULT__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "LOADING",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-044&state=LOADING&captureWidth=<WIDTH>",
+      "screenshot": "design/screens/identity-household/F-044/F-044__LOADING__360x800__v1.png;design/screens/identity-household/F-044/F-044__LOADING__390x844__v1.png;design/screens/identity-household/F-044/F-044__LOADING__430x932__v1.png;design/screens/identity-household/F-044/F-044__LOADING__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "EMPTY",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-044&state=EMPTY&captureWidth=<WIDTH>",
+      "screenshot": "design/screens/identity-household/F-044/F-044__EMPTY__360x800__v1.png;design/screens/identity-household/F-044/F-044__EMPTY__390x844__v1.png;design/screens/identity-household/F-044/F-044__EMPTY__430x932__v1.png;design/screens/identity-household/F-044/F-044__EMPTY__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "SUCCESS",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-044&state=SUCCESS&captureWidth=<WIDTH>",
+      "screenshot": "design/screens/identity-household/F-044/F-044__SUCCESS__360x800__v1.png;design/screens/identity-household/F-044/F-044__SUCCESS__390x844__v1.png;design/screens/identity-household/F-044/F-044__SUCCESS__430x932__v1.png;design/screens/identity-household/F-044/F-044__SUCCESS__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "ERROR_RECOVERABLE",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-044&state=ERROR_RECOVERABLE&captureWidth=<WIDTH>",
+      "screenshot": "design/screens/identity-household/F-044/F-044__ERROR_RECOVERABLE__360x800__v1.png;design/screens/identity-household/F-044/F-044__ERROR_RECOVERABLE__390x844__v1.png;design/screens/identity-household/F-044/F-044__ERROR_RECOVERABLE__430x932__v1.png;design/screens/identity-household/F-044/F-044__ERROR_RECOVERABLE__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "ERROR_BLOCKING",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-044&state=ERROR_BLOCKING&captureWidth=<WIDTH>",
+      "screenshot": "design/screens/identity-household/F-044/F-044__ERROR_BLOCKING__360x800__v1.png;design/screens/identity-household/F-044/F-044__ERROR_BLOCKING__390x844__v1.png;design/screens/identity-household/F-044/F-044__ERROR_BLOCKING__430x932__v1.png;design/screens/identity-household/F-044/F-044__ERROR_BLOCKING__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "OFFLINE",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-044&state=OFFLINE&captureWidth=<WIDTH>",
+      "screenshot": "design/screens/identity-household/F-044/F-044__OFFLINE__360x800__v1.png;design/screens/identity-household/F-044/F-044__OFFLINE__390x844__v1.png;design/screens/identity-household/F-044/F-044__OFFLINE__430x932__v1.png;design/screens/identity-household/F-044/F-044__OFFLINE__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "PERMISSION_REQUIRED",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "PERMISSION_DENIED",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-044&state=PERMISSION_DENIED&captureWidth=<WIDTH>",
+      "screenshot": "design/screens/identity-household/F-044/F-044__PERMISSION_DENIED__360x800__v1.png;design/screens/identity-household/F-044/F-044__PERMISSION_DENIED__390x844__v1.png;design/screens/identity-household/F-044/F-044__PERMISSION_DENIED__430x932__v1.png;design/screens/identity-household/F-044/F-044__PERMISSION_DENIED__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "SESSION_EXPIRED",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-044&state=SESSION_EXPIRED&captureWidth=<WIDTH>",
+      "screenshot": "design/screens/identity-household/F-044/F-044__SESSION_EXPIRED__360x800__v1.png;design/screens/identity-household/F-044/F-044__SESSION_EXPIRED__390x844__v1.png;design/screens/identity-household/F-044/F-044__SESSION_EXPIRED__430x932__v1.png;design/screens/identity-household/F-044/F-044__SESSION_EXPIRED__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "READ_ONLY",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-044&state=READ_ONLY&captureWidth=<WIDTH>",
+      "screenshot": "design/screens/identity-household/F-044/F-044__READ_ONLY__360x800__v1.png;design/screens/identity-household/F-044/F-044__READ_ONLY__390x844__v1.png;design/screens/identity-household/F-044/F-044__READ_ONLY__430x932__v1.png;design/screens/identity-household/F-044/F-044__READ_ONLY__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "CONFIRMATION",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-044&state=CONFIRMATION&captureWidth=<WIDTH>",
+      "screenshot": "design/screens/identity-household/F-044/F-044__CONFIRMATION__360x800__v1.png;design/screens/identity-household/F-044/F-044__CONFIRMATION__390x844__v1.png;design/screens/identity-household/F-044/F-044__CONFIRMATION__430x932__v1.png;design/screens/identity-household/F-044/F-044__CONFIRMATION__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "DESTRUCTIVE_CONFIRMATION",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "REDUCED_MOTION",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-044&state=REDUCED_MOTION&captureWidth=<WIDTH>",
+      "screenshot": "design/screens/identity-household/F-044/F-044__REDUCED_MOTION__360x800__v1.png;design/screens/identity-household/F-044/F-044__REDUCED_MOTION__390x844__v1.png;design/screens/identity-household/F-044/F-044__REDUCED_MOTION__430x932__v1.png;design/screens/identity-household/F-044/F-044__REDUCED_MOTION__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-003;UC-SEC-001",
+      "business_rule_id": "BR-SEC-001;BR-SEC-003",
+      "screen_id": "F-044",
+      "state_id": "LARGE_TEXT",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-044&state=LARGE_TEXT&captureWidth=<WIDTH>",
+      "screenshot": "design/screens/identity-household/F-044/F-044__LARGE_TEXT__360x800__v1.png;design/screens/identity-household/F-044/F-044__LARGE_TEXT__390x844__v1.png;design/screens/identity-household/F-044/F-044__LARGE_TEXT__430x932__v1.png;design/screens/identity-household/F-044/F-044__LARGE_TEXT__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-003_device_visual.feature",
+      "codex_task": "TASK-IH-MOB-003",
+      "status": "READY_FOR_REVIEW"
+    }
+  ],
+  "review_evidence": {
+    "accessibility": {
+      "applicability": "APPLICABLE",
+      "reason": "Cần human review sau các kiểm tra cấu trúc, copy gate và render tự động.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/IDENTITY_HOUSEHOLD_VISUAL_REVIEW.md"
+      ]
+    },
+    "trust": {
+      "applicability": "APPLICABLE",
+      "reason": "Identity/Household là Trust Layer và cần human review về bằng chứng/tác động.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/IDENTITY_HOUSEHOLD_VISUAL_REVIEW.md"
+      ]
+    },
+    "child_safety": {
+      "applicability": "APPLICABLE",
+      "reason": "Cần xác nhận màn không đưa dữ liệu trẻ hoặc commerce vào bề mặt người lớn.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/IDENTITY_HOUSEHOLD_VISUAL_REVIEW.md"
+      ]
+    },
+    "ethical_conversion": {
+      "applicability": "APPLICABLE",
+      "reason": "Cần xác nhận không có dark pattern, urgency hoặc lựa chọn bị ép buộc.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/IDENTITY_HOUSEHOLD_VISUAL_REVIEW.md"
+      ]
+    }
+  },
+  "human_visual_approval": {
+    "approval_authority": "HUMAN_ONLY",
+    "status": "PENDING",
+    "reviewer": null,
+    "reviewed_at": null,
+    "evidence": [],
+    "approved_baseline_files": []
+  },
+  "owner_decisions": [
+    "OD-002",
+    "OD-065",
+    "OD-068",
+    "OD-069",
+    "ODG-007",
+    "ODG-009"
+  ],
+  "blockers": [
+    "OD-068 and OD-069 still block alert backend taxonomy/channel/sampling details.",
+    "The alert-specific Business Rule is incomplete.",
+    "Human visual review remains pending."
+  ],
+  "status": "PENDING_HUMAN_REVIEW"
+}

@@ -1,13 +1,13 @@
 # UC-FAM-002 — Household Care Circle
 
-- Status: `REQUIREMENT_APPROVED_WITH_BLOCKERS`
-- Baseline: `IDENTITY-HOUSEHOLD-1.0`
+- Status: `REQUIREMENT_APPROVED`
+- Baseline: `IDENTITY-HOUSEHOLD-1.1`
 - Rules: `BR-IAM-004..008`
-- Owner Decisions: `OD-004..006`; decomposition and actor vocabulary `[OWNER DECISION REQUIRED]`
+- Owner Decisions: `OD-004..006` approved; decomposition and actor vocabulary approved by `ODG-013..014`
 
 ## Goal and boundaries
 
-Create a household, maintain minimal child profiles, and invite/change/revoke adult membership without making a child an Auth User. Quotas, number of owners, succession policy, canonical invited-adult actor and whether child/archive/shared-device work is a separate Use Case remain open.
+Create a Household, maintain minimal child profiles, and invite/change/revoke adult membership without making a child an Auth User. A Household has exactly one Owner, at most one Co-admin and four active Caregivers. `INVITED_ADULT` is canonical; child/archive and shared-device work remain subflows, not new Use Cases.
 
 ## Preconditions and postconditions
 
@@ -34,13 +34,17 @@ The shared baseline contract applies. Invite acceptance, membership creation and
 
 ## Errors and copy
 
-Required errors include `FAMILY_INVITE_EXPIRED`, `FAMILY_INVITE_REVOKED`, `FAMILY_INVITE_ALREADY_USED`, `FAMILY_LAST_OWNER_REQUIRED`, `FAMILY_MEMBER_LIMIT`, `FAMILY_ACCESS_DENIED`, `STALE_RESOURCE_VERSION`, `IDEMPOTENCY_KEY_REUSED` and `AUDIT_WRITE_FAILED`. While OD-004 is open, `FAMILY_MEMBER_LIMIT` must not promise an upgrade path; approved recovery copy is `[OWNER DECISION REQUIRED]`.
+Required errors include `FAMILY_INVITE_EXPIRED`, `FAMILY_INVITE_REVOKED`, `FAMILY_INVITE_ALREADY_USED`, `FAMILY_LAST_OWNER_REQUIRED`, `FAMILY_MEMBER_LIMIT`, `FAMILY_ACCESS_DENIED`, `FAMILY_CHILD_SCOPE_INVALID`, `STALE_RESOURCE_VERSION`, `IDEMPOTENCY_KEY_REUSED` and `AUDIT_WRITE_FAILED`. `FAMILY_MEMBER_LIMIT` directs the adult to review current Caregivers and never promises an upgrade path.
 
 ## UI/state requirement
 
-Household and child-management candidates are Trust Layer screens with provisional IDs. Applicability of `READ_ONLY`, confirmation, destructive confirmation, offline and permission states must be derived from reachable transitions. Prototype/render/manifest are `NOT_STARTED`; human approval is `NOT_REQUESTED`.
+Household and child-management candidates are Trust Layer screens with provisional IDs. Applicability of `READ_ONLY`, confirmation, destructive confirmation, offline and permission states must be derived from reachable transitions. `F-007` có full BA evidence và `F-008` có first-direction `DEFAULT / 390×844`; các screen còn lại vẫn `NOT_STARTED`. Human approval vẫn `PENDING` và không có visual baseline được phê duyệt.
 
 ## Traceability and readiness
 
-Acceptance: `tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature`. Implementation is blocked on OD-004..006, canonical actor/permission policy and required Use Case decomposition triage.
+Acceptance: `tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature`. Product/security/decomposition blockers are closed. Code implementation, open retention decisions for F-054 and human visual approval remain downstream gates.
+## Screen design documentation
 
+Screen Requirements: `F-007`, `F-008`, `F-038`, `F-009`, `F-037`, `F-039`, `F-040`, `F-010`, `F-054` tại `docs/requirements/01_identity_household/screens/`.
+
+Prototype shell: `prototypes/identity-household/index.html`. Gallery: `docs/design/galleries/IDENTITY_HOUSEHOLD_SCREEN_GALLERY.md`. Render status: `F-007 = 44 PNG`; `F-008 = 1 first-direction PNG`; các state/viewport còn lại giữ blocker thật. Human visual approval: `PENDING`.

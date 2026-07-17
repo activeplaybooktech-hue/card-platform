@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MembershipChanged",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["family_id", "membership_id", "change_type", "role", "version", "authorization_version"],
+  "properties": {
+    "family_id": {"type": "string", "format": "uuid"},
+    "membership_id": {"type": "string", "format": "uuid"},
+    "change_type": {"type": "string", "enum": ["ACTIVATED", "ROLE_CHANGED", "SCOPE_CHANGED", "REVOKED"]},
+    "role": {"type": "string", "enum": ["ACCOUNT_OWNER", "FAMILY_ADMIN", "CAREGIVER"]},
+    "version": {"type": "integer", "minimum": 1},
+    "authorization_version": {"type": "integer", "minimum": 1}
+  }
+}

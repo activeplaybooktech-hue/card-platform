@@ -1,6 +1,7 @@
-﻿use_case_id,feature_ids,title,plane,priority,primary_actor,main_steps,alternative_flows,exception_flows,business_rules,acceptance_scenarios,owner_decisions,status
-UC-FAM-001,FAM-001,"Đăng ký, đăng nhập và khôi phục tài khoản người lớn",Family Runtime,P0,ACCOUNT_OWNER,9,4,4,6,5,3,REVIEW
-UC-FAM-002,FAM-002,"Tạo gia đình, hồ sơ trẻ tối thiểu và quản lý người chăm sóc",Family Runtime,P0,FAMILY_ADMIN,11,4,4,6,5,3,REVIEW
+use_case_id,feature_ids,title,plane,priority,primary_actor,main_steps,alternative_flows,exception_flows,business_rules,acceptance_scenarios,owner_decisions,status
+UC-FAM-001,FAM-001,"Đăng ký, đăng nhập và khôi phục tài khoản người lớn",Family Runtime,P0,ADULT_AUTHENTICATED,9,4,4,6,5,3,APPROVED
+UC-FAM-002,FAM-002,"Tạo gia đình, hồ sơ trẻ tối thiểu và quản lý người chăm sóc",Family Runtime,P0,R-OWNER,11,4,4,6,5,3,APPROVED
+UC-FAM-003,FAM-003,"Đăng ký, kiểm tra và thu hồi thiết bị hoặc phiên",Family Runtime,P0,ADULT_AUTHENTICATED,8,5,5,7,5,3,APPROVED
 UC-CAT-001,CAT-001,"Xem danh mục, chi tiết sản phẩm và quyền đi kèm",Family Runtime,P0,ACCOUNT_OWNER,8,4,2,4,4,3,REVIEW
 UC-COM-001,COM-001,"Tạo đơn, thanh toán, fulfillment, hoàn tiền và đối soát",Commerce & Operations,P0,ACCOUNT_OWNER,13,6,5,9,6,4,REVIEW
 UC-ENT-001,ENT-001,Kích hoạt pack và quản lý quyền sở hữu,Family Runtime + Commerce,P0,ACCOUNT_OWNER,7,5,5,8,5,3,REVIEW
@@ -20,5 +21,5 @@ UC-OPS-004,OPS-003,"Tạo thiết kế thẻ vật lý, proof, edition, BOM và 
 UC-TWIN-001,OPS-003,Xác thực Digital–Physical Twin và quản lý tương thích edition,Core Domain + Factory,P0,RELEASE_MANAGER,10,5,4,6,5,3,REVIEW
 UC-REL-001,OPS-004,"Tạo, duyệt, canary, publish và rollback release",Operator & Runtime,P0,RELEASE_MANAGER,11,5,6,8,6,3,REVIEW
 UC-SAF-001,"SUP-001,OPS-004,SEC-001",Xử lý sự cố an toàn/nội dung và thu hồi vật lý,Trust & Operations,P0,INCIDENT_COMMANDER,10,5,4,6,5,3,REVIEW
-UC-SEC-001,SEC-001,"Thực thi xác thực, phân quyền, RLS, service identity và audit",Trust & Platform,P0,SECURITY_OPERATOR,8,5,5,8,5,3,REVIEW
+UC-SEC-001,SEC-001,"Thực thi xác thực, phân quyền, RLS, service identity và audit",Trust & Platform,P0,R-SECURITY,8,5,5,8,5,3,APPROVED
 UC-OBS-001,OBS-001,"Quan sát hệ thống, truy vết, SLO, cảnh báo và chi phí",Trust & Platform,P0,PLATFORM_ADMIN,9,5,4,6,5,3,REVIEW

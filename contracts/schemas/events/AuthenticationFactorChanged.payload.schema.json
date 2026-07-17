@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuthenticationFactorChanged",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["account_id", "change_type", "factor_type", "authorization_version"],
+  "properties": {
+    "account_id": {"type": "string", "format": "uuid"},
+    "change_type": {"type": "string", "enum": ["ENROLLED", "REMOVED", "ROTATED"]},
+    "factor_type": {"type": "string", "enum": ["PASSKEY", "EMAIL_OTP"]},
+    "factor_reference": {"type": "string", "format": "uuid"},
+    "authorization_version": {"type": "integer", "minimum": 1}
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RecoveryChanged",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["account_id", "recovery_id", "state", "authorization_version"],
+  "properties": {
+    "account_id": {"type": "string", "format": "uuid"},
+    "recovery_id": {"type": "string", "format": "uuid"},
+    "state": {"type": "string", "enum": ["PENDING", "VERIFIED", "RECOVERED", "REJECTED"]},
+    "authorization_version": {"type": "integer", "minimum": 1},
+    "reason_code": {"type": "string", "maxLength": 80}
+  }
+}

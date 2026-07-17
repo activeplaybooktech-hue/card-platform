@@ -27,3 +27,8 @@ Exceptional: `BUDGET_BLOCKED`, `FAILED`, `CANCELLED`.
 `SESSION_CREATED -> CONTEXT_CONFIGURED -> MATERIALS_READY -> CHILD_INVITED -> CARD_SELECTION -> CARD_RECOGNITION -> COMBINATION_RESOLVED -> EPISODE_READY -> EPISODE_PLAYING -> SCREEN_HANDOFF -> REAL_WORLD_PLAY -> OPTIONAL_EXPANSION -> CLOSING -> COMPLETED`
 Exceptional: `OFFLINE_FALLBACK`, `RECOGNITION_FALLBACK`, `NO_EPISODE_FALLBACK`, `SAFETY_BLOCKED`, `TECHNICAL_ERROR`, `ABORTED_BY_CAREGIVER`, `CHILD_DISENGAGED`.
 There is no `WRONG_ANSWER` or `FAILED_CHILD` state.
+# Identity & Household state-transition contract
+
+The canonical machine-readable contract for the first module is `contracts/state-transitions/identity-household-1.0.csv`. It covers adult authentication/recovery, invitation, membership, ownership transfer, child profile, device, adult session and break-glass states. `operations/State_Transition_Matrix.csv` contains the same rows for programme-wide lookup.
+
+Every transition is server-authorized by `operations/Identity_Household_Command_Permission_Matrix.csv`, uses optimistic or terminal-state guards, and writes mandatory audit/outbox evidence in the same business transaction. A transition not listed is denied. Terminal invitation/recovery/session/device outcomes cannot be reopened by a client. Revocation increments a monotonic authorization version before any new refresh or offline grant can be issued.

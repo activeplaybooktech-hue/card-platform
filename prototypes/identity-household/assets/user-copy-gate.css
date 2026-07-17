@@ -1,0 +1,40 @@
+.user-copy-blocked {
+  display: grid;
+  width: min(100%, 480px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 56px 24px;
+  place-content: center;
+  justify-items: center;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+  color: #081a36;
+  text-align: center;
+}
+
+.user-copy-blocked img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.user-copy-blocked-kicker {
+  margin: 24px 0 8px;
+  color: #007d79;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.user-copy-blocked h1 {
+  max-width: 360px;
+  margin: 0;
+  color: #01235e;
+  font-size: 28px;
+  line-height: 1.22;
+}
+
+.user-copy-blocked > p:last-child {
+  max-width: 340px;
+  margin: 12px 0 0;
+  color: #52637b;
+}
