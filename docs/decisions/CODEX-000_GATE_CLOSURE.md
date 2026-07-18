@@ -22,7 +22,7 @@ Authority boundary: Codex may verify technical evidence but may not invent produ
 | Human visual review | Required only before creating or replacing a visual-regression baseline | Owner direction states CODEX-000 uses the 36 renders as technical evidence only; manifests record `NOT_REQUESTED` and no approved baseline files | `NOT_APPLICABLE_FOR_CODEX_000` |
 | Docker Desktop license | Organization confirms eligibility for Docker Personal or records a paid entitlement | Eligibility depends on organization size, revenue, government status and use | `OWNER_LEGAL_INPUT_REQUIRED` |
 | Terraform BUSL-1.1 | Owner/Legal confirms use is internal/non-competitive or obtains other terms | Current repository use is internal bootstrap and does not host/embed a Terraform-competing offering | `OWNER_LEGAL_ACKNOWLEDGEMENT_REQUIRED` |
-| Remote CI | A separate non-production remote context is approved | Owner authorized the CODEX bootstrap branch push to `https://github.com/activeplaybooktech-hue/card-platform.git` on 2026-07-18; CI has no deployment step | `AUTHORIZED_PENDING_REMOTE_EXECUTION` |
+| Remote CI | A separate non-production remote context is approved and all required jobs pass | Owner authorized the CODEX bootstrap branch push to `https://github.com/activeplaybooktech-hue/card-platform.git` on 2026-07-18; run `29639596650` passed TypeScript/Web, Flutter/Android, iOS macOS and secret-scan jobs at implementation commit `691261d7d014dd1fd6a0dd7834f678f3cf8ac2b2`; CI has no deployment step | `CLOSED_TECHNICAL` |
 
 ## Recommended owner decisions
 

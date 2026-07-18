@@ -4,7 +4,7 @@ Date: 2026-07-18
 Branch: `codex/CODEX-000-repository-bootstrap-4223`
 Starting commit: `36993aee66be1db2a160c905485fc96c72a9d9c8`
 Checkpoint tag: `codex/CODEX-000-pre-bootstrap-36993ae`
-Overall status: **FOUNDATION IMPLEMENTED — WORKSTATION TOOLCHAIN AND LOCAL BASELINE VALIDATED**
+Overall status: **FOUNDATION IMPLEMENTED — LOCAL BASELINE AND REMOTE CI VALIDATED**
 
 Remote publication is limited by Owner direction to the bootstrap branch `codex/CODEX-000-repository-bootstrap-4223` for non-production CI. No merge, deployment, production connection, production credential, real-person data, or business feature was created by this task. Human visual approval is `NOT_REQUESTED` for the technical evidence-only renders; no visual baseline was created.
 
@@ -39,26 +39,27 @@ Key output locations:
 
 ### Passed
 
-| Command/check                       | Result                                                                                                       |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `pnpm install --frozen-lockfile`    | PASS — all 20 workspace projects, lockfile current                                                           |
-| `pnpm exec prettier --check .`      | PASS                                                                                                         |
-| `pnpm generate:check`               | PASS — generated files current                                                                               |
-| `pnpm lint:ts` / forced Turbo rerun | PASS — root tooling/tests plus 17 executable workspace targets                                               |
-| `pnpm typecheck`                    | PASS — root test/config project plus 17 executable workspace targets                                         |
-| `pnpm turbo run test:unit --force`  | PASS — 17 executable targets                                                                                 |
-| `pnpm test:contracts`               | PASS — 5 checks, including OpenAPI, 33 JSON Schemas, event mappings, generated types, and 3 screen manifests |
-| `pnpm test:integration`             | PASS — 1 local configuration integration test                                                                |
-| `pnpm test:web`                     | PASS — 3 UI component/a11y tests; application packages intentionally have no separate unit files yet         |
-| `pnpm test:e2e`                     | PASS — 2 Playwright smoke tests                                                                              |
-| `pnpm turbo run build --force`      | PASS — 17 executable TypeScript/Next build targets                                                           |
-| `pnpm storybook:build`              | PASS                                                                                                         |
-| `pnpm render:web`                   | PASS — production builds and 36 deterministic evidence renders                                               |
-| `pnpm mobile:check:native`          | PASS — Android/iOS runner files, identifiers, display name and no-debug-release-signing guard                |
-| `pnpm mobile:build:android-debug`   | PASS — generated `app-debug.apk` with Android SDK 36                                                         |
-| `pnpm security:audit`               | PASS — no known pnpm vulnerabilities                                                                         |
-| Heuristic credential scan           | PASS — no private-key, common token, live Stripe, AWS, GitHub, Slack, or service-role signature found        |
-| `git diff --check`                  | PASS; only expected line-ending notices for two existing tracked files                                       |
+| Command/check                       | Result                                                                                                                                                   |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install --frozen-lockfile`    | PASS — all 20 workspace projects, lockfile current                                                                                                       |
+| `pnpm exec prettier --check .`      | PASS                                                                                                                                                     |
+| `pnpm generate:check`               | PASS — generated files current                                                                                                                           |
+| `pnpm lint:ts` / forced Turbo rerun | PASS — root tooling/tests plus 17 executable workspace targets                                                                                           |
+| `pnpm typecheck`                    | PASS — root test/config project plus 17 executable workspace targets                                                                                     |
+| `pnpm turbo run test:unit --force`  | PASS — 17 executable targets                                                                                                                             |
+| `pnpm test:contracts`               | PASS — 5 checks, including OpenAPI, 33 JSON Schemas, event mappings, generated types, and 3 screen manifests                                             |
+| `pnpm test:integration`             | PASS — 1 local configuration integration test                                                                                                            |
+| `pnpm test:web`                     | PASS — 3 UI component/a11y tests; application packages intentionally have no separate unit files yet                                                     |
+| `pnpm test:e2e`                     | PASS — 2 Playwright smoke tests                                                                                                                          |
+| `pnpm turbo run build --force`      | PASS — 17 executable TypeScript/Next build targets                                                                                                       |
+| `pnpm storybook:build`              | PASS                                                                                                                                                     |
+| `pnpm render:web`                   | PASS — production builds and 36 deterministic evidence renders                                                                                           |
+| `pnpm mobile:check:native`          | PASS — Android/iOS runner files, identifiers, display name and no-debug-release-signing guard                                                            |
+| `pnpm mobile:build:android-debug`   | PASS — generated `app-debug.apk` with Android SDK 36                                                                                                     |
+| GitHub Actions run `29639596650`    | PASS — TypeScript/Web, Flutter/Android, iOS `macos-15` no-codesign and Gitleaks jobs at implementation commit `691261d7d014dd1fd6a0dd7834f678f3cf8ac2b2` |
+| `pnpm security:audit`               | PASS — no known pnpm vulnerabilities                                                                                                                     |
+| Heuristic credential scan           | PASS — no private-key, common token, live Stripe, AWS, GitHub, Slack, or service-role signature found                                                    |
+| `git diff --check`                  | PASS; only expected line-ending notices for two existing tracked files                                                                                   |
 
 The TypeScript lint rerun deliberately bypassed Turbo cache. It exposed and then verified fixes for a NestJS module-class lint exception and the synchronous OpenTelemetry SDK start contract.
 
@@ -136,4 +137,5 @@ Closed during gate audit: ADR-002 through ADR-011 are all `ACCEPTED` and identif
 - The bootstrap foundation is committed only on branch `codex/CODEX-000-repository-bootstrap-4223` for the Owner-authorized CI run.
 - Checkpoint tag resolves to the unchanged starting commit.
 - Remote `origin` is `https://github.com/activeplaybooktech-hue/card-platform.git`.
-- The bootstrap branch is pushed to `origin`; no merge into `main` or `master` was performed.
+- The bootstrap branch is pushed to `origin`; implementation commit `691261d7d014dd1fd6a0dd7834f678f3cf8ac2b2` passed all four remote CI jobs in run `29639596650`.
+- No merge into `main` or `master` was performed.
