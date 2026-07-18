@@ -7,7 +7,7 @@ export default defineConfig({
   fullyParallel: false,
   forbidOnly: true,
   retries: process.env.CI === undefined ? 0 : 1,
-  reporter: "list",
+  reporter: process.env.CI === undefined ? "list" : [["list"], ["github"]],
   use: {
     ...devices["Desktop Chrome"],
     trace: "retain-on-failure"
