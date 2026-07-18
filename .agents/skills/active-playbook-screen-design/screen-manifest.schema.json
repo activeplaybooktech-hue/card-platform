@@ -1,8 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.activeplaybook.local/screen-manifest.schema.json",
+  "x-contract-version": "1.1.0",
   "title": "Active Playbook Screen Manifest",
-  "description": "Manifest cho Screen Requirement và visual delivery. Việc chấp nhận F-*, FA-* và SCREEN-* chỉ để tương thích trong thời gian ODG-009 còn mở; không xác lập catalogue canonical.",
+  "description": "Manifest cho Screen Requirement và visual delivery. F-* và O-* là canonical theo ODG-009; FA-*/OP-* chỉ là legacy alias, còn SCREEN-* là provisional.",
   "type": "object",
   "required": [
     "screen_id",
@@ -530,7 +531,7 @@
   "$defs": {
     "screenId": {
       "type": "string",
-      "pattern": "^(?:(?:F|FA)-[A-Z0-9]+(?:-[A-Z0-9]+)*|SCREEN-[A-Z0-9]+(?:-[A-Z0-9]+)*)$"
+      "pattern": "^(?:(?:F|FA|O|OP)-[A-Z0-9]+(?:-[A-Z0-9]+)*|SCREEN-[A-Z0-9]+(?:-[A-Z0-9]+)*)$"
     },
     "nonEmptyString": {
       "type": "string",

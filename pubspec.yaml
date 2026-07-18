@@ -1,0 +1,19 @@
+name: active_playbook_workspace
+publish_to: none
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+
+workspace:
+  - apps/family_mobile
+  - packages/dart/ap_foundation
+  - packages/dart/ap_design_system
+  - packages/dart/ap_motion
+  - packages/dart/ap_networking
+  - packages/dart/ap_persistence
+  - packages/dart/ap_auth
+  - packages/dart/ap_scanner
+  - packages/dart/ap_content_runtime
+  - packages/dart/ap_dynamic_player
+  - packages/dart/ap_telemetry
+  - packages/dart/ap_testing

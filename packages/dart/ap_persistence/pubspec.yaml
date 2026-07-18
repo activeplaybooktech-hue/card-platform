@@ -1,0 +1,8 @@
+name: ap_persistence
+description: Offline-first persistence ports without a database adapter.
+version: 0.0.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"

@@ -5,15 +5,15 @@ Implement the approved production baseline for the Dynamic Phygital Knowledge Ca
 
 ## Repository layout
 - `apps/family_mobile`: Flutter family application.
-- `apps/operator_console`: Next.js operator console.
+- `apps/operator_web`: Next.js operator console.
+- `apps/public_web`: Next.js public technical shell.
 - `services/core_api`: NestJS/Fastify modular monolith.
-- `workers/agent_worker`: structured AI-agent activities.
-- `workers/media_worker`: image/video/audio/derivative jobs.
-- `workers/prepress_worker`: SVG/PDF/proof/preflight.
-- `workflows/temporal`: durable workflows and activities.
-- `packages/contracts`: generated OpenAPI/JSON Schema clients/types.
-- `packages/domain`: domain types and invariants.
-- `packages/telemetry`: OpenTelemetry conventions.
+- `workers/workflow_worker`: Temporal smoke worker.
+- `workers/media_worker`, `workers/audio_worker`, `workers/prepress_worker`: provider-free worker shells.
+- `temporal`: durable smoke workflow and fake activity.
+- `packages/ts/contracts`: generated OpenAPI/JSON Schema types.
+- `packages/ts`: shared TypeScript contracts, ports, UI, tokens and telemetry.
+- `packages/dart`: shared Dart/Flutter foundation packages.
 - `supabase`: migrations, policies, seeds and tests.
 - `infrastructure/terraform`: cloud resources.
 - `docs/adr`: architecture decisions.
@@ -117,7 +117,9 @@ Thứ tự source of truth:
 8. Open a PR with migration/rollback notes and screenshots for UI changes.
 
 ## Required commands after repository bootstrap
-The bootstrap task must replace placeholders with real commands. Expected command families:
+Bootstrap and validation commands are cross-platform Node/pnpm entry points:
+- `pnpm bootstrap`
+- `pnpm run doctor`
 - `pnpm lint`
 - `pnpm typecheck`
 - `pnpm test`
@@ -130,6 +132,8 @@ The bootstrap task must replace placeholders with real commands. Expected comman
 - `flutter test`
 - `terraform fmt -check`
 - `terraform validate`
+
+Missing system SDKs are reported by `pnpm run doctor`; scripts never install them automatically. Local configuration must remain non-production and synthetic.
 
 ## Definition of Done
 - Acceptance criteria pass.

@@ -1,0 +1,19 @@
+name: ap_testing
+description: Synthetic fixtures, fakes, and golden harness.
+version: 0.0.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+
+dependencies:
+  ap_foundation: 0.0.0
+  ap_motion: 0.0.0
+  ap_networking: 0.0.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

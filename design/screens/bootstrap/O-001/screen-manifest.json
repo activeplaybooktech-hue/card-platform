@@ -1,0 +1,519 @@
+{
+  "screen_id": "O-001",
+  "screen_id_authority": "CANONICAL_APPROVED",
+  "name": "Operator Sign-in Mock",
+  "module": "Operator Console / Auth placeholder",
+  "actor": "LOCAL_OPERATOR_REVIEWER",
+  "feature_ids": [
+    "NOT_APPLICABLE_FOR_CODEX_000"
+  ],
+  "use_case_ids": [
+    "NOT_APPLICABLE_FOR_CODEX_000"
+  ],
+  "business_rule_ids": [
+    "NOT_APPLICABLE_FOR_CODEX_000"
+  ],
+  "plane": "OPERATOR",
+  "layer": "TRUST",
+  "source": {
+    "requirement_file": "docs/requirements/00_bootstrap/screens/CODEX-000_WEB_SHELLS.md",
+    "prototype_source": "apps/operator_web/app/mock-login/page.tsx",
+    "render_method": "STATIC_HTML_PLAYWRIGHT"
+  },
+  "token_version": "1.0.0",
+  "brand_assets": [],
+  "logo_variant": "NOT_APPLICABLE",
+  "states": {
+    "DEFAULT": {
+      "applicability": "APPLICABLE",
+      "reason": "DEFAULT is rendered from the runnable CODEX-000 shell at three required review viewports.",
+      "delivery_status": "RENDERED",
+      "viewports": [
+        "390x844",
+        "1280x800",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "apps/operator_web/app/mock-login/page.tsx",
+        "http://127.0.0.1:3002/mock-login"
+      ],
+      "render_files": [
+        "design/screens/bootstrap/O-001/O-001__DEFAULT__390x844__v1.png",
+        "design/screens/bootstrap/O-001/O-001__DEFAULT__1280x800__v1.png",
+        "design/screens/bootstrap/O-001/O-001__DEFAULT__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    },
+    "LOADING": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "LOADING has no independent semantics because CODEX-000 performs no business request, session, permission, or mutation.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    },
+    "EMPTY": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "EMPTY has no independent semantics because CODEX-000 performs no business request, session, permission, or mutation.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    },
+    "SUCCESS": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "SUCCESS has no independent semantics because CODEX-000 performs no business request, session, permission, or mutation.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    },
+    "ERROR_RECOVERABLE": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "ERROR_RECOVERABLE has no independent semantics because CODEX-000 performs no business request, session, permission, or mutation.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    },
+    "ERROR_BLOCKING": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "ERROR_BLOCKING has no independent semantics because CODEX-000 performs no business request, session, permission, or mutation.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    },
+    "OFFLINE": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "OFFLINE has no independent semantics because CODEX-000 performs no business request, session, permission, or mutation.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    },
+    "PERMISSION_REQUIRED": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "PERMISSION_REQUIRED has no independent semantics because CODEX-000 performs no business request, session, permission, or mutation.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    },
+    "PERMISSION_DENIED": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "PERMISSION_DENIED has no independent semantics because CODEX-000 performs no business request, session, permission, or mutation.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    },
+    "SESSION_EXPIRED": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "SESSION_EXPIRED has no independent semantics because CODEX-000 performs no business request, session, permission, or mutation.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    },
+    "READ_ONLY": {
+      "applicability": "APPLICABLE",
+      "reason": "READ_ONLY is rendered from the runnable CODEX-000 shell at three required review viewports.",
+      "delivery_status": "RENDERED",
+      "viewports": [
+        "390x844",
+        "1280x800",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "apps/operator_web/app/mock-login/page.tsx",
+        "http://127.0.0.1:3002/mock-login"
+      ],
+      "render_files": [
+        "design/screens/bootstrap/O-001/O-001__READ_ONLY__390x844__v1.png",
+        "design/screens/bootstrap/O-001/O-001__READ_ONLY__1280x800__v1.png",
+        "design/screens/bootstrap/O-001/O-001__READ_ONLY__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    },
+    "CONFIRMATION": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "CONFIRMATION has no independent semantics because CODEX-000 performs no business request, session, permission, or mutation.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    },
+    "DESTRUCTIVE_CONFIRMATION": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "DESTRUCTIVE_CONFIRMATION has no independent semantics because CODEX-000 performs no business request, session, permission, or mutation.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    },
+    "REDUCED_MOTION": {
+      "applicability": "APPLICABLE",
+      "reason": "REDUCED_MOTION is rendered from the runnable CODEX-000 shell at three required review viewports.",
+      "delivery_status": "RENDERED",
+      "viewports": [
+        "390x844",
+        "1280x800",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "apps/operator_web/app/mock-login/page.tsx",
+        "http://127.0.0.1:3002/mock-login"
+      ],
+      "render_files": [
+        "design/screens/bootstrap/O-001/O-001__REDUCED_MOTION__390x844__v1.png",
+        "design/screens/bootstrap/O-001/O-001__REDUCED_MOTION__1280x800__v1.png",
+        "design/screens/bootstrap/O-001/O-001__REDUCED_MOTION__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    },
+    "LARGE_TEXT": {
+      "applicability": "APPLICABLE",
+      "reason": "LARGE_TEXT is rendered from the runnable CODEX-000 shell at three required review viewports.",
+      "delivery_status": "RENDERED",
+      "viewports": [
+        "390x844",
+        "1280x800",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "apps/operator_web/app/mock-login/page.tsx",
+        "http://127.0.0.1:3002/mock-login"
+      ],
+      "render_files": [
+        "design/screens/bootstrap/O-001/O-001__LARGE_TEXT__390x844__v1.png",
+        "design/screens/bootstrap/O-001/O-001__LARGE_TEXT__1280x800__v1.png",
+        "design/screens/bootstrap/O-001/O-001__LARGE_TEXT__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/e2e/web-shells.spec.ts"
+      ],
+      "codex_task_refs": [
+        "CODEX-000"
+      ]
+    }
+  },
+  "emotional_trust_design": {
+    "desired_emotional_state": "Calm certainty that this is a local technical shell.",
+    "primary_perceived_risk": "Mistaking synthetic technical content for production behavior or data.",
+    "trust_evidence": "Explicit local/synthetic boundary, no enabled business command, and no invented claim.",
+    "cognitive_load_budget": "At most three information groups and no competing primary actions.",
+    "autonomy": "The reviewer can leave without a mutation or funnel.",
+    "competence": "Plain copy states exactly what is wired and absent.",
+    "relatedness": "Neutral Vietnamese copy without blame or pressure.",
+    "delight_moment": "Restrained token color only; no ornamental mascot or false celebration.",
+    "ethical_conversion": "No price, urgency, scarcity, review, upsell, or dark pattern.",
+    "child_safety": "No child account, profile, media, PII, score, commerce, or runtime generation.",
+    "exit_feeling": "The reviewer understands that the shell is technical evidence and not a visual baseline."
+  },
+  "traceability": [
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "DEFAULT",
+      "prototype_source": "apps/operator_web/app/mock-login/page.tsx :: DEFAULT",
+      "screenshot": "design/screens/bootstrap/O-001/O-001__DEFAULT__390x844__v1.png;design/screens/bootstrap/O-001/O-001__DEFAULT__1280x800__v1.png;design/screens/bootstrap/O-001/O-001__DEFAULT__1440x1024__v1.png",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "COMPLETE"
+    },
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "LOADING",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "EMPTY",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "SUCCESS",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "ERROR_RECOVERABLE",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "ERROR_BLOCKING",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "OFFLINE",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "PERMISSION_REQUIRED",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "PERMISSION_DENIED",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "SESSION_EXPIRED",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "READ_ONLY",
+      "prototype_source": "apps/operator_web/app/mock-login/page.tsx :: READ_ONLY",
+      "screenshot": "design/screens/bootstrap/O-001/O-001__READ_ONLY__390x844__v1.png;design/screens/bootstrap/O-001/O-001__READ_ONLY__1280x800__v1.png;design/screens/bootstrap/O-001/O-001__READ_ONLY__1440x1024__v1.png",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "COMPLETE"
+    },
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "CONFIRMATION",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "DESTRUCTIVE_CONFIRMATION",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "REDUCED_MOTION",
+      "prototype_source": "apps/operator_web/app/mock-login/page.tsx :: REDUCED_MOTION",
+      "screenshot": "design/screens/bootstrap/O-001/O-001__REDUCED_MOTION__390x844__v1.png;design/screens/bootstrap/O-001/O-001__REDUCED_MOTION__1280x800__v1.png;design/screens/bootstrap/O-001/O-001__REDUCED_MOTION__1440x1024__v1.png",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "COMPLETE"
+    },
+    {
+      "use_case_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "business_rule_id": "NOT_APPLICABLE_FOR_CODEX_000",
+      "screen_id": "O-001",
+      "state_id": "LARGE_TEXT",
+      "prototype_source": "apps/operator_web/app/mock-login/page.tsx :: LARGE_TEXT",
+      "screenshot": "design/screens/bootstrap/O-001/O-001__LARGE_TEXT__390x844__v1.png;design/screens/bootstrap/O-001/O-001__LARGE_TEXT__1280x800__v1.png;design/screens/bootstrap/O-001/O-001__LARGE_TEXT__1440x1024__v1.png",
+      "acceptance_test": "tests/e2e/web-shells.spec.ts",
+      "codex_task": "CODEX-000",
+      "status": "COMPLETE"
+    }
+  ],
+  "review_evidence": {
+    "accessibility": {
+      "applicability": "APPLICABLE",
+      "reason": "Automated keyboard, semantics, reflow, reduced-motion, and contrast evidence is attached; human sign-off is required only if a future baseline is requested.",
+      "status": "NOT_STARTED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "packages/ts/ui-web/test/components.test.tsx",
+        "tests/e2e/web-shells.spec.ts"
+      ]
+    },
+    "trust": {
+      "applicability": "APPLICABLE",
+      "reason": "Trust Layer requirements and deterministic evidence are documented; human sign-off is required only if a future baseline is requested.",
+      "status": "NOT_STARTED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/requirements/00_bootstrap/screens/CODEX-000_WEB_SHELLS.md"
+      ]
+    },
+    "child_safety": {
+      "applicability": "APPLICABLE",
+      "reason": "Automated evidence confirms the technical shell contains no child data, targeting, or commerce; human sign-off is not requested by CODEX-000.",
+      "status": "NOT_STARTED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "tests/e2e/web-shells.spec.ts"
+      ]
+    },
+    "ethical_conversion": {
+      "applicability": "APPLICABLE",
+      "reason": "Requirements and automated evidence cover deceptive-conversion exclusions; human sign-off is not requested by CODEX-000.",
+      "status": "NOT_STARTED",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/requirements/00_bootstrap/screens/CODEX-000_WEB_SHELLS.md"
+      ]
+    }
+  },
+  "human_visual_approval": {
+    "approval_authority": "HUMAN_ONLY",
+    "status": "NOT_REQUESTED",
+    "reviewer": null,
+    "reviewed_at": null,
+    "evidence": [],
+    "approved_baseline_files": []
+  },
+  "owner_decisions": [
+    "ODG-009",
+    "OWNER_DIRECTION_2026-07-18_TECHNICAL_MAPPING_NOT_APPLICABLE_FOR_CODEX_000"
+  ],
+  "blockers": [],
+  "status": "REVIEW"
+}
