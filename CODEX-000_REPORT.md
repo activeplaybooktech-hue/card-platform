@@ -64,26 +64,26 @@ The TypeScript lint rerun deliberately bypassed Turbo cache. It exposed and then
 
 ### Workstation and local-runtime validation
 
-| Command/check                                                                              | Result                                                                                                       |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `pnpm run doctor`                                                                          | PASS — all required tools, Docker daemon, Flutter doctor, Git/Windows long paths, and Gitleaks detected      |
-| `pnpm run bootstrap`                                                                       | PASS — pnpm frozen install, Dart workspace resolution, and generated-file drift check                        |
-| `pnpm run format:check`                                                                    | PASS — Prettier and Dart formatter                                                                           |
-| `pnpm run lint`                                                                            | PASS — TypeScript lint and Flutter analyze; no issues                                                        |
-| `pnpm run typecheck`                                                                       | PASS                                                                                                         |
-| `pnpm run test`                                                                            | PASS — TypeScript unit/contract/web plus all Dart/Flutter tests, including no-autoplay and mandatory handoff |
-| `pnpm run build`                                                                           | PASS — 17 TypeScript/Next targets plus a platform-neutral Flutter debug bundle                               |
-| `pnpm clean -- --dry-run` / `pnpm clean`                                                   | PASS — only generated local build/test artifacts selected and removed                                        |
-| Direct local `/health` and `/ready` requests                                               | PASS — HTTP 200 with `ok`/`ready` bodies and propagated correlation IDs                                      |
-| `pnpm db:reset`                                                                            | PASS against local Docker/Postgres only; technical migration and synthetic seed applied                      |
-| `pnpm test:db` / `pnpm db:test:rls`                                                        | PASS — one pgTAP file, five tests each                                                                       |
-| `terraform fmt -check -recursive` / `terraform init -backend=false` / `terraform validate` | PASS — provider-free configuration valid                                                                     |
-| Temporal dev server / `temporal operator cluster health`                                   | PASS — local server reported `SERVING`; local persistence removed from Git scope                             |
-| `pnpm run security:secrets`                                                                | PASS — Gitleaks 8.30.1 found no leaks                                                                        |
-| `pnpm run security:audit`                                                                  | PASS — no known pnpm vulnerabilities                                                                         |
-| Android native package                                                                     | PASS — debug APK built; package/activity/SDK metadata and debug signature verified with Android build-tools  |
-| Android `adb` target                                                                       | NO TARGET — adb server responds, but no physical device/AVD is connected and firmware virtualization is off  |
-| iOS native package                                                                         | STRUCTURE PASS — runner/config valid on Windows; full no-codesign build is defined for macOS/Xcode CI        |
+| Command/check                                                                              | Result                                                                                                                                  |
+| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm run doctor`                                                                          | PASS — all required tools, Docker daemon, Flutter doctor, Git/Windows long paths, and Gitleaks detected                                 |
+| `pnpm run bootstrap`                                                                       | PASS — pnpm frozen install, Dart workspace resolution, and generated-file drift check                                                   |
+| `pnpm run format:check`                                                                    | PASS — Prettier and Dart formatter                                                                                                      |
+| `pnpm run lint`                                                                            | PASS — TypeScript lint and Flutter analyze; no issues                                                                                   |
+| `pnpm run typecheck`                                                                       | PASS                                                                                                                                    |
+| `pnpm run test`                                                                            | PASS — TypeScript unit/contract/web plus all Dart/Flutter tests, including no-autoplay and mandatory handoff                            |
+| `pnpm run build`                                                                           | PASS — 17 TypeScript/Next targets plus a platform-neutral Flutter debug bundle                                                          |
+| `pnpm clean -- --dry-run` / `pnpm clean`                                                   | PASS — only generated local build/test artifacts selected and removed                                                                   |
+| Direct local `/health` and `/ready` requests                                               | PASS — HTTP 200 with `ok`/`ready` bodies and propagated correlation IDs                                                                 |
+| `pnpm db:reset`                                                                            | PASS against local Docker/Postgres only; technical migration and synthetic seed applied                                                 |
+| `pnpm test:db` / `pnpm db:test:rls`                                                        | PASS — one pgTAP file, five tests each                                                                                                  |
+| `terraform fmt -check -recursive` / `terraform init -backend=false` / `terraform validate` | PASS — provider-free configuration valid                                                                                                |
+| Temporal dev server / `temporal operator cluster health`                                   | PASS — local server reported `SERVING`; local persistence removed from Git scope                                                        |
+| `pnpm run security:secrets`                                                                | PASS — Gitleaks 8.30.1 found no leaks                                                                                                   |
+| `pnpm run security:audit`                                                                  | PASS — no known pnpm vulnerabilities                                                                                                    |
+| Android native package                                                                     | PASS — debug APK built; package/activity/SDK metadata and debug signature verified with Android build-tools                             |
+| Android `adb` target                                                                       | NO TARGET — adb server responds, but no physical device/AVD is connected and firmware virtualization is off                             |
+| iOS native package                                                                         | PASS — runner/config valid on Windows and debug `--no-codesign` build passed on GitHub `macos-15`, run `29638774076`, job `88065594062` |
 
 `PREREQUISITES.md` records the installed versions, paths, persistent environment, and remaining legal-review notes.
 
@@ -95,7 +95,7 @@ The TypeScript lint rerun deliberately bypassed Turbo cache. It exposed and then
 - pnpm blocked the transitive `protobufjs` lifecycle script. No approval was granted because the current foundation does not require it.
 - `tsconfck@3.1.6` is a deprecated transitive Storybook adapter dependency and is tracked for later replacement/update.
 - The Storybook development graph emits a non-blocking large-chunk warning, primarily from Storybook/axe tooling.
-- GitHub Actions are immutable-SHA pinned. The suitability/licensing of `gitleaks-action` for the eventual repository visibility and organization must be confirmed before enabling CI in a remote repository.
+- GitHub Actions are immutable-SHA pinned. Secret scanning runs the Gitleaks 8.30.1 Linux CLI from its versioned release after verifying SHA-256 `551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb`; it does not depend on the `gitleaks-action` runtime or organization-license gate.
 
 The screen-manifest contract is versioned `1.1.0`. Its ID pattern change is additive and backward compatible: canonical `O-*` and legacy `OP-*` Operator IDs are now accepted per ODG-009, while existing `F-*`, `FA-*`, and provisional `SCREEN-*` IDs remain valid. No existing manifest is invalidated.
 
@@ -104,9 +104,8 @@ The screen-manifest contract is versioned `1.1.0`. Its ID pattern change is addi
 The authoritative closure status and exact Owner response fields are maintained in `docs/decisions/CODEX-000_GATE_CLOSURE.md`.
 
 1. Confirm Docker Desktop organization eligibility and acknowledge Terraform BUSL-1.1 applicability. Technical license screening is recorded, but installation and local verification do not self-approve legal decisions.
-2. Execute the macOS/Xcode CI job before closing the iOS build gate; no remote run is possible under the current no-push/no-merge scope and this worktree has no Git remote.
 
-Closed during gate audit: ADR-002 through ADR-011 are all `ACCEPTED` and identify the owner-approved CODEX-000 plan as their decision source. The earlier ADR review blocker was stale and has been removed. Owner direction on 2026-07-18 also closed mobile typography with an explicit Flutter system-font fallback and retained the Public Web shell as technical/non-canonical evidence with CODEX-000 product mappings marked not applicable.
+Closed during gate audit: ADR-002 through ADR-011 are all `ACCEPTED` and identify the owner-approved CODEX-000 plan as their decision source. The earlier ADR review blocker was stale and has been removed. Owner direction on 2026-07-18 also closed mobile typography with an explicit Flutter system-font fallback and retained the Public Web shell as technical/non-canonical evidence with CODEX-000 product mappings marked not applicable. The Owner-authorized remote run then closed the iOS build gate on GitHub `macos-15` without signing or deployment.
 
 ## 5. Known limitations
 
@@ -114,7 +113,7 @@ Closed during gate audit: ADR-002 through ADR-011 are all `ACCEPTED` and identif
 - The Android APK is a 149,117,214-byte universal debug artifact for `armeabi-v7a`, `arm64-v8a` and `x86_64`. SHA-256: `F9FAA48F81F7452E9A70DFBACDD070A64930C8A79A9A28E2C6D0F75F1127398E`.
 - `aapt` reports min SDK 24, target/compile SDK 36 and launch activity `com.activeplaybook.family.MainActivity`; `apksigner` verifies APK Signature Scheme v2 with an Android Debug certificate. No release signing is configured.
 - `adb devices -l` reported no connected Android device. Firmware virtualization is disabled, so an AVD was not installed; install/launch verification requires a connected physical device or virtualization enabled later.
-- iOS runner/configuration validation passes on Windows. Full compilation remains pending execution of the defined macOS/Xcode no-codesign CI job.
+- iOS runner/configuration validation passes on Windows. Full debug compilation with `--no-codesign` passed on GitHub `macos-15` at commit `494af540709b2907538c47d2c43c597ce93536d4`; no signing, device installation, TestFlight upload or deployment was performed.
 - Flutter mobile deliberately uses the platform system-font fallback; `Be Vietnam Pro Variable` remains the canonical token, but no unreviewed TTF/OTF asset is bundled. Web continues to use its registered npm font assets.
 - Local Supabase migration/seed/pgTAP/RLS and provider-free Terraform configuration are runtime-validated. Supabase was exercised with the database-only local profile to avoid unnecessary service/resource pressure; no production connection was made.
 - The local Supabase images were pruned after validation and the Docker VHD was compacted, returning about 8 GB to D:. Final generated build/test artifacts were also cleaned, and Docker Desktop/WSL were stopped. A later local-stack start will download the required images again.
@@ -127,11 +126,10 @@ Closed during gate audit: ADR-002 through ADR-011 are all `ACCEPTED` and identif
 
 1. Open a new terminal when using the installed toolchain so it inherits the persistent user environment; run `pnpm run doctor` before repository work.
 2. Connect a physical Android device with USB debugging, then install/launch the debug APK through `adb`; alternatively enable hardware virtualization before provisioning an AVD.
-3. Execute the iOS no-codesign job on macOS/Xcode in a separately approved non-production remote context.
-4. Review available disk capacity before starting the complete Supabase service set; database-only migration/RLS validation is already green.
-5. If a later task requests a visual-regression/golden baseline, obtain human approval before creating or replacing it; CODEX-000 requests no baseline.
-6. If a future Public Web product requirement is approved, assign a canonical Screen ID and product traceability in that task; the CODEX-000 shell is technical evidence only.
-7. Only after the above gates pass, schedule a separately approved business vertical slice. CODEX-000 must not be used as authorization for one.
+3. Review available disk capacity before starting the complete Supabase service set; database-only migration/RLS validation is already green.
+4. If a later task requests a visual-regression/golden baseline, obtain human approval before creating or replacing it; CODEX-000 requests no baseline.
+5. If a future Public Web product requirement is approved, assign a canonical Screen ID and product traceability in that task; the CODEX-000 shell is technical evidence only.
+6. Only after the above gates pass, schedule a separately approved business vertical slice. CODEX-000 must not be used as authorization for one.
 
 ## 7. Git handoff
 
