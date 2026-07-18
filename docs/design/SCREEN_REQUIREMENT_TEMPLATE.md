@@ -63,6 +63,17 @@ Việc schema chấp nhận ID `F-*`, `FA-*` hoặc `SCREEN-*` không xác lập
 - Idempotency/correlation nếu là command:
 - Phản hồi sau thao tác:
 
+### User-facing language gate
+
+- Copy audience và mức độ hiểu dự kiến:
+- Thuật ngữ sản phẩm bắt buộc cần giải thích:
+- Cách gọi đời thường được chọn:
+- Kết quả quét visible text:
+- Kết quả quét `aria-label`/alt/placeholder/screen-reader text:
+- Blocker copy hoặc Owner Decision:
+
+Không đưa `section`, `state`, `actor`, `fixture`, `token`, `Screen ID`, `backend`, `frontend`, `API`, `payload`, `telemetry`, `session`, `recovery`, `fallback`, `challenge`, `factor`, `registry`, `policy`, `scope`, `role`, state ID, Owner Decision marker hoặc ID truy vết lên UI. Thuật ngữ kỹ thuật vẫn được phép trong các phần metadata của Requirement này.
+
 ## 7. SECONDARY ACTIONS
 
 | Action | Actor/permission | Điều kiện | Kết quả | Có thể hủy/quay lại? |
@@ -246,6 +257,8 @@ Không tạo tên file hoặc link ảnh giả. Với mỗi state áp dụng và
 - [ ] Không dùng màu làm tín hiệu duy nhất.
 - [ ] Error, offline và permission có giải thích/phục hồi.
 - [ ] Kiểm tra keyboard/switch control nếu áp dụng.
+- [ ] Visible text và accessibility text dùng ngôn ngữ người dùng; không chứa thuật ngữ code/vận hành hoặc ID nội bộ.
+- [ ] Mỗi lỗi/trạng thái giúp người dùng hiểu điều xảy ra, việc cần làm và tác động thật.
 
 ## 19. HUMAN VISUAL APPROVAL
 
@@ -285,6 +298,7 @@ Scenario: <mô tả hành vi có thể kiểm thử>
 - [ ] Đủ 15 state với applicability và lý do.
 - [ ] Không còn quyết định sản phẩm bị Codex tự suy diễn.
 - [ ] Prototype/render task, fixture và reviewer đã được nhận diện.
+- [ ] User-facing copy đã được tách khỏi metadata kỹ thuật; thuật ngữ sản phẩm bắt buộc có cách giải thích.
 
 ### Definition of Done
 
@@ -293,3 +307,4 @@ Scenario: <mô tả hành vi có thể kiểm thử>
 - [ ] Accessibility, trust, child-safety và ethical-conversion review hoàn tất.
 - [ ] Human reviewer đã phê duyệt visual baseline.
 - [ ] Codex không tự approve visual.
+- [ ] User-facing language gate đạt cho visible text và accessibility text.

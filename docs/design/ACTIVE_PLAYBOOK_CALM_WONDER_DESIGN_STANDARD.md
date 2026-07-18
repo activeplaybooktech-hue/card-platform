@@ -77,6 +77,20 @@ Quy tắc:
 - Không đặt nội dung quan trọng bên trong ảnh raster.
 - Tránh viết hoa không cần thiết.
 
+### 4.1. Ngôn ngữ dành cho người dùng — bắt buộc
+
+Microcopy phải được viết từ góc nhìn của người dùng, không phải từ cấu trúc code hoặc quy trình vận hành.
+
+- Phạm vi kiểm tra gồm text nhìn thấy, CTA, label, placeholder, helper text, lỗi, toast, dialog, tooltip, `aria-label`, alt text và screen-reader announcement.
+- Mỗi thông báo phải giúp người dùng hiểu: điều gì vừa xảy ra; họ có thể làm gì tiếp theo; dữ liệu, quyền hoặc lần đăng nhập đã thay đổi hay chưa.
+- Không hiển thị từ nội bộ: `section`, `state`, `actor`, `fixture`, `token`, `Screen ID`, `backend`, `frontend`, `API`, `payload`, `telemetry`, `session`, `recovery`, `fallback`, `challenge`, `factor`, `registry`, `policy`, `scope`, `role`, state ID, Owner Decision marker hoặc ID truy vết.
+- Không hiển thị marker như `[OWNER DECISION REQUIRED]`, `PROVISIONAL_PENDING_*`, mã `OD-*`, `ODG-*`, `BR-*`, `API-*`, `EVT-*` hoặc role code `R-*`.
+- Thuật ngữ kỹ thuật vẫn được dùng trong Requirement, manifest, traceability, CSS class, test selector và code identifier, nhưng không được đi vào text node hoặc accessibility name.
+- Thuật ngữ sản phẩm/nền tảng không có từ thay thế chính xác, ví dụ Passkey, chỉ được dùng khi Requirement cho phép; lần xuất hiện đầu phải giải thích bằng tiếng Việt ngắn gọn, ví dụ “khóa truy cập (Passkey)”.
+- Khi có cách nói dễ hiểu hơn, dùng: “không có kết nối mạng” thay “offline/ngoại tuyến”; “đăng nhập lại” thay “session expired”; “cách khác để tiếp tục” thay “fallback/recovery”; “quyền của bạn” thay role; “những hồ sơ bạn được xem” thay scope; “mã xác minh” thay OTP trong câu hướng dẫn.
+- Prototype chưa có thiết kế riêng phải hiển thị trạng thái nội bộ `NOT_READY_FOR_VISUAL_REVIEW` ngoài bằng chứng review và fail closed trên bề mặt xem; không được đưa metadata tổng quát lên UI để lấp chỗ trống.
+- Trước render, review copy phải kiểm tra cả DOM text và accessibility text. Có thuật ngữ bị cấm là lỗi chặn render và human visual review.
+
 ## 5. Shape và spacing
 
 - Primary card: radius 24–28.
@@ -168,11 +182,14 @@ Các khoảnh khắc này phải có phương án `REDUCED_MOTION`.
 - Infinite feed, autoplay hoặc audio không được kiểm soát.
 - Upsell hướng tới trẻ.
 - Thiết kế bỏ qua loading, error, offline hoặc permission state.
+- Đưa thuật ngữ code/vận hành, ID nội bộ, state ID, fixture hoặc Owner Decision marker lên bề mặt người dùng.
+- Dùng màn metadata/wireframe chung làm visual review candidate cho một màn chưa có renderer riêng.
 
 ## 12. Quy tắc bằng chứng và phê duyệt
 
 - Runnable prototype/component là nguồn của screenshot; ảnh UI độc lập không phải source of truth.
 - Fixture phải xác định, tổng hợp và không chứa dữ liệu production.
 - Mỗi state áp dụng phải có requirement, render và traceability; mỗi state không áp dụng phải có lý do.
+- Mỗi render phải vượt user-facing language gate; ảnh có copy kỹ thuật hoặc nội bộ không đủ điều kiện review.
 - AI Agent không được tự đánh dấu visual `APPROVED` hoặc tự tạo human visual approval.
 - Visual regression baseline chỉ được tạo hoặc thay thế sau human review có bằng chứng.

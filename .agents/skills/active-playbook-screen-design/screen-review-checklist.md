@@ -53,6 +53,16 @@ Requirement và manifest phải có đủ đúng 15 state, mỗi state là `APPL
 - [ ] Không có fake review, scarcity, trust badge, security badge hoặc privacy claim.
 - [ ] Ethical-conversion review hoàn tất nếu liên quan Commerce.
 
+## 4.1. Ngôn ngữ dành cho người dùng
+
+- [ ] Visible text, CTA, label, placeholder, helper, error, toast và dialog dùng ngôn ngữ đời thường phù hợp actor.
+- [ ] `aria-label`, alt text, tooltip và screen-reader announcement cũng vượt cùng copy gate.
+- [ ] Không có `section`, `state`, `actor`, `fixture`, `token`, `Screen ID`, `backend`, `frontend`, `API`, `payload`, `telemetry`, `session`, `recovery`, `fallback`, `challenge`, `factor`, `registry`, `policy`, `scope`, `role`, state ID hoặc ID truy vết trên UI.
+- [ ] Không có `[OWNER DECISION REQUIRED]`, `PROVISIONAL_PENDING_*`, mã OD/ODG/BR/API/EVT hoặc role code trên UI.
+- [ ] Thuật ngữ sản phẩm bắt buộc được giải thích bằng tiếng Việt ở lần xuất hiện đầu.
+- [ ] Mỗi thông báo cho biết điều xảy ra, bước tiếp theo và tác động thật.
+- [ ] Screen chưa có renderer riêng fail closed; generic metadata/wireframe không được dùng làm review candidate.
+
 ## 5. Child safety
 
 - [ ] Không commerce, quảng cáo, paywall, guilt pressure, streak hoặc leaderboard hướng tới trẻ.
@@ -82,6 +92,7 @@ Requirement và manifest phải có đủ đúng 15 state, mỗi state là `APPL
 - [ ] `screen-manifest.json` hợp lệ theo schema trong `.agents/skills`.
 - [ ] Screen ID authority ghi rõ; schema compatibility không được coi là giải quyết `ODG-009`.
 - [ ] Accessibility, trust, child-safety và ethical-conversion review evidence được ghi trung thực.
+- [ ] User-facing language gate có kết quả và không còn blocker copy.
 
 ## 8. Traceability
 

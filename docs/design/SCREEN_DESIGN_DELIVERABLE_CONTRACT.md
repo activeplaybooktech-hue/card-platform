@@ -27,8 +27,18 @@ Với mỗi `SCREEN_ID`, bộ bàn giao đầy đủ gồm:
 8. Ethical-conversion review.
 9. Requirement nhúng hoặc liên kết đầy đủ visual evidence.
 10. Visual regression/golden baseline chỉ sau khi có phê duyệt trực tiếp của human reviewer.
+11. User-facing language review bao phủ cả visible text và accessibility text.
 
 Nếu công cụ render chưa tồn tại, không tự cài package. Ghi rõ `PLAYWRIGHT_PENDING_TOOLING` hoặc blocker tương đương trong manifest/backlog; không tạo tên file ảnh giả và không tuyên bố đã có visual evidence.
+
+### 2.1. Hợp đồng ngôn ngữ dành cho người dùng
+
+- Metadata kỹ thuật phải tách khỏi UI. Không hiển thị `section`, `state`, `actor`, `fixture`, `token`, `Screen ID`, `backend`, `frontend`, `API`, `payload`, `telemetry`, `session`, `recovery`, `fallback`, `challenge`, `factor`, `registry`, `policy`, `scope`, `role`, state ID, Owner Decision marker hoặc ID truy vết.
+- Quy tắc áp dụng cho CTA, label, placeholder, helper, error, toast, dialog, tooltip, `aria-label`, alt text và screen-reader announcement.
+- Copy phải nói bằng ngôn ngữ đời thường và nêu rõ điều xảy ra, hành động tiếp theo và tác động thật. Không đổi thuật ngữ kỹ thuật sang một từ mơ hồ làm mất nghĩa nghiệp vụ.
+- Thuật ngữ sản phẩm bắt buộc phải được giải thích ngay trong ngữ cảnh. Nội dung chưa được Owner quyết định phải bị chặn trong tài liệu; không đưa placeholder quyết định lên UI.
+- Prototype chưa có renderer riêng phải fail closed và không đủ điều kiện render/review. Màn metadata tổng quát không phải prototype của screen.
+- Bằng chứng review phải ghi kết quả quét visible/accessibility copy. Một vi phạm là blocker, kể cả khi bố cục và ảnh đã đạt.
 
 ## 3. Thứ tự source of truth
 
@@ -87,6 +97,13 @@ Screenshot phải là PNG, với tên:
 `<SCREEN_ID>__<STATE_ID>__<VIEWPORT>__v<NUMBER>.png`
 
 ## 6. Phương pháp tạo source và render
+
+### Mã hóa văn bản bắt buộc
+
+- Requirement, manifest, prototype, fixture, gallery, review và traceability phải dùng UTF-8 không BOM với LF.
+- Công cụ sinh hoặc cập nhật artefact phải đọc và ghi UTF-8 tường minh; không được phụ thuộc code page mặc định của Windows PowerShell.
+- Trước khi render, phải parse JSON/CSV và mở source prototype bằng runtime nhận biết UTF-8; tiếng Việt hiển thị sai hoặc có ký tự thay thế `�` là lỗi chặn render và visual approval.
+- Trước khi bàn giao, phải quét các artefact đã thay đổi để phát hiện mojibake thường gặp như `áº`, `á»`, `vĂ`, `Ä‘`, `Æ°`, `â€“` và `â†’`. Kết quả khớp phải được kiểm tra theo ngữ cảnh vì một số ký tự đơn lẻ có thể là nội dung hợp lệ.
 
 ### Giai đoạn BA/Requirement
 
@@ -178,3 +195,4 @@ Màn hình chưa `DONE` nếu thiếu bất kỳ điều kiện áp dụng nào 
 - Không có nội dung, review, claim hoặc trust badge bịa đặt.
 - Traceability hoàn chỉnh.
 - Human reviewer phê duyệt visual và baseline; Codex không tự approve.
+- Visible text và accessibility text vượt user-facing language gate; không có thuật ngữ code/vận hành hoặc ID nội bộ.

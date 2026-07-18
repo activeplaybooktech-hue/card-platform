@@ -71,6 +71,16 @@ Nghĩa vụ UI/UX này không cho phép sửa `apps/**`, production component, s
 
 Định hướng cảm xúc là 70% bình tĩnh, 20% rõ ràng, 8% tò mò và 2% kỳ diệu. Không dùng tỷ lệ này thay cho kiểm chứng với người dùng mục tiêu.
 
+### Ngôn ngữ hiển thị cho người dùng
+
+- Tách tuyệt đối metadata kỹ thuật khỏi microcopy. `Screen ID`, state ID, actor/role code, Business Rule/API/Event ID, Owner Decision, fixture, token, backend/frontend, payload, policy, registry, telemetry, session, recovery, fallback, challenge, factor và scope chỉ thuộc Requirement/manifest/traceability, không thuộc UI.
+- Quy tắc áp dụng cho cả text nhìn thấy và accessibility text: CTA, label, placeholder, helper, error, toast, dialog, `aria-label`, alt text và screen-reader announcement.
+- Copy phải giúp người dùng trả lời ngay ba câu: chuyện gì vừa xảy ra; tôi nên làm gì tiếp theo; dữ liệu/quyền của tôi đã thay đổi hay chưa.
+- Ưu tiên cách gọi đời thường: “không có kết nối mạng”, “đăng nhập lại”, “cách khác để tiếp tục”, “những hồ sơ bạn được xem”, “mã xác minh”. Không dùng từ tiếng Anh/nội bộ khi có cách nói tiếng Việt rõ hơn.
+- Thuật ngữ sản phẩm bắt buộc phải được giải thích ngay lần đầu. Nếu copy phụ thuộc Owner Decision chưa chốt, giữ blocker trong tài liệu và không đưa marker/ID quyết định lên UI.
+- Prototype chưa có renderer riêng phải fail closed; không được hiển thị màn metadata tổng quát rồi dùng nó làm visual review candidate.
+- User-facing language review là blocker trước render và human visual review.
+
 ### 20 nội dung bắt buộc cho mỗi màn hình
 
 1. Screen ID.

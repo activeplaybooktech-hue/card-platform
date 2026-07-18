@@ -66,6 +66,14 @@ Chuẩn chính thức là **Active Playbook Calm Wonder — “Tin cậy trướ
 - **Trust Layer** dành cho phụ huynh, tài khoản, Household, thanh toán, quyền sở hữu, thiết bị, privacy và Operator Console. Giao diện phải sạch, rõ, chính xác, minh bạch, ít màu; không mascot thừa, dark pattern hoặc khẩn cấp giả.
 - **Wonder Layer** dành cho Child Play, Scan, Card Portal, Learning Stage, Object Alive và Journey Constellation. Trẻ có quyền lựa chọn; chỉ một hành động chính; không quảng cáo, paywall trong Play Mode, streak gây áp lực, leaderboard, autoplay, infinite feed hoặc phản hồi gây xấu hổ. `SCREEN_HANDOFF` và điểm dừng tự nhiên là bắt buộc.
 
+### User-facing language gate
+
+- Mọi text node, CTA, label, placeholder, helper text, error, toast, dialog, `aria-label`, alt text và screen-reader announcement phải dùng ngôn ngữ mà người dùng mục tiêu hiểu ngay; không được sao chép thuật ngữ từ code, schema, ticket hoặc tài liệu vận hành lên UI.
+- Không hiển thị các nhãn nội bộ như `section`, `state`, `actor`, `fixture`, `token`, `Screen ID`, `backend`, `frontend`, `API`, `payload`, `telemetry`, `session`, `recovery`, `fallback`, `challenge`, `factor`, `registry`, `policy`, `scope`, `role`, mã trạng thái kỹ thuật, Owner Decision marker hoặc ID truy vết.
+- Thuật ngữ sản phẩm/nền tảng bắt buộc như Passkey chỉ được dùng khi Requirement cho phép và phải có lời giải thích tiếng Việt ngắn, đặt ngay trong ngữ cảnh sử dụng.
+- Thuật ngữ kỹ thuật được giữ trong Requirement, manifest, traceability, DOM class/data attribute và code; chúng không được xuất hiện trên bề mặt người dùng hoặc accessibility name.
+- Trước khi render, phải chạy user-facing copy review. Một vi phạm là lỗi chặn screenshot và human visual review; prototype chưa có renderer riêng phải fail closed, không được dùng màn metadata/wireframe chung làm UI review candidate.
+
 ### Required screen outputs
 
 Mỗi màn hình/trạng thái hướng tới người dùng hoặc operator phải có:
@@ -78,6 +86,7 @@ Mỗi màn hình/trạng thái hướng tới người dùng hoặc operator ph�
 6. `screen-manifest.json` hợp lệ, ảnh nhúng trong Requirement, accessibility review, trust review, child-safety review và ethical-conversion review.
 7. Traceability đầy đủ: Use Case → Business Rule → Screen → State → Prototype → Screenshot → Acceptance Test → Codex implementation task.
 8. Human visual approval trước khi tạo hoặc thay thế visual regression baseline.
+9. User-facing language review xác nhận người dùng hiểu điều đã xảy ra, việc cần làm tiếp theo và điều gì chưa bị thay đổi; không có thuật ngữ code/vận hành lọt vào UI.
 
 Screen không có UI không cần screenshot nhưng phải có sequence, state, data-flow hoặc operational diagram phù hợp.
 
@@ -115,6 +124,14 @@ Thứ tự source of truth:
 6. Run formatter, linter, type checker, tests and security scans.
 7. Update documentation, ADR and traceability.
 8. Open a PR with migration/rollback notes and screenshots for UI changes.
+
+## Text encoding — mandatory
+
+- Every repository text file must be read and written as UTF-8. New text files use UTF-8 without BOM and LF line endings unless an authoritative external contract requires another encoding.
+- Never rely on the Windows PowerShell default encoding for `Get-Content`, `Set-Content`, `Out-File`, `Import-Csv` or `Export-Csv` when Vietnamese text can be read or rewritten. Specify UTF-8 explicitly or use an API/runtime that preserves UTF-8 deterministically.
+- A process that reads UTF-8 as Windows-1252/Windows-1258 and writes the decoded text back is prohibited. Typical corruption markers include `Ã`, `Â`, `Ä`, `Ă`, `Æ`, `áº`, `á»`, `â€`, `â€“`, and the replacement character `�` when they occur as mojibake rather than intentional content.
+- Before completing any task that creates or rewrites Vietnamese text, decode the resulting files as strict UTF-8 and scan changed text for mojibake/replacement characters. Open representative JSON, CSV, Markdown, HTML and source strings with a UTF-8-aware runtime to verify Vietnamese diacritics.
+- `.editorconfig` is the repository-wide editor baseline. Tool-generated files must comply with it.
 
 ## Required commands after repository bootstrap
 The bootstrap task must replace placeholders with real commands. Expected command families:
