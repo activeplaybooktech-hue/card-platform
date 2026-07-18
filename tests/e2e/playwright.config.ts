@@ -14,13 +14,19 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: "pnpm dev:operator",
+      command:
+        process.env.CI === undefined
+          ? "pnpm dev:operator"
+          : "pnpm --filter @active-playbook/operator-web start",
       url: "http://127.0.0.1:3002",
       reuseExistingServer: false,
       timeout: 120_000
     },
     {
-      command: "pnpm dev:public",
+      command:
+        process.env.CI === undefined
+          ? "pnpm dev:public"
+          : "pnpm --filter @active-playbook/public-web start",
       url: "http://127.0.0.1:3003",
       reuseExistingServer: false,
       timeout: 120_000
