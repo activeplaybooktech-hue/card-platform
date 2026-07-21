@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/SubscriptionActivated.payload.schema.json",
+  "title": "SubscriptionActivated payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "subscription_ref",
+    "person_ref",
+    "period_start",
+    "period_end",
+    "source_version",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "subscription_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "person_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "period_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "period_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-007",
+  "x-subflow": "OE-SF-004",
+  "x-producer": "Verified commerce subscription workflow",
+  "x-privacy-classification": "CONFIDENTIAL_PSEUDONYMOUS",
+  "x-partition-key": "subscription_ref",
+  "x-idempotency-key": "provider event plus period",
+  "x-ordering-version": "source version"
+}

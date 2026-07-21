@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/MandatoryRemedyAdjustmentRecorded.payload.schema.json",
+  "title": "MandatoryRemedyAdjustmentRecorded payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "adjustment_ref",
+    "source_type",
+    "affected_source_ref",
+    "effect_category",
+    "state",
+    "version",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "adjustment_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "source_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "affected_source_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "effect_category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "state": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-019",
+  "x-subflow": "OE-SF-008",
+  "x-producer": "Verified commerce/reconciliation workflow",
+  "x-privacy-classification": "RESTRICTED_FINANCIAL",
+  "x-partition-key": "source_ref",
+  "x-idempotency-key": "verified provider event plus adjustment id",
+  "x-ordering-version": "adjustment version"
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/HouseholdAccessRevoked.payload.schema.json",
+  "title": "HouseholdAccessRevoked payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "grant_ref",
+    "ownership_ref",
+    "scope_ref",
+    "revoked_at",
+    "version",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "grant_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "ownership_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "scope_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "revoked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-005",
+  "x-subflow": "OE-SF-003",
+  "x-producer": "Access grant workflow",
+  "x-privacy-classification": "CONFIDENTIAL",
+  "x-partition-key": "grant_ref",
+  "x-idempotency-key": "revoke command outcome id",
+  "x-ordering-version": "grant version"
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/SubscriptionStateChanged.payload.schema.json",
+  "title": "SubscriptionStateChanged payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "subscription_ref",
+    "from_state",
+    "to_state",
+    "effective_at",
+    "reason_category",
+    "source_version",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "subscription_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "from_state": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "to_state": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "effective_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reason_category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "source_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-008",
+  "x-subflow": "OE-SF-004",
+  "x-producer": "Verified commerce subscription workflow",
+  "x-privacy-classification": "CONFIDENTIAL",
+  "x-partition-key": "subscription_ref",
+  "x-idempotency-key": "provider event plus target version",
+  "x-ordering-version": "source version"
+}

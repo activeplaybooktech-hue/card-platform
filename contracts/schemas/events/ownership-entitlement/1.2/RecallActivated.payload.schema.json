@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/RecallActivated.payload.schema.json",
+  "title": "RecallActivated payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "recall_ref",
+    "scope_digest",
+    "severity",
+    "effective_at",
+    "recall_version",
+    "approval_ref",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recall_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "scope_digest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "severity": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "effective_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recall_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "approval_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-021",
+  "x-subflow": "OE-SF-009",
+  "x-producer": "Approved Safety/Incident workflow",
+  "x-privacy-classification": "CONFIDENTIAL_SAFETY",
+  "x-partition-key": "recall_ref",
+  "x-idempotency-key": "recall approval plus version",
+  "x-ordering-version": "recall version"
+}

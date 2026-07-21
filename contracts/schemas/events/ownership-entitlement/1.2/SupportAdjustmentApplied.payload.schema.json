@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/SupportAdjustmentApplied.payload.schema.json",
+  "title": "SupportAdjustmentApplied payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "adjustment_ref",
+    "case_ref",
+    "domain_outcome_ref",
+    "action_category",
+    "applied_at",
+    "version",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "adjustment_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "case_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "domain_outcome_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "action_category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "applied_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-025",
+  "x-subflow": "OE-SF-010",
+  "x-producer": "Allowlisted domain workflow",
+  "x-privacy-classification": "RESTRICTED_SUPPORT",
+  "x-partition-key": "adjustment_ref",
+  "x-idempotency-key": "apply command outcome id",
+  "x-ordering-version": "adjustment version"
+}

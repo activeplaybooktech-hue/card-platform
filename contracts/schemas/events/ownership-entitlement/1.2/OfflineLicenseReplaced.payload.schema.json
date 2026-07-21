@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/OfflineLicenseReplaced.payload.schema.json",
+  "title": "OfflineLicenseReplaced payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "old_license_ref",
+    "new_license_ref",
+    "lineage_ref",
+    "expires_at",
+    "policy_version",
+    "revocation_version",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "old_license_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "new_license_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "lineage_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "policy_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "revocation_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-018",
+  "x-subflow": "OE-SF-007",
+  "x-producer": "Offline license workflow",
+  "x-privacy-classification": "CONFIDENTIAL",
+  "x-partition-key": "lineage_ref",
+  "x-idempotency-key": "license replacement outcome id",
+  "x-ordering-version": "license lineage version"
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/OfflineLicenseRevoked.payload.schema.json",
+  "title": "OfflineLicenseRevoked payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "license_ref",
+    "lineage_ref",
+    "reason_category",
+    "revoked_at",
+    "revocation_version",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "license_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "lineage_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "reason_category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "revoked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revocation_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-017",
+  "x-subflow": "OE-SF-007;OE-SF-009",
+  "x-producer": "Offline license workflow",
+  "x-privacy-classification": "CONFIDENTIAL",
+  "x-partition-key": "license_ref",
+  "x-idempotency-key": "license revoke outcome id",
+  "x-ordering-version": "revocation version"
+}
