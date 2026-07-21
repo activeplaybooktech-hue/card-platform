@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/GiftClaimed.payload.schema.json",
+  "title": "GiftClaimed payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "gift_ref",
+    "ownership_ref",
+    "recipient_ref",
+    "claimed_at",
+    "version",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "gift_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "ownership_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "recipient_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "claimed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-010",
+  "x-subflow": "OE-SF-005",
+  "x-producer": "Gift claim workflow",
+  "x-privacy-classification": "CONFIDENTIAL_PSEUDONYMOUS",
+  "x-partition-key": "gift_ref",
+  "x-idempotency-key": "gift claim outcome id",
+  "x-ordering-version": "gift version"
+}

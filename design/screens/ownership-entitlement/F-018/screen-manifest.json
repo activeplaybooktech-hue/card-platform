@@ -1,0 +1,540 @@
+{
+  "screen_id": "F-018",
+  "screen_id_authority": "CANONICAL_APPROVED",
+  "name": "Giới thiệu kích hoạt",
+  "module": "MOD-ENT",
+  "actor": "ADULT_AUTHENTICATED",
+  "feature_ids": [
+    "ENT-001"
+  ],
+  "use_case_ids": [
+    "UC-ENT-001"
+  ],
+  "business_rule_ids": [
+    "BR-ACT-001",
+    "BR-ACT-005",
+    "BR-ACT-007",
+    "BR-ENT-001"
+  ],
+  "plane": "PARENT",
+  "layer": "TRUST",
+  "source": {
+    "requirement_file": "docs/requirements/02_ownership_entitlement/screens/F-018.md",
+    "prototype_source": "prototypes/ownership-entitlement/lib/main.dart",
+    "render_method": "FLUTTER_GOLDEN"
+  },
+  "token_version": "1.0.0",
+  "brand_assets": [
+    "design/brand/active-playbook-mark.png"
+  ],
+  "logo_variant": "MARK",
+  "states": {
+    "DEFAULT": {
+      "applicability": "APPLICABLE",
+      "reason": "Giới thiệu ba bước kích hoạt",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/ownership-entitlement/lib/main.dart#F-018-DEFAULT"
+      ],
+      "render_files": [
+        "design/screens/ownership-entitlement/F-018/F-018__DEFAULT__390x844__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__DEFAULT__360x800__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__DEFAULT__430x932__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__DEFAULT__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    },
+    "LOADING": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập trong phạm vi screen-state đã duyệt của Visual Batch A.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    },
+    "EMPTY": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập trong phạm vi screen-state đã duyệt của Visual Batch A.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    },
+    "SUCCESS": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập trong phạm vi screen-state đã duyệt của Visual Batch A.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    },
+    "ERROR_RECOVERABLE": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập trong phạm vi screen-state đã duyệt của Visual Batch A.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    },
+    "ERROR_BLOCKING": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập trong phạm vi screen-state đã duyệt của Visual Batch A.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    },
+    "OFFLINE": {
+      "applicability": "APPLICABLE",
+      "reason": "Giải thích cần mạng để kiểm tra mã",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/ownership-entitlement/lib/main.dart#F-018-OFFLINE"
+      ],
+      "render_files": [
+        "design/screens/ownership-entitlement/F-018/F-018__OFFLINE__390x844__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__OFFLINE__360x800__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__OFFLINE__430x932__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__OFFLINE__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    },
+    "PERMISSION_REQUIRED": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập trong phạm vi screen-state đã duyệt của Visual Batch A.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    },
+    "PERMISSION_DENIED": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập trong phạm vi screen-state đã duyệt của Visual Batch A.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    },
+    "SESSION_EXPIRED": {
+      "applicability": "APPLICABLE",
+      "reason": "Yêu cầu đăng nhập lại trước khi kích hoạt",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/ownership-entitlement/lib/main.dart#F-018-SESSION_EXPIRED"
+      ],
+      "render_files": [
+        "design/screens/ownership-entitlement/F-018/F-018__SESSION_EXPIRED__390x844__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__SESSION_EXPIRED__360x800__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__SESSION_EXPIRED__430x932__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__SESSION_EXPIRED__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    },
+    "READ_ONLY": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập trong phạm vi screen-state đã duyệt của Visual Batch A.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    },
+    "CONFIRMATION": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập trong phạm vi screen-state đã duyệt của Visual Batch A.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    },
+    "DESTRUCTIVE_CONFIRMATION": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không có semantics độc lập trong phạm vi screen-state đã duyệt của Visual Batch A.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    },
+    "REDUCED_MOTION": {
+      "applicability": "APPLICABLE",
+      "reason": "Minh họa tĩnh và cùng nội dung DEFAULT",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/ownership-entitlement/lib/main.dart#F-018-REDUCED_MOTION"
+      ],
+      "render_files": [
+        "design/screens/ownership-entitlement/F-018/F-018__REDUCED_MOTION__390x844__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__REDUCED_MOTION__360x800__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__REDUCED_MOTION__430x932__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__REDUCED_MOTION__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    },
+    "LARGE_TEXT": {
+      "applicability": "APPLICABLE",
+      "reason": "Nội dung reflow thành một cột",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/ownership-entitlement/lib/main.dart#F-018-LARGE_TEXT"
+      ],
+      "render_files": [
+        "design/screens/ownership-entitlement/F-018/F-018__LARGE_TEXT__390x844__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__LARGE_TEXT__360x800__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__LARGE_TEXT__430x932__v1.png",
+        "design/screens/ownership-entitlement/F-018/F-018__LARGE_TEXT__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md"
+      ]
+    }
+  },
+  "emotional_trust_design": {
+    "desired_emotional_state": "Bình tĩnh, hiểu đúng nguồn quyền và biết bước tiếp theo.",
+    "primary_perceived_risk": "Quét nhầm Public Card ID hoặc nghĩ mã công khai cấp quyền sở hữu.",
+    "trust_evidence": "Giải thích mã riêng chỉ dùng một lần; nêu rõ mã trên từng thẻ không cấp quyền sở hữu.",
+    "cognitive_load_budget": "Tối đa ba nhóm thông tin, một CTA chính và một hành động phụ nổi bật.",
+    "autonomy": "Có thể quay lại, dừng hoặc chọn đường thay thế mà không bị gây áp lực.",
+    "competence": "Copy nói rõ điều xảy ra, bước tiếp theo và điều chưa thay đổi.",
+    "relatedness": "Ngôn ngữ tiếng Việt bình tĩnh, không đổ lỗi người dùng hoặc claimant khác.",
+    "delight_moment": "Chỉ dùng điểm nhấn nhỏ để định hướng, không lấn Trust Layer.",
+    "ethical_conversion": "Không giá, upsell, scarcity, urgency hoặc dark pattern.",
+    "child_safety": "Luồng Parent/Adult; ChildProfile không phải security principal; không commerce hướng tới trẻ.",
+    "exit_feeling": "Biết chắc quyền đã hoặc chưa thay đổi và có đường thoát an toàn."
+  },
+  "traceability": [
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "DEFAULT",
+      "prototype_source": "prototypes/ownership-entitlement/lib/main.dart#F-018-DEFAULT",
+      "screenshot": "design/screens/ownership-entitlement/F-018/F-018__DEFAULT__390x844__v1.png;design/screens/ownership-entitlement/F-018/F-018__DEFAULT__360x800__v1.png;design/screens/ownership-entitlement/F-018/F-018__DEFAULT__430x932__v1.png;design/screens/ownership-entitlement/F-018/F-018__DEFAULT__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "LOADING",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "EMPTY",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "SUCCESS",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "ERROR_RECOVERABLE",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "ERROR_BLOCKING",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "OFFLINE",
+      "prototype_source": "prototypes/ownership-entitlement/lib/main.dart#F-018-OFFLINE",
+      "screenshot": "design/screens/ownership-entitlement/F-018/F-018__OFFLINE__390x844__v1.png;design/screens/ownership-entitlement/F-018/F-018__OFFLINE__360x800__v1.png;design/screens/ownership-entitlement/F-018/F-018__OFFLINE__430x932__v1.png;design/screens/ownership-entitlement/F-018/F-018__OFFLINE__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "PERMISSION_REQUIRED",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "PERMISSION_DENIED",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "SESSION_EXPIRED",
+      "prototype_source": "prototypes/ownership-entitlement/lib/main.dart#F-018-SESSION_EXPIRED",
+      "screenshot": "design/screens/ownership-entitlement/F-018/F-018__SESSION_EXPIRED__390x844__v1.png;design/screens/ownership-entitlement/F-018/F-018__SESSION_EXPIRED__360x800__v1.png;design/screens/ownership-entitlement/F-018/F-018__SESSION_EXPIRED__430x932__v1.png;design/screens/ownership-entitlement/F-018/F-018__SESSION_EXPIRED__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "READ_ONLY",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "CONFIRMATION",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "DESTRUCTIVE_CONFIRMATION",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "REDUCED_MOTION",
+      "prototype_source": "prototypes/ownership-entitlement/lib/main.dart#F-018-REDUCED_MOTION",
+      "screenshot": "design/screens/ownership-entitlement/F-018/F-018__REDUCED_MOTION__390x844__v1.png;design/screens/ownership-entitlement/F-018/F-018__REDUCED_MOTION__360x800__v1.png;design/screens/ownership-entitlement/F-018/F-018__REDUCED_MOTION__430x932__v1.png;design/screens/ownership-entitlement/F-018/F-018__REDUCED_MOTION__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-ENT-001",
+      "business_rule_id": "BR-ACT-001;BR-ACT-005;BR-ACT-007;BR-ENT-001",
+      "screen_id": "F-018",
+      "state_id": "LARGE_TEXT",
+      "prototype_source": "prototypes/ownership-entitlement/lib/main.dart#F-018-LARGE_TEXT",
+      "screenshot": "design/screens/ownership-entitlement/F-018/F-018__LARGE_TEXT__390x844__v1.png;design/screens/ownership-entitlement/F-018/F-018__LARGE_TEXT__360x800__v1.png;design/screens/ownership-entitlement/F-018/F-018__LARGE_TEXT__430x932__v1.png;design/screens/ownership-entitlement/F-018/F-018__LARGE_TEXT__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/02_ownership_entitlement/ui/UC-ENT-001_ownership_entitlement_visual.feature",
+      "codex_task": "docs/requirements/02_ownership_entitlement/REMEDIATION_TASK_BRIEF.md",
+      "status": "READY_FOR_REVIEW"
+    }
+  ],
+  "review_evidence": {
+    "accessibility": {
+      "applicability": "APPLICABLE",
+      "reason": "Mobile screen cần kiểm tra contrast, touch target, large text, reduced motion và semantics.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/OWNERSHIP_ENTITLEMENT_VISUAL_BATCH_A_ACCESSIBILITY.md"
+      ]
+    },
+    "trust": {
+      "applicability": "APPLICABLE",
+      "reason": "Ownership và entitlement thuộc Trust Layer.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/OWNERSHIP_ENTITLEMENT_VISUAL_BATCH_A_REVIEW.md"
+      ]
+    },
+    "child_safety": {
+      "applicability": "APPLICABLE",
+      "reason": "Phải xác nhận ChildProfile không trở thành principal và không có commerce hướng tới trẻ.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/OWNERSHIP_ENTITLEMENT_VISUAL_BATCH_A_REVIEW.md"
+      ]
+    },
+    "ethical_conversion": {
+      "applicability": "APPLICABLE",
+      "reason": "Phải xác nhận không có dark pattern, upsell hoặc claim chưa được duyệt.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/OWNERSHIP_ENTITLEMENT_VISUAL_BATCH_A_REVIEW.md"
+      ]
+    }
+  },
+  "human_visual_approval": {
+    "approval_authority": "HUMAN_ONLY",
+    "status": "PENDING",
+    "reviewer": null,
+    "reviewed_at": null,
+    "evidence": [],
+    "approved_baseline_files": []
+  },
+  "owner_decisions": [
+    "OE-ODG-010"
+  ],
+  "blockers": [
+    "Human visual approval remains PENDING."
+  ],
+  "status": "PENDING_HUMAN_REVIEW"
+}

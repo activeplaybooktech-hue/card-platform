@@ -1,0 +1,4882 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Dynamic Phygital Platform — Ownership & Entitlement Candidate API",
+    "version": "1.2.0-rc.1",
+    "description": "Versioned implementation candidate. It separates ownership, Household access, effective entitlement, offline authorization and mandatory remedy. It does not add a voluntary refund command and never accepts claimant account authority from the client."
+  },
+  "servers": [
+    {
+      "url": "https://api.example.vn",
+      "description": "Placeholder; deployment not included in the candidate."
+    }
+  ],
+  "tags": [
+    {
+      "name": "OwnershipEntitlement"
+    }
+  ],
+  "paths": {
+    "/v1/ownership-rights": {
+      "get": {
+        "operationId": "apioe001Get1",
+        "summary": "Read ownership centre",
+        "description": "Cursor and server-derived caller context; no account override\n\nResponse: Minimal ownership summary separated from household access and subscription sources",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-001",
+        "x-subflow": "OE-SF-001",
+        "x-authorization": "Authenticated adult PersonAccount; resource scoped",
+        "x-recent-auth": "No",
+        "x-idempotency": "Not applicable",
+        "x-errors": [
+          "OWNERSHIP_NOT_FOUND",
+          "SERVICE_PERMISSION_DENIED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnershipRight"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/v1/ownership-rights/{ownership_right_id}": {
+      "get": {
+        "operationId": "apioe002Get1",
+        "summary": "Read ownership detail and provenance",
+        "description": "Opaque OwnershipRight identifier and server-derived caller\n\nResponse: State; source category; safe provenance; version; no secret or claimant identity",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "ownership_right_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-002",
+        "x-subflow": "OE-SF-001",
+        "x-authorization": "Owner or allowlisted entitlement service; support gets separate masked projection",
+        "x-recent-auth": "No",
+        "x-idempotency": "Not applicable",
+        "x-errors": [
+          "OWNERSHIP_NOT_FOUND",
+          "SERVICE_PERMISSION_DENIED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnershipRight"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/v1/packs/activations": {
+      "post": {
+        "operationId": "apioe003Post1",
+        "summary": "Activate private pack credential",
+        "description": "One-time private secret; idempotency and correlation headers; no client account_id authority\n\nResponse: Outcome reference; ownership reference when committed; safe retry state",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-003",
+        "x-subflow": "OE-SF-002",
+        "x-authorization": "Authenticated adult PersonAccount; allowlisted workflow service",
+        "x-recent-auth": "Purpose-bound recent auth",
+        "x-idempotency": "Required for command",
+        "x-errors": [
+          "ACTIVATION_SECRET_INVALID",
+          "ACTIVATION_SECRET_ALREADY_CLAIMED",
+          "PUBLIC_CARD_ID_NOT_ACTIVATION_SECRET",
+          "PACK_RECALLED",
+          "PACK_CLAIM_CONFLICT"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackActivationOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PackActivationCommand"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/packs/activations/{activation_id}": {
+      "get": {
+        "operationId": "apioe004Get1",
+        "summary": "Read pack activation outcome",
+        "description": "Opaque outcome identifier; caller context\n\nResponse: Generic committed pending or disputed outcome; never claimant identity",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "activation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-004",
+        "x-subflow": "OE-SF-002",
+        "x-authorization": "Original requester or allowlisted entitlement service",
+        "x-recent-auth": "No",
+        "x-idempotency": "Not applicable",
+        "x-errors": [
+          "ACTIVATION_SECRET_INVALID",
+          "SERVICE_PERMISSION_DENIED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackActivationOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/v1/pack-claim-disputes": {
+      "post": {
+        "operationId": "apioe005Post1",
+        "summary": "Open pack claim dispute",
+        "description": "Opaque pack or activation reference; bounded evidence references; idempotency/correlation\n\nResponse: Opaque case reference and generic next step",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-005",
+        "x-subflow": "OE-SF-002;OE-SF-010",
+        "x-authorization": "Authenticated adult requester; Support may triage but cannot grant",
+        "x-recent-auth": "Risk-based purpose binding",
+        "x-idempotency": "Required for command",
+        "x-errors": [
+          "CLAIM_DISPUTE_REQUIRED",
+          "SUPPORT_EVIDENCE_INSUFFICIENT",
+          "RATE_LIMITED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ownership-rights/{ownership_right_id}/household-access-grants": {
+      "post": {
+        "operationId": "apioe006Post1",
+        "summary": "Create Household access grant",
+        "description": "Target Household; explicit scope; expected version; idempotency/correlation\n\nResponse: Grant reference; state; effective scope; version",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "ownership_right_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-006",
+        "x-subflow": "OE-SF-003",
+        "x-authorization": "Ownership holder; co-admin denied until decision; allowlisted service applies",
+        "x-recent-auth": "Purpose-bound recent auth",
+        "x-idempotency": "Required for command",
+        "x-errors": [
+          "HOUSEHOLD_ACCESS_DENIED",
+          "HOUSEHOLD_GRANT_CONFLICT",
+          "FAMILY_CHILD_SCOPE_INVALID",
+          "STALE_RESOURCE_VERSION"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HouseholdAccessGrant"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/household-access-grants/{grant_id}": {
+      "delete": {
+        "operationId": "apioe007Delete1",
+        "summary": "Revoke Household access grant",
+        "description": "Expected version; reason category; idempotency/correlation\n\nResponse: Committed revocation and propagation status without claiming offline delivery",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "grant_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-007",
+        "x-subflow": "OE-SF-003",
+        "x-authorization": "Ownership holder; co-admin denied until decision; allowlisted service applies",
+        "x-recent-auth": "Purpose-bound recent auth",
+        "x-idempotency": "Required for command",
+        "x-errors": [
+          "HOUSEHOLD_ACCESS_DENIED",
+          "HOUSEHOLD_GRANT_CONFLICT",
+          "STALE_RESOURCE_VERSION"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HouseholdAccessGrant"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/effective-entitlements": {
+      "get": {
+        "operationId": "apioe008Get1",
+        "summary": "Resolve effective entitlement",
+        "description": "Household member or device context derived and validated server-side\n\nResponse: Effective scope; source categories; availability; expiry or revalidation signal; version",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-008",
+        "x-subflow": "OE-SF-003;OE-SF-004;OE-SF-007;OE-SF-009",
+        "x-authorization": "Authenticated scoped actor or allowlisted runtime service",
+        "x-recent-auth": "No",
+        "x-idempotency": "Not applicable",
+        "x-errors": [
+          "ENTITLEMENT_NOT_FOUND",
+          "ENTITLEMENT_SOURCE_UNAVAILABLE",
+          "HOUSEHOLD_ACCESS_DENIED",
+          "DEVICE_REVOKED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EffectiveEntitlementDecision"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/v1/entitlement-sources/{source_id}": {
+      "get": {
+        "operationId": "apioe009Get1",
+        "summary": "Read entitlement source detail",
+        "description": "Opaque source identifier and caller context\n\nResponse: Safe source category; state; effective window; policy version",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-009",
+        "x-subflow": "OE-SF-003;OE-SF-004",
+        "x-authorization": "Source owner or explicitly scoped household adult; masked support projection separate",
+        "x-recent-auth": "No",
+        "x-idempotency": "Not applicable",
+        "x-errors": [
+          "ENTITLEMENT_SOURCE_UNAVAILABLE",
+          "SERVICE_PERMISSION_DENIED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/v1/subscriptions/{subscription_id}": {
+      "get": {
+        "operationId": "apioe010Get1",
+        "summary": "Read and manage subscription state",
+        "description": "Server-bound subscription reference; expected version for command; idempotency/correlation\n\nResponse: State; effective end; owned-core preservation explanation; version",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-010",
+        "x-subflow": "OE-SF-004",
+        "x-authorization": "Subscriber PersonAccount; verified commerce service for source transitions",
+        "x-recent-auth": "Server-side purpose/TTL mapping for cancellation and high-impact plan changes; client cannot assert completion.",
+        "x-idempotency": "Required for command only",
+        "x-errors": [
+          "SUBSCRIPTION_NOT_FOUND",
+          "SUBSCRIPTION_STATE_CONFLICT",
+          "PAYMENT_SOURCE_UNVERIFIED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/v1/subscriptions/{subscription_id}/cancel-at-period-end": {
+      "post": {
+        "operationId": "apioe010Post2",
+        "summary": "Read and manage subscription state",
+        "description": "Server-bound subscription reference; expected version for command; idempotency/correlation\n\nResponse: State; effective end; owned-core preservation explanation; version",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-010",
+        "x-subflow": "OE-SF-004",
+        "x-authorization": "Subscriber PersonAccount; verified commerce service for source transitions",
+        "x-recent-auth": "Server-side purpose/TTL mapping for cancellation and high-impact plan changes; client cannot assert completion.",
+        "x-idempotency": "Required for command only",
+        "x-errors": [
+          "SUBSCRIPTION_NOT_FOUND",
+          "SUBSCRIPTION_STATE_CONFLICT",
+          "PAYMENT_SOURCE_UNVERIFIED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/gifts": {
+      "post": {
+        "operationId": "apioe011Post1",
+        "summary": "Prepare gift claim",
+        "description": "Verified source reference; intended recipient binding policy; idempotency/correlation\n\nResponse: Opaque gift reference; safe delivery state; no recipient Household details",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-011",
+        "x-subflow": "OE-SF-005",
+        "x-authorization": "Verified purchaser or allowlisted commerce workflow",
+        "x-recent-auth": "Decision pending",
+        "x-idempotency": "Required for command",
+        "x-errors": [
+          "GIFT_STATE_CONFLICT",
+          "PAYMENT_SOURCE_UNVERIFIED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/gifts/{gift_id}/claim": {
+      "post": {
+        "operationId": "apioe012Post1",
+        "summary": "Claim gift",
+        "description": "One-time purpose-bound claim proof; expected version; idempotency/correlation\n\nResponse: Generic committed outcome; ownership reference when policy allows",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "gift_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-012",
+        "x-subflow": "OE-SF-005",
+        "x-authorization": "Bound adult PersonAccount recipient; Agent and ChildProfile denied",
+        "x-recent-auth": "Purpose-bound recipient claim authentication under the signed action matrix.",
+        "x-idempotency": "Required for command",
+        "x-errors": [
+          "GIFT_ALREADY_CLAIMED",
+          "GIFT_EXPIRED",
+          "GIFT_REVOKED",
+          "GIFT_RECIPIENT_MISMATCH",
+          "GIFT_STATE_CONFLICT"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/gifts/{gift_id}": {
+      "get": {
+        "operationId": "apioe013Get1",
+        "summary": "Read or revoke unclaimed gift",
+        "description": "Opaque gift reference; expected version and idempotency for revoke\n\nResponse: Minimal delivery state; no recipient identity beyond approved masking",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "gift_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-013",
+        "x-subflow": "OE-SF-005",
+        "x-authorization": "Permitted gift participant; exact authority pending",
+        "x-recent-auth": "Decision pending for revoke",
+        "x-idempotency": "Required for revoke only",
+        "x-errors": [
+          "GIFT_NOT_FOUND",
+          "GIFT_REVOKED",
+          "GIFT_STATE_CONFLICT"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/v1/gifts/{gift_id}/revoke": {
+      "post": {
+        "operationId": "apioe013Post2",
+        "summary": "Read or revoke unclaimed gift",
+        "description": "Opaque gift reference; expected version and idempotency for revoke\n\nResponse: Minimal delivery state; no recipient identity beyond approved masking",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "gift_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-013",
+        "x-subflow": "OE-SF-005",
+        "x-authorization": "Permitted gift participant; exact authority pending",
+        "x-recent-auth": "Decision pending for revoke",
+        "x-idempotency": "Required for revoke only",
+        "x-errors": [
+          "GIFT_NOT_FOUND",
+          "GIFT_REVOKED",
+          "GIFT_STATE_CONFLICT"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ownership-rights/{ownership_right_id}/transfers": {
+      "post": {
+        "operationId": "apioe014Post1",
+        "summary": "Request ownership transfer",
+        "description": "Bound adult recipient reference; expected version; idempotency/correlation\n\nResponse: Opaque transfer reference and safe pending state",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "ownership_right_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-014",
+        "x-subflow": "OE-SF-006",
+        "x-authorization": "Current PersonAccount owner only; Agent Support and household roles denied",
+        "x-recent-auth": "Transfer-specific recent auth",
+        "x-idempotency": "Required for command",
+        "x-errors": [
+          "TRANSFER_NOT_ALLOWED",
+          "TRANSFER_STATE_CONFLICT",
+          "RECENT_AUTH_REQUIRED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ownership-transfers/{transfer_id}": {
+      "get": {
+        "operationId": "apioe015Get1",
+        "summary": "Accept cancel or read transfer",
+        "description": "Opaque transfer; expected version; idempotency/correlation for commands\n\nResponse: Minimal participant-safe state and terminal outcome",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-015",
+        "x-subflow": "OE-SF-006",
+        "x-authorization": "Bound recipient accepts; current owner cancels; support masked read only",
+        "x-recent-auth": "Transfer-specific recent auth for accept/cancel",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "TRANSFER_EXPIRED",
+          "TRANSFER_RECIPIENT_MISMATCH",
+          "TRANSFER_STATE_CONFLICT",
+          "STALE_RESOURCE_VERSION"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/v1/ownership-transfers/{transfer_id}/accept": {
+      "post": {
+        "operationId": "apioe015Post2",
+        "summary": "Accept cancel or read transfer",
+        "description": "Opaque transfer; expected version; idempotency/correlation for commands\n\nResponse: Minimal participant-safe state and terminal outcome",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-015",
+        "x-subflow": "OE-SF-006",
+        "x-authorization": "Bound recipient accepts; current owner cancels; support masked read only",
+        "x-recent-auth": "Transfer-specific recent auth for accept/cancel",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "TRANSFER_EXPIRED",
+          "TRANSFER_RECIPIENT_MISMATCH",
+          "TRANSFER_STATE_CONFLICT",
+          "STALE_RESOURCE_VERSION"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ownership-transfers/{transfer_id}/cancel": {
+      "post": {
+        "operationId": "apioe015Post3",
+        "summary": "Accept cancel or read transfer",
+        "description": "Opaque transfer; expected version; idempotency/correlation for commands\n\nResponse: Minimal participant-safe state and terminal outcome",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-015",
+        "x-subflow": "OE-SF-006",
+        "x-authorization": "Bound recipient accepts; current owner cancels; support masked read only",
+        "x-recent-auth": "Transfer-specific recent auth for accept/cancel",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "TRANSFER_EXPIRED",
+          "TRANSFER_RECIPIENT_MISMATCH",
+          "TRANSFER_STATE_CONFLICT",
+          "STALE_RESOURCE_VERSION"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/offline-licenses": {
+      "post": {
+        "operationId": "apioe016Post1",
+        "summary": "Issue offline license",
+        "description": "Validated device and effective-entitlement context; idempotency/correlation\n\nResponse: Signed bounded license; expiry; versions; minimal scope",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-016",
+        "x-subflow": "OE-SF-007",
+        "x-authorization": "Allowlisted license service for authenticated eligible device",
+        "x-recent-auth": "Device trust revalidation; signed step-up mapping for device registration or recovery.",
+        "x-idempotency": "Required for command",
+        "x-errors": [
+          "OFFLINE_LICENSE_STATE_CONFLICT",
+          "DEVICE_REVOKED",
+          "SIGNING_KEY_UNAVAILABLE"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfflineLicense"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/offline-licenses/{license_id}": {
+      "get": {
+        "operationId": "apioe017Get1",
+        "summary": "Read or refresh offline license",
+        "description": "Bound device proof; current license lineage/version; idempotency/correlation for refresh\n\nResponse: State; bounded replacement license when eligible; honest revoke propagation status",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "license_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-017",
+        "x-subflow": "OE-SF-007",
+        "x-authorization": "Bound registered device and allowlisted license service",
+        "x-recent-auth": "Device revalidation",
+        "x-idempotency": "Required for refresh only",
+        "x-errors": [
+          "OFFLINE_LICENSE_NOT_FOUND",
+          "OFFLINE_LICENSE_EXPIRED",
+          "OFFLINE_LICENSE_REVOKED",
+          "OFFLINE_LICENSE_STALE_VERSION",
+          "OFFLINE_LICENSE_SIGNATURE_INVALID",
+          "DEVICE_REVOKED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfflineLicense"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/v1/offline-licenses/{license_id}/refresh": {
+      "post": {
+        "operationId": "apioe017Post2",
+        "summary": "Read or refresh offline license",
+        "description": "Bound device proof; current license lineage/version; idempotency/correlation for refresh\n\nResponse: State; bounded replacement license when eligible; honest revoke propagation status",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "license_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-017",
+        "x-subflow": "OE-SF-007",
+        "x-authorization": "Bound registered device and allowlisted license service",
+        "x-recent-auth": "Device revalidation",
+        "x-idempotency": "Required for refresh only",
+        "x-errors": [
+          "OFFLINE_LICENSE_NOT_FOUND",
+          "OFFLINE_LICENSE_EXPIRED",
+          "OFFLINE_LICENSE_REVOKED",
+          "OFFLINE_LICENSE_STALE_VERSION",
+          "OFFLINE_LICENSE_SIGNATURE_INVALID",
+          "DEVICE_REVOKED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfflineLicense"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/mandatory-remedy-adjustments/{adjustment_id}": {
+      "get": {
+        "operationId": "apioe018Get1",
+        "summary": "Read mandatory-remedy or chargeback entitlement effect",
+        "description": "Opaque adjustment reference and caller context\n\nResponse: Authorized coarse state; exact approved effect; next action; no provider payload or fraud detail.",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "adjustment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-018",
+        "x-subflow": "OE-SF-008",
+        "x-authorization": "Affected adult or masked Support/Commerce projection",
+        "x-recent-auth": "No",
+        "x-idempotency": "Not applicable",
+        "x-errors": [
+          "MANDATORY_REMEDY_NOT_VERIFIED",
+          "MANDATORY_REMEDY_STATE_CONFLICT",
+          "CHARGEBACK_REVIEW_REQUIRED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MandatoryRemedyAdjustment"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/internal/v1/mandatory-remedy-adjustments": {
+      "post": {
+        "operationId": "apioe019Post1",
+        "summary": "Apply verified mandatory-remedy entitlement adjustment",
+        "description": "Signed trusted source; exact approved effect/version; independent approval when required; idempotency/correlation.\n\nResponse: Committed adjustment reference and independent source effects",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "internalServiceAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-019",
+        "x-subflow": "OE-SF-008",
+        "x-authorization": "Allowlisted Commerce or reconciliation workflow only; Support and Agent denied",
+        "x-recent-auth": "Service authentication and policy binding",
+        "x-idempotency": "Required for command",
+        "x-errors": [
+          "MANDATORY_REMEDY_SOURCE_UNVERIFIED",
+          "MANDATORY_REMEDY_STATE_CONFLICT",
+          "SUPPORT_DUAL_APPROVAL_REQUIRED",
+          "AUDIT_WRITE_FAILED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MandatoryRemedyAdjustment"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/recalls/effective": {
+      "get": {
+        "operationId": "apioe020Get1",
+        "summary": "Read effective recall",
+        "description": "Exact product edition batch pack or content selector; policy version\n\nResponse: Applicable signed recall restrictions and version; no compensation claim",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-020",
+        "x-subflow": "OE-SF-009",
+        "x-authorization": "Authenticated runtime/owner projection or allowlisted safety service",
+        "x-recent-auth": "No",
+        "x-idempotency": "Not applicable",
+        "x-errors": [
+          "RECALL_SCOPE_CONFLICT",
+          "RECALL_VERSION_STALE",
+          "SERVICE_PERMISSION_DENIED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/internal/v1/recall-projections": {
+      "post": {
+        "operationId": "apioe021Post1",
+        "summary": "Apply approved recall projection",
+        "description": "Signed approved recall reference; exact scope/version; idempotency/correlation\n\nResponse: Committed projection version and affected source count without personal data",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "internalServiceAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-021",
+        "x-subflow": "OE-SF-009",
+        "x-authorization": "Allowlisted Safety/Incident workflow only; Agent and Support denied",
+        "x-recent-auth": "Service authentication and approval evidence",
+        "x-idempotency": "Required for command",
+        "x-errors": [
+          "RECALL_SOURCE_UNVERIFIED",
+          "RECALL_SCOPE_CONFLICT",
+          "RECALL_VERSION_STALE",
+          "RECALL_APPROVAL_REQUIRED",
+          "RECALL_STATE_CONFLICT"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/support-adjustments": {
+      "post": {
+        "operationId": "apioe022Post1",
+        "summary": "Propose review and apply support adjustment",
+        "description": "Case-bound exact action; evidence references; expected versions; idempotency/correlation\n\nResponse: Masked proposal state; approval evidence; committed domain outcome reference",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-022",
+        "x-subflow": "OE-SF-010",
+        "x-authorization": "Support may propose; independent authorized human may approve; allowlisted workflow applies; Agent denied",
+        "x-recent-auth": "Recent auth and purpose binding for human actions",
+        "x-idempotency": "Required for every command",
+        "x-errors": [
+          "SUPPORT_ADJUSTMENT_NOT_ALLOWED",
+          "SUPPORT_DUAL_APPROVAL_REQUIRED",
+          "SUPPORT_SELF_APPROVAL_DENIED",
+          "SUPPORT_EVIDENCE_INSUFFICIENT",
+          "SUPPORT_ADJUSTMENT_CONFLICT",
+          "BREAK_GLASS_SCOPE_DENIED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/support-adjustments/{id}/approve": {
+      "post": {
+        "operationId": "apioe022Post2",
+        "summary": "Propose review and apply support adjustment",
+        "description": "Case-bound exact action; evidence references; expected versions; idempotency/correlation\n\nResponse: Masked proposal state; approval evidence; committed domain outcome reference",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-022",
+        "x-subflow": "OE-SF-010",
+        "x-authorization": "Support may propose; independent authorized human may approve; allowlisted workflow applies; Agent denied",
+        "x-recent-auth": "Recent auth and purpose binding for human actions",
+        "x-idempotency": "Required for every command",
+        "x-errors": [
+          "SUPPORT_ADJUSTMENT_NOT_ALLOWED",
+          "SUPPORT_DUAL_APPROVAL_REQUIRED",
+          "SUPPORT_SELF_APPROVAL_DENIED",
+          "SUPPORT_EVIDENCE_INSUFFICIENT",
+          "SUPPORT_ADJUSTMENT_CONFLICT",
+          "BREAK_GLASS_SCOPE_DENIED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/support-adjustments/{id}/apply": {
+      "post": {
+        "operationId": "apioe022Post3",
+        "summary": "Propose review and apply support adjustment",
+        "description": "Case-bound exact action; evidence references; expected versions; idempotency/correlation\n\nResponse: Masked proposal state; approval evidence; committed domain outcome reference",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "internalServiceAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-022",
+        "x-subflow": "OE-SF-010",
+        "x-authorization": "Support may propose; independent authorized human may approve; allowlisted workflow applies; Agent denied",
+        "x-recent-auth": "Recent auth and purpose binding for human actions",
+        "x-idempotency": "Required for every command",
+        "x-errors": [
+          "SUPPORT_ADJUSTMENT_NOT_ALLOWED",
+          "SUPPORT_DUAL_APPROVAL_REQUIRED",
+          "SUPPORT_SELF_APPROVAL_DENIED",
+          "SUPPORT_EVIDENCE_INSUFFICIENT",
+          "SUPPORT_ADJUSTMENT_CONFLICT",
+          "BREAK_GLASS_SCOPE_DENIED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/household-access-grants/{grant_id}/changes": {
+      "post": {
+        "operationId": "apioe023Post1",
+        "summary": "Change suspend reinstate or expire Household access grant",
+        "description": "Exact requested transition; expected version; reason category; idempotency/correlation\n\nResponse: Committed grant state/scope/version and honest propagation status",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "grant_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-023",
+        "x-subflow": "OE-SF-003",
+        "x-authorization": "Ownership holder by server-side PersonAccount guard or exact allowlisted workflow; Co-admin denied while decision open",
+        "x-recent-auth": "Purpose-bound recent auth for human mutation",
+        "x-idempotency": "Required",
+        "x-errors": [
+          "HOUSEHOLD_ACCESS_DENIED",
+          "HOUSEHOLD_GRANT_CONFLICT",
+          "STALE_RESOURCE_VERSION",
+          "AUDIT_WRITE_FAILED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HouseholdAccessGrant"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ownership-transfers/{transfer_id}/reject": {
+      "post": {
+        "operationId": "apioe024Post1",
+        "summary": "Reject expire or resolve transfer conflict",
+        "description": "Expected version; participant/workflow binding; reason category; idempotency/correlation\n\nResponse: Participant-safe terminal state; source ownership remains unchanged unless completion committed",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-024",
+        "x-subflow": "OE-SF-006",
+        "x-authorization": "Bound recipient for reject; allowlisted transfer workflow for expiry/conflict; Support/Agent denied mutation",
+        "x-recent-auth": "Transfer-specific recent auth where human command applies",
+        "x-idempotency": "Required",
+        "x-errors": [
+          "TRANSFER_EXPIRED",
+          "TRANSFER_RECIPIENT_MISMATCH",
+          "TRANSFER_STATE_CONFLICT",
+          "STALE_RESOURCE_VERSION"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/ownership-transfers/{transfer_id}/expire": {
+      "post": {
+        "operationId": "apioe024Post2",
+        "summary": "Reject expire or resolve transfer conflict",
+        "description": "Expected version; participant/workflow binding; reason category; idempotency/correlation\n\nResponse: Participant-safe terminal state; source ownership remains unchanged unless completion committed",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "internalServiceAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-024",
+        "x-subflow": "OE-SF-006",
+        "x-authorization": "Bound recipient for reject; allowlisted transfer workflow for expiry/conflict; Support/Agent denied mutation",
+        "x-recent-auth": "Transfer-specific recent auth where human command applies",
+        "x-idempotency": "Required",
+        "x-errors": [
+          "TRANSFER_EXPIRED",
+          "TRANSFER_RECIPIENT_MISMATCH",
+          "TRANSFER_STATE_CONFLICT",
+          "STALE_RESOURCE_VERSION"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/ownership-transfers/{transfer_id}/resolve-conflict": {
+      "post": {
+        "operationId": "apioe024Post3",
+        "summary": "Reject expire or resolve transfer conflict",
+        "description": "Expected version; participant/workflow binding; reason category; idempotency/correlation\n\nResponse: Participant-safe terminal state; source ownership remains unchanged unless completion committed",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "internalServiceAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-024",
+        "x-subflow": "OE-SF-006",
+        "x-authorization": "Bound recipient for reject; allowlisted transfer workflow for expiry/conflict; Support/Agent denied mutation",
+        "x-recent-auth": "Transfer-specific recent auth where human command applies",
+        "x-idempotency": "Required",
+        "x-errors": [
+          "TRANSFER_EXPIRED",
+          "TRANSFER_RECIPIENT_MISMATCH",
+          "TRANSFER_STATE_CONFLICT",
+          "STALE_RESOURCE_VERSION"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/offline-licenses/{license_id}/revoke": {
+      "post": {
+        "operationId": "apioe025Post1",
+        "summary": "Revoke expire download and inspect OfflineLicense replacement status",
+        "description": "Bound license/device/lineage; current versions; idempotency/correlation for commands\n\nResponse: Signed artifact only for bound eligible device; state and delivery evidence must distinguish server revoke from device receipt",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "license_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "internalServiceAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-025",
+        "x-subflow": "OE-SF-007",
+        "x-authorization": "Allowlisted license workflow for commands; bound device for artifact/status",
+        "x-recent-auth": "Device revalidation",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "OFFLINE_LICENSE_NOT_FOUND",
+          "OFFLINE_LICENSE_EXPIRED",
+          "OFFLINE_LICENSE_REVOKED",
+          "OFFLINE_LICENSE_STALE_VERSION",
+          "OFFLINE_LICENSE_SIGNATURE_INVALID"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfflineLicense"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/offline-licenses/{license_id}/expire": {
+      "post": {
+        "operationId": "apioe025Post2",
+        "summary": "Revoke expire download and inspect OfflineLicense replacement status",
+        "description": "Bound license/device/lineage; current versions; idempotency/correlation for commands\n\nResponse: Signed artifact only for bound eligible device; state and delivery evidence must distinguish server revoke from device receipt",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "license_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "internalServiceAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-025",
+        "x-subflow": "OE-SF-007",
+        "x-authorization": "Allowlisted license workflow for commands; bound device for artifact/status",
+        "x-recent-auth": "Device revalidation",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "OFFLINE_LICENSE_NOT_FOUND",
+          "OFFLINE_LICENSE_EXPIRED",
+          "OFFLINE_LICENSE_REVOKED",
+          "OFFLINE_LICENSE_STALE_VERSION",
+          "OFFLINE_LICENSE_SIGNATURE_INVALID"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfflineLicense"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/offline-licenses/{license_id}/artifact": {
+      "get": {
+        "operationId": "apioe025Get3",
+        "summary": "Revoke expire download and inspect OfflineLicense replacement status",
+        "description": "Bound license/device/lineage; current versions; idempotency/correlation for commands\n\nResponse: Signed artifact only for bound eligible device; state and delivery evidence must distinguish server revoke from device receipt",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "license_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-025",
+        "x-subflow": "OE-SF-007",
+        "x-authorization": "Allowlisted license workflow for commands; bound device for artifact/status",
+        "x-recent-auth": "Device revalidation",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "OFFLINE_LICENSE_NOT_FOUND",
+          "OFFLINE_LICENSE_EXPIRED",
+          "OFFLINE_LICENSE_REVOKED",
+          "OFFLINE_LICENSE_STALE_VERSION",
+          "OFFLINE_LICENSE_SIGNATURE_INVALID"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfflineLicense"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/v1/offline-license-lineages/{lineage_id}": {
+      "get": {
+        "operationId": "apioe025Get4",
+        "summary": "Revoke expire download and inspect OfflineLicense replacement status",
+        "description": "Bound license/device/lineage; current versions; idempotency/correlation for commands\n\nResponse: Signed artifact only for bound eligible device; state and delivery evidence must distinguish server revoke from device receipt",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "lineage_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-025",
+        "x-subflow": "OE-SF-007",
+        "x-authorization": "Allowlisted license workflow for commands; bound device for artifact/status",
+        "x-recent-auth": "Device revalidation",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "OFFLINE_LICENSE_NOT_FOUND",
+          "OFFLINE_LICENSE_EXPIRED",
+          "OFFLINE_LICENSE_REVOKED",
+          "OFFLINE_LICENSE_STALE_VERSION",
+          "OFFLINE_LICENSE_SIGNATURE_INVALID"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfflineLicense"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/v1/subscriptions/{subscription_id}/change-plan": {
+      "post": {
+        "operationId": "apioe026Post1",
+        "summary": "Upgrade downgrade resume subscription and handle payment method handoff",
+        "description": "Expected version; target plan reference; idempotency/correlation; no raw provider credential\n\nResponse: State/effective date/entitlement effect; payment method handoff owned by Commerce and never returned by Entitlement",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-026",
+        "x-subflow": "OE-SF-004",
+        "x-authorization": "Subscriber PersonAccount; verified Commerce workflow applies source facts",
+        "x-recent-auth": "Policy pending",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "SUBSCRIPTION_STATE_CONFLICT",
+          "PAYMENT_SOURCE_UNVERIFIED",
+          "SERVICE_PERMISSION_DENIED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/subscriptions/{subscription_id}/resume": {
+      "post": {
+        "operationId": "apioe026Post2",
+        "summary": "Upgrade downgrade resume subscription and handle payment method handoff",
+        "description": "Expected version; target plan reference; idempotency/correlation; no raw provider credential\n\nResponse: State/effective date/entitlement effect; payment method handoff owned by Commerce and never returned by Entitlement",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-026",
+        "x-subflow": "OE-SF-004",
+        "x-authorization": "Subscriber PersonAccount; verified Commerce workflow applies source facts",
+        "x-recent-auth": "Policy pending",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "SUBSCRIPTION_STATE_CONFLICT",
+          "PAYMENT_SOURCE_UNVERIFIED",
+          "SERVICE_PERMISSION_DENIED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/subscriptions/{subscription_id}/payment-method-handoff": {
+      "post": {
+        "operationId": "apioe026Post3",
+        "summary": "Upgrade downgrade resume subscription and handle payment method handoff",
+        "description": "Expected version; target plan reference; idempotency/correlation; no raw provider credential\n\nResponse: State/effective date/entitlement effect; payment method handoff owned by Commerce and never returned by Entitlement",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-026",
+        "x-subflow": "OE-SF-004",
+        "x-authorization": "Subscriber PersonAccount; verified Commerce workflow applies source facts",
+        "x-recent-auth": "Policy pending",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "SUBSCRIPTION_STATE_CONFLICT",
+          "PAYMENT_SOURCE_UNVERIFIED",
+          "SERVICE_PERMISSION_DENIED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/order-problems": {
+      "post": {
+        "operationId": "apioe027Post1",
+        "summary": "Report order problem or submit chargeback appeal",
+        "description": "Opaque own-order reference; issue category; bounded evidence references; idempotency/correlation; no refund amount command.\n\nResponse: Opaque case; coarse state and next step; explicit statement that report alone changes neither money nor rights.",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-027",
+        "x-subflow": "OE-SF-008",
+        "x-authorization": "Affected adult customer; Support may open from an assigned masked case; no direct financial or entitlement authority.",
+        "x-recent-auth": "Commerce/risk purpose binding",
+        "x-idempotency": "Required",
+        "x-errors": [
+          "ORDER_PROBLEM_DUPLICATE",
+          "MANDATORY_REMEDY_NOT_VERIFIED",
+          "SUPPORT_EVIDENCE_INSUFFICIENT",
+          "RATE_LIMITED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderProblem"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderProblemCommand"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/support-adjustments/{id}/reject": {
+      "post": {
+        "operationId": "apioe028Post1",
+        "summary": "Reject cancel or expire SupportAdjustment",
+        "description": "Expected version; decision/reason category; actor separation; idempotency/correlation\n\nResponse: Masked terminal state and no domain mutation when not applied",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-028",
+        "x-subflow": "OE-SF-010",
+        "x-authorization": "Independent reviewer rejects; original proposer may cancel before review if policy allows; workflow expires; Agent denied",
+        "x-recent-auth": "Purpose-bound recent auth",
+        "x-idempotency": "Required",
+        "x-errors": [
+          "SUPPORT_SELF_APPROVAL_DENIED",
+          "SUPPORT_EVIDENCE_INSUFFICIENT",
+          "SUPPORT_ADJUSTMENT_CONFLICT"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/support-adjustments/{id}/cancel": {
+      "post": {
+        "operationId": "apioe028Post2",
+        "summary": "Reject cancel or expire SupportAdjustment",
+        "description": "Expected version; decision/reason category; actor separation; idempotency/correlation\n\nResponse: Masked terminal state and no domain mutation when not applied",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-028",
+        "x-subflow": "OE-SF-010",
+        "x-authorization": "Independent reviewer rejects; original proposer may cancel before review if policy allows; workflow expires; Agent denied",
+        "x-recent-auth": "Purpose-bound recent auth",
+        "x-idempotency": "Required",
+        "x-errors": [
+          "SUPPORT_SELF_APPROVAL_DENIED",
+          "SUPPORT_EVIDENCE_INSUFFICIENT",
+          "SUPPORT_ADJUSTMENT_CONFLICT"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/support-adjustments/{id}/expire": {
+      "post": {
+        "operationId": "apioe028Post3",
+        "summary": "Reject cancel or expire SupportAdjustment",
+        "description": "Expected version; decision/reason category; actor separation; idempotency/correlation\n\nResponse: Masked terminal state and no domain mutation when not applied",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "internalServiceAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-028",
+        "x-subflow": "OE-SF-010",
+        "x-authorization": "Independent reviewer rejects; original proposer may cancel before review if policy allows; workflow expires; Agent denied",
+        "x-recent-auth": "Purpose-bound recent auth",
+        "x-idempotency": "Required",
+        "x-errors": [
+          "SUPPORT_SELF_APPROVAL_DENIED",
+          "SUPPORT_EVIDENCE_INSUFFICIENT",
+          "SUPPORT_ADJUSTMENT_CONFLICT"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pack-claim-disputes/{case_id}/evidence": {
+      "post": {
+        "operationId": "apioe029Post1",
+        "summary": "Submit inspect and dispose claim-dispute evidence",
+        "description": "Allowlisted evidence metadata/reference only; no raw secret; expected version; idempotency/correlation\n\nResponse: Requester-safe status; Support/Security receive separate field-allowlisted projections; retention/disposal receipt when authorized",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-029",
+        "x-subflow": "OE-SF-002;OE-SF-010",
+        "x-authorization": "Requester sees own case; assigned Support/Security see masked purpose-bound projection; no cross-case browsing",
+        "x-recent-auth": "Purpose-bound recent auth for evidence access",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "CLAIM_DISPUTE_REQUIRED",
+          "SUPPORT_EVIDENCE_INSUFFICIENT",
+          "SERVICE_PERMISSION_DENIED",
+          "STALE_RESOURCE_VERSION"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pack-claim-disputes/{case_id}": {
+      "get": {
+        "operationId": "apioe029Get2",
+        "summary": "Submit inspect and dispose claim-dispute evidence",
+        "description": "Allowlisted evidence metadata/reference only; no raw secret; expected version; idempotency/correlation\n\nResponse: Requester-safe status; Support/Security receive separate field-allowlisted projections; retention/disposal receipt when authorized",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-029",
+        "x-subflow": "OE-SF-002;OE-SF-010",
+        "x-authorization": "Requester sees own case; assigned Support/Security see masked purpose-bound projection; no cross-case browsing",
+        "x-recent-auth": "Purpose-bound recent auth for evidence access",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "CLAIM_DISPUTE_REQUIRED",
+          "SUPPORT_EVIDENCE_INSUFFICIENT",
+          "SERVICE_PERMISSION_DENIED",
+          "STALE_RESOURCE_VERSION"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/internal/v1/pack-claim-disputes/{case_id}/dispose-evidence": {
+      "post": {
+        "operationId": "apioe029Post3",
+        "summary": "Submit inspect and dispose claim-dispute evidence",
+        "description": "Allowlisted evidence metadata/reference only; no raw secret; expected version; idempotency/correlation\n\nResponse: Requester-safe status; Support/Security receive separate field-allowlisted projections; retention/disposal receipt when authorized",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "internalServiceAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-029",
+        "x-subflow": "OE-SF-002;OE-SF-010",
+        "x-authorization": "Requester sees own case; assigned Support/Security see masked purpose-bound projection; no cross-case browsing",
+        "x-recent-auth": "Purpose-bound recent auth for evidence access",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "CLAIM_DISPUTE_REQUIRED",
+          "SUPPORT_EVIDENCE_INSUFFICIENT",
+          "SERVICE_PERMISSION_DENIED",
+          "STALE_RESOURCE_VERSION"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/pack-activation-credentials/{credential_id}": {
+      "get": {
+        "operationId": "apioe030Get1",
+        "summary": "Read and administer PackActivationCredential lifecycle",
+        "description": "Opaque credential reference only; never plaintext secret; expected version; reason; idempotency/correlation\n\nResponse: State/attempt category/key version/consumed reference without digest or secret",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "credential_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          }
+        ],
+        "security": [
+          {
+            "internalServiceAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-030",
+        "x-subflow": "OE-SF-002",
+        "x-authorization": "Exact allowlisted entitlement/security workflow; Support read is masked case projection only",
+        "x-recent-auth": "Service authentication and approval evidence where required",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "PACK_NOT_ELIGIBLE",
+          "PACK_CLAIM_CONFLICT",
+          "STALE_RESOURCE_VERSION",
+          "AUDIT_WRITE_FAILED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        }
+      }
+    },
+    "/internal/v1/pack-activation-credentials/{credential_id}/revoke": {
+      "post": {
+        "operationId": "apioe030Post2",
+        "summary": "Read and administer PackActivationCredential lifecycle",
+        "description": "Opaque credential reference only; never plaintext secret; expected version; reason; idempotency/correlation\n\nResponse: State/attempt category/key version/consumed reference without digest or secret",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "credential_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "internalServiceAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-030",
+        "x-subflow": "OE-SF-002",
+        "x-authorization": "Exact allowlisted entitlement/security workflow; Support read is masked case projection only",
+        "x-recent-auth": "Service authentication and approval evidence where required",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "PACK_NOT_ELIGIBLE",
+          "PACK_CLAIM_CONFLICT",
+          "STALE_RESOURCE_VERSION",
+          "AUDIT_WRITE_FAILED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/pack-activation-credentials/{credential_id}/replace": {
+      "post": {
+        "operationId": "apioe030Post3",
+        "summary": "Read and administer PackActivationCredential lifecycle",
+        "description": "Opaque credential reference only; never plaintext secret; expected version; reason; idempotency/correlation\n\nResponse: State/attempt category/key version/consumed reference without digest or secret",
+        "tags": [
+          "OwnershipEntitlement"
+        ],
+        "parameters": [
+          {
+            "name": "credential_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/ExpectedVersion"
+          }
+        ],
+        "security": [
+          {
+            "internalServiceAuth": []
+          }
+        ],
+        "x-capability-id": "API-OE-030",
+        "x-subflow": "OE-SF-002",
+        "x-authorization": "Exact allowlisted entitlement/security workflow; Support read is masked case projection only",
+        "x-recent-auth": "Service authentication and approval evidence where required",
+        "x-idempotency": "Required for commands",
+        "x-errors": [
+          "PACK_NOT_ELIGIBLE",
+          "PACK_CLAIM_CONFLICT",
+          "STALE_RESOURCE_VERSION",
+          "AUDIT_WRITE_FAILED"
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized current or committed outcome.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ErrorResponse"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandRequest"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "internalServiceAuth": {
+        "type": "mutualTLS"
+      }
+    },
+    "parameters": {
+      "CorrelationId": {
+        "name": "X-Correlation-Id",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        }
+      },
+      "ExpectedVersion": {
+        "name": "If-Match",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "responses": {
+      "ErrorResponse": {
+        "description": "Privacy-safe error with recovery metadata.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "correlation_id"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]+$"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "correlation_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "current_version": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "OwnershipRight": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ownership_right_id",
+          "state",
+          "source_type",
+          "version",
+          "created_at"
+        ],
+        "properties": {
+          "ownership_right_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "ACTIVE",
+              "SUSPENDED",
+              "TRANSFER_PENDING",
+              "TRANSFERRED",
+              "REVOKED",
+              "RETIRED"
+            ]
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "PACK_ACTIVATION",
+              "VERIFIED_ORDER",
+              "GIFT",
+              "TRANSFER",
+              "MANDATORY_REMEDY_CORRECTION"
+            ]
+          },
+          "source_reference": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "HouseholdAccessGrant": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "grant_id",
+          "ownership_right_id",
+          "household_id",
+          "state",
+          "capabilities",
+          "version"
+        ],
+        "properties": {
+          "grant_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ownership_right_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "household_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "ACTIVE",
+              "SUSPENDED",
+              "EXPIRED",
+              "REVOKED"
+            ]
+          },
+          "capabilities": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "maxLength": 96
+            }
+          },
+          "effective_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "EffectiveEntitlementDecision": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evaluated_at",
+          "capabilities",
+          "source_categories",
+          "policy_version",
+          "authorization_version",
+          "revocation_version",
+          "projection_version"
+        ],
+        "properties": {
+          "evaluated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 96
+            },
+            "uniqueItems": true
+          },
+          "source_categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "OWNED",
+                "HOUSEHOLD_SHARED",
+                "SUBSCRIPTION",
+                "OFFLINE_LICENSE"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "policy_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "authorization_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "revocation_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "projection_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "revalidation_required": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PackActivationCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "activation_secret"
+        ],
+        "properties": {
+          "activation_secret": {
+            "type": "string",
+            "minLength": 22,
+            "maxLength": 512,
+            "writeOnly": true,
+            "description": "Private one-time activation value. Never log or echo."
+          },
+          "expected_pack_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "initial_household_share": {
+            "type": "boolean",
+            "default": false,
+            "description": "Explicit confirmation only; never inferred."
+          }
+        }
+      },
+      "PackActivationOutcome": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "activation_id",
+          "state",
+          "version"
+        ],
+        "properties": {
+          "activation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "COMMITTED",
+              "ALREADY_OWNED_BY_CALLER",
+              "DISPUTED",
+              "REJECTED"
+            ]
+          },
+          "ownership_right_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "household_access_grant_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "OfflineLicense": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "license_id",
+          "state",
+          "device_id",
+          "effective_until",
+          "policy_version",
+          "authorization_version",
+          "revocation_version",
+          "signed_artifact"
+        ],
+        "properties": {
+          "license_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ISSUED",
+              "ACTIVE",
+              "EXPIRING",
+              "EXPIRED",
+              "REVOKED",
+              "REPLACED"
+            ]
+          },
+          "device_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "effective_until": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "policy_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "authorization_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "revocation_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "signed_artifact": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 16384,
+            "writeOnly": false
+          }
+        }
+      },
+      "MandatoryRemedyAdjustment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "adjustment_id",
+          "state",
+          "source_type",
+          "effect_category",
+          "version"
+        ],
+        "properties": {
+          "adjustment_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "PENDING",
+              "COMPLETED",
+              "REJECTED",
+              "REVERSED"
+            ]
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "MANDATORY_LEGAL_REMEDY",
+              "CONTRACTUAL_CORRECTION",
+              "PROVIDER_CORRECTION",
+              "CHARGEBACK"
+            ]
+          },
+          "effect_category": {
+            "type": "string",
+            "enum": [
+              "NO_ENTITLEMENT_CHANGE",
+              "SOURCE_TERMINATED",
+              "CAPABILITY_SUSPENDED",
+              "RIGHT_REVOKED",
+              "RIGHT_REINSTATED"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "next_action": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 240
+          }
+        }
+      },
+      "OrderProblemCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order_reference",
+          "issue_category"
+        ],
+        "properties": {
+          "order_reference": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "issue_category": {
+            "type": "string",
+            "enum": [
+              "NOT_RECEIVED",
+              "DAMAGED",
+              "WRONG_ITEM",
+              "PAYMENT_DISCREPANCY",
+              "OTHER"
+            ]
+          },
+          "evidence_references": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "OrderProblem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "state",
+          "rights_changed"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "RECEIVED",
+              "IN_REVIEW",
+              "ACTION_REQUIRED",
+              "RESOLVED",
+              "CLOSED"
+            ]
+          },
+          "rights_changed": {
+            "type": "boolean",
+            "const": false,
+            "description": "Reporting alone never changes money or entitlement."
+          },
+          "next_action": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 240
+          }
+        }
+      },
+      "CommandRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason_category": {
+            "type": "string",
+            "maxLength": 96
+          },
+          "target_reference": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "capabilities": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "maxLength": 96
+            }
+          },
+          "evidence_references": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "CommandOutcome": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "outcome_id",
+          "state",
+          "version"
+        ],
+        "properties": {
+          "outcome_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "retry_after_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400
+          }
+        }
+      }
+    }
+  },
+  "x-baseline-status": "READY_FOR_IMPLEMENTATION_PENDING_DOMAIN_SECURITY_PRIVACY_REVIEW",
+  "x-owner-decision-register": "docs/requirements/02_ownership_entitlement/Owner_Decision_Gaps.csv"
+}

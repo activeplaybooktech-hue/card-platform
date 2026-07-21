@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/OwnershipRightStateChanged.payload.schema.json",
+  "title": "OwnershipRightStateChanged payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "ownership_ref",
+    "from_state",
+    "to_state",
+    "reason_category",
+    "version",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ownership_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "from_state": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "to_state": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "reason_category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-003",
+  "x-subflow": "OE-SF-001;OE-SF-006;OE-SF-008",
+  "x-producer": "Ownership workflow",
+  "x-privacy-classification": "CONFIDENTIAL",
+  "x-partition-key": "ownership_ref",
+  "x-idempotency-key": "transition outcome id",
+  "x-ordering-version": "ownership version"
+}

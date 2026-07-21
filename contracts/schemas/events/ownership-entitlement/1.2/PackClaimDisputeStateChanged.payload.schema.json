@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/PackClaimDisputeStateChanged.payload.schema.json",
+  "title": "PackClaimDisputeStateChanged payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "case_ref",
+    "requester_ref",
+    "from_state",
+    "to_state",
+    "reason_category",
+    "evidence_count",
+    "version",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "case_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "requester_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "from_state": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "to_state": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "reason_category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "evidence_count": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-027",
+  "x-subflow": "OE-SF-002;OE-SF-010",
+  "x-producer": "Claim dispute workflow",
+  "x-privacy-classification": "RESTRICTED_DISPUTE",
+  "x-partition-key": "case_ref",
+  "x-idempotency-key": "case transition outcome id",
+  "x-ordering-version": "case version"
+}

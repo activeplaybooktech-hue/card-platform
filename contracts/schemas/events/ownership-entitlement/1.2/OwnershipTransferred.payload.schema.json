@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/OwnershipTransferred.payload.schema.json",
+  "title": "OwnershipTransferred payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "transfer_ref",
+    "ownership_ref",
+    "prior_owner_ref",
+    "new_owner_ref",
+    "completed_at",
+    "ownership_version",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "transfer_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "ownership_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "prior_owner_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "new_owner_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ownership_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-014",
+  "x-subflow": "OE-SF-006",
+  "x-producer": "Ownership transfer workflow",
+  "x-privacy-classification": "RESTRICTED_PSEUDONYMOUS",
+  "x-partition-key": "ownership_ref",
+  "x-idempotency-key": "transfer completion outcome id",
+  "x-ordering-version": "ownership version"
+}

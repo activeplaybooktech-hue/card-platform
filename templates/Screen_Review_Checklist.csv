@@ -32,6 +32,12 @@ brand,UI-B-005,Trust Layer hoặc Wonder Layer được nhận diện rõ và á
 ux,UI-U-001,Có một primary action rõ ràng và không quá tải lựa chọn,MAJOR
 ux,UI-U-002,Không autoplay infinite feed fake urgency hoặc dark pattern,BLOCKER
 ux,UI-U-003,Người dùng có thể quay lại hủy bỏ qua hoặc dừng mà không bị trừng phạt,MAJOR
+copy,UI-L-001,Visible text CTA label placeholder helper error toast dialog và tooltip dùng ngôn ngữ đời thường phù hợp người dùng,BLOCKER
+copy,UI-L-002,Accessibility text gồm aria-label alt text và screen-reader announcement vượt cùng user-facing language gate,BLOCKER
+copy,UI-L-003,UI không chứa thuật ngữ code vận hành state role ID fixture token backend API session recovery fallback policy hoặc marker quyết định,BLOCKER
+copy,UI-L-004,Thông báo nêu rõ điều xảy ra bước tiếp theo và tác động thật,BLOCKER
+copy,UI-L-005,Thuật ngữ sản phẩm bắt buộc được giải thích bằng tiếng Việt ở lần xuất hiện đầu,MAJOR
+copy,UI-L-006,Screen chưa có renderer riêng fail closed và generic metadata wireframe không được dùng làm review candidate,BLOCKER
 trust,UI-T-001,"Giá, chu kỳ, gia hạn, tự động gia hạn, hủy và hậu quả sau hủy rõ khi áp dụng",BLOCKER
 trust,UI-T-002,Giải thích camera microphone dữ liệu ownership và device khớp kiến trúc thật,BLOCKER
 trust,UI-T-003,Trust evidence là bằng chứng xác minh được không phải privacy claim hoặc security badge tự tạo,BLOCKER

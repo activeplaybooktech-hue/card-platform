@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/ChargebackReviewRequired.payload.schema.json",
+  "title": "ChargebackReviewRequired payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "case_ref",
+    "source_ref",
+    "reason_category",
+    "risk_tier",
+    "state",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "case_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "reason_category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "risk_tier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "state": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-020",
+  "x-subflow": "OE-SF-008;OE-SF-010",
+  "x-producer": "Risk/reconciliation workflow",
+  "x-privacy-classification": "RESTRICTED_FINANCIAL",
+  "x-partition-key": "case_ref",
+  "x-idempotency-key": "verified source event id",
+  "x-ordering-version": "case version"
+}

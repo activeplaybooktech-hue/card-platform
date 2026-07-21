@@ -1,0 +1,192 @@
+{
+  "version": "1.2.0-rc.1",
+  "status": "READY_FOR_IMPLEMENTATION",
+  "events": [
+    {
+      "event_id": "EV-OE-001",
+      "event_name": "PackActivated",
+      "schema": "PackActivated.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-002",
+      "event_name": "OwnershipRightCreated",
+      "schema": "OwnershipRightCreated.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-003",
+      "event_name": "OwnershipRightStateChanged",
+      "schema": "OwnershipRightStateChanged.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-004",
+      "event_name": "HouseholdAccessGranted",
+      "schema": "HouseholdAccessGranted.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-005",
+      "event_name": "HouseholdAccessRevoked",
+      "schema": "HouseholdAccessRevoked.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-006",
+      "event_name": "EffectiveEntitlementChanged",
+      "schema": "EffectiveEntitlementChanged.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-007",
+      "event_name": "SubscriptionActivated",
+      "schema": "SubscriptionActivated.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-008",
+      "event_name": "SubscriptionStateChanged",
+      "schema": "SubscriptionStateChanged.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-009",
+      "event_name": "GiftPrepared",
+      "schema": "GiftPrepared.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-010",
+      "event_name": "GiftClaimed",
+      "schema": "GiftClaimed.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-011",
+      "event_name": "GiftStateChanged",
+      "schema": "GiftStateChanged.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-012",
+      "event_name": "OwnershipTransferRequested",
+      "schema": "OwnershipTransferRequested.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-013",
+      "event_name": "OwnershipTransferAccepted",
+      "schema": "OwnershipTransferAccepted.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-014",
+      "event_name": "OwnershipTransferred",
+      "schema": "OwnershipTransferred.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-015",
+      "event_name": "OwnershipTransferStateChanged",
+      "schema": "OwnershipTransferStateChanged.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-016",
+      "event_name": "OfflineLicenseIssued",
+      "schema": "OfflineLicenseIssued.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-017",
+      "event_name": "OfflineLicenseRevoked",
+      "schema": "OfflineLicenseRevoked.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-018",
+      "event_name": "OfflineLicenseReplaced",
+      "schema": "OfflineLicenseReplaced.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-019",
+      "event_name": "MandatoryRemedyAdjustmentRecorded",
+      "schema": "MandatoryRemedyAdjustmentRecorded.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-020",
+      "event_name": "ChargebackReviewRequired",
+      "schema": "ChargebackReviewRequired.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-021",
+      "event_name": "RecallActivated",
+      "schema": "RecallActivated.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-022",
+      "event_name": "RecallSuperseded",
+      "schema": "RecallSuperseded.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-023",
+      "event_name": "SupportAdjustmentProposed",
+      "schema": "SupportAdjustmentProposed.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-024",
+      "event_name": "SupportAdjustmentApproved",
+      "schema": "SupportAdjustmentApproved.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-025",
+      "event_name": "SupportAdjustmentApplied",
+      "schema": "SupportAdjustmentApplied.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-026",
+      "event_name": "PackActivationCredentialStateChanged",
+      "schema": "PackActivationCredentialStateChanged.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-027",
+      "event_name": "PackClaimDisputeStateChanged",
+      "schema": "PackClaimDisputeStateChanged.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-028",
+      "event_name": "HouseholdAccessGrantStateChanged",
+      "schema": "HouseholdAccessGrantStateChanged.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-029",
+      "event_name": "OfflineLicenseStateChanged",
+      "schema": "OfflineLicenseStateChanged.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-030",
+      "event_name": "SupportAdjustmentRejected",
+      "schema": "SupportAdjustmentRejected.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    },
+    {
+      "event_id": "EV-OE-031",
+      "event_name": "SupportAdjustmentStateChanged",
+      "schema": "SupportAdjustmentStateChanged.payload.schema.json",
+      "status": "CANDIDATE_SCHEMA_1_2"
+    }
+  ]
+}

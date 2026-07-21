@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/RecallSuperseded.payload.schema.json",
+  "title": "RecallSuperseded payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "recall_ref",
+    "prior_version",
+    "new_version",
+    "effective_at",
+    "approval_ref",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recall_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "prior_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "new_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "effective_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approval_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-022",
+  "x-subflow": "OE-SF-009",
+  "x-producer": "Approved Safety/Incident workflow",
+  "x-privacy-classification": "CONFIDENTIAL_SAFETY",
+  "x-partition-key": "recall_ref",
+  "x-idempotency-key": "recall approval plus new version",
+  "x-ordering-version": "recall version"
+}

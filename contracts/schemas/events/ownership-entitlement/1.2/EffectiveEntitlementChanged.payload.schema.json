@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.example.vn/events/ownership-entitlement/1.2/EffectiveEntitlementChanged.payload.schema.json",
+  "title": "EffectiveEntitlementChanged payload v1.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "occurred_at",
+    "subject_scope_ref",
+    "source_categories",
+    "availability",
+    "effective_until",
+    "projection_version",
+    "correlation_id",
+    "schema_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "subject_scope_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "source_categories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 96
+      },
+      "uniqueItems": true
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "ALLOW",
+        "DENY",
+        "REVALIDATION_REQUIRED"
+      ]
+    },
+    "effective_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "projection_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "x-event-id": "EV-OE-006",
+  "x-subflow": "OE-SF-003;OE-SF-004;OE-SF-007;OE-SF-009",
+  "x-producer": "Entitlement projection workflow",
+  "x-privacy-classification": "CONFIDENTIAL_PSEUDONYMOUS",
+  "x-partition-key": "subject_scope_ref",
+  "x-idempotency-key": "projection calculation id",
+  "x-ordering-version": "projection version"
+}

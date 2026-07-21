@@ -50,8 +50,25 @@ Mâu thuẫn giữa `F-*`, `FA-*` và `SCREEN-*` phải giữ trạng thái `PRO
 11. Hoàn tất chuỗi traceability:
     `Use Case → Business Rule → Screen → State → Prototype → Screenshot → Acceptance Test → Codex implementation task`.
 12. Chạy checklist tại `.agents/skills/active-playbook-screen-design/screen-review-checklist.md` và `templates/Screen_Review_Checklist.csv`.
-13. Gửi visual cho human reviewer. Codex/AI Agent không được tự approve.
-14. Chỉ tạo visual regression/golden baseline sau khi có human approval được ghi nhận.
+13. Chạy user-facing language gate trên text nhìn thấy và accessibility text; có thuật ngữ nội bộ thì dừng render/review và sửa copy.
+14. Gửi visual cho human reviewer. Codex/AI Agent không được tự approve.
+15. Chỉ tạo visual regression/golden baseline sau khi có human approval được ghi nhận.
+
+### UTF-8 gate bắt buộc
+
+- Đọc và ghi mọi Requirement, JSON manifest, CSV traceability, HTML/CSS/JS prototype và review evidence bằng UTF-8 tường minh; file mới dùng UTF-8 không BOM và LF.
+- Trên Windows PowerShell, không dùng encoding mặc định để đọc rồi ghi lại nội dung tiếng Việt. Nếu dùng cmdlet nội dung/CSV, phải chọn cơ chế UTF-8 xác định và kiểm tra byte đầu ra.
+- Trước render và trước bàn giao, parse file bằng runtime UTF-8 strict, kiểm tra một mẫu tiếng Việt có dấu và quét mojibake (`áº`, `á»`, `vĂ`, `Ä‘`, `Æ°`, `â€“`, `â†’`, `�`). Có mojibake hoặc replacement character thì dừng render/approval và sửa source trước.
+
+### User-facing language gate bắt buộc
+
+- Phân biệt rõ technical metadata với microcopy. Chỉ quét trên bề mặt người dùng: text node, CTA, label, placeholder, helper, error, toast, dialog, tooltip, `aria-label`, alt text và screen-reader announcement.
+- Chặn các thuật ngữ code/vận hành: `section`, `state`, `actor`, `fixture`, `token`, `Screen ID`, `backend`, `frontend`, `API`, `payload`, `telemetry`, `session`, `recovery`, `fallback`, `challenge`, `factor`, `registry`, `policy`, `scope`, `role`, state ID, Owner Decision marker và ID truy vết.
+- Không chặn các từ nằm trong Requirement, manifest, traceability, DOM class/data attribute hoặc code identifier nếu chúng không được người dùng hoặc assistive technology đọc.
+- Copy đạt khi người dùng hiểu ngay điều gì xảy ra, việc cần làm và điều gì chưa thay đổi. Ưu tiên “không có kết nối mạng”, “đăng nhập lại”, “cách khác để tiếp tục”, “quyền của bạn”, “những hồ sơ bạn được xem”, “mã xác minh”.
+- Thuật ngữ sản phẩm bắt buộc như Passkey chỉ được giữ khi Requirement cho phép và có lời giải thích tiếng Việt trong lần xuất hiện đầu.
+- Không đưa `[OWNER DECISION REQUIRED]`, `PROVISIONAL_PENDING_*`, `OD-*`, `ODG-*`, `BR-*`, `API-*`, `EVT-*`, role code hoặc fixture marker lên UI. Giữ chúng trong artefact nội bộ và block screen nếu thiếu quyết định.
+- Prototype chưa có renderer riêng phải fail closed; không dùng generic metadata/wireframe làm review candidate.
 
 ## Artefact tối thiểu cho một screen hoàn chỉnh
 
@@ -93,3 +110,4 @@ Dừng phần bị ảnh hưởng và ghi `[OWNER DECISION REQUIRED]` khi:
 - Tự đánh dấu visual/baseline `APPROVED` hoặc tự điền human reviewer.
 - Cài package, gọi Internet hoặc AI image/video provider nếu task không cho phép.
 - Sửa production code, migration hoặc RLS trong BA/documentation task.
+- Đưa thuật ngữ code/vận hành, state/role ID, fixture, token hoặc Owner Decision marker lên UI/accessibility text.
