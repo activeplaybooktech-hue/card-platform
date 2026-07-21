@@ -2188,7 +2188,10 @@ class _EntitlementDetailComposition extends StatelessWidget {
         children: [
           const SizedBox(height: 18),
           _DetailHeading(
-              spec: spec, tablet: tablet, compact: scenario.largeText),
+            spec: spec,
+            tablet: tablet,
+            compact: scenario.largeText,
+          ),
           const SizedBox(height: 14),
           if (_loading)
             const _DetailLoadingBody()
@@ -2491,8 +2494,11 @@ class _OwnershipRightCard extends StatelessWidget {
               ),
             ),
             SizedBox(width: 8),
-            Icon(Icons.lock_outline_rounded,
-                color: Color(0xFF83E6DD), size: 18),
+            Icon(
+              Icons.lock_outline_rounded,
+              color: Color(0xFF83E6DD),
+              size: 18,
+            ),
           ],
         ),
       );
@@ -2642,8 +2648,11 @@ class _ReasonRow extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded,
-                color: Color(0xFF9AA7B7), size: 19),
+            const Icon(
+              Icons.chevron_right_rounded,
+              color: Color(0xFF9AA7B7),
+              size: 19,
+            ),
           ],
         ),
       );
@@ -2789,7 +2798,10 @@ class _DetailIssueBody extends StatelessWidget {
         border: Border.all(color: _border),
         boxShadow: const [
           BoxShadow(
-              color: Color(0x10081A36), blurRadius: 22, offset: Offset(0, 9)),
+            color: Color(0x10081A36),
+            blurRadius: 22,
+            offset: Offset(0, 9),
+          ),
         ],
       ),
       child: Column(

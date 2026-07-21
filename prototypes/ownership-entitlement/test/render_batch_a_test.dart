@@ -65,7 +65,8 @@ void main() {
       final singleArtboard = Platform.environment['OE_SINGLE'] == '1';
       if (singleArtboard && scenarios.length != 1) {
         throw StateError(
-            'OE_SINGLE requires exactly one screen/state scenario.');
+          'OE_SINGLE requires exactly one screen/state scenario.',
+        );
       }
       final viewport = viewports.single;
       final columns = scenarios.length < 8 ? scenarios.length : 8;

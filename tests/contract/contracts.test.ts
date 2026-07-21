@@ -7,6 +7,15 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const schemaAnnotationKeywords = [
+  "x-event-id",
+  "x-idempotency-key",
+  "x-ordering-version",
+  "x-partition-key",
+  "x-privacy-classification",
+  "x-producer",
+  "x-subflow"
+] as const;
 
 const recursivelyFindJson = async (directory: string): Promise<string[]> => {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -36,13 +45,18 @@ describe("canonical contracts", () => {
   });
 
   it("validates every JSON Schema with the 2020-12 dialect", async () => {
-    const paths = await recursivelyFindJson(resolve(repositoryRoot, "contracts/schemas"));
-    expect(paths).toHaveLength(33);
+    const paths = (await recursivelyFindJson(resolve(repositoryRoot, "contracts/schemas"))).filter(
+      (path) => path.endsWith(".schema.json")
+    );
+    expect(paths).toHaveLength(64);
 
     for (const path of paths) {
       const schema = JSON.parse(await readFile(path, "utf8")) as Record<string, unknown>;
       const ajv = new Ajv2020({ allErrors: true, allowUnionTypes: true, strict: true });
       addFormats(ajv);
+      for (const keyword of schemaAnnotationKeywords) {
+        ajv.addKeyword({ keyword, schemaType: "string" });
+      }
       expect(() => ajv.compile(schema), path).not.toThrow();
     }
   });
