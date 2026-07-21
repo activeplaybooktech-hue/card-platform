@@ -1,0 +1,63 @@
+category,check_id,result,evidence,notes
+functional,UI-F-001,PASS,docs/requirements/01_identity_household/screens/F-037.md,UC-FAM-002 and BR-IAM-004..006 mapped
+functional,UI-F-002,PASS,docs/requirements/01_identity_household/screens/F-037.md,Backend deny-by-default and no UI authorization substitute
+functional,UI-F-003,PASS,docs/requirements/01_identity_household/screens/F-037.md,Entry back safe stop auth expiry and blocking exit specified
+functional,UI-F-004,PASS,docs/requirements/01_identity_household/screens/F-037.md,Primary action is navigation to F038 with state conditions
+functional,UI-F-005,PASS,docs/requirements/01_identity_household/screens/F-037.md,F037 is read-only and downstream command boundary is explicit
+functional,UI-F-006,PASS,docs/requirements/01_identity_household/screens/F-037.md,Error catalogue and safe recovery mapped
+states,UI-S-001,PASS,design/screens/identity-household/F-037/screen-manifest.json,Exactly 15 required states
+states,UI-S-002,PASS,design/screens/identity-household/F-037/screen-manifest.json,Every state has applicability and reason
+states,UI-S-003,PASS,docs/requirements/01_identity_household/screens/F-037.md,Every applicable state has trigger content action and exit
+states,UI-S-004,PASS,design/screens/identity-household/F-037/screen-manifest.json,Not-applicable states have no prototype or PNG
+states,UI-S-005,PASS,design/screens/identity-household/F-037/F-037__DEFAULT__390x844__v1.png,Stable list and one primary action
+states,UI-S-006,PASS,design/screens/identity-household/F-037/F-037__LOADING__390x844__v1.png,Skeleton and disabled write navigation
+states,UI-S-007,PASS,design/screens/identity-household/F-037/F-037__EMPTY__390x844__v1.png,Only pending invitations are empty
+states,UI-S-008,PASS,design/screens/identity-household/F-037/F-037__SUCCESS__390x844__v1.png,Pending invite does not imply granted access
+states,UI-S-009,PASS,design/screens/identity-household/F-037/F-037__ERROR_RECOVERABLE__390x844__v1.png,Last-known timestamp and retry
+states,UI-S-010,PASS,design/screens/identity-household/F-037/F-037__ERROR_BLOCKING__390x844__v1.png,Household data hidden with safe exit
+states,UI-S-011,PASS,design/screens/identity-household/F-037/F-037__OFFLINE__390x844__v1.png,No offline write implication
+states,UI-S-012,NOT_APPLICABLE,docs/requirements/01_identity_household/screens/F-037.md,No operating-system permission
+states,UI-S-013,PASS,design/screens/identity-household/F-037/F-037__PERMISSION_DENIED__390x844__v1.png,Denial hides data and explains safe exit
+states,UI-S-014,PASS,design/screens/identity-household/F-037/F-037__SESSION_EXPIRED__390x844__v1.png,List hidden and sign-in required
+states,UI-S-015,PASS,design/screens/identity-household/F-037/F-037__READ_ONLY__390x844__v1.png,Self-only summary and no write action
+states,UI-S-016,NOT_APPLICABLE,docs/requirements/01_identity_household/screens/F-037.md,Confirmation belongs to downstream screens
+states,UI-S-017,NOT_APPLICABLE,docs/requirements/01_identity_household/screens/F-037.md,No destructive command on F037
+states,UI-S-018,PASS,design/screens/identity-household/F-037/F-037__REDUCED_MOTION__390x844__v1.png,Meaning and controls preserved without motion
+states,UI-S-019,PASS,design/screens/identity-household/F-037/F-037__LARGE_TEXT__390x844__v1.png,Rows reflow and controls remain scroll-reachable
+brand,UI-B-001,PASS,prototypes/identity-household/assets/members-list.js,Canonical mark is used without modification
+brand,UI-B-002,PASS,prototypes/identity-household/assets/members-list.css,Canonical token values inherited from prototype root
+brand,UI-B-003,PASS,design/screens/identity-household/F-037/F-037__DEFAULT__390x844__v1.png,Raster mark is on a light surface
+brand,UI-B-004,NOT_APPLICABLE,docs/requirements/01_identity_household/screens/F-037.md,No SVG transparent or inverse asset required
+brand,UI-B-005,PASS,docs/requirements/01_identity_household/screens/F-037.md,Parent Trust Layer is explicit
+ux,UI-U-001,PASS,design/screens/identity-household/F-037/F-037__DEFAULT__390x844__v1.png,One primary action and one row action
+ux,UI-U-002,PASS,docs/reviews/F-037_SCREEN_REVIEW.md,No autoplay feed urgency or dark pattern
+ux,UI-U-003,PASS,prototypes/identity-household/assets/members-list.js,Back and help remain available
+copy,UI-L-001,PASS,prototypes/identity-household/assets/members-list.js,Plain Vietnamese visible copy
+copy,UI-L-002,PASS,prototypes/identity-household/assets/members-list.js,Accessible names pass the same language gate
+copy,UI-L-003,PASS,docs/reviews/F-037_SCREEN_REVIEW.md,No internal vocabulary or identifiers on UI
+copy,UI-L-004,PASS,prototypes/identity-household/assets/members-list.js,Messages explain event next action and effect
+copy,UI-L-005,NOT_APPLICABLE,docs/requirements/01_identity_household/screens/F-037.md,No mandatory technical product term
+copy,UI-L-006,PASS,prototypes/identity-household/assets/members-list.js,Dedicated renderer sets visual review ready
+trust,UI-T-001,NOT_APPLICABLE,docs/requirements/01_identity_household/screens/F-037.md,No commerce
+trust,UI-T-002,PASS,docs/reviews/F-037_SCREEN_REVIEW.md,Household data and stale projection behavior match the requirement
+trust,UI-T-003,PASS,docs/reviews/F-037_SCREEN_REVIEW.md,Trust evidence is operational not a badge or claim
+ethics,UI-E-001,PASS,docs/reviews/F-037_SCREEN_REVIEW.md,No fabricated claim scarcity urgency or trust signal
+ethics,UI-E-002,PASS,docs/reviews/F-037_SCREEN_REVIEW.md,OD-004 introduces no upgrade promise
+child,UI-C-001,PASS,docs/reviews/F-037_SCREEN_REVIEW.md,No child-directed commerce pressure ranking or shame
+child,UI-C-002,PASS,docs/requirements/01_identity_household/screens/F-037.md,Parent surface and backend authorization required
+child,UI-C-003,NOT_APPLICABLE,docs/requirements/01_identity_household/screens/F-037.md,Not Play Mode
+accessibility,UI-A-001,PENDING,docs/reviews/F-037_SCREEN_REVIEW.md,Static focus contrast and semantics reviewed; manual assistive technology review pending
+accessibility,UI-A-002,PASS,prototypes/identity-household/assets/members-list.css,Interactive targets are at least 44x44
+accessibility,UI-A-003,PASS,prototypes/identity-household/assets/members-list.js,Status uses text and icon; no audio or video
+evidence,UI-V-001,PASS,design/screens/identity-household/F-037/,48 PNG files rendered from deterministic source
+evidence,UI-V-002,PASS,docs/requirements/01_identity_household/screens/F-037.md,All applicable state and viewport renders linked
+evidence,UI-V-003,PASS,design/screens/identity-household/F-037/screen-manifest.json,No fake path for non-applicable state
+evidence,UI-V-004,PASS,docs/reviews/F-037_SCREEN_REVIEW.md,BA render is not a production baseline
+manifest,UI-M-001,PASS,design/screens/identity-household/F-037/screen-manifest.json,Schema and provisional screen authority are recorded
+manifest,UI-M-002,PASS,design/screens/identity-household/F-037/screen-manifest.json,Source token brand state and blockers recorded
+manifest,UI-M-003,PASS,design/screens/identity-household/F-037/screen-manifest.json,Approval remains pending with no invented reviewer
+traceability,UI-X-001,PASS,docs/traceability/Screen_Visual_Traceability.csv,Use case through human-review gate recorded
+traceability,UI-X-002,PASS,design/screens/identity-household/F-037/screen-manifest.json,Referenced source evidence and tests exist
+review,UI-R-001,PASS,docs/reviews/F-037_SCREEN_REVIEW.md,Accessibility trust child safety and ethical conversion recorded
+review,UI-R-002,PENDING,design/screens/identity-household/F-037/screen-manifest.json,Human visual approval not yet supplied
+review,UI-R-003,PASS,design/screens/identity-household/F-037/screen-manifest.json,Codex did not approve visual or baseline

@@ -1,0 +1,40 @@
+// DO NOT EDIT MANUALLY. Generated from design/tokens/active-playbook.tokens.json by tools/scripts/generate.mjs.
+abstract final class ApTokens {
+  static const double accessibilityContrastLarge = 3.0;
+  static const double accessibilityContrastNormal = 4.5;
+  static const double accessibilityTouchTargetMin = 44.0;
+  static const double accessibilityTouchTargetPreferred = 48.0;
+  static const String colorBorderDefault = "#DDE5F0";
+  static const String colorBrandBlue = "#018BFD";
+  static const String colorBrandCoral = "#FD5149";
+  static const String colorBrandNavy = "#01235E";
+  static const String colorBrandOrange = "#FDA504";
+  static const String colorBrandPurple = "#896BFC";
+  static const String colorBrandTeal = "#01AAA6";
+  static const String colorCanvasHorizon = "#F4F7FB";
+  static const String colorCanvasNight = "#06142D";
+  static const String colorCanvasSurface = "#FFFFFF";
+  static const String colorCanvasWarm = "#FFF9F3";
+  static const String colorInkPrimary = "#081A36";
+  static const String colorInkSoft = "#52637B";
+  static const double motionCardPortalMs = 750.0;
+  static const double motionComponentMs = 280.0;
+  static const double motionMicroMs = 200.0;
+  static const double motionPageMs = 360.0;
+  static const double motionPressMs = 110.0;
+  static const double radiusButton = 16.0;
+  static const double radiusCard = 28.0;
+  static const double radiusInput = 16.0;
+  static const double radiusStage = 36.0;
+  static const double spaceCardPaddingLg = 24.0;
+  static const double spaceCardPaddingSm = 16.0;
+  static const double spaceCtaGap = 16.0;
+  static const double spaceGroupGapLg = 36.0;
+  static const double spaceGroupGapSm = 28.0;
+  static const double spaceMobileMargin = 20.0;
+  static const double typographyBodyMax = 18.0;
+  static const double typographyBodyMin = 16.0;
+  static const String typographyFamily = "Be Vietnam Pro Variable";
+  static const double typographyLabelMax = 16.0;
+  static const double typographyLabelMin = 14.0;
+}

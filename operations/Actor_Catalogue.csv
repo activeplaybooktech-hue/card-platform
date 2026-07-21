@@ -1,0 +1,12 @@
+actor_id,actor_type,authentication_state,description,security_principal,canonical_status
+ADULT_PUBLIC,HUMAN,UNAUTHENTICATED,Người lớn chưa có phiên hợp lệ; chỉ được dùng các thao tác public chống enumeration.,NO,CANONICAL
+ADULT_AUTHENTICATED,HUMAN,AUTHENTICATED,Người lớn có tài khoản và phiên hợp lệ; quyền resource vẫn phải kiểm tra riêng.,YES,CANONICAL
+INVITED_ADULT,HUMAN,AUTHENTICATED_OR_PURPOSE_BOUND,Người lớn nhận lời mời; chỉ xem và quyết định đúng lời mời được ràng buộc.,YES,CANONICAL
+R-OWNER,ROLE,AUTHENTICATED,Chủ duy nhất của Household.,YES,CANONICAL
+R-COADMIN,ROLE,AUTHENTICATED,Đồng quản lý duy nhất; không chuyển ownership hoặc thay Owner.,YES,CANONICAL
+R-CAREGIVER,ROLE,AUTHENTICATED,Người chăm sóc với child scope được cấp rõ ràng.,YES,CANONICAL
+R-SUPPORT,ROLE,OPERATOR_AUTHENTICATED,Nhân sự hỗ trợ; không có quyền trực tiếp trên Household ngoài workflow được cấp.,YES,CANONICAL
+R-SECURITY,ROLE,OPERATOR_AUTHENTICATED,Nhân sự security; điều tra và duyệt break-glass theo dual control.,YES,CANONICAL
+R-PLATFORM,ROLE,OPERATOR_AUTHENTICATED,Nhân sự nền tảng; đồng duyệt break-glass nhưng không có quyền nội dung hay ownership.,YES,CANONICAL
+CORE_API_IDENTITY,SERVICE,SERVICE_AUTHENTICATED,Định danh dịch vụ Core API thực thi command theo policy versioned.,YES,CANONICAL
+OUTBOX_PUBLISHER,SERVICE,SERVICE_AUTHENTICATED,Định danh chỉ đọc outbox và ghi trạng thái phát sự kiện.,YES,CANONICAL

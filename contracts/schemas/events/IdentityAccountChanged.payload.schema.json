@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IdentityAccountChanged",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["account_id", "change_type", "authorization_version"],
+  "properties": {
+    "account_id": {"type": "string", "format": "uuid"},
+    "change_type": {"type": "string", "enum": ["CREATED", "STATUS_CHANGED"]},
+    "account_status": {"type": "string", "enum": ["ACTIVE", "SUSPENDED", "CLOSED"]},
+    "authorization_version": {"type": "integer", "minimum": 1}
+  }
+}

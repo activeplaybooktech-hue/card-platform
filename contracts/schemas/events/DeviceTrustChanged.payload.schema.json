@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DeviceTrustChanged",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["account_id", "device_id", "state", "version", "authorization_version"],
+  "properties": {
+    "account_id": {"type": "string", "format": "uuid"},
+    "device_id": {"type": "string", "format": "uuid"},
+    "state": {"type": "string", "enum": ["UNTRUSTED", "TRUST_PENDING", "TRUSTED", "REVOKED"]},
+    "version": {"type": "integer", "minimum": 1},
+    "authorization_version": {"type": "integer", "minimum": 1},
+    "reason_code": {"type": "string", "maxLength": 80}
+  }
+}

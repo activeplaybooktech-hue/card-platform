@@ -1,0 +1,42 @@
+# JavaScript / TypeScript
+node_modules/
+.pnpm-store/
+.turbo/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Next.js / Storybook / Playwright
+.next/
+storybook-static/
+playwright-report/
+test-results/
+
+# Dart / Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+*.iml
+
+# Local services and environment
+.env
+.env.*
+!.env.example
+.supabase/
+supabase/.branches/
+supabase/.temp/
+temporal-data/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Editors / OS
+.idea/
+.vscode/settings.json
+.DS_Store
+Thumbs.db

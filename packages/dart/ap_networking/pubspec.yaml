@@ -1,0 +1,14 @@
+name: ap_networking
+description: Provider-neutral API and interceptor ports.
+version: 0.0.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+
+dependencies:
+  ap_foundation: 0.0.0
+
+dev_dependencies:
+  test: 1.31.0

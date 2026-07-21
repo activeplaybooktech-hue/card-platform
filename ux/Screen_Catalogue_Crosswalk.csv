@@ -1,0 +1,55 @@
+legacy_screen_id,canonical_screen_ids,relationship,legacy_source,canonical_source,status,effective_version,notes
+FA-ONB-001,F-002,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Onboarding
+FA-AUTH-001,F-003;F-004;F-005;F-006,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Legacy auth surface split by method and recovery
+FA-FAM-001,F-008,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Household create
+"",F-001,CANONICAL_ONLY,NOT_APPLICABLE,ux/Screen_Spec_Catalogue.csv,CANONICAL,1.1.0,No legacy alias; app launch and session check
+"",F-007,CANONICAL_ONLY,NOT_APPLICABLE,ux/Screen_Spec_Catalogue.csv,CANONICAL,1.1.0,No legacy alias; consent and minimum-data explanation
+"",F-009,CANONICAL_ONLY,NOT_APPLICABLE,ux/Screen_Spec_Catalogue.csv,CANONICAL,1.1.0,No legacy alias; invitation decision
+"",F-041,CANONICAL_ONLY,NOT_APPLICABLE,ux/Screen_Spec_Catalogue.csv,CANONICAL,1.1.0,No legacy alias; account devices
+"",F-042,CANONICAL_ONLY,NOT_APPLICABLE,ux/Screen_Spec_Catalogue.csv,CANONICAL,1.1.0,No legacy alias; device and session detail
+"",F-043,CANONICAL_ONLY,NOT_APPLICABLE,ux/Screen_Spec_Catalogue.csv,CANONICAL,1.1.0,No legacy alias; authentication factors
+"",F-044,CANONICAL_ONLY,NOT_APPLICABLE,ux/Screen_Spec_Catalogue.csv,CANONICAL,1.1.0,No legacy alias; security alerts
+"",F-053,CANONICAL_ONLY,NOT_APPLICABLE,ux/Screen_Spec_Catalogue.csv,CANONICAL,1.1.0,No legacy alias; step-up authentication
+"",F-055,CANONICAL_ONLY,NOT_APPLICABLE,ux/Screen_Spec_Catalogue.csv,CANONICAL,1.1.0,No legacy alias; shared Household device mode
+FA-CHILD-001,F-010;F-054,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Create and manage child profile
+FA-MEMBER-001,F-037;F-038;F-039;F-040,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Member list invite detail and child scope
+FA-HOME-001,F-011,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Home
+FA-CAT-001,F-012,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Catalogue
+FA-CAT-002,F-013,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Product detail
+FA-ORDER-001,F-014;F-015,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Cart and checkout
+FA-ORDER-002,F-016;F-017,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Payment result and order detail
+FA-ACT-001,F-018;F-019;F-020;F-021;F-022;F-023,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Activation lifecycle
+FA-ENT-001,F-024;F-025;F-045;F-047,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Library ownership and plan
+FA-PACK-001,F-026,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Offline pack
+FA-ROUTE-001,F-027,MANY_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Session preparation
+FA-PREP-001,F-027,MANY_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Material preparation is part of F-027
+FA-CHOICE-001,F-027,MANY_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Child choice prompt is part of F-027
+FA-SCAN-001,F-028;F-029,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Camera and manual selection
+FA-LINK-001,F-030,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Linker result
+FA-PLAY-001,F-031,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Dynamic player
+FA-HAND-001,F-032,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Screen handoff
+FA-FEED-001,F-033;F-034,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Real-world activity and response
+FA-EXP-001,F-034,MANY_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Bounded expansion
+FA-END-001,F-035,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Session summary
+FA-SUP-001,F-048;F-049,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Support hub and create ticket
+FA-SUP-002,F-048,MANY_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Ticket detail remains a state under current canonical support surface
+FA-PRIV-001,F-050,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Privacy
+FA-SET-001,F-051,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Settings
+OP-DASH-001,O-002,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Dashboard
+OP-TOPIC-001,O-004,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Topic portfolio
+OP-CARD-001,O-005;O-006,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Card list and editor
+OP-EVID-001,O-007,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Evidence review
+OP-LANG-001,O-010,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Language review
+OP-SAFE-001,O-007;O-009,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Safety evidence and developmental review
+OP-VBRIEF-001,O-011,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Visual brief
+OP-GEN-001,O-012,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Generation jobs
+OP-CAND-001,O-013,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Candidate compare
+OP-MOTION-001,O-015;O-016;O-017,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Motion episode and audio
+OP-PHY-001,O-018;O-019,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Physical edition and proof
+OP-TWIN-001,O-023,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Twin validation
+OP-REL-001,O-024;O-025;O-026,ONE_TO_MANY,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Release gates publish and rollback
+OP-INC-001,O-027,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Incident command
+OP-SUP-001,O-028,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Support
+OP-PRIV-001,O-035,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Privacy queue
+OP-AUD-001,O-033,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,Audit explorer
+OP-COST-001,O-034,ONE_TO_ONE,operations/Screen_State_Catalogue.csv,ux/Screen_Spec_Catalogue.csv,LEGACY_ALIAS,1.0.0,SLO and cost

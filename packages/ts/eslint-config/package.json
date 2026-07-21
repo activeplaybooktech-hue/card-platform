@@ -1,0 +1,14 @@
+{
+  "name": "@active-playbook/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "peerDependencies": {
+    "eslint": "10.7.0",
+    "typescript": "5.9.3"
+  }
+}

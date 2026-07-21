@@ -1,9 +1,9 @@
-﻿error_code,domain,http_status,title,trigger_condition,user_message_vi,operator_or_system_action,retryable,audit_required
+error_code,domain,http_status,title,trigger_condition,user_message_vi,operator_or_system_action,retryable,audit_required
 AUTH_INVALID_CREDENTIALS,Identity,401,Thông tin đăng nhập không hợp lệ,Email/OTP/password không xác thực.,Thông tin đăng nhập chưa đúng. Hãy thử lại.,Rate-limit; không lộ tài khoản tồn tại.,YES,YES
 AUTH_RECENT_LOGIN_REQUIRED,Identity,403,Cần xác thực lại,Hành động nhạy cảm nhưng phiên đăng nhập không còn mới.,Vui lòng xác thực lại để tiếp tục.,Yêu cầu step-up authentication.,YES,YES
 AUTH_ACCOUNT_SUSPENDED,Identity,403,Tài khoản bị tạm ngưng,Account state SUSPENDED/LOCKED.,Tài khoản đang được bảo vệ. Vui lòng liên hệ hỗ trợ.,Không cho login; tạo audit/security ticket.,NO,YES
 FAMILY_INVITE_EXPIRED,Family,410,Lời mời đã hết hạn,Invite token quá hạn/đã dùng.,Lời mời không còn hiệu lực. Hãy yêu cầu lời mời mới.,Cho phép resend bởi Family Admin.,NO,YES
-FAMILY_MEMBER_LIMIT,Family,409,Đã đạt giới hạn thành viên,Số membership active vượt plan/policy.,Gia đình đã đạt số người chăm sóc cho phép.,Đề xuất thu hồi thành viên cũ hoặc nâng gói.,NO,YES
+FAMILY_MEMBER_LIMIT,Family,409,Đã đạt giới hạn thành viên,Số membership active vượt policy.,Gia đình đã có đủ số người chăm sóc cho phép.,Kiểm tra và thu hồi một Caregiver không còn tham gia; không dẫn sang commerce.,NO,YES
 CHILD_PROFILE_MINIMUM_DATA,Family,422,Thiếu thông tin tối thiểu,Không có age_band/language mode hợp lệ.,Hãy chọn nhóm tuổi và ngôn ngữ để tiếp tục.,Highlight field; không lưu partial nếu không draft.,NO,YES
 FAMILY_ACCESS_DENIED,Family,403,Không có quyền truy cập,User không thuộc family/role không đủ.,Bạn không có quyền thực hiện thao tác này.,Log denied access; không tiết lộ dữ liệu.,NO,YES
 ORDER_IDEMPOTENCY_CONFLICT,Commerce,409,Khóa yêu cầu đã được dùng,Cùng idempotency key nhưng payload khác.,Yêu cầu đã thay đổi. Vui lòng thử lại.,Không tạo đơn mới; trả order/reference cũ nếu cùng payload.,NO,YES
@@ -58,6 +58,20 @@ PRIVACY_REQUEST_SCOPE_INVALID,Privacy,422,Phạm vi yêu cầu chưa rõ,Unsuppo
 RATE_LIMITED,Security,429,Quá nhiều yêu cầu,Rate threshold exceeded.,Bạn thao tác quá nhanh. Vui lòng thử lại sau.,Retry-After; security telemetry.,YES,YES
 AUDIT_WRITE_FAILED,Security,503,Không thể ghi audit,Critical command cannot append audit/outbox.,Hệ thống tạm thời chưa thể thực hiện thao tác này.,Fail closed for critical commands; alert.,YES,YES
 SERVICE_PERMISSION_DENIED,Security,403,Dịch vụ không có quyền,Service identity calls forbidden resource/tool.,,Deny; alert if anomalous.,NO,YES
+AUTH_ACCOUNT_CONFLICT,Identity,409,Tài khoản bị xung đột,Liên kết identity hoặc recovery tạo hai account cho cùng verified subject.,Chưa thể hoàn tất vì thông tin tài khoản đang được kiểm tra.,Fail closed; tạo security review không lộ account khác.,NO,YES
+AUTH_OTP_EXPIRED,Identity,410,Mã xác minh đã hết hạn,Challenge đã quá expires_at.,Mã xác minh đã hết hạn. Hãy yêu cầu mã mới.,Cho phép tạo challenge mới theo rate policy.,YES,YES
+AUTH_OTP_REPLAYED,Identity,409,Mã xác minh đã được dùng,Challenge đã consumed hoặc terminal.,Mã xác minh này không còn dùng được. Hãy yêu cầu mã mới.,Không tạo session hoặc account; ghi replay signal.,NO,YES
+AUTH_RECOVERY_CONFLICT,Identity,409,Khôi phục bị xung đột,Recovery completion thua version guard hoặc xung đột factor/session rotation.,Tài khoản vừa thay đổi. Hãy bắt đầu lại bước lấy lại quyền truy cập.,Return current safe state; không partial rotation.,YES,YES
+DEVICE_ALREADY_REVOKED,Identity,409,Thiết bị đã bị thu hồi,Device ở trạng thái REVOKED và request không phải replay cùng idempotency intent.,Thiết bị này đã không còn quyền truy cập.,Return current version; không phát event trùng.,NO,YES
+DEVICE_LIMIT_REACHED,Identity,409,Đã đạt giới hạn thiết bị,Trusted device vượt 3/account hoặc 10/Household theo policy active.,Đã đạt số thiết bị được tin cậy. Hãy thu hồi một thiết bị cũ trước.,Không tự xóa thiết bị; không tạo trust row partial.,NO,YES
+FAMILY_INVITE_ALREADY_USED,Family,409,Lời mời đã được trả lời,Invite đã ACCEPTED hoặc DECLINED.,Lời mời này đã được trả lời và không thể dùng lại.,Return terminal state without membership duplication.,NO,YES
+FAMILY_INVITE_REVOKED,Family,410,Lời mời đã được thu hồi,Invite ở trạng thái REVOKED.,Lời mời này đã được người gửi thu hồi.,Không cho accept/decline; cho phép quay lại an toàn.,NO,YES
+FAMILY_LAST_OWNER_REQUIRED,Family,409,Cần giữ một chủ gia đình,Command có thể xóa hạ vai trò hoặc thu hồi Owner duy nhất.,Gia đình cần luôn có một người chịu trách nhiệm. Hãy chuyển quyền trước.,Deny transition; direct to approved ownership-transfer workflow.,NO,YES
+FAMILY_CHILD_SCOPE_INVALID,Family,422,Phạm vi hồ sơ trẻ không hợp lệ,Membership scope chứa ChildProfile ngoài Household bị lưu trữ hoặc không được phép.,Một hồ sơ trong lựa chọn không còn dùng được. Hãy tải lại danh sách.,Return current permitted child projection; do not partially update scope.,YES,YES
+IDEMPOTENCY_KEY_REUSED,Security,409,Khóa yêu cầu đã dùng cho nội dung khác,Cùng actor command target và key nhưng fingerprint khác.,Yêu cầu đã thay đổi. Hãy thử lại từ đầu.,Không thực hiện payload mới; audit conflict without raw payload.,NO,YES
+SESSION_ALREADY_REVOKED,Identity,409,Phiên đã bị thu hồi,Session terminal REVOKED và request không phải identical replay.,Phiên đăng nhập này đã kết thúc.,Return current state/version; no duplicate event.,NO,YES
+SESSION_REVOKED,Identity,401,Phiên đã bị thu hồi,Refresh hoặc command dùng session/revision cũ sau revocation commit.,Phiên đăng nhập đã kết thúc. Vui lòng đăng nhập lại.,Deny refresh and clear local credential reference.,NO,YES
+STALE_RESOURCE_VERSION,Security,409,Dữ liệu đã thay đổi,Expected resource hoặc authorization version không khớp committed version.,Thông tin vừa được thay đổi. Hãy tải lại trước khi tiếp tục.,Return permitted current version/projection; no partial side effect.,YES,YES
 SIGNING_KEY_UNAVAILABLE,Security,503,Không thể ký gói/phát hành,KMS/signing service unavailable.,Bản phát hành chưa thể hoàn tất.,Retry; do not publish unsigned artifact.,YES,YES
 TRACE_CONTEXT_MISSING,Observability,500,Thiếu correlation context,Critical workflow lacks correlation_id.,,Reject or generate with audit depending boundary; alert engineering.,YES,YES
 COST_LEDGER_WRITE_FAILED,Observability,503,Không ghi được chi phí,Generation completed but cost ledger persist failed.,Tác vụ đang chờ hoàn tất ghi nhận.,Hold candidate promotion; retry.,YES,YES

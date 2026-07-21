@@ -9,3 +9,12 @@ PackActivated,MOD-ENT,MOD-AUDIT|MOD-CATALOG,schemas/events/PackActivated.payload
 CardCombinationResolved,MOD-LINKER,MOD-SESSION|MOD-AUDIT,schemas/events/CardCombinationResolved.payload.schema.json,Runtime/audit,Per session,event_id
 SafetyIssueRaised,MOD-SUPPORT,Incident Workflow,schemas/events/SafetyIssueRaised.payload.schema.json,Outbox->Temporal,Per issue,event_id
 ContentRolledBack,MOD-RELEASE,MOD-PACK|MOD-SUPPORT|MOD-AUDIT,schemas/events/ContentRolledBack.payload.schema.json,Outbox->Queue,Per release,event_id
+IdentityAccountChanged,MOD-IAM,MOD-AUDIT|MOD-SUPPORT,schemas/events/IdentityAccountChanged.payload.schema.json,Outbox->Queue,Per account,event_id
+AuthenticationFactorChanged,MOD-IAM,MOD-AUDIT|MOD-SUPPORT,schemas/events/AuthenticationFactorChanged.payload.schema.json,Outbox->Queue,Per account,event_id
+RecoveryChanged,MOD-IAM,MOD-AUDIT|MOD-SUPPORT,schemas/events/RecoveryChanged.payload.schema.json,Outbox->Queue,Per account,event_id
+HouseholdChanged,MOD-IAM,MOD-AUDIT|MOD-ENT,schemas/events/HouseholdChanged.payload.schema.json,Outbox->Queue,Per household,event_id
+HouseholdInviteChanged,MOD-IAM,MOD-AUDIT,schemas/events/HouseholdInviteChanged.payload.schema.json,Outbox->Queue,Per invite,event_id
+MembershipChanged,MOD-IAM,MOD-AUDIT|MOD-ENT|MOD-PACK,schemas/events/MembershipChanged.payload.schema.json,Outbox->Queue,Per membership,event_id
+ChildProfileChanged,MOD-IAM,MOD-AUDIT|MOD-SESSION,schemas/events/ChildProfileChanged.payload.schema.json,Outbox->Queue,Per child profile,event_id
+DeviceTrustChanged,MOD-IAM,MOD-AUDIT|MOD-PACK,schemas/events/DeviceTrustChanged.payload.schema.json,Outbox->Queue,Per device,event_id
+SessionRevoked,MOD-IAM,MOD-AUDIT|MOD-PACK,schemas/events/SessionRevoked.payload.schema.json,Outbox->Queue,Per session,event_id

@@ -5,15 +5,15 @@ Implement the approved production baseline for the Dynamic Phygital Knowledge Ca
 
 ## Repository layout
 - `apps/family_mobile`: Flutter family application.
-- `apps/operator_console`: Next.js operator console.
+- `apps/operator_web`: Next.js operator console.
+- `apps/public_web`: Next.js public technical shell.
 - `services/core_api`: NestJS/Fastify modular monolith.
-- `workers/agent_worker`: structured AI-agent activities.
-- `workers/media_worker`: image/video/audio/derivative jobs.
-- `workers/prepress_worker`: SVG/PDF/proof/preflight.
-- `workflows/temporal`: durable workflows and activities.
-- `packages/contracts`: generated OpenAPI/JSON Schema clients/types.
-- `packages/domain`: domain types and invariants.
-- `packages/telemetry`: OpenTelemetry conventions.
+- `workers/workflow_worker`: Temporal smoke worker.
+- `workers/media_worker`, `workers/audio_worker`, `workers/prepress_worker`: provider-free worker shells.
+- `temporal`: durable smoke workflow and fake activity.
+- `packages/ts/contracts`: generated OpenAPI/JSON Schema types.
+- `packages/ts`: shared TypeScript contracts, ports, UI, tokens and telemetry.
+- `packages/dart`: shared Dart/Flutter foundation packages.
 - `supabase`: migrations, policies, seeds and tests.
 - `infrastructure/terraform`: cloud resources.
 - `docs/adr`: architecture decisions.
@@ -41,6 +41,71 @@ Implement the approved production baseline for the Dynamic Phygital Knowledge Ca
 19. No autoplay; `SCREEN_HANDOFF` is mandatory after dynamic content.
 20. No child score, ranking, diagnosis or “wrong answer” state.
 
+<!-- ACTIVE_PLAYBOOK_CALM_WONDER_UI_UX_BEGIN -->
+
+## Active Playbook Calm Wonder UI/UX — Mandatory Rules
+
+### Applicability
+
+Mọi Functional Requirement có màn hình, dialog, bottom sheet, trạng thái giao diện hoặc thao tác của Family App, Child Play, Parent Mode, Operator Console, Commerce hay Public Web mặc nhiên bao gồm công việc đặc tả giao diện liên quan. Không cần một task UI riêng để bổ sung các đầu ra bắt buộc dưới đây; việc triển khai code giao diện vẫn cần được task cho phép rõ ràng.
+
+Codex MUST read and follow:
+
+- `docs/design/ACTIVE_PLAYBOOK_CALM_WONDER_DESIGN_STANDARD.md`;
+- `docs/design/SCREEN_DESIGN_DELIVERABLE_CONTRACT.md`;
+- `docs/design/SCREEN_REQUIREMENT_TEMPLATE.md`;
+- `.agents/skills/active-playbook-screen-design/SKILL.md`;
+- `design/tokens/active-playbook.tokens.json`;
+- `design/brand/README.md`;
+- Functional Requirement, Business Rules, Permission Matrix, Screen/State Catalogue, Error Catalogue, Owner Decision Register và traceability có liên quan.
+
+### Design standard
+
+Chuẩn chính thức là **Active Playbook Calm Wonder — “Tin cậy trước, kỳ diệu sau”** với tỷ trọng 70% bình tĩnh, 20% rõ ràng, 8% tò mò và 2% kỳ diệu.
+
+- **Trust Layer** dành cho phụ huynh, tài khoản, Household, thanh toán, quyền sở hữu, thiết bị, privacy và Operator Console. Giao diện phải sạch, rõ, chính xác, minh bạch, ít màu; không mascot thừa, dark pattern hoặc khẩn cấp giả.
+- **Wonder Layer** dành cho Child Play, Scan, Card Portal, Learning Stage, Object Alive và Journey Constellation. Trẻ có quyền lựa chọn; chỉ một hành động chính; không quảng cáo, paywall trong Play Mode, streak gây áp lực, leaderboard, autoplay, infinite feed hoặc phản hồi gây xấu hổ. `SCREEN_HANDOFF` và điểm dừng tự nhiên là bắt buộc.
+
+### Required screen outputs
+
+Mỗi màn hình/trạng thái hướng tới người dùng hoặc operator phải có:
+
+1. Functional Screen Requirement gồm Screen ID, mục đích, actor, entry/exit, CTA, secondary actions, backend authorization, dữ liệu đọc/ghi, Business Rules, error mapping, telemetry, responsive rules và component inventory.
+2. State Matrix đánh dấu từng state là `APPLICABLE` hoặc `NOT APPLICABLE` kèm lý do: `DEFAULT`, `LOADING`, `EMPTY`, `SUCCESS`, `ERROR_RECOVERABLE`, `ERROR_BLOCKING`, `OFFLINE`, `PERMISSION_REQUIRED`, `PERMISSION_DENIED`, `SESSION_EXPIRED`, `READ_ONLY`, `CONFIRMATION`, `DESTRUCTIVE_CONFIRMATION`, `REDUCED_MOTION`, `LARGE_TEXT`.
+3. Phần `EMOTIONAL AND TRUST DESIGN` theo template chuẩn.
+4. Prototype/component chạy được, dùng fixture xác định và không dùng dữ liệu production.
+5. PNG xác định được render từ chính prototype/component cho mọi state/viewport áp dụng.
+6. `screen-manifest.json` hợp lệ, ảnh nhúng trong Requirement, accessibility review, trust review, child-safety review và ethical-conversion review.
+7. Traceability đầy đủ: Use Case → Business Rule → Screen → State → Prototype → Screenshot → Acceptance Test → Codex implementation task.
+8. Human visual approval trước khi tạo hoặc thay thế visual regression baseline.
+
+Screen không có UI không cần screenshot nhưng phải có sequence, state, data-flow hoặc operational diagram phù hợp.
+
+### Source of truth and evidence
+
+Thứ tự source of truth:
+
+1. Functional Requirement đã được duyệt;
+2. Business Rules;
+3. design tokens và brand assets;
+4. prototype/component chạy được;
+5. screenshot render từ source;
+6. human-approved visual baseline.
+
+Ảnh UI tạo sinh độc lập không phải source of truth. Ảnh AI chỉ được giữ với trạng thái `CONCEPT_ONLY` và không được dùng để nghiệm thu implementation.
+
+### Brand, trust and approval gates
+
+- Chỉ dùng logo được cung cấp trong `design/brand/`; không vẽ lại, typeset lại, đổi màu, bóp méo, xoay, cắt, thêm shadow hoặc tạo biến thể nền tối.
+- Nếu cần SVG, transparent hoặc inverse logo, ghi `[OWNER DECISION REQUIRED]`.
+- Không tự tạo giá, review, trust badge, privacy/security claim, scarcity, urgency hoặc product data.
+- Không được ẩn state bắt buộc, bỏ qua lỗi/offline/permission, hoặc publish screenshot không khớp runnable source.
+- AI Agent không được tự đánh dấu visual là `APPROVED`, tự approve baseline hoặc thay thế human reviewer.
+- Mọi quyết định sản phẩm còn thiếu phải ghi `[OWNER DECISION REQUIRED]`; mọi giả định tạm thời phải ghi `[ASSUMPTION]`.
+- Trước khi tạo hoặc thay đổi screen implementation/evidence, phải trình bày screen/state, blocker, source/output, render method, viewport, accessibility checks và visual review plan; chờ phê duyệt khi task yêu cầu plan gate.
+
+<!-- ACTIVE_PLAYBOOK_CALM_WONDER_UI_UX_END -->
+
 ## Workflow
 1. Read the assigned task and referenced requirements.
 2. Produce an implementation plan and file list.
@@ -52,7 +117,9 @@ Implement the approved production baseline for the Dynamic Phygital Knowledge Ca
 8. Open a PR with migration/rollback notes and screenshots for UI changes.
 
 ## Required commands after repository bootstrap
-The bootstrap task must replace placeholders with real commands. Expected command families:
+Bootstrap and validation commands are cross-platform Node/pnpm entry points:
+- `pnpm bootstrap`
+- `pnpm run doctor`
 - `pnpm lint`
 - `pnpm typecheck`
 - `pnpm test`
@@ -65,6 +132,8 @@ The bootstrap task must replace placeholders with real commands. Expected comman
 - `flutter test`
 - `terraform fmt -check`
 - `terraform validate`
+
+Missing system SDKs are reported by `pnpm run doctor`; scripts never install them automatically. Local configuration must remain non-production and synthetic.
 
 ## Definition of Done
 - Acceptance criteria pass.

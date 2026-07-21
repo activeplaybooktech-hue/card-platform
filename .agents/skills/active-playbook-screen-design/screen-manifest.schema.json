@@ -1,0 +1,958 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.activeplaybook.local/screen-manifest.schema.json",
+  "x-contract-version": "1.1.0",
+  "title": "Active Playbook Screen Manifest",
+  "description": "Manifest cho Screen Requirement và visual delivery. F-* và O-* là canonical theo ODG-009; FA-*/OP-* chỉ là legacy alias, còn SCREEN-* là provisional.",
+  "type": "object",
+  "required": [
+    "screen_id",
+    "screen_id_authority",
+    "name",
+    "module",
+    "actor",
+    "feature_ids",
+    "use_case_ids",
+    "business_rule_ids",
+    "plane",
+    "layer",
+    "source",
+    "token_version",
+    "brand_assets",
+    "logo_variant",
+    "states",
+    "emotional_trust_design",
+    "traceability",
+    "review_evidence",
+    "human_visual_approval",
+    "owner_decisions",
+    "blockers",
+    "status"
+  ],
+  "properties": {
+    "screen_id": {
+      "$ref": "#/$defs/screenId"
+    },
+    "screen_id_authority": {
+      "enum": [
+        "PROVISIONAL_PENDING_ODG_009",
+        "CANONICAL_APPROVED"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "module": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "feature_ids": {
+      "$ref": "#/$defs/nonEmptyStringArray"
+    },
+    "use_case_ids": {
+      "$ref": "#/$defs/nonEmptyStringArray"
+    },
+    "business_rule_ids": {
+      "$ref": "#/$defs/nonEmptyStringArray"
+    },
+    "plane": {
+      "enum": [
+        "PARENT",
+        "CHILD_PLAY",
+        "OPERATOR",
+        "COMMERCE",
+        "PUBLIC_WEB"
+      ]
+    },
+    "layer": {
+      "enum": [
+        "TRUST",
+        "WONDER"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "requirement_file",
+        "prototype_source",
+        "render_method"
+      ],
+      "properties": {
+        "requirement_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prototype_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "render_method": {
+          "enum": [
+            "STATIC_HTML_PLAYWRIGHT",
+            "STATIC_HTML_CHROME_HEADLESS",
+            "STORYBOOK_PLAYWRIGHT",
+            "FLUTTER_GOLDEN",
+            "PLAYWRIGHT_PENDING_TOOLING",
+            "IMPLEMENTATION_PENDING"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "token_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "brand_assets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "logo_variant": {
+      "enum": [
+        "MARK",
+        "HORIZONTAL_LOCKUP",
+        "VERTICAL_LOCKUP",
+        "NOT_APPLICABLE",
+        "OWNER_DECISION_REQUIRED"
+      ]
+    },
+    "states": {
+      "type": "object",
+      "required": [
+        "DEFAULT",
+        "LOADING",
+        "EMPTY",
+        "SUCCESS",
+        "ERROR_RECOVERABLE",
+        "ERROR_BLOCKING",
+        "OFFLINE",
+        "PERMISSION_REQUIRED",
+        "PERMISSION_DENIED",
+        "SESSION_EXPIRED",
+        "READ_ONLY",
+        "CONFIRMATION",
+        "DESTRUCTIVE_CONFIRMATION",
+        "REDUCED_MOTION",
+        "LARGE_TEXT"
+      ],
+      "properties": {
+        "DEFAULT": {
+          "$ref": "#/$defs/stateDelivery"
+        },
+        "LOADING": {
+          "$ref": "#/$defs/stateDelivery"
+        },
+        "EMPTY": {
+          "$ref": "#/$defs/stateDelivery"
+        },
+        "SUCCESS": {
+          "$ref": "#/$defs/stateDelivery"
+        },
+        "ERROR_RECOVERABLE": {
+          "$ref": "#/$defs/stateDelivery"
+        },
+        "ERROR_BLOCKING": {
+          "$ref": "#/$defs/stateDelivery"
+        },
+        "OFFLINE": {
+          "$ref": "#/$defs/stateDelivery"
+        },
+        "PERMISSION_REQUIRED": {
+          "$ref": "#/$defs/stateDelivery"
+        },
+        "PERMISSION_DENIED": {
+          "$ref": "#/$defs/stateDelivery"
+        },
+        "SESSION_EXPIRED": {
+          "$ref": "#/$defs/stateDelivery"
+        },
+        "READ_ONLY": {
+          "$ref": "#/$defs/stateDelivery"
+        },
+        "CONFIRMATION": {
+          "$ref": "#/$defs/stateDelivery"
+        },
+        "DESTRUCTIVE_CONFIRMATION": {
+          "$ref": "#/$defs/stateDelivery"
+        },
+        "REDUCED_MOTION": {
+          "$ref": "#/$defs/stateDelivery"
+        },
+        "LARGE_TEXT": {
+          "$ref": "#/$defs/stateDelivery"
+        }
+      },
+      "additionalProperties": false
+    },
+    "emotional_trust_design": {
+      "type": "object",
+      "required": [
+        "desired_emotional_state",
+        "primary_perceived_risk",
+        "trust_evidence",
+        "cognitive_load_budget",
+        "autonomy",
+        "competence",
+        "relatedness",
+        "delight_moment",
+        "ethical_conversion",
+        "child_safety",
+        "exit_feeling"
+      ],
+      "properties": {
+        "desired_emotional_state": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "primary_perceived_risk": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "trust_evidence": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "cognitive_load_budget": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "autonomy": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "competence": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "relatedness": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "delight_moment": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "ethical_conversion": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "child_safety": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "exit_feeling": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "traceability": {
+      "type": "array",
+      "minItems": 15,
+      "items": {
+        "$ref": "#/$defs/traceabilityRecord"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "DEFAULT"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "LOADING"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "EMPTY"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "SUCCESS"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "ERROR_RECOVERABLE"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "ERROR_BLOCKING"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "OFFLINE"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "PERMISSION_REQUIRED"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "PERMISSION_DENIED"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "SESSION_EXPIRED"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "READ_ONLY"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "CONFIRMATION"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "DESTRUCTIVE_CONFIRMATION"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "REDUCED_MOTION"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "state_id": {
+                "const": "LARGE_TEXT"
+              }
+            },
+            "required": [
+              "state_id"
+            ]
+          }
+        }
+      ]
+    },
+    "review_evidence": {
+      "type": "object",
+      "required": [
+        "accessibility",
+        "trust",
+        "child_safety",
+        "ethical_conversion"
+      ],
+      "properties": {
+        "accessibility": {
+          "$ref": "#/$defs/reviewRecord"
+        },
+        "trust": {
+          "$ref": "#/$defs/reviewRecord"
+        },
+        "child_safety": {
+          "$ref": "#/$defs/reviewRecord"
+        },
+        "ethical_conversion": {
+          "$ref": "#/$defs/reviewRecord"
+        }
+      },
+      "additionalProperties": false
+    },
+    "human_visual_approval": {
+      "$ref": "#/$defs/humanVisualApproval"
+    },
+    "owner_decisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "REVIEW",
+        "BLOCKED_TOOLING",
+        "PENDING_HUMAN_REVIEW",
+        "APPROVED",
+        "SUPERSEDED"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "APPROVED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "human_visual_approval": {
+            "properties": {
+              "status": {
+                "const": "APPROVED"
+              },
+              "reviewer": {
+                "$ref": "#/$defs/humanReviewer"
+              },
+              "reviewed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "evidence": {
+                "type": "array",
+                "minItems": 1
+              },
+              "approved_baseline_files": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "screenId": {
+      "type": "string",
+      "pattern": "^(?:(?:F|FA|O|OP)-[A-Z0-9]+(?:-[A-Z0-9]+)*|SCREEN-[A-Z0-9]+(?:-[A-Z0-9]+)*)$"
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "humanReviewer": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "not": {
+        "enum": [
+          "UNASSIGNED",
+          "NOT_ASSIGNED",
+          "PENDING",
+          "[PENDING]",
+          "[OWNER DECISION REQUIRED]"
+        ]
+      }
+    },
+    "humanEvidence": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "not": {
+        "anyOf": [
+          {
+            "enum": [
+              "PENDING",
+              "NOT_STARTED",
+              "BLOCKED",
+              "BLOCKED_TOOLING",
+              "UNASSIGNED",
+              "[PENDING]",
+              "[OWNER DECISION REQUIRED]",
+              "[NOT APPLICABLE]"
+            ]
+          },
+          {
+            "pattern": "^\\[(?:PENDING|OWNER DECISION REQUIRED|NOT APPLICABLE|NOT_APPLICABLE|BLOCKED[^\\]]*)\\]$"
+          }
+        ]
+      }
+    },
+    "nonEmptyStringArray": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "stateId": {
+      "enum": [
+        "DEFAULT",
+        "LOADING",
+        "EMPTY",
+        "SUCCESS",
+        "ERROR_RECOVERABLE",
+        "ERROR_BLOCKING",
+        "OFFLINE",
+        "PERMISSION_REQUIRED",
+        "PERMISSION_DENIED",
+        "SESSION_EXPIRED",
+        "READ_ONLY",
+        "CONFIRMATION",
+        "DESTRUCTIVE_CONFIRMATION",
+        "REDUCED_MOTION",
+        "LARGE_TEXT"
+      ]
+    },
+    "stateDelivery": {
+      "type": "object",
+      "required": [
+        "applicability",
+        "reason",
+        "delivery_status",
+        "viewports",
+        "prototype_refs",
+        "render_files",
+        "acceptance_test_refs",
+        "codex_task_refs"
+      ],
+      "properties": {
+        "applicability": {
+          "enum": [
+            "APPLICABLE",
+            "NOT APPLICABLE"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "delivery_status": {
+          "enum": [
+            "NOT_STARTED",
+            "PROTOTYPE_READY",
+            "RENDER_BLOCKED",
+            "RENDERED",
+            "REVIEW_PENDING",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "viewports": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "prototype_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "render_files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "acceptance_test_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "codex_task_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "applicability": {
+                "const": "NOT APPLICABLE"
+              }
+            },
+            "required": [
+              "applicability"
+            ]
+          },
+          "then": {
+            "properties": {
+              "delivery_status": {
+                "const": "NOT_APPLICABLE"
+              },
+              "prototype_refs": {
+                "maxItems": 0
+              },
+              "render_files": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "delivery_status": {
+                "enum": [
+                  "NOT_STARTED",
+                  "PROTOTYPE_READY",
+                  "RENDER_BLOCKED",
+                  "RENDERED",
+                  "REVIEW_PENDING"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "traceabilityRecord": {
+      "type": "object",
+      "required": [
+        "use_case_id",
+        "business_rule_id",
+        "screen_id",
+        "state_id",
+        "prototype_source",
+        "screenshot",
+        "acceptance_test",
+        "codex_task",
+        "status"
+      ],
+      "properties": {
+        "use_case_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "business_rule_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "screen_id": {
+          "$ref": "#/$defs/screenId"
+        },
+        "state_id": {
+          "$ref": "#/$defs/stateId"
+        },
+        "prototype_source": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "screenshot": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "acceptance_test": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "codex_task": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "status": {
+          "enum": [
+            "PLANNED",
+            "NOT_STARTED",
+            "BLOCKED",
+            "READY_FOR_REVIEW",
+            "COMPLETE",
+            "NOT_APPLICABLE"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "reviewRecord": {
+      "type": "object",
+      "required": [
+        "applicability",
+        "reason",
+        "status",
+        "reviewer",
+        "reviewed_at",
+        "evidence"
+      ],
+      "properties": {
+        "applicability": {
+          "enum": [
+            "APPLICABLE",
+            "NOT APPLICABLE"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "NOT_STARTED",
+            "PENDING",
+            "PASSED",
+            "FAILED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/humanEvidence"
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "applicability": {
+                "const": "NOT APPLICABLE"
+              }
+            },
+            "required": [
+              "applicability"
+            ]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "NOT_APPLICABLE"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "PASSED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reviewer": {
+                "$ref": "#/$defs/humanReviewer"
+              },
+              "reviewed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "humanVisualApproval": {
+      "type": "object",
+      "required": [
+        "approval_authority",
+        "status",
+        "reviewer",
+        "reviewed_at",
+        "evidence",
+        "approved_baseline_files"
+      ],
+      "properties": {
+        "approval_authority": {
+          "const": "HUMAN_ONLY"
+        },
+        "status": {
+          "enum": [
+            "NOT_REQUESTED",
+            "PENDING",
+            "APPROVED",
+            "REJECTED"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/humanEvidence"
+          },
+          "uniqueItems": true
+        },
+        "approved_baseline_files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/humanEvidence"
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "APPROVED"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reviewer": {
+                "$ref": "#/$defs/humanReviewer"
+              },
+              "reviewed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "evidence": {
+                "minItems": 1
+              },
+              "approved_baseline_files": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,63 @@
+category,check_id,result,evidence,notes
+functional,UI-F-001,PASS,docs/requirements/01_identity_household/screens/F-038.md,F-038 requirement source and deterministic evidence reviewed
+functional,UI-F-002,PASS,docs/requirements/01_identity_household/screens/F-038.md,F-038 requirement source and deterministic evidence reviewed
+functional,UI-F-003,PASS,docs/requirements/01_identity_household/screens/F-038.md,F-038 requirement source and deterministic evidence reviewed
+functional,UI-F-004,PASS,docs/requirements/01_identity_household/screens/F-038.md,F-038 requirement source and deterministic evidence reviewed
+functional,UI-F-005,PASS,docs/requirements/01_identity_household/screens/F-038.md,F-038 requirement source and deterministic evidence reviewed
+functional,UI-F-006,PASS,docs/requirements/01_identity_household/screens/F-038.md,F-038 requirement source and deterministic evidence reviewed
+states,UI-S-001,PASS,design/screens/identity-household/F-038/screen-manifest.json,Exactly 15 required states in requirement and manifest
+states,UI-S-002,PASS,design/screens/identity-household/F-038/screen-manifest.json,Every state has applicability and a concrete reason
+states,UI-S-003,PASS,design/screens/identity-household/F-038/screen-manifest.json,All 11 applicable states include trigger content action and safe exit
+states,UI-S-004,PASS,design/screens/identity-household/F-038/screen-manifest.json,Four non-applicable states have no prototype or PNG refs
+states,UI-S-005,PASS,design/screens/identity-household/F-038/screen-manifest.json,F-038 requirement source and deterministic evidence reviewed
+states,UI-S-006,PASS,design/screens/identity-household/F-038/screen-manifest.json,F-038 requirement source and deterministic evidence reviewed
+states,UI-S-007,NOT_APPLICABLE,design/screens/identity-household/F-038/screen-manifest.json,Creation form has no independent empty collection
+states,UI-S-008,PASS,design/screens/identity-household/F-038/screen-manifest.json,F-038 requirement source and deterministic evidence reviewed
+states,UI-S-009,PASS,design/screens/identity-household/F-038/screen-manifest.json,F-038 requirement source and deterministic evidence reviewed
+states,UI-S-010,PASS,design/screens/identity-household/F-038/screen-manifest.json,F-038 requirement source and deterministic evidence reviewed
+states,UI-S-011,PASS,design/screens/identity-household/F-038/screen-manifest.json,F-038 requirement source and deterministic evidence reviewed
+states,UI-S-012,NOT_APPLICABLE,design/screens/identity-household/F-038/screen-manifest.json,No operating-system permission is requested
+states,UI-S-013,PASS,design/screens/identity-household/F-038/screen-manifest.json,F-038 requirement source and deterministic evidence reviewed
+states,UI-S-014,PASS,design/screens/identity-household/F-038/screen-manifest.json,F-038 requirement source and deterministic evidence reviewed
+states,UI-S-015,NOT_APPLICABLE,design/screens/identity-household/F-038/screen-manifest.json,"Missing invite permission maps to denied, not a canonical read-only form"
+states,UI-S-016,PASS,design/screens/identity-household/F-038/screen-manifest.json,F-038 requirement source and deterministic evidence reviewed
+states,UI-S-017,NOT_APPLICABLE,design/screens/identity-household/F-038/screen-manifest.json,Sending an invitation is not destructive
+states,UI-S-018,PASS,design/screens/identity-household/F-038/screen-manifest.json,F-038 requirement source and deterministic evidence reviewed
+states,UI-S-019,PASS,design/screens/identity-household/F-038/screen-manifest.json,F-038 requirement source and deterministic evidence reviewed
+brand,UI-B-001,PASS,prototypes/identity-household/assets/member-invite.css,F-038 requirement source and deterministic evidence reviewed
+brand,UI-B-002,PASS,prototypes/identity-household/assets/member-invite.css,F-038 requirement source and deterministic evidence reviewed
+brand,UI-B-003,PASS,prototypes/identity-household/assets/member-invite.css,F-038 requirement source and deterministic evidence reviewed
+brand,UI-B-004,NOT_APPLICABLE,prototypes/identity-household/assets/member-invite.css,No SVG transparent or inverse logo required
+brand,UI-B-005,PASS,prototypes/identity-household/assets/member-invite.css,F-038 requirement source and deterministic evidence reviewed
+ux,UI-U-001,PASS,docs/reviews/F-038_SCREEN_REVIEW.md,F-038 requirement source and deterministic evidence reviewed
+ux,UI-U-002,PASS,docs/reviews/F-038_SCREEN_REVIEW.md,F-038 requirement source and deterministic evidence reviewed
+ux,UI-U-003,PASS,docs/reviews/F-038_SCREEN_REVIEW.md,F-038 requirement source and deterministic evidence reviewed
+copy,UI-L-001,PASS,prototypes/identity-household/assets/member-invite.js,F-038 requirement source and deterministic evidence reviewed
+copy,UI-L-002,PASS,prototypes/identity-household/assets/member-invite.js,F-038 requirement source and deterministic evidence reviewed
+copy,UI-L-003,PASS,prototypes/identity-household/assets/member-invite.js,F-038 requirement source and deterministic evidence reviewed
+copy,UI-L-004,PASS,prototypes/identity-household/assets/member-invite.js,F-038 requirement source and deterministic evidence reviewed
+copy,UI-L-005,NOT_APPLICABLE,prototypes/identity-household/assets/member-invite.js,No mandatory technical product term appears
+copy,UI-L-006,PASS,prototypes/identity-household/assets/member-invite.js,F-038 requirement source and deterministic evidence reviewed
+trust,UI-T-001,NOT_APPLICABLE,docs/reviews/F-038_SCREEN_REVIEW.md,No commerce price renewal or cancellation
+trust,UI-T-002,PASS,docs/reviews/F-038_SCREEN_REVIEW.md,F-038 requirement source and deterministic evidence reviewed
+trust,UI-T-003,PASS,docs/reviews/F-038_SCREEN_REVIEW.md,F-038 requirement source and deterministic evidence reviewed
+ethics,UI-E-001,PASS,docs/reviews/F-038_SCREEN_REVIEW.md,F-038 requirement source and deterministic evidence reviewed
+ethics,UI-E-002,PASS,docs/reviews/F-038_SCREEN_REVIEW.md,F-038 requirement source and deterministic evidence reviewed
+child,UI-C-001,PASS,docs/reviews/F-038_SCREEN_REVIEW.md,F-038 requirement source and deterministic evidence reviewed
+child,UI-C-002,PASS,docs/reviews/F-038_SCREEN_REVIEW.md,F-038 requirement source and deterministic evidence reviewed
+child,UI-C-003,NOT_APPLICABLE,docs/reviews/F-038_SCREEN_REVIEW.md,Not Play Mode
+accessibility,UI-A-001,PENDING,prototypes/identity-household/assets/member-invite.css,Static focus semantics and visual QA complete; manual assistive-technology review pending
+accessibility,UI-A-002,PASS,prototypes/identity-household/assets/member-invite.css,"Touch targets are 44px or larger; label text is at least 14px and body/action text is at least 16px"
+accessibility,UI-A-003,PASS,prototypes/identity-household/assets/member-invite.css,F-038 requirement source and deterministic evidence reviewed
+evidence,UI-V-001,PASS,design/screens/identity-household/F-038/,44 PNG files rendered from deterministic source
+evidence,UI-V-002,PASS,design/screens/identity-household/F-038/,All 11 states and four viewports linked in requirement
+evidence,UI-V-003,PASS,design/screens/identity-household/F-038/,F-038 requirement source and deterministic evidence reviewed
+evidence,UI-V-004,PASS,design/screens/identity-household/F-038/,F-038 requirement source and deterministic evidence reviewed
+manifest,UI-M-001,PASS,design/screens/identity-household/F-038/screen-manifest.json,F-038 requirement source and deterministic evidence reviewed
+manifest,UI-M-002,PASS,design/screens/identity-household/F-038/screen-manifest.json,F-038 requirement source and deterministic evidence reviewed
+manifest,UI-M-003,PASS,design/screens/identity-household/F-038/screen-manifest.json,Approval stays pending with no invented reviewer or baseline
+traceability,UI-X-001,PASS,docs/traceability/Screen_Visual_Traceability.csv,F-038 requirement source and deterministic evidence reviewed
+traceability,UI-X-002,PASS,docs/traceability/Screen_Visual_Traceability.csv,F-038 requirement source and deterministic evidence reviewed
+review,UI-R-001,PASS,docs/reviews/F-038_SCREEN_REVIEW.md,F-038 requirement source and deterministic evidence reviewed
+review,UI-R-002,PENDING,docs/reviews/F-038_SCREEN_REVIEW.md,Human visual approval not yet supplied
+review,UI-R-003,PASS,docs/reviews/F-038_SCREEN_REVIEW.md,Codex did not approve visual or create a golden baseline

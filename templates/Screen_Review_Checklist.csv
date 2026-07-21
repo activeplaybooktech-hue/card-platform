@@ -1,0 +1,57 @@
+category,check_id,requirement,severity
+functional,UI-F-001,Màn hình khớp Use Case và Business Rules đã được phê duyệt,BLOCKER
+functional,UI-F-002,Mọi hành động nhạy cảm có authorization được thực thi ở backend,BLOCKER
+functional,UI-F-003,Entry point và mọi exit point gồm cancel back safe stop được đặc tả,MAJOR
+functional,UI-F-004,Primary CTA có điều kiện enable disable và kết quả quan sát được,MAJOR
+functional,UI-F-005,Data read write transaction idempotency và concurrency được ánh xạ nếu áp dụng,BLOCKER
+functional,UI-F-006,Error Catalogue và recovery được ánh xạ; không dùng lỗi chung chung không có cách phục hồi,BLOCKER
+states,UI-S-001,"Manifest và Requirement có đủ đúng 15 state: DEFAULT, LOADING, EMPTY, SUCCESS, ERROR_RECOVERABLE, ERROR_BLOCKING, OFFLINE, PERMISSION_REQUIRED, PERMISSION_DENIED, SESSION_EXPIRED, READ_ONLY, CONFIRMATION, DESTRUCTIVE_CONFIRMATION, REDUCED_MOTION, LARGE_TEXT",BLOCKER
+states,UI-S-002,Mỗi state dùng đúng APPLICABLE hoặc NOT APPLICABLE và có lý do không để trống,BLOCKER
+states,UI-S-003,Mỗi state APPLICABLE có trigger nội dung hành động recovery hoặc safe exit phù hợp,BLOCKER
+states,UI-S-004,State NOT APPLICABLE không có prototype hoặc screenshot giả,MAJOR
+states,UI-S-005,DEFAULT thể hiện trạng thái ổn định ban đầu và primary action rõ ràng,MAJOR
+states,UI-S-006,LOADING không che giấu tiến trình hoặc chặn người dùng vô thời hạn,MAJOR
+states,UI-S-007,EMPTY giải thích nguyên nhân và next step phù hợp khi áp dụng,MAJOR
+states,UI-S-008,SUCCESS xác nhận kết quả thật và không tạo claim chưa được xác minh,MAJOR
+states,UI-S-009,ERROR_RECOVERABLE nêu điều xảy ra và cách thử lại hoặc phục hồi,BLOCKER
+states,UI-S-010,ERROR_BLOCKING có đường thoát an toàn và kênh hỗ trợ phù hợp,BLOCKER
+states,UI-S-011,OFFLINE không ngụ ý lệnh ghi auth hoặc revoke đã hoàn tất khi chưa có bằng chứng,BLOCKER
+states,UI-S-012,PERMISSION_REQUIRED giải thích đúng lúc trước khi yêu cầu quyền,BLOCKER
+states,UI-S-013,PERMISSION_DENIED nêu hậu quả và cách thay đổi hoặc tiếp tục an toàn,BLOCKER
+states,UI-S-014,SESSION_EXPIRED bảo vệ dữ liệu và dẫn tới tái xác thực đúng chính sách,BLOCKER
+states,UI-S-015,READ_ONLY giải thích lý do và không hiển thị hành động ghi không được phép,MAJOR
+states,UI-S-016,CONFIRMATION nêu tác động trước khi tiếp tục,MAJOR
+states,UI-S-017,DESTRUCTIVE_CONFIRMATION nêu hậu quả khả năng đảo ngược và step-up nếu được yêu cầu,BLOCKER
+states,UI-S-018,REDUCED_MOTION loại bỏ chuyển động không cần thiết và giữ nguyên khả năng hiểu,BLOCKER
+states,UI-S-019,LARGE_TEXT không cắt che hoặc làm mất nội dung và hành động,BLOCKER
+brand,UI-B-001,Dùng logo asset được cung cấp đúng variant mà không vẽ lại đổi màu cắt xoay bóp méo hoặc thêm hiệu ứng,BLOCKER
+brand,UI-B-002,Dùng token canonical và ghi token version,MAJOR
+brand,UI-B-003,Logo raster hiện tại chỉ dùng trên nền trắng hoặc sáng,BLOCKER
+brand,UI-B-004,Nhu cầu SVG transparent hoặc inverse được ghi OWNER DECISION REQUIRED thay vì tự tạo,BLOCKER
+brand,UI-B-005,Trust Layer hoặc Wonder Layer được nhận diện rõ và áp dụng đúng bề mặt,MAJOR
+ux,UI-U-001,Có một primary action rõ ràng và không quá tải lựa chọn,MAJOR
+ux,UI-U-002,Không autoplay infinite feed fake urgency hoặc dark pattern,BLOCKER
+ux,UI-U-003,Người dùng có thể quay lại hủy bỏ qua hoặc dừng mà không bị trừng phạt,MAJOR
+trust,UI-T-001,"Giá, chu kỳ, gia hạn, tự động gia hạn, hủy và hậu quả sau hủy rõ khi áp dụng",BLOCKER
+trust,UI-T-002,Giải thích camera microphone dữ liệu ownership và device khớp kiến trúc thật,BLOCKER
+trust,UI-T-003,Trust evidence là bằng chứng xác minh được không phải privacy claim hoặc security badge tự tạo,BLOCKER
+ethics,UI-E-001,Không có review testimonial scarcity urgency trust signal hoặc claim bịa đặt,BLOCKER
+ethics,UI-E-002,Ethical conversion review được ghi và có evidence nếu liên quan Commerce,BLOCKER
+child,UI-C-001,Không có commerce quảng cáo paywall guilt pressure streak leaderboard hoặc phản hồi gây xấu hổ hướng tới trẻ,BLOCKER
+child,UI-C-002,Parent gate được áp dụng cho Commerce account privacy và security khi yêu cầu,BLOCKER
+child,UI-C-003,Play Mode có SCREEN_HANDOFF và điểm dừng tự nhiên; không autoplay,BLOCKER
+accessibility,UI-A-001,Contrast focus keyboard và screen reader semantics đạt tiêu chí áp dụng,BLOCKER
+accessibility,UI-A-002,Touch target tối thiểu 44x44 và ưu tiên 48x48 logical px,MAJOR
+accessibility,UI-A-003,Không dùng màu làm tín hiệu duy nhất; audio video có caption transcript khi áp dụng,BLOCKER
+evidence,UI-V-001,Screenshot PNG được render từ chính runnable source bằng fixture xác định,BLOCKER
+evidence,UI-V-002,Requirement nhúng hoặc liên kết mọi render của state và viewport áp dụng,MAJOR
+evidence,UI-V-003,Không tạo link tên file ảnh hoặc trạng thái render giả khi tooling hay artefact chưa tồn tại,BLOCKER
+evidence,UI-V-004,BA prototype được phân biệt với implementation render và không được coi là baseline production,MAJOR
+manifest,UI-M-001,screen-manifest.json hợp lệ với schema tại .agents/skills và ghi screen ID authority,BLOCKER
+manifest,UI-M-002,Manifest ghi source render method token brand state applicability và blocker trung thực,BLOCKER
+manifest,UI-M-003,Trạng thái APPROVED có human reviewer thật không phải placeholder hoặc khoảng trắng cùng thời điểm review evidence và baseline files thực,BLOCKER
+traceability,UI-X-001,"Traceability đủ Use Case → Business Rule → Screen → State → Prototype → Screenshot → Acceptance Test → Codex implementation task",BLOCKER
+traceability,UI-X-002,Mọi ID và đường dẫn trong traceability tồn tại hoặc có trạng thái blocker rõ ràng,BLOCKER
+review,UI-R-001,Accessibility trust child safety và ethical conversion review được ghi nhận theo applicability,BLOCKER
+review,UI-R-002,Human visual approval được ghi bởi human reviewer có thẩm quyền,BLOCKER
+review,UI-R-003,Codex hoặc AI Agent không tự approve visual không tự tạo reviewer và không tự tạo review evidence,BLOCKER

@@ -1,0 +1,40 @@
+/* DO NOT EDIT MANUALLY. Generated from design/tokens/active-playbook.tokens.json. */
+:root {
+  --ap-accessibility-contrastLarge: 3;
+  --ap-accessibility-contrastNormal: 4.5;
+  --ap-accessibility-touchTargetMin: 44px;
+  --ap-accessibility-touchTargetPreferred: 48px;
+  --ap-color-border-default: #DDE5F0;
+  --ap-color-brand-blue: #018BFD;
+  --ap-color-brand-coral: #FD5149;
+  --ap-color-brand-navy: #01235E;
+  --ap-color-brand-orange: #FDA504;
+  --ap-color-brand-purple: #896BFC;
+  --ap-color-brand-teal: #01AAA6;
+  --ap-color-canvas-horizon: #F4F7FB;
+  --ap-color-canvas-night: #06142D;
+  --ap-color-canvas-surface: #FFFFFF;
+  --ap-color-canvas-warm: #FFF9F3;
+  --ap-color-ink-primary: #081A36;
+  --ap-color-ink-soft: #52637B;
+  --ap-motion-cardPortalMs: 750ms;
+  --ap-motion-componentMs: 280ms;
+  --ap-motion-microMs: 200ms;
+  --ap-motion-pageMs: 360ms;
+  --ap-motion-pressMs: 110ms;
+  --ap-radius-button: 16px;
+  --ap-radius-card: 28px;
+  --ap-radius-input: 16px;
+  --ap-radius-stage: 36px;
+  --ap-space-cardPaddingLg: 24px;
+  --ap-space-cardPaddingSm: 16px;
+  --ap-space-ctaGap: 16px;
+  --ap-space-groupGapLg: 36px;
+  --ap-space-groupGapSm: 28px;
+  --ap-space-mobileMargin: 20px;
+  --ap-typography-bodyMax: 18px;
+  --ap-typography-bodyMin: 16px;
+  --ap-typography-family: Be Vietnam Pro Variable;
+  --ap-typography-labelMax: 16px;
+  --ap-typography-labelMin: 14px;
+}

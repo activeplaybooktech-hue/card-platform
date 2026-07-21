@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HouseholdInviteChanged",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["family_id", "invite_id", "state", "version"],
+  "properties": {
+    "family_id": {"type": "string", "format": "uuid"},
+    "invite_id": {"type": "string", "format": "uuid"},
+    "state": {"type": "string", "enum": ["PENDING", "ACCEPTED", "DECLINED", "REVOKED", "EXPIRED"]},
+    "version": {"type": "integer", "minimum": 1},
+    "membership_id": {"type": "string", "format": "uuid"}
+  }
+}

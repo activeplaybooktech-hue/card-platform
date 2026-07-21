@@ -1,0 +1,11 @@
+name: ap_auth
+description: Authentication and Parent Gate ports without a production provider.
+version: 0.0.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+
+dependencies:
+  ap_foundation: 0.0.0

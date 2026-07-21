@@ -1,0 +1,210 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ap-color-ink-primary);
+  background: var(--ap-color-canvas-horizon);
+  font-family: "Be Vietnam Pro", var(--ap-typography-family), system-ui, sans-serif;
+  font-size: clamp(var(--ap-typography-bodyMin), 1.5vw, var(--ap-typography-bodyMax));
+  line-height: 1.55;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ap-color-brand-blue);
+  outline-offset: 3px;
+}
+
+.ap-page-shell {
+  width: min(100% - 2 * var(--ap-space-mobileMargin), 72rem);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 5rem) 0;
+}
+
+.ap-page-shell__header {
+  max-width: 48rem;
+  margin-bottom: var(--ap-space-groupGapLg);
+}
+
+.ap-page-shell h1 {
+  max-width: 20ch;
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.ap-eyebrow {
+  color: var(--ap-color-brand-teal);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ap-button,
+.ap-icon-button {
+  min-height: var(--ap-accessibility-touchTargetPreferred);
+  border: 1px solid transparent;
+  border-radius: var(--ap-radius-button);
+  cursor: pointer;
+  font-weight: 700;
+  transition:
+    transform var(--ap-motion-microMs) ease,
+    background var(--ap-motion-microMs) ease;
+}
+
+.ap-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.ap-button--primary {
+  color: white;
+  background: var(--ap-color-brand-navy);
+}
+
+.ap-button--secondary {
+  color: var(--ap-color-brand-navy);
+  background: white;
+  border-color: var(--ap-color-border-default);
+}
+
+.ap-button--quiet {
+  color: var(--ap-color-brand-navy);
+  background: transparent;
+}
+
+.ap-button:active:not(:disabled),
+.ap-icon-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ap-button:disabled,
+.ap-icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ap-icon-button {
+  min-width: var(--ap-accessibility-touchTargetPreferred);
+  color: var(--ap-color-brand-navy);
+  background: white;
+  border-color: var(--ap-color-border-default);
+}
+
+.ap-field {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 32rem;
+}
+
+.ap-field__label {
+  font-weight: 700;
+}
+
+.ap-input {
+  min-height: var(--ap-accessibility-touchTargetPreferred);
+  padding: 0.7rem 0.9rem;
+  color: var(--ap-color-ink-primary);
+  background: white;
+  border: 1px solid var(--ap-color-border-default);
+  border-radius: var(--ap-radius-input);
+}
+
+.ap-field__hint {
+  color: var(--ap-color-ink-soft);
+}
+
+.ap-field__error,
+.ap-state--error {
+  color: #9a211d;
+}
+
+.ap-spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ap-spin 800ms linear infinite;
+}
+
+.ap-dialog__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(6 20 45 / 48%);
+}
+
+.ap-dialog__content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(calc(100% - 2rem), 34rem);
+  max-height: calc(100vh - 2rem);
+  padding: var(--ap-space-cardPaddingLg);
+  overflow: auto;
+  background: white;
+  border-radius: var(--ap-radius-card);
+  box-shadow: 0 1.5rem 4rem rgb(6 20 45 / 20%);
+  transform: translate(-50%, -50%);
+}
+
+.ap-dialog__title {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.ap-dialog__description {
+  color: var(--ap-color-ink-soft);
+}
+
+.ap-toast,
+.ap-trust-notice,
+.ap-state-panel,
+.ap-state {
+  padding: var(--ap-space-cardPaddingLg);
+  background: white;
+  border: 1px solid var(--ap-color-border-default);
+  border-radius: var(--ap-radius-card);
+}
+
+.ap-trust-notice {
+  border-left: 4px solid var(--ap-color-brand-teal);
+}
+
+.ap-state-badge {
+  display: inline-flex;
+  padding: 0.25rem 0.65rem;
+  color: var(--ap-color-brand-navy);
+  background: #eaf7f7;
+  border-radius: 999px;
+  font-size: 0.875em;
+  font-weight: 700;
+}
+
+@keyframes ap-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

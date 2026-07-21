@@ -1,0 +1,25 @@
+name: family_mobile
+description: Development-only Family Mobile shell for Active Playbook.
+publish_to: none
+version: 0.0.0+1
+resolution: workspace
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+
+dependencies:
+  ap_design_system: 0.0.0
+  ap_dynamic_player: 0.0.0
+  ap_foundation: 0.0.0
+  ap_motion: 0.0.0
+  flutter:
+    sdk: flutter
+  flutter_riverpod: 3.3.2
+  go_router: 17.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

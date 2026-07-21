@@ -1,0 +1,674 @@
+{
+  "screen_id": "F-038",
+  "screen_id_authority": "CANONICAL_APPROVED",
+  "name": "Tạo và gửi lời mời thành viên",
+  "module": "MOD-IAM",
+  "actor": "R-OWNER;R-COADMIN",
+  "feature_ids": [
+    "FAM-002"
+  ],
+  "use_case_ids": [
+    "UC-FAM-002"
+  ],
+  "business_rule_ids": [
+    "BR-IAM-002",
+    "BR-IAM-004",
+    "BR-IAM-005"
+  ],
+  "plane": "PARENT",
+  "layer": "TRUST",
+  "source": {
+    "requirement_file": "docs/requirements/01_identity_household/screens/F-038.md",
+    "prototype_source": "prototypes/identity-household/index.html?screen=F-038&state=<STATE_ID>&captureWidth=<WIDTH>",
+    "render_method": "STATIC_HTML_CHROME_HEADLESS"
+  },
+  "token_version": "1.0.0",
+  "brand_assets": [
+    "design/brand/active-playbook-mark.png"
+  ],
+  "logo_variant": "MARK",
+  "states": {
+    "DEFAULT": {
+      "applicability": "APPLICABLE",
+      "reason": "Form ổn định trước submit; người dùng kiểm tra recipient, participation, child/content access và expiry.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-038&state=DEFAULT&captureWidth=390",
+        "prototypes/identity-household/index.html?screen=F-038&state=DEFAULT&captureWidth=360",
+        "prototypes/identity-household/index.html?screen=F-038&state=DEFAULT&captureWidth=430",
+        "prototypes/identity-household/index.html?screen=F-038&state=DEFAULT&captureWidth=1024"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-038/F-038__DEFAULT__390x844__v1.png",
+        "design/screens/identity-household/F-038/F-038__DEFAULT__360x800__v1.png",
+        "design/screens/identity-household/F-038/F-038__DEFAULT__430x932__v1.png",
+        "design/screens/identity-household/F-038/F-038__DEFAULT__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "LOADING": {
+      "applicability": "APPLICABLE",
+      "reason": "POST invitation cần feedback, disable duplicate submit và không claim quyền trong lúc chờ.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-038&state=LOADING&captureWidth=390",
+        "prototypes/identity-household/index.html?screen=F-038&state=LOADING&captureWidth=360",
+        "prototypes/identity-household/index.html?screen=F-038&state=LOADING&captureWidth=430",
+        "prototypes/identity-household/index.html?screen=F-038&state=LOADING&captureWidth=1024"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-038/F-038__LOADING__390x844__v1.png",
+        "design/screens/identity-household/F-038/F-038__LOADING__360x800__v1.png",
+        "design/screens/identity-household/F-038/F-038__LOADING__430x932__v1.png",
+        "design/screens/identity-household/F-038/F-038__LOADING__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "EMPTY": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Màn tạo invitation không có collection rỗng độc lập.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "SUCCESS": {
+      "applicability": "APPLICABLE",
+      "reason": "Cần terminal confirmation sau khi invitation, audit và outbox commit; membership chưa tồn tại.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-038&state=SUCCESS&captureWidth=390",
+        "prototypes/identity-household/index.html?screen=F-038&state=SUCCESS&captureWidth=360",
+        "prototypes/identity-household/index.html?screen=F-038&state=SUCCESS&captureWidth=430",
+        "prototypes/identity-household/index.html?screen=F-038&state=SUCCESS&captureWidth=1024"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-038/F-038__SUCCESS__390x844__v1.png",
+        "design/screens/identity-household/F-038/F-038__SUCCESS__360x800__v1.png",
+        "design/screens/identity-household/F-038/F-038__SUCCESS__430x932__v1.png",
+        "design/screens/identity-household/F-038/F-038__SUCCESS__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "ERROR_RECOVERABLE": {
+      "applicability": "APPLICABLE",
+      "reason": "Lỗi kết nối hoặc kết quả tạm thời có thể retry cùng idempotency intent.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-038&state=ERROR_RECOVERABLE&captureWidth=390",
+        "prototypes/identity-household/index.html?screen=F-038&state=ERROR_RECOVERABLE&captureWidth=360",
+        "prototypes/identity-household/index.html?screen=F-038&state=ERROR_RECOVERABLE&captureWidth=430",
+        "prototypes/identity-household/index.html?screen=F-038&state=ERROR_RECOVERABLE&captureWidth=1024"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-038/F-038__ERROR_RECOVERABLE__390x844__v1.png",
+        "design/screens/identity-household/F-038/F-038__ERROR_RECOVERABLE__360x800__v1.png",
+        "design/screens/identity-household/F-038/F-038__ERROR_RECOVERABLE__430x932__v1.png",
+        "design/screens/identity-household/F-038/F-038__ERROR_RECOVERABLE__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "ERROR_BLOCKING": {
+      "applicability": "APPLICABLE",
+      "reason": "Limit, audit failure hoặc blocking outcome phải fail closed và có safe exit.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-038&state=ERROR_BLOCKING&captureWidth=390",
+        "prototypes/identity-household/index.html?screen=F-038&state=ERROR_BLOCKING&captureWidth=360",
+        "prototypes/identity-household/index.html?screen=F-038&state=ERROR_BLOCKING&captureWidth=430",
+        "prototypes/identity-household/index.html?screen=F-038&state=ERROR_BLOCKING&captureWidth=1024"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-038/F-038__ERROR_BLOCKING__390x844__v1.png",
+        "design/screens/identity-household/F-038/F-038__ERROR_BLOCKING__360x800__v1.png",
+        "design/screens/identity-household/F-038/F-038__ERROR_BLOCKING__430x932__v1.png",
+        "design/screens/identity-household/F-038/F-038__ERROR_BLOCKING__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "OFFLINE": {
+      "applicability": "APPLICABLE",
+      "reason": "Write command không được coi đã gửi khi không có kết nối mạng.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-038&state=OFFLINE&captureWidth=390",
+        "prototypes/identity-household/index.html?screen=F-038&state=OFFLINE&captureWidth=360",
+        "prototypes/identity-household/index.html?screen=F-038&state=OFFLINE&captureWidth=430",
+        "prototypes/identity-household/index.html?screen=F-038&state=OFFLINE&captureWidth=1024"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-038/F-038__OFFLINE__390x844__v1.png",
+        "design/screens/identity-household/F-038/F-038__OFFLINE__360x800__v1.png",
+        "design/screens/identity-household/F-038/F-038__OFFLINE__430x932__v1.png",
+        "design/screens/identity-household/F-038/F-038__OFFLINE__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "PERMISSION_REQUIRED": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Không yêu cầu quyền thiết bị hoặc hệ điều hành; backend authorization vẫn bắt buộc.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "PERMISSION_DENIED": {
+      "applicability": "APPLICABLE",
+      "reason": "Backend có thể deny actor, membership hoặc invite permission.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-038&state=PERMISSION_DENIED&captureWidth=390",
+        "prototypes/identity-household/index.html?screen=F-038&state=PERMISSION_DENIED&captureWidth=360",
+        "prototypes/identity-household/index.html?screen=F-038&state=PERMISSION_DENIED&captureWidth=430",
+        "prototypes/identity-household/index.html?screen=F-038&state=PERMISSION_DENIED&captureWidth=1024"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-038/F-038__PERMISSION_DENIED__390x844__v1.png",
+        "design/screens/identity-household/F-038/F-038__PERMISSION_DENIED__360x800__v1.png",
+        "design/screens/identity-household/F-038/F-038__PERMISSION_DENIED__430x932__v1.png",
+        "design/screens/identity-household/F-038/F-038__PERMISSION_DENIED__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "SESSION_EXPIRED": {
+      "applicability": "APPLICABLE",
+      "reason": "Người dùng phải đăng nhập lại trước khi gửi; không claim invitation đã tạo.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-038&state=SESSION_EXPIRED&captureWidth=390",
+        "prototypes/identity-household/index.html?screen=F-038&state=SESSION_EXPIRED&captureWidth=360",
+        "prototypes/identity-household/index.html?screen=F-038&state=SESSION_EXPIRED&captureWidth=430",
+        "prototypes/identity-household/index.html?screen=F-038&state=SESSION_EXPIRED&captureWidth=1024"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-038/F-038__SESSION_EXPIRED__390x844__v1.png",
+        "design/screens/identity-household/F-038/F-038__SESSION_EXPIRED__360x800__v1.png",
+        "design/screens/identity-household/F-038/F-038__SESSION_EXPIRED__430x932__v1.png",
+        "design/screens/identity-household/F-038/F-038__SESSION_EXPIRED__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "READ_ONLY": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Actor không có invite permission được chuyển sang denied; source không có form chỉ đọc canonical.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "CONFIRMATION": {
+      "applicability": "APPLICABLE",
+      "reason": "Recipient, participation, child/content access và expiry phải được review trước submit.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-038&state=CONFIRMATION&captureWidth=390",
+        "prototypes/identity-household/index.html?screen=F-038&state=CONFIRMATION&captureWidth=360",
+        "prototypes/identity-household/index.html?screen=F-038&state=CONFIRMATION&captureWidth=430",
+        "prototypes/identity-household/index.html?screen=F-038&state=CONFIRMATION&captureWidth=1024"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-038/F-038__CONFIRMATION__390x844__v1.png",
+        "design/screens/identity-household/F-038/F-038__CONFIRMATION__360x800__v1.png",
+        "design/screens/identity-household/F-038/F-038__CONFIRMATION__430x932__v1.png",
+        "design/screens/identity-household/F-038/F-038__CONFIRMATION__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "DESTRUCTIVE_CONFIRMATION": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Gửi invitation không phải hành động phá hủy.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "REDUCED_MOTION": {
+      "applicability": "APPLICABLE",
+      "reason": "Biến thể phải loại bỏ motion không cần thiết và giữ nguyên meaning/action.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-038&state=REDUCED_MOTION&captureWidth=390",
+        "prototypes/identity-household/index.html?screen=F-038&state=REDUCED_MOTION&captureWidth=360",
+        "prototypes/identity-household/index.html?screen=F-038&state=REDUCED_MOTION&captureWidth=430",
+        "prototypes/identity-household/index.html?screen=F-038&state=REDUCED_MOTION&captureWidth=1024"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-038/F-038__REDUCED_MOTION__390x844__v1.png",
+        "design/screens/identity-household/F-038/F-038__REDUCED_MOTION__360x800__v1.png",
+        "design/screens/identity-household/F-038/F-038__REDUCED_MOTION__430x932__v1.png",
+        "design/screens/identity-household/F-038/F-038__REDUCED_MOTION__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    },
+    "LARGE_TEXT": {
+      "applicability": "APPLICABLE",
+      "reason": "Bố cục phải reflow mà không cắt recipient, access, expiry, trust message hoặc actions.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/identity-household/index.html?screen=F-038&state=LARGE_TEXT&captureWidth=390",
+        "prototypes/identity-household/index.html?screen=F-038&state=LARGE_TEXT&captureWidth=360",
+        "prototypes/identity-household/index.html?screen=F-038&state=LARGE_TEXT&captureWidth=430",
+        "prototypes/identity-household/index.html?screen=F-038&state=LARGE_TEXT&captureWidth=1024"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-038/F-038__LARGE_TEXT__390x844__v1.png",
+        "design/screens/identity-household/F-038/F-038__LARGE_TEXT__360x800__v1.png",
+        "design/screens/identity-household/F-038/F-038__LARGE_TEXT__430x932__v1.png",
+        "design/screens/identity-household/F-038/F-038__LARGE_TEXT__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-002"
+      ]
+    }
+  },
+  "emotional_trust_design": {
+    "desired_emotional_state": "Bình tĩnh và chắc chắn rằng lời mời chỉ chia sẻ đúng những gì đã chọn.",
+    "primary_perceived_risk": "Mời nhầm người, chia sẻ quá nhiều hoặc tưởng người nhận có quyền ngay khi gửi.",
+    "trust_evidence": "Recipient, participation, child/content access và expiry được review trước submit; success và failure copy nói rõ quyền đã hay chưa có hiệu lực.",
+    "cognitive_load_budget": "Bốn nhóm thông tin trong một surface, một primary action mỗi state và tối đa hai secondary actions.",
+    "autonomy": "Có thể Back, Hủy, Chỉnh sửa, Thay đổi hoặc dừng trước submit; không auto-select quyền rộng hơn.",
+    "competence": "Label đời thường, progress hai bước, confirmation summary và assurance copy cho biết điều gì đã hoặc chưa xảy ra.",
+    "relatedness": "Ngôn ngữ Việt bình tĩnh, hỗ trợ, không đổ lỗi.",
+    "delight_moment": "CSS connection stage nhỏ có mục đích, không chặn interaction và bị loại khi large text/reduced motion cần.",
+    "ethical_conversion": "Không commerce, upsell, scarcity, urgency hoặc fake upgrade path khi OD-004 còn mở.",
+    "child_safety": "Chỉ nickname synthetic tối thiểu; không child auth, exact DOB, photo, voice, free text, quảng cáo hoặc paywall.",
+    "exit_feeling": "Biết invitation đã hay chưa gửi, người nhận đang chờ gì và quyền nào chưa hiệu lực."
+  },
+  "traceability": [
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "DEFAULT",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-038&state=DEFAULT&captureWidth=390",
+      "screenshot": "design/screens/identity-household/F-038/F-038__DEFAULT__390x844__v1.png;design/screens/identity-household/F-038/F-038__DEFAULT__360x800__v1.png;design/screens/identity-household/F-038/F-038__DEFAULT__430x932__v1.png;design/screens/identity-household/F-038/F-038__DEFAULT__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: F-038 shows invitation access before send",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "LOADING",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-038&state=LOADING&captureWidth=390",
+      "screenshot": "design/screens/identity-household/F-038/F-038__LOADING__390x844__v1.png;design/screens/identity-household/F-038/F-038__LOADING__360x800__v1.png;design/screens/identity-household/F-038/F-038__LOADING__430x932__v1.png;design/screens/identity-household/F-038/F-038__LOADING__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: F-038 does not claim access while sending",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "EMPTY",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: F-038 non-applicable states fail closed",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "SUCCESS",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-038&state=SUCCESS&captureWidth=390",
+      "screenshot": "design/screens/identity-household/F-038/F-038__SUCCESS__390x844__v1.png;design/screens/identity-household/F-038/F-038__SUCCESS__360x800__v1.png;design/screens/identity-household/F-038/F-038__SUCCESS__430x932__v1.png;design/screens/identity-household/F-038/F-038__SUCCESS__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: F-038 sent state does not grant membership",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "ERROR_RECOVERABLE",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-038&state=ERROR_RECOVERABLE&captureWidth=390",
+      "screenshot": "design/screens/identity-household/F-038/F-038__ERROR_RECOVERABLE__390x844__v1.png;design/screens/identity-household/F-038/F-038__ERROR_RECOVERABLE__360x800__v1.png;design/screens/identity-household/F-038/F-038__ERROR_RECOVERABLE__430x932__v1.png;design/screens/identity-household/F-038/F-038__ERROR_RECOVERABLE__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: F-038 retry preserves one invitation intent",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "ERROR_BLOCKING",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-038&state=ERROR_BLOCKING&captureWidth=390",
+      "screenshot": "design/screens/identity-household/F-038/F-038__ERROR_BLOCKING__390x844__v1.png;design/screens/identity-household/F-038/F-038__ERROR_BLOCKING__360x800__v1.png;design/screens/identity-household/F-038/F-038__ERROR_BLOCKING__430x932__v1.png;design/screens/identity-household/F-038/F-038__ERROR_BLOCKING__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: Member limit copy does not invent commerce behaviour",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "OFFLINE",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-038&state=OFFLINE&captureWidth=390",
+      "screenshot": "design/screens/identity-household/F-038/F-038__OFFLINE__390x844__v1.png;design/screens/identity-household/F-038/F-038__OFFLINE__360x800__v1.png;design/screens/identity-household/F-038/F-038__OFFLINE__430x932__v1.png;design/screens/identity-household/F-038/F-038__OFFLINE__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: F-038 offline state does not claim send",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "PERMISSION_REQUIRED",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: F-038 non-applicable states fail closed",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "PERMISSION_DENIED",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-038&state=PERMISSION_DENIED&captureWidth=390",
+      "screenshot": "design/screens/identity-household/F-038/F-038__PERMISSION_DENIED__390x844__v1.png;design/screens/identity-household/F-038/F-038__PERMISSION_DENIED__360x800__v1.png;design/screens/identity-household/F-038/F-038__PERMISSION_DENIED__430x932__v1.png;design/screens/identity-household/F-038/F-038__PERMISSION_DENIED__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: F-038 denies missing invite permission",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "SESSION_EXPIRED",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-038&state=SESSION_EXPIRED&captureWidth=390",
+      "screenshot": "design/screens/identity-household/F-038/F-038__SESSION_EXPIRED__390x844__v1.png;design/screens/identity-household/F-038/F-038__SESSION_EXPIRED__360x800__v1.png;design/screens/identity-household/F-038/F-038__SESSION_EXPIRED__430x932__v1.png;design/screens/identity-household/F-038/F-038__SESSION_EXPIRED__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: F-038 requires sign in before send",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "READ_ONLY",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: F-038 non-applicable states fail closed",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "CONFIRMATION",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-038&state=CONFIRMATION&captureWidth=390",
+      "screenshot": "design/screens/identity-household/F-038/F-038__CONFIRMATION__390x844__v1.png;design/screens/identity-household/F-038/F-038__CONFIRMATION__360x800__v1.png;design/screens/identity-household/F-038/F-038__CONFIRMATION__430x932__v1.png;design/screens/identity-household/F-038/F-038__CONFIRMATION__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: F-038 shows invitation access before send",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "DESTRUCTIVE_CONFIRMATION",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: F-038 non-applicable states fail closed",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "REDUCED_MOTION",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-038&state=REDUCED_MOTION&captureWidth=390",
+      "screenshot": "design/screens/identity-household/F-038/F-038__REDUCED_MOTION__390x844__v1.png;design/screens/identity-household/F-038/F-038__REDUCED_MOTION__360x800__v1.png;design/screens/identity-household/F-038/F-038__REDUCED_MOTION__430x932__v1.png;design/screens/identity-household/F-038/F-038__REDUCED_MOTION__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: F-038 accessibility variants preserve meaning and actions",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004;BR-IAM-005",
+      "screen_id": "F-038",
+      "state_id": "LARGE_TEXT",
+      "prototype_source": "prototypes/identity-household/index.html?screen=F-038&state=LARGE_TEXT&captureWidth=390",
+      "screenshot": "design/screens/identity-household/F-038/F-038__LARGE_TEXT__390x844__v1.png;design/screens/identity-household/F-038/F-038__LARGE_TEXT__360x800__v1.png;design/screens/identity-household/F-038/F-038__LARGE_TEXT__430x932__v1.png;design/screens/identity-household/F-038/F-038__LARGE_TEXT__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/identity_household/ui/UC-FAM-002_household_visual.feature; Scenario: F-038 accessibility variants preserve meaning and actions",
+      "codex_task": "TASK-IH-MOB-002",
+      "status": "READY_FOR_REVIEW"
+    }
+  ],
+  "review_evidence": {
+    "accessibility": {
+      "applicability": "APPLICABLE",
+      "reason": "Screen có form, error recovery, reduced motion và large text cần review.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/F-038_SCREEN_REVIEW.md",
+        "docs/reviews/F-038_SCREEN_REVIEW_CHECKLIST.csv",
+        "design/screens/identity-household/F-038/F-038__LARGE_TEXT__360x800__v1.png",
+        "design/screens/identity-household/F-038/F-038__REDUCED_MOTION__390x844__v1.png"
+      ]
+    },
+    "trust": {
+      "applicability": "APPLICABLE",
+      "reason": "Household invitation là Trust Layer và thay đổi quyền truy cập.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/F-038_SCREEN_REVIEW.md",
+        "design/screens/identity-household/F-038/F-038__CONFIRMATION__390x844__v1.png",
+        "design/screens/identity-household/F-038/F-038__SUCCESS__390x844__v1.png"
+      ]
+    },
+    "child_safety": {
+      "applicability": "APPLICABLE",
+      "reason": "Invitation có child/content access scope nhưng ChildProfile không phải Auth User.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/F-038_SCREEN_REVIEW.md",
+        "design/screens/identity-household/F-038/F-038__DEFAULT__390x844__v1.png"
+      ]
+    },
+    "ethical_conversion": {
+      "applicability": "APPLICABLE",
+      "reason": "Cần xác nhận không upsell, urgency hoặc upgrade promise khi member limit policy còn mở.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/F-038_SCREEN_REVIEW.md",
+        "design/screens/identity-household/F-038/F-038__ERROR_BLOCKING__390x844__v1.png"
+      ]
+    }
+  },
+  "human_visual_approval": {
+    "approval_authority": "HUMAN_ONLY",
+    "status": "PENDING",
+    "reviewer": null,
+    "reviewed_at": null,
+    "evidence": [
+      "docs/reviews/F-038_SCREEN_REVIEW.md",
+      "docs/reviews/F-038_SCREEN_REVIEW_CHECKLIST.csv",
+      "docs/design/galleries/IDENTITY_HOUSEHOLD_SCREEN_GALLERY.md"
+    ],
+    "approved_baseline_files": []
+  },
+  "owner_decisions": [
+    "OD-004",
+    "OD-005",
+    "ODG-009",
+    "ODG-013",
+    "ODG-014"
+  ],
+  "blockers": [
+    "Human visual reviewer is unassigned; visual baseline is not approved."
+  ],
+  "status": "PENDING_HUMAN_REVIEW"
+}

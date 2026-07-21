@@ -1,0 +1,15 @@
+packages:
+  - apps/operator_web
+  - apps/public_web
+  - services/*
+  - workers/*
+  - temporal
+  - packages/ts/*
+
+catalogMode: strict
+
+onlyBuiltDependencies:
+  - "@nestjs/core"
+  - "@swc/core"
+  - esbuild
+  - sharp

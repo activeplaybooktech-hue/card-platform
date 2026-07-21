@@ -1,0 +1,2 @@
+-- CODEX-000 intentionally seeds no rows. Any future seed must be synthetic and
+-- explicitly marked SYNTHETIC_NON_PRODUCTION.
