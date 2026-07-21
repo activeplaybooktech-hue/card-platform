@@ -1,0 +1,3 @@
+"source_trace","source_feature","source_use_case","module_feature","module_use_case","module_subflows","relationship","status","governance_note"
+"TR-005","ENT-001","UC-ENT-001","ENT-001","UC-ENT-001","OE-SF-001;OE-SF-002;OE-SF-003","DIRECT","ACTIVE","Phase 1 ownership activation and Household access baseline"
+"TR-026","ENT-002","UC-ENT-002","ENT-001","UC-ENT-001","OE-SF-003;OE-SF-004;OE-SF-007","CANDIDATE_ALIAS_NOT_CANONICAL","GOVERNANCE_RECONCILIATION_REQUIRED","Initial trace separates access/subscription while the module draft groups these as subflows; consumers must not silently merge IDs until trace governance approves"

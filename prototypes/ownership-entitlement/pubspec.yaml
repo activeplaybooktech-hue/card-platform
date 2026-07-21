@@ -1,0 +1,22 @@
+name: ownership_entitlement_visual_batch_a
+description: Isolated BA/UX golden design harness for Ownership & Entitlement Visual Batch A.
+publish_to: none
+version: 0.0.1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Segoe UI
+      fonts:
+        - asset: .render-assets/segoeui.ttf
