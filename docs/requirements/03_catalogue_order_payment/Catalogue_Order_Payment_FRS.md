@@ -396,3 +396,19 @@ Phase 7 selects a provisional Product baseline and supplies a versioned document
 OD-010 continues to require a provider-neutral gateway. payOS is the first sandbox adapter-pilot candidate and VNPAY is the second adapter-conformance candidate; this ordering does not select a production provider. ODG-011, contracted settlement-feed evidence, cryptographic/operational due diligence and formal contract approval remain release gates. Voluntary/change-of-mind and self-service refund remain absent; verified mandatory remedy and chargeback remain controlled exceptions.
 
 Phase 7 closes the Product-policy choice and the create/match/review/close, idempotency-conflict and data-boundary gaps at documentation-proposal level only. Required release co-signs, formal contract approval, production task authorization, migration/RLS planning, O-031 human visual approval and runtime evidence remain mandatory before production implementation.
+
+## 30. Phase 8 release gate closure and sandbox readiness
+
+Phase 8 starts only after the Phase 1–7 documentation baseline is integrated. That integration is recorded by documentation commit `d279442` and merge commit `4158105` on `master`; it does not authorize production implementation.
+
+The ordered release-gate evidence is maintained in:
+
+- `docs/reviews/Catalogue_Order_Payment_Phase_8_Release_Gate_Packet.md`;
+- `docs/reviews/Catalogue_Order_Payment_Phase_8_Release_Gate_Checklist.csv`;
+- `tests/acceptance/catalogue_order_payment/phase8_release_gate.feature`.
+
+Current Phase 8 status is `AWAITING_REAL_COSIGNS`. Named-human Finance, Security, Operations, Legal, Safety and Architecture decisions are mandatory and cannot be supplied by Codex. O-031 remains `PENDING_HUMAN_REVIEW`, no visual baseline is promoted and `SCREEN-COP-OP-ADJUSTMENT` remains provisional.
+
+The reconciliation proposal cannot be reported as a formal contract candidate until the preceding gates close. Any later candidate review remains documentation-only and must not modify production OpenAPI, generated contracts, migrations, RLS or runtime code. The payOS scorecard and conformance plan are held until contract-candidate review closes; they must remain sandbox-only with synthetic data, provider test instruments and no production credential or live money. payOS is not a selected production provider.
+
+COP-I1 remains `NO_GO_PENDING_GATES`. A future GO decision may authorize only provider-neutral comparison logic with a fake adapter and no ability to move money, create fulfillment or change Ownership/Entitlement. Voluntary/change-of-mind and self-service refund remain absent; verified mandatory remedy and chargeback remain controlled audited exceptions.
