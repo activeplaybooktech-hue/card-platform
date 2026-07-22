@@ -1,0 +1,92 @@
+export const identityPurposes = ["REGISTER", "LOGIN", "RECOVERY", "STEP_UP"] as const;
+export type IdentityPurpose = (typeof identityPurposes)[number];
+
+export const authenticationMethods = ["PASSKEY", "EMAIL_OTP"] as const;
+export type AuthenticationMethod = (typeof authenticationMethods)[number];
+
+export const stepUpPurposes = [
+  "RECOVERY",
+  "FACTOR_CHANGE",
+  "OWNER_TRANSFER",
+  "REVOKE_ALL",
+  "MEMBER_CHANGE",
+  "CHILD_ARCHIVE",
+  "DEVICE_REVOKE",
+  "SESSION_REVOKE"
+] as const;
+export type StepUpPurpose = (typeof stepUpPurposes)[number];
+
+export interface AdultAccountProjection {
+  readonly account_id: string;
+  readonly display_name: string | null;
+  readonly locale: string;
+  readonly status: "ACTIVE" | "SUSPENDED" | "CLOSED";
+  readonly authorization_version: number;
+  readonly version: number;
+}
+
+export interface PermissionProjection {
+  readonly policy_version: "IH-SEC-1.0.0";
+  readonly permissions: readonly {
+    readonly command_id: string;
+    readonly decision: "ALLOW" | "LIMITED" | "DENY";
+    readonly guard?: string;
+  }[];
+}
+
+export interface FamilySummary {
+  readonly family_id: string;
+  readonly display_name: string | null;
+  readonly role: "ACCOUNT_OWNER" | "FAMILY_ADMIN" | "CAREGIVER";
+  readonly version: number;
+  readonly authorization_version: number;
+}
+
+export interface AuthChallengeAcknowledgement {
+  readonly challenge_id: string;
+  readonly expires_at: string;
+  readonly accepted: true;
+}
+
+export interface AuthSessionResult {
+  readonly account_id: string;
+  readonly session_id: string;
+  readonly authorization_version: number;
+}
+
+export interface StepUpIntentProjection {
+  readonly step_up_intent_id: string;
+  readonly purpose: StepUpPurpose;
+  readonly expires_at: string;
+  readonly methods: readonly AuthenticationMethod[];
+}
+
+export interface VersionedCommandResult {
+  readonly resource_id: string;
+  readonly version: number;
+  readonly authorization_version: number;
+}
+
+export interface AuthenticatedAdult {
+  readonly accountId: string;
+  readonly sessionId: string;
+  readonly authenticatedAt: Date;
+  readonly authorizationVersion: number;
+}
+
+export interface IdentityDomainEvent<Payload extends Readonly<Record<string, unknown>>> {
+  readonly eventId: string;
+  readonly eventType:
+    "IdentityAccountChanged" | "AuthenticationFactorChanged" | "RecoveryChanged" | "SessionRevoked";
+  readonly eventVersion: 1;
+  readonly aggregateId: string;
+  readonly aggregateVersion: number;
+  readonly occurredAt: string;
+  readonly actor: Readonly<{ type: "USER" | "SERVICE"; id: string }>;
+  readonly correlationId: string;
+  readonly causationId?: string;
+  readonly payload: Payload;
+}
+
+export const normalizeIdentitySubject = (subject: string): string =>
+  subject.trim().normalize("NFKC").toLocaleLowerCase("en-US");

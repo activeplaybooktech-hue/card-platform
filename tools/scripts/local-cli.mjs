@@ -8,8 +8,7 @@ if (tool === "supabase") {
   if (action === "start") await run("supabase", ["start"]);
   else if (action === "reset") await run("supabase", ["db", "reset", "--local"]);
   else if (action === "test" && scope === "db") await run("supabase", ["test", "db"]);
-  else if (action === "test" && scope === "rls")
-    await run("supabase", ["test", "db", "supabase/tests/0001_bootstrap_rls.test.sql"]);
+  else if (action === "test" && scope === "rls") await run("supabase", ["test", "db"]);
   else throw new Error("Unsupported Supabase command");
 } else if (tool === "temporal" && action === "start") {
   mkdirSync("temporal-data", { recursive: true });

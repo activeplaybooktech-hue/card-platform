@@ -15,3 +15,6 @@ export interface VersionedEntity<Id> {
   readonly createdAt: UtcIsoTimestamp;
   readonly updatedAt: UtcIsoTimestamp;
 }
+
+export * from "./identity.js";
+export * from "./household.js";

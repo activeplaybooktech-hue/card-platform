@@ -1,8 +1,8 @@
 # Identity & Household Implementation Package
 
-- Package status: `CONTRACT_DATA_RELEASED_CODE_PENDING`
+- Package status: `IDENTITY_AND_HOUSEHOLD_CORE_SLICES_IMPLEMENTED`
 - Requirement baseline: `IDENTITY-HOUSEHOLD-1.1`
-- Scope: approved task briefs plus released OpenAPI/error/event/state contracts, logical model, migration, RLS and rollback. Core API/mobile implementation remains pending.
+- Scope: approved task briefs plus released OpenAPI/error/event/state contracts, logical model, migration, RLS and rollback. The backend-only `TASK-IH-BE-001` Identity slice and `TASK-IH-BE-002` Household aggregate slice are implemented. Within the broad `API-002`/`DB-002`/`RLS-002`/`EVT-002` plans, only `API-IH-HOUSEHOLD-001..003` and their Household/initial-membership runtime paths are complete; invites, membership lifecycle, ChildProfile, device management, mobile/operator UI and visual approval remain pending under separate tasks.
 - Owner-decision gates `OD-001..006`, `OD-065..067`, `ODG-007`, `ODG-009`, `ODG-010` and `ODG-013..015` are closed for this slice. Unrelated decisions remain governed by the Owner Decision Register.
 
 ## Package documents
@@ -17,6 +17,8 @@
 8. `TEST_IMPLEMENTATION_PLAN.md`
 9. `ROLLBACK_PLAN.md`
 10. `TRACEABILITY_UPDATE.md`
+11. `IMPLEMENTATION_STATUS.md`
+12. `HOUSEHOLD_IMPLEMENTATION_STATUS.md`
 
 ## ID and approval rules
 
