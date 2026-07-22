@@ -50,7 +50,7 @@ Recall creation/application, pack/edition/batch/content scope, activation/runtim
 
 ## 13. Out of scope
 
-Who approves recall, exact severity matrix/SLA, compensation/replacement/refund, customer copy/visual and implementation.
+Who approves recall, exact severity matrix/SLA, compensation/replacement/mandatory monetary remedy, customer copy/visual and implementation.
 
 ## 14. Main flow
 
@@ -113,7 +113,7 @@ Recall state/effect, mandatory ledger/audit/outbox and version publication commi
 
 ## 27. Locking
 
-Serialize by recall scope/version and affected source; deterministic ordering for concurrent refund/transfer/recall.
+Serialize by recall scope/version and affected source; deterministic ordering for concurrent mandatory-remedy/transfer/recall.
 
 ## 28. Idempotency
 
@@ -157,7 +157,7 @@ Forged recall, Agent approval, Support clear, stale event, scope broadening, cli
 
 ## 38. Dependencies
 
-Physical edition/release/twin mappings, Safety approval, Phase 1 activation/resolver, Offline/Refund/Support subflows and audit.
+Physical edition/release/twin mappings, Safety approval, Phase 1 activation/resolver, Offline/mandatory-remedy/Support subflows and audit.
 
 ## 39. Owner Decisions
 

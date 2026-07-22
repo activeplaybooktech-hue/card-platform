@@ -18,7 +18,7 @@ Canonical `UC-ENT-001`; Subflow `OE-SF-006`.
 
 ## 5. Module owner
 
-`MOD-ENT` with `MOD-IAM`, `MOD-SUPPORT`, `MOD-AUDIT`, Refund/Recall dependencies.
+`MOD-ENT` with `MOD-IAM`, `MOD-SUPPORT`, `MOD-AUDIT`, mandatory-remedy/Recall dependencies.
 
 ## 6. Primary and secondary actors
 
@@ -30,7 +30,7 @@ Chuyển OwnershipRight có kiểm soát giữa hai PersonAccount mà không dù
 
 ## 8. Trigger
 
-Owner requests transfer, recipient accepts/rejects, token expires, owner cancels or a refund/dispute/recall blocks the workflow.
+Owner requests transfer, recipient accepts/rejects, token expires, owner cancels or a verified mandatory-remedy/dispute/recall case blocks the workflow.
 
 ## 9. Preconditions
 
@@ -58,7 +58,7 @@ Whether transfer is allowed, proof matrix, cooling-off/count, legal succession/d
 2. Backend verifies ownership, policy, version and conflict guards.
 3. Create purpose-bound expiring OwnershipTransfer request.
 4. Recipient authenticates, verifies target binding and accepts.
-5. Workflow rechecks refund/dispute/recall and versions after any cooling-off.
+5. Workflow rechecks mandatory-remedy/dispute/recall cases and versions after any cooling-off.
 6. Atomically transition source right, create/activate recipient right and revoke/replace old grants/licenses.
 7. Append ledger, audit, outbox and idempotency outcomes.
 8. Notify both parties with privacy-safe status.
@@ -69,7 +69,7 @@ Owner cancels before completion; recipient rejects; offer expires; Support-assis
 
 ## 16. Exception flows
 
-Transfer disabled, recipient same as source, stale owner, refund/dispute/recall pending, token replay, account recovery risk, audit failure or support/Agent direct transfer.
+Transfer disabled, recipient same as source, stale owner, verified mandatory-remedy/dispute/recall pending, token replay, account recovery risk, audit failure or support/Agent direct transfer.
 
 ## 17. Business Rules
 
@@ -121,7 +121,7 @@ Initiate/accept/cancel intents replay deterministically; completed transfer cann
 
 ## 29. Concurrency
 
-Accept/cancel/expire/refund/recall races use state/version guards; exactly one terminal outcome wins.
+Accept/cancel/expire/mandatory-remedy/recall races use state/version guards; exactly one terminal outcome wins.
 
 ## 30. API mapping
 
@@ -149,7 +149,7 @@ Atomic ownership handoff, single terminal outcome, dual-party intent, immutable 
 
 ## 36. Gherkin scenarios
 
-Planned Phase 6: request/accept/complete, cancel, reject, expire, same-recipient invalid, concurrent accept/cancel, refund/recall block and audit rollback.
+Planned Phase 6: request/accept/complete, cancel, reject, expire, same-recipient invalid, concurrent accept/cancel, mandatory-remedy/recall block and audit rollback.
 
 ## 37. Negative-security scenarios
 
@@ -157,11 +157,11 @@ Forged recipient, stolen offer, replay, Support self-approval, Agent transfer, s
 
 ## 38. Dependencies
 
-Phase 1 ownership/grant, Offline License, Refund/Recall, Identity recent-auth/recovery, Support adjustment and audit.
+Phase 1 ownership/grant, Offline License, mandatory remedy/Recall, Identity recent-auth/recovery, Support adjustment and audit.
 
 ## 39. Owner Decisions
 
-`OD-015`, `OD-042`, `OE-ODG-014`, refund/recall conflict behavior, support dual approval.
+`OD-015`, `OD-042`, `OE-ODG-014`, mandatory-remedy/recall conflict behavior, support dual approval.
 
 ## 40. Traceability
 
