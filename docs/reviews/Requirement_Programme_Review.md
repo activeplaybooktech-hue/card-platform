@@ -203,7 +203,7 @@ Ba ODG có tham chiếu ngược tới OD nguồn (`OD-010`, `OD-014`, `OD-031`)
 | Screen Spec Catalogue | 87 / 87 | CONFLICT | Catalogue legacy có 45 row; chưa có version/precedence, xem ODG-009 |
 | State Transition Matrix | 96 / 96 transition, 8 state machine | PARTIAL | Thiếu state machine cho IAM/household/order/payment/offline pack/Twin/security/observability |
 | Error Catalogue | 62 / 62 | Inventory covered | Candidate mới còn thiếu error domain |
-| Event Catalogue | 10 / 10 | PARTIAL | Thiếu event cho IAM, household, commerce/refund, offline lifecycle, session completion, privacy, security, observability |
+| Event Catalogue | 10 / 10 | PARTIAL | Thiếu event cho IAM, household, commerce/payment/mandatory remedy, offline lifecycle, session completion, privacy, security, observability |
 | API Gap Matrix | 23 / 23 Use Case nguồn | PARTIAL | 20 `PARTIAL`, 3 `MISSING`, 18 blocker vertical slice |
 | Test Catalogue | 16 / 16 | PARTIAL | Coverage chưa khép kín với trace cũ |
 | Requirements Traceability cũ | 21 / 21 | CONFLICT | 15 test reference không tồn tại; 10 test hiện có chưa được trace |

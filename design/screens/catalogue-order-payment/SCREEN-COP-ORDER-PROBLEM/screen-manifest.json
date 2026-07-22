@@ -1,0 +1,619 @@
+{
+  "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+  "screen_id_authority": "PROVISIONAL_PENDING_ODG_009",
+  "name": "Báo vấn đề đơn hàng",
+  "module": "MOD-CATALOG",
+  "actor": "ADULT_AUTHENTICATED;R-OWNER",
+  "feature_ids": [
+    "COM-001"
+  ],
+  "use_case_ids": [
+    "UC-COM-001"
+  ],
+  "business_rule_ids": [
+    "BR-REMEDY-001",
+    "BR-REMEDY-002",
+    "BR-REMEDY-003",
+    "BR-REMEDY-004",
+    "BR-COM-OPS-003",
+    "BR-ETHICS-002"
+  ],
+  "plane": "COMMERCE",
+  "layer": "TRUST",
+  "source": {
+    "requirement_file": "docs/requirements/03_catalogue_order_payment/screens/SCREEN-COP-ORDER-PROBLEM.md",
+    "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM",
+    "render_method": "STATIC_HTML_CHROME_HEADLESS"
+  },
+  "token_version": "1.0.0",
+  "brand_assets": [
+    "design/brand/active-playbook-lockup-horizontal.png"
+  ],
+  "logo_variant": "HORIZONTAL_LOCKUP",
+  "states": {
+    "DEFAULT": {
+      "applicability": "APPLICABLE",
+      "reason": "Minimal editable report for an authorized Order.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=DEFAULT"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__DEFAULT__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__DEFAULT__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    },
+    "LOADING": {
+      "applicability": "APPLICABLE",
+      "reason": "Order and category preparation are asynchronous.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=LOADING"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__LOADING__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__LOADING__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/order_problem_mandatory_remedy.feature",
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    },
+    "EMPTY": {
+      "applicability": "APPLICABLE",
+      "reason": "No eligible own Order can be reported.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=EMPTY"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__EMPTY__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__EMPTY__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/order_problem_mandatory_remedy.feature",
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    },
+    "SUCCESS": {
+      "applicability": "APPLICABLE",
+      "reason": "Case creation needs explicit unchanged-effect feedback.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=SUCCESS"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__SUCCESS__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__SUCCESS__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/order_problem_mandatory_remedy.feature",
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    },
+    "ERROR_RECOVERABLE": {
+      "applicability": "APPLICABLE",
+      "reason": "Temporary or version submit failure can recover.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=ERROR_RECOVERABLE"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__ERROR_RECOVERABLE__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__ERROR_RECOVERABLE__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/order_problem_mandatory_remedy.feature",
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    },
+    "ERROR_BLOCKING": {
+      "applicability": "APPLICABLE",
+      "reason": "Order/evidence trust failure requires a safe stop.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=ERROR_BLOCKING"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__ERROR_BLOCKING__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__ERROR_BLOCKING__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/security_negative.feature",
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    },
+    "OFFLINE": {
+      "applicability": "APPLICABLE",
+      "reason": "No report is submitted without network.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=OFFLINE"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__OFFLINE__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__OFFLINE__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    },
+    "PERMISSION_REQUIRED": {
+      "applicability": "APPLICABLE",
+      "reason": "Optional attachment access may be requested.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=PERMISSION_REQUIRED"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__PERMISSION_REQUIRED__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__PERMISSION_REQUIRED__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    },
+    "PERMISSION_DENIED": {
+      "applicability": "APPLICABLE",
+      "reason": "Adult can continue text-only after denial.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=PERMISSION_DENIED"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__PERMISSION_DENIED__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__PERMISSION_DENIED__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    },
+    "SESSION_EXPIRED": {
+      "applicability": "APPLICABLE",
+      "reason": "Adult must re-authenticate before submit.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=SESSION_EXPIRED"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__SESSION_EXPIRED__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__SESSION_EXPIRED__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/security_negative.feature",
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    },
+    "READ_ONLY": {
+      "applicability": "APPLICABLE",
+      "reason": "An existing duplicate case prevents resubmission.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=READ_ONLY"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__READ_ONLY__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__READ_ONLY__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/order_problem_mandatory_remedy.feature",
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    },
+    "CONFIRMATION": {
+      "applicability": "APPLICABLE",
+      "reason": "Submit confirmation must state the case is inert.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=CONFIRMATION"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__CONFIRMATION__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__CONFIRMATION__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    },
+    "DESTRUCTIVE_CONFIRMATION": {
+      "applicability": "APPLICABLE",
+      "reason": "Only draft evidence removal is destructive.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=DESTRUCTIVE_CONFIRMATION"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__DESTRUCTIVE_CONFIRMATION__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__DESTRUCTIVE_CONFIRMATION__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    },
+    "REDUCED_MOTION": {
+      "applicability": "APPLICABLE",
+      "reason": "Accessibility variant removes nonessential motion.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=REDUCED_MOTION"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__REDUCED_MOTION__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__REDUCED_MOTION__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/ethical_commerce.feature",
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    },
+    "LARGE_TEXT": {
+      "applicability": "APPLICABLE",
+      "reason": "Form and trust explanation must reflow.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "1440x1024"
+      ],
+      "prototype_refs": [
+        "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=LARGE_TEXT"
+      ],
+      "render_files": [
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__LARGE_TEXT__390x844__v1.png",
+        "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__LARGE_TEXT__1440x1024__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/catalogue_order_payment/ethical_commerce.feature",
+        "tests/acceptance/catalogue_order_payment/visual_batch_c.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-COP-IMPLEMENTATION-PENDING"
+      ]
+    }
+  },
+  "emotional_trust_design": {
+    "desired_emotional_state": "Heard without being promised an outcome.",
+    "primary_perceived_risk": "Believing a report immediately changes money or rights.",
+    "trust_evidence": "Explicit inert-case effects and verified-review explanation.",
+    "cognitive_load_budget": "One minimal form, optional evidence and one submit path.",
+    "autonomy": "Adult may submit text-only, remove evidence, return or stop.",
+    "competence": "The screen explains what happens next and what remains unchanged.",
+    "relatedness": "Neutral non-blaming support language.",
+    "delight_moment": "Restrained successful-recording feedback only.",
+    "ethical_conversion": "No refund framing, pressure, outcome promise or upsell.",
+    "child_safety": "Adult-only and absent from Child Play.",
+    "exit_feeling": "Adult knows whether the report was sent and that it is initially inert."
+  },
+  "traceability": [
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-REMEDY-002",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "DEFAULT",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=DEFAULT",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__DEFAULT__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__DEFAULT__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/visual_batch_c.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-REMEDY-002",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "LOADING",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=LOADING",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__LOADING__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__LOADING__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/order_problem_mandatory_remedy.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-REMEDY-002",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "EMPTY",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=EMPTY",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__EMPTY__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__EMPTY__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/order_problem_mandatory_remedy.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-REMEDY-002",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "SUCCESS",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=SUCCESS",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__SUCCESS__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__SUCCESS__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/order_problem_mandatory_remedy.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-REMEDY-002",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "ERROR_RECOVERABLE",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=ERROR_RECOVERABLE",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__ERROR_RECOVERABLE__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__ERROR_RECOVERABLE__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/order_problem_mandatory_remedy.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-COM-OPS-003",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "ERROR_BLOCKING",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=ERROR_BLOCKING",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__ERROR_BLOCKING__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__ERROR_BLOCKING__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/security_negative.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-REMEDY-002",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "OFFLINE",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=OFFLINE",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__OFFLINE__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__OFFLINE__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/visual_batch_c.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-REMEDY-002",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "PERMISSION_REQUIRED",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=PERMISSION_REQUIRED",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__PERMISSION_REQUIRED__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__PERMISSION_REQUIRED__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/visual_batch_c.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-REMEDY-002",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "PERMISSION_DENIED",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=PERMISSION_DENIED",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__PERMISSION_DENIED__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__PERMISSION_DENIED__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/visual_batch_c.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-REMEDY-002",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "SESSION_EXPIRED",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=SESSION_EXPIRED",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__SESSION_EXPIRED__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__SESSION_EXPIRED__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/security_negative.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-REMEDY-002",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "READ_ONLY",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=READ_ONLY",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__READ_ONLY__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__READ_ONLY__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/order_problem_mandatory_remedy.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-REMEDY-002",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "CONFIRMATION",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=CONFIRMATION",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__CONFIRMATION__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__CONFIRMATION__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/visual_batch_c.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-REMEDY-002",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "DESTRUCTIVE_CONFIRMATION",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=DESTRUCTIVE_CONFIRMATION",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__DESTRUCTIVE_CONFIRMATION__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__DESTRUCTIVE_CONFIRMATION__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/visual_batch_c.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-ETHICS-002",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "REDUCED_MOTION",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=REDUCED_MOTION",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__REDUCED_MOTION__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__REDUCED_MOTION__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/ethical_commerce.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-COM-001",
+      "business_rule_id": "BR-ETHICS-002",
+      "screen_id": "SCREEN-COP-ORDER-PROBLEM",
+      "state_id": "LARGE_TEXT",
+      "prototype_source": "prototypes/catalogue-order-payment/index.html?screen=SCREEN-COP-ORDER-PROBLEM&state=LARGE_TEXT",
+      "screenshot": "design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__LARGE_TEXT__390x844__v1.png;design/screens/catalogue-order-payment/SCREEN-COP-ORDER-PROBLEM/SCREEN-COP-ORDER-PROBLEM__LARGE_TEXT__1440x1024__v1.png",
+      "acceptance_test": "tests/acceptance/catalogue_order_payment/ethical_commerce.feature",
+      "codex_task": "TASK-COP-IMPLEMENTATION-PENDING",
+      "status": "READY_FOR_REVIEW"
+    }
+  ],
+  "review_evidence": {
+    "accessibility": {
+      "applicability": "APPLICABLE",
+      "reason": "Controls, progress and large-text behavior require accessibility review.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/Catalogue_Order_Payment_Visual_Batch_C_Review.md",
+        "docs/reviews/Catalogue_Order_Payment_Visual_Batch_C_Review_Checklist.csv"
+      ]
+    },
+    "trust": {
+      "applicability": "APPLICABLE",
+      "reason": "Payment, fulfillment, rights and remedy effects must remain explicit and separate.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/Catalogue_Order_Payment_Visual_Batch_C_Review.md",
+        "docs/reviews/Catalogue_Order_Payment_Visual_Batch_C_Review_Checklist.csv"
+      ]
+    },
+    "child_safety": {
+      "applicability": "APPLICABLE",
+      "reason": "Commerce and support flows must remain absent from Child Play.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/Catalogue_Order_Payment_Visual_Batch_C_Review.md",
+        "docs/reviews/Catalogue_Order_Payment_Visual_Batch_C_Review_Checklist.csv"
+      ]
+    },
+    "ethical_conversion": {
+      "applicability": "APPLICABLE",
+      "reason": "The surface must avoid pressure, fabricated facts and refund framing.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/Catalogue_Order_Payment_Visual_Batch_C_Review.md",
+        "docs/reviews/Catalogue_Order_Payment_Visual_Batch_C_Review_Checklist.csv"
+      ]
+    }
+  },
+  "human_visual_approval": {
+    "approval_authority": "HUMAN_ONLY",
+    "status": "PENDING",
+    "reviewer": null,
+    "reviewed_at": null,
+    "evidence": [],
+    "approved_baseline_files": []
+  },
+  "owner_decisions": [
+    "OD-012",
+    "OD-COP-015",
+    "OE-ODG-017",
+    "OE-ODG-020"
+  ],
+  "blockers": [
+    "Canonical Screen ID, evidence privacy/retention and final Legal wording remain pending.",
+    "Human accessibility and visual review are pending."
+  ],
+  "status": "PENDING_HUMAN_REVIEW"
+}

@@ -112,7 +112,7 @@ Khi một Functional Requirement có bất kỳ màn hình hoặc trạng thái 
 - Không hard-code ví dụ nội dung, chủ đề, động vật, hành động, renderer hoặc provider vào hành vi nền tảng.
 - Không tạo xác thực cho trẻ, AI sinh nội dung trong runtime, autoplay, điểm số/xếp hạng/chẩn đoán trẻ hoặc trạng thái trả lời sai.
 - Không để định danh thẻ công khai cấp quyền sở hữu.
-- Không để AI Agent phê duyệt, publish, cấp entitlement, hoàn tiền, thay đổi chính sách/ngân sách hoặc phát hành work order sản xuất hàng loạt.
+- Không để AI Agent phê duyệt, publish, cấp entitlement, áp dụng biện pháp khắc phục tài chính bắt buộc, thay đổi chính sách/ngân sách hoặc phát hành work order sản xuất hàng loạt.
 - Không làm suy yếu authorization ở backend, RLS, chữ ký, checksum, audit hoặc cổng phê duyệt.
 - Không xem việc hoàn thành code là phê duyệt ra mắt thương mại.
 - Không dùng ảnh UI tạo sinh độc lập, mockup “đẹp” hoặc screenshot thủ công không truy được về source chạy được làm bằng chứng nghiệm thu.
@@ -200,7 +200,7 @@ School/Partner và Research/Validation vẫn phải được thể hiện vì đ
 |---|---|---|
 | W0 | Chương trình và Owner Decision | Hệ phân loại đã được xác minh; khoảng trống nguồn và điểm chặn quyết định đã hiển thị rõ |
 | W1 | Định danh, Hộ gia đình, Quyền sở hữu và Entitlement | Đã xử lý ánh xạ actor/role, mô hình sở hữu và giới hạn thiết bị, hoặc đã gắn nhãn rõ |
-| W2 | Catalogue, Đơn hàng, Thanh toán và Nội dung Offline | Đã ánh xạ quyết định về thanh toán/hoàn tiền/provider và pack contract |
+| W2 | Catalogue, Đơn hàng, Thanh toán và Nội dung Offline | Đã ánh xạ quyết định về thanh toán, no-voluntary-refund, mandatory remedy, chargeback, provider và pack contract |
 | W3 | Scan, Linker và Play Session | Đã đối soát quy tắc released graph, trạng thái handoff và hành vi offline |
 | W4 | Operator Card Factory và Media Factory | Đã ánh xạ role người rà soát, chính sách provider, ngân sách và cổng phê duyệt |
 | W5 | Physical Factory và Digital–Physical Twin | Đã ánh xạ quyết định về đặc tả vật lý, nhà cung cấp/QC, edition và compatibility |

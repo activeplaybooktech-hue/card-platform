@@ -1,0 +1,98 @@
+{
+  "fixture_version": "1.0.0",
+  "synthetic": true,
+  "network_required": false,
+  "commercial_values": "INTENTIONALLY_OMITTED_PENDING_OWNER_DECISIONS",
+  "catalogue_groups": [
+    {
+      "key": "digital",
+      "label": "Nội dung số",
+      "summary": "Quyền sở hữu và quyền theo gói sẽ được trình bày riêng."
+    },
+    {
+      "key": "physical",
+      "label": "Bộ thẻ vật lý",
+      "summary": "Nội dung trong hộp và cách giao sẽ được ghi rõ."
+    },
+    {
+      "key": "combo",
+      "label": "Kết hợp số và vật lý",
+      "summary": "Mỗi phần có tiến trình giao riêng."
+    }
+  ],
+  "rights_sections": [
+    {
+      "key": "included",
+      "label": "Bạn nhận được",
+      "summary": "Thông tin cụ thể sẽ hiển thị từ phiên bản đã được phát hành."
+    },
+    {
+      "key": "owned",
+      "label": "Phần thuộc về bạn",
+      "summary": "Nội dung đã mua sẽ được tách khỏi quyền chỉ có khi gói còn hiệu lực."
+    },
+    {
+      "key": "subscription",
+      "label": "Quyền theo gói",
+      "summary": "Chu kỳ, ngày gia hạn và cách hủy sẽ được ghi rõ trước khi thanh toán."
+    },
+    {
+      "key": "physical",
+      "label": "Sản phẩm giao tận nơi",
+      "summary": "Tình trạng giao hàng được theo dõi riêng với nội dung số."
+    }
+  ],
+  "cart_lines": [
+    {
+      "key": "digital-selection",
+      "label": "Nội dung số đã chọn",
+      "summary": "Phần thuộc sở hữu và quyền theo gói sẽ được xác nhận riêng trước khi đặt hàng.",
+      "quantity": 1
+    },
+    {
+      "key": "physical-selection",
+      "label": "Bộ thẻ vật lý đã chọn",
+      "summary": "Cách giao và tình trạng nội dung số đi kèm sẽ được trình bày riêng.",
+      "quantity": 1
+    }
+  ],
+  "checkout_sections": [
+    {
+      "key": "adult",
+      "label": "Tài khoản người lớn",
+      "summary": "Người đặt hàng cần đăng nhập trước khi tiếp tục."
+    },
+    {
+      "key": "use-place",
+      "label": "Nơi sử dụng nội dung",
+      "summary": "Chỉ những lựa chọn bạn được phép sử dụng mới xuất hiện."
+    },
+    {
+      "key": "delivery",
+      "label": "Thông tin giao hàng",
+      "summary": "Địa chỉ và cách giao chỉ cần thiết khi đơn có sản phẩm vật lý."
+    }
+  ],
+  "payment_messages": {
+    "pending": "Kết quả chưa được xác nhận. Bạn chưa cần thanh toán lại.",
+    "verified": "Thanh toán đã được xác nhận. Bước giao sản phẩm được theo dõi riêng.",
+    "unchanged": "Chưa có quyền sử dụng hoặc quyền sở hữu nào được tạo trực tiếp từ màn hình này."
+  },
+  "order_projection": {
+    "payment": "verified",
+    "digital_fulfillment": "preparing",
+    "physical_fulfillment": "processing",
+    "rights": "unchanged_until_verified_fulfillment"
+  },
+  "subscription_projection": {
+    "owned_core": "retained",
+    "commercial_dates": "INTENTIONALLY_OMITTED_PENDING_OWNER_DECISIONS",
+    "renewal_action": "DISABLED_PENDING_OWNER_DECISIONS"
+  },
+  "order_problem_projection": {
+    "case_effect_on_create": "NONE",
+    "verification": "REQUIRED",
+    "independent_approval": "REQUIRED",
+    "exact_remedy_effect": "INTENTIONALLY_OMITTED_PENDING_OWNER_AND_LEGAL_DECISIONS"
+  }
+}
