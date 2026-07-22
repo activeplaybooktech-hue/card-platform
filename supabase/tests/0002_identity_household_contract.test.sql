@@ -1,6 +1,6 @@
 begin;
 
-select plan(6);
+select plan(7);
 
 select is_empty(
   $$
@@ -70,9 +70,25 @@ select is_empty(
     from information_schema.columns
     where table_schema = 'family'
       and table_name = 'child_profile'
-      and column_name in ('user_id', 'auth_user_id', 'credential_id', 'session_id')
+      and column_name in (
+        'user_id', 'auth_user_id', 'credential_id', 'session_id', 'child_credential',
+        'password', 'exact_date_of_birth', 'date_of_birth', 'birth_date',
+        'photo', 'photo_url', 'voice', 'voice_url', 'free_text', 'school',
+        'precise_location'
+      )
   $$,
-  'ChildProfile has no authentication principal or credential linkage'
+  'ChildProfile has no authentication, exact birth, biometric or free-text fields'
+);
+
+select is(
+  (
+    select count(*)::integer
+    from pg_constraint
+    where conname = 'child_profile_no_unrestricted_preferences_check'
+      and conrelid = 'family.child_profile'::regclass
+  ),
+  1,
+  'ChildProfile compatibility preferences remain constrained to an empty object'
 );
 
 select * from finish();

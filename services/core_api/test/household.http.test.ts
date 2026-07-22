@@ -32,6 +32,16 @@ const invite = {
   expires_at: "2026-07-23T10:00:00.000Z",
   version: 1
 };
+const childProfileId = "74000000-0000-4000-8000-000000000022";
+const childProfile = {
+  child_profile_id: childProfileId,
+  family_id: familyId,
+  nickname: "Bé Mây",
+  age_band: "24_35_MONTHS" as const,
+  language_mode: "VI" as const,
+  status: "ACTIVE" as const,
+  version: 1
+};
 
 describe("Household HTTP contract seam", () => {
   let application: NestFastifyApplication;
@@ -57,7 +67,13 @@ describe("Household HTTP contract seam", () => {
     declineFamilyInvite: vi.fn(() => Promise.resolve({ ...invite, state: "DECLINED" })),
     listFamilyMembers: vi.fn(() => Promise.resolve([])),
     updateFamilyMember: vi.fn(),
-    revokeFamilyMember: vi.fn()
+    revokeFamilyMember: vi.fn(),
+    createChildProfile: vi.fn(() => Promise.resolve(childProfile)),
+    getChildProfile: vi.fn(() => Promise.resolve(childProfile)),
+    updateChildProfile: vi.fn(() => Promise.resolve({ ...childProfile, version: 2 })),
+    archiveChildProfile: vi.fn(() =>
+      Promise.resolve({ ...childProfile, status: "ARCHIVED" as const, version: 2 })
+    )
   };
 
   beforeEach(async () => {
@@ -182,5 +198,135 @@ describe("Household HTTP contract seam", () => {
       idempotencyKey: "household-accept-key-0001",
       correlationId
     });
+  });
+
+  it("creates and reads a minimal child profile through the nested contract", async () => {
+    const payload = {
+      nickname: childProfile.nickname,
+      age_band: childProfile.age_band,
+      language_mode: childProfile.language_mode
+    };
+    const created = await application.inject({
+      method: "POST",
+      url: `/v1/families/${familyId}/child-profiles`,
+      headers: {
+        authorization: "Bearer synthetic-token",
+        "idempotency-key": "child-profile-http-key-0001",
+        "x-correlation-id": correlationId
+      },
+      payload
+    });
+    expect(created.statusCode).toBe(201);
+    expect(created.json()).toEqual(childProfile);
+    expect(household.createChildProfile).toHaveBeenCalledWith(actor, familyId, payload, {
+      idempotencyKey: "child-profile-http-key-0001",
+      correlationId
+    });
+
+    const read = await application.inject({
+      method: "GET",
+      url: `/v1/families/${familyId}/child-profiles/${childProfileId}`,
+      headers: { authorization: "Bearer synthetic-token", "x-correlation-id": correlationId }
+    });
+    expect(read.statusCode).toBe(200);
+    expect(read.json()).toEqual(childProfile);
+    expect(household.getChildProfile).toHaveBeenCalledWith(
+      actor,
+      familyId,
+      childProfileId,
+      correlationId
+    );
+  });
+
+  it.each(["exact_date_of_birth", "child_credential", "photo", "voice", "free_text"])(
+    "rejects forbidden child-profile field %s before the service boundary",
+    async (field) => {
+      const response = await application.inject({
+        method: "POST",
+        url: `/v1/families/${familyId}/child-profiles`,
+        headers: {
+          authorization: "Bearer synthetic-token",
+          "idempotency-key": `child-forbidden-${field}-key`,
+          "x-correlation-id": correlationId
+        },
+        payload: {
+          nickname: childProfile.nickname,
+          age_band: childProfile.age_band,
+          language_mode: childProfile.language_mode,
+          [field]: "forbidden"
+        }
+      });
+      expect(response.statusCode).toBe(422);
+      expect(response.json()).toMatchObject({ code: "CHILD_PROFILE_MINIMUM_DATA" });
+      expect(household.createChildProfile).not.toHaveBeenCalled();
+    }
+  );
+
+  it("preserves an omitted nickname on update and exposes archive as a versioned command", async () => {
+    const updatePayload = {
+      age_band: "36_47_MONTHS" as const,
+      language_mode: "BRIDGE_VI_EN" as const,
+      expected_version: 1
+    };
+    const updated = await application.inject({
+      method: "PATCH",
+      url: `/v1/families/${familyId}/child-profiles/${childProfileId}`,
+      headers: {
+        authorization: "Bearer synthetic-token",
+        "idempotency-key": "child-profile-update-key-0001",
+        "x-correlation-id": correlationId
+      },
+      payload: updatePayload
+    });
+    expect(updated.statusCode).toBe(200);
+    expect(household.updateChildProfile).toHaveBeenCalledWith(
+      actor,
+      familyId,
+      childProfileId,
+      updatePayload,
+      { idempotencyKey: "child-profile-update-key-0001", correlationId }
+    );
+
+    const archived = await application.inject({
+      method: "POST",
+      url: `/v1/families/${familyId}/child-profiles/${childProfileId}/archive`,
+      headers: {
+        authorization: "Bearer synthetic-token",
+        "idempotency-key": "child-profile-archive-key-0001",
+        "x-correlation-id": correlationId
+      },
+      payload: { expected_version: 2 }
+    });
+    expect(archived.statusCode).toBe(200);
+    expect(archived.json()).toMatchObject({ status: "ARCHIVED", version: 2 });
+  });
+
+  it("keeps the deprecated create route compatible without creating a child principal", async () => {
+    const response = await application.inject({
+      method: "POST",
+      url: "/v1/child-profiles",
+      headers: {
+        authorization: "Bearer synthetic-token",
+        "idempotency-key": "legacy-child-profile-key-0001",
+        "x-correlation-id": correlationId
+      },
+      payload: {
+        family_id: familyId,
+        nickname: childProfile.nickname,
+        age_band: childProfile.age_band
+      }
+    });
+    expect(response.statusCode).toBe(201);
+    expect(response.json()).toEqual({ child_profile_id: childProfileId });
+    expect(household.createChildProfile).toHaveBeenCalledWith(
+      actor,
+      familyId,
+      {
+        nickname: childProfile.nickname,
+        age_band: childProfile.age_band,
+        language_mode: "VI"
+      },
+      { idempotencyKey: "legacy-child-profile-key-0001", correlationId }
+    );
   });
 });

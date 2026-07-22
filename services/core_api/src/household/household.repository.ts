@@ -1,5 +1,8 @@
 import type {
   AuthenticatedAdult,
+  ChildAgeBand,
+  ChildLanguageMode,
+  ChildProfileProjection,
   CreateFamilyResult,
   FamilyInviteProjection,
   FamilyInviteState,
@@ -25,6 +28,7 @@ interface ActorRow {
 
 interface FamilyRow {
   readonly family_id: string;
+  readonly membership_id: string;
   readonly display_name: string | null;
   readonly role: HouseholdRole;
   readonly membership_status: "INVITED" | "ACTIVE" | "SUSPENDED" | "REVOKED" | "REMOVED";
@@ -71,10 +75,14 @@ type RepositoryOutcome<Result> =
   { readonly outcome: "SUCCESS"; readonly value: Result } | AccessFailure | VersionFailure;
 
 const asNumber = (value: string | number): number => Number(value);
-const targetResource = (kind: "ACCOUNT" | "FAMILY" | "INVITE" | "MEMBERSHIP", id: string): string =>
-  `${kind}:${id}`;
-const aggregateId = (kind: "HOUSEHOLD" | "INVITE" | "MEMBERSHIP", id: string): string =>
-  `${kind}:${id}`;
+const targetResource = (
+  kind: "ACCOUNT" | "FAMILY" | "INVITE" | "MEMBERSHIP" | "CHILD_PROFILE",
+  id: string
+): string => `${kind}:${id}`;
+const aggregateId = (
+  kind: "HOUSEHOLD" | "INVITE" | "MEMBERSHIP" | "CHILD_PROFILE",
+  id: string
+): string => `${kind}:${id}`;
 
 interface InviteRow {
   readonly invite_id: string;
@@ -97,6 +105,16 @@ interface MemberRow {
   readonly version: number;
   readonly authorization_version: string | number;
   readonly child_profile_ids: string[];
+}
+
+interface ChildProfileRow {
+  readonly child_profile_id: string;
+  readonly family_id: string;
+  readonly nickname: string | null;
+  readonly age_band: ChildAgeBand;
+  readonly language_mode: ChildLanguageMode;
+  readonly archived_at: Date | null;
+  readonly version: number;
 }
 
 const secureEqual = (left: string, right: string): boolean => {
@@ -133,6 +151,16 @@ const toMemberProjection = (row: MemberRow): FamilyMemberProjection => ({
   child_profile_ids: row.child_profile_ids,
   version: row.version,
   authorization_version: asNumber(row.authorization_version)
+});
+
+const toChildProfileProjection = (row: ChildProfileRow): ChildProfileProjection => ({
+  child_profile_id: row.child_profile_id,
+  family_id: row.family_id,
+  nickname: row.nickname,
+  age_band: row.age_band,
+  language_mode: row.language_mode,
+  status: row.archived_at === null ? "ACTIVE" : "ARCHIVED",
+  version: row.version
 });
 
 export class PostgresHouseholdRepository implements HouseholdRepository {
@@ -358,7 +386,8 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
   private async appendEvent(
     client: PoolClient,
     input: {
-      readonly eventType: "HouseholdChanged" | "HouseholdInviteChanged" | "MembershipChanged";
+      readonly eventType:
+        "HouseholdChanged" | "HouseholdInviteChanged" | "MembershipChanged" | "ChildProfileChanged";
       readonly aggregateId: string;
       readonly aggregateVersion: number;
       readonly actorId: string;
@@ -391,7 +420,8 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
     lock: boolean
   ): Promise<FamilyRow | undefined> {
     const result = await client.query<FamilyRow>(
-      `select f.id as family_id, f.display_name, f.owner_user_id as owner_account_id,
+      `select f.id as family_id, fm.id as membership_id,
+              f.display_name, f.owner_user_id as owner_account_id,
               f.version, f.authorization_version, fm.role,
               fm.status as membership_status
        from family.family f
@@ -438,6 +468,23 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
        where fm.id = $1 and fm.family_id = $2 and fm.status in ('ACTIVE', 'REVOKED')
        ${lock ? "for update of fm" : ""}`,
       [memberId, familyId]
+    );
+    return result.rows[0];
+  }
+
+  private async findChildProfile(
+    client: PoolClient,
+    childProfileId: string,
+    familyId: string,
+    lock: boolean
+  ): Promise<ChildProfileRow | undefined> {
+    const result = await client.query<ChildProfileRow>(
+      `select id as child_profile_id, family_id, nickname, age_band,
+              language_mode, archived_at, version
+       from family.child_profile
+       where id = $1 and family_id = $2
+       ${lock ? "for update" : ""}`,
+      [childProfileId, familyId]
     );
     return result.rows[0];
   }
@@ -1950,6 +1997,514 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
     }
     throw identityError(outcome.reason);
   }
+
+  public async createChildProfile(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly nickname?: string | null | undefined;
+    readonly ageBand: ChildAgeBand;
+    readonly languageMode: ChildLanguageMode;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<ChildProfileProjection> {
+    const idempotencyInput = {
+      actorId: input.actor.accountId,
+      commandId: "IH_CHILD_CREATE",
+      targetResource: targetResource("FAMILY", input.familyId),
+      command: input.command,
+      fingerprint: input.fingerprint,
+      now: input.now
+    };
+    const outcome = await this.transaction<RepositoryOutcome<ChildProfileProjection>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const family = await this.findFamilyForActor(
+          client,
+          input.actor.accountId,
+          input.familyId,
+          true
+        );
+        const decision =
+          family?.membership_status !== "ACTIVE"
+            ? { allowed: false, reason: "ACTIVE_MEMBERSHIP_REQUIRED" }
+            : input.authorize(family.role);
+        if (family?.membership_status !== "ACTIVE" || !decision.allowed) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_CHILD_CREATE",
+            resourceId: input.familyId,
+            correlationId: input.command.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "DENY",
+            reason: decision.reason
+          });
+          return { outcome: "DENIED", reason: "FAMILY_ACCESS_DENIED" };
+        }
+
+        const replay = await this.findIdempotency(client, idempotencyInput);
+        if (replay !== undefined) {
+          const child = await this.findChildProfile(
+            client,
+            replay.response_reference ?? "",
+            input.familyId,
+            false
+          );
+          if (child === undefined) {
+            throw identityError("AUDIT_WRITE_FAILED");
+          }
+          return { outcome: "SUCCESS", value: toChildProfileProjection(child) };
+        }
+
+        const idempotencyId = await this.beginIdempotency(client, idempotencyInput);
+        const childProfileId = randomUUID();
+        const created = await client.query<ChildProfileRow>(
+          `insert into family.child_profile (
+             id, family_id, nickname, age_band, language_mode, preferences,
+             created_at, updated_at
+           ) values ($1, $2, $3, $4, $5, '{}'::jsonb, $6, $6)
+           returning id as child_profile_id, family_id, nickname, age_band,
+                     language_mode, archived_at, version`,
+          [
+            childProfileId,
+            input.familyId,
+            input.nickname ?? null,
+            input.ageBand,
+            input.languageMode,
+            input.now
+          ]
+        );
+        const child = created.rows[0];
+        if (child === undefined) {
+          throw identityError("AUDIT_WRITE_FAILED");
+        }
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_CHILD_CREATE",
+          resourceId: childProfileId,
+          correlationId: input.command.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          idempotencyReference: idempotencyId,
+          metadata: {
+            family_id: input.familyId,
+            before_version: null,
+            after_version: child.version,
+            changed_field_classes: ["NICKNAME", "AGE_BAND", "LANGUAGE_MODE"]
+          }
+        });
+        await this.appendEvent(client, {
+          eventType: "ChildProfileChanged",
+          aggregateId: aggregateId("CHILD_PROFILE", childProfileId),
+          aggregateVersion: child.version,
+          actorId: input.actor.accountId,
+          correlationId: input.command.correlationId,
+          payload: {
+            family_id: input.familyId,
+            child_profile_id: childProfileId,
+            change_type: "CREATED",
+            version: child.version
+          }
+        });
+        await this.completeIdempotency(client, idempotencyId, 201, childProfileId, input.now);
+        return { outcome: "SUCCESS", value: toChildProfileProjection(child) };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", { current_version: outcome.currentVersion });
+    }
+    throw identityError(outcome.reason);
+  }
+
+  public async getChildProfile(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly childProfileId: string;
+    readonly correlationId: string;
+    readonly now: Date;
+    readonly authorize: (
+      role: HouseholdRole,
+      childScopeGranted: boolean,
+      childProfileActive: boolean
+    ) => HouseholdAuthorizationDecision;
+  }): Promise<ChildProfileProjection> {
+    const outcome = await this.transaction<RepositoryOutcome<ChildProfileProjection>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const family = await this.findFamilyForActor(
+          client,
+          input.actor.accountId,
+          input.familyId,
+          false
+        );
+        const child = await this.findChildProfile(
+          client,
+          input.childProfileId,
+          input.familyId,
+          false
+        );
+        let childScopeGranted = false;
+        if (family !== undefined && child !== undefined) {
+          const scope = await client.query<{ granted: boolean }>(
+            `select exists(
+               select 1 from family.member_child_scope
+               where membership_id = $1 and child_profile_id = $2
+             ) as granted`,
+            [family.membership_id, input.childProfileId]
+          );
+          childScopeGranted = scope.rows[0]?.granted === true;
+        }
+        const decision =
+          family?.membership_status !== "ACTIVE" || child === undefined
+            ? { allowed: false, reason: "ACTIVE_MEMBERSHIP_REQUIRED" }
+            : input.authorize(family.role, childScopeGranted, child.archived_at === null);
+        if (family?.membership_status !== "ACTIVE" || child === undefined || !decision.allowed) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_CHILD_READ",
+            resourceId: input.childProfileId,
+            correlationId: input.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "DENY",
+            reason: decision.reason
+          });
+          return { outcome: "DENIED", reason: "FAMILY_ACCESS_DENIED" };
+        }
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_CHILD_READ",
+          resourceId: input.childProfileId,
+          correlationId: input.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          metadata: {
+            family_id: input.familyId,
+            role: family.role,
+            child_scope_granted: childScopeGranted,
+            version: child.version
+          }
+        });
+        return { outcome: "SUCCESS", value: toChildProfileProjection(child) };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", { current_version: outcome.currentVersion });
+    }
+    throw identityError(outcome.reason);
+  }
+
+  public async updateChildProfile(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly childProfileId: string;
+    readonly nickname?: string | null | undefined;
+    readonly ageBand: ChildAgeBand;
+    readonly languageMode: ChildLanguageMode;
+    readonly expectedVersion: number;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<ChildProfileProjection> {
+    const idempotencyInput = {
+      actorId: input.actor.accountId,
+      commandId: "IH_CHILD_UPDATE",
+      targetResource: targetResource("CHILD_PROFILE", input.childProfileId),
+      command: input.command,
+      fingerprint: input.fingerprint,
+      now: input.now
+    };
+    const outcome = await this.transaction<RepositoryOutcome<ChildProfileProjection>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const family = await this.findFamilyForActor(
+          client,
+          input.actor.accountId,
+          input.familyId,
+          true
+        );
+        const child = await this.findChildProfile(
+          client,
+          input.childProfileId,
+          input.familyId,
+          true
+        );
+        const decision =
+          family?.membership_status !== "ACTIVE" || child === undefined
+            ? { allowed: false, reason: "ACTIVE_MEMBERSHIP_REQUIRED" }
+            : input.authorize(family.role);
+        if (family?.membership_status !== "ACTIVE" || child === undefined || !decision.allowed) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_CHILD_UPDATE",
+            resourceId: input.childProfileId,
+            correlationId: input.command.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "DENY",
+            reason: decision.reason
+          });
+          return { outcome: "DENIED", reason: "FAMILY_ACCESS_DENIED" };
+        }
+
+        const replay = await this.findIdempotency(client, idempotencyInput);
+        if (replay !== undefined) {
+          return { outcome: "SUCCESS", value: toChildProfileProjection(child) };
+        }
+        if (child.archived_at !== null) {
+          return { outcome: "DENIED", reason: "FAMILY_ACCESS_DENIED" };
+        }
+        if (child.version !== input.expectedVersion) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_CHILD_UPDATE",
+            resourceId: input.childProfileId,
+            correlationId: input.command.correlationId,
+            outcome: "CONFLICT",
+            authorizationDecision: "ALLOW",
+            reason: "STALE_RESOURCE_VERSION",
+            metadata: {
+              expected_version: input.expectedVersion,
+              current_version: child.version
+            }
+          });
+          return { outcome: "STALE", currentVersion: child.version };
+        }
+
+        const nextNickname = input.nickname === undefined ? child.nickname : input.nickname;
+        const changedFieldClasses = [
+          ...(nextNickname === child.nickname ? [] : ["NICKNAME"]),
+          ...(input.ageBand === child.age_band ? [] : ["AGE_BAND"]),
+          ...(input.languageMode === child.language_mode ? [] : ["LANGUAGE_MODE"])
+        ];
+        const idempotencyId = await this.beginIdempotency(client, idempotencyInput);
+        if (changedFieldClasses.length === 0) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_CHILD_UPDATE",
+            resourceId: input.childProfileId,
+            correlationId: input.command.correlationId,
+            outcome: "SUCCESS",
+            authorizationDecision: "ALLOW",
+            idempotencyReference: idempotencyId,
+            metadata: {
+              family_id: input.familyId,
+              before_version: child.version,
+              after_version: child.version,
+              changed_field_classes: []
+            }
+          });
+          await this.completeIdempotency(
+            client,
+            idempotencyId,
+            200,
+            input.childProfileId,
+            input.now
+          );
+          return { outcome: "SUCCESS", value: toChildProfileProjection(child) };
+        }
+
+        const updated = await client.query<ChildProfileRow>(
+          `update family.child_profile
+           set nickname = $3, age_band = $4, language_mode = $5,
+               version = version + 1, updated_at = $6
+           where id = $1 and family_id = $2 and version = $7 and archived_at is null
+           returning id as child_profile_id, family_id, nickname, age_band,
+                     language_mode, archived_at, version`,
+          [
+            input.childProfileId,
+            input.familyId,
+            nextNickname,
+            input.ageBand,
+            input.languageMode,
+            input.now,
+            child.version
+          ]
+        );
+        const next = updated.rows[0];
+        if (next === undefined) {
+          throw identityError("STALE_RESOURCE_VERSION");
+        }
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_CHILD_UPDATE",
+          resourceId: input.childProfileId,
+          correlationId: input.command.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          idempotencyReference: idempotencyId,
+          metadata: {
+            family_id: input.familyId,
+            before_version: child.version,
+            after_version: next.version,
+            changed_field_classes: changedFieldClasses
+          }
+        });
+        await this.appendEvent(client, {
+          eventType: "ChildProfileChanged",
+          aggregateId: aggregateId("CHILD_PROFILE", input.childProfileId),
+          aggregateVersion: next.version,
+          actorId: input.actor.accountId,
+          correlationId: input.command.correlationId,
+          payload: {
+            family_id: input.familyId,
+            child_profile_id: input.childProfileId,
+            change_type: "UPDATED",
+            version: next.version
+          }
+        });
+        await this.completeIdempotency(client, idempotencyId, 200, input.childProfileId, input.now);
+        return { outcome: "SUCCESS", value: toChildProfileProjection(next) };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", { current_version: outcome.currentVersion });
+    }
+    throw identityError(outcome.reason);
+  }
+
+  public async archiveChildProfile(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly childProfileId: string;
+    readonly expectedVersion: number;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<ChildProfileProjection> {
+    const idempotencyInput = {
+      actorId: input.actor.accountId,
+      commandId: "IH_CHILD_ARCHIVE",
+      targetResource: targetResource("CHILD_PROFILE", input.childProfileId),
+      command: input.command,
+      fingerprint: input.fingerprint,
+      now: input.now
+    };
+    const outcome = await this.transaction<RepositoryOutcome<ChildProfileProjection>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const family = await this.findFamilyForActor(
+          client,
+          input.actor.accountId,
+          input.familyId,
+          true
+        );
+        const child = await this.findChildProfile(
+          client,
+          input.childProfileId,
+          input.familyId,
+          true
+        );
+        const decision =
+          family?.membership_status !== "ACTIVE" || child === undefined
+            ? { allowed: false, reason: "ACTIVE_MEMBERSHIP_REQUIRED" }
+            : input.authorize(family.role);
+        if (family?.membership_status !== "ACTIVE" || child === undefined || !decision.allowed) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_CHILD_ARCHIVE",
+            resourceId: input.childProfileId,
+            correlationId: input.command.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "DENY",
+            reason: decision.reason
+          });
+          return {
+            outcome: "DENIED",
+            reason:
+              decision.reason === "RECENT_AUTH_REQUIRED"
+                ? "AUTH_RECENT_LOGIN_REQUIRED"
+                : "FAMILY_ACCESS_DENIED"
+          };
+        }
+
+        const replay = await this.findIdempotency(client, idempotencyInput);
+        if (replay !== undefined) {
+          return { outcome: "SUCCESS", value: toChildProfileProjection(child) };
+        }
+        if (child.archived_at !== null) {
+          return { outcome: "DENIED", reason: "FAMILY_ACCESS_DENIED" };
+        }
+        if (child.version !== input.expectedVersion) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_CHILD_ARCHIVE",
+            resourceId: input.childProfileId,
+            correlationId: input.command.correlationId,
+            outcome: "CONFLICT",
+            authorizationDecision: "ALLOW",
+            reason: "STALE_RESOURCE_VERSION",
+            metadata: {
+              expected_version: input.expectedVersion,
+              current_version: child.version
+            }
+          });
+          return { outcome: "STALE", currentVersion: child.version };
+        }
+
+        const idempotencyId = await this.beginIdempotency(client, idempotencyInput);
+        const archived = await client.query<ChildProfileRow>(
+          `update family.child_profile
+           set archived_at = $3, updated_at = $3, version = version + 1
+           where id = $1 and family_id = $2 and version = $4 and archived_at is null
+           returning id as child_profile_id, family_id, nickname, age_band,
+                     language_mode, archived_at, version`,
+          [input.childProfileId, input.familyId, input.now, child.version]
+        );
+        const next = archived.rows[0];
+        if (next === undefined) {
+          throw identityError("STALE_RESOURCE_VERSION");
+        }
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_CHILD_ARCHIVE",
+          resourceId: input.childProfileId,
+          correlationId: input.command.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          idempotencyReference: idempotencyId,
+          metadata: {
+            family_id: input.familyId,
+            before_version: child.version,
+            after_version: next.version,
+            changed_field_classes: ["LIFECYCLE_STATUS"]
+          }
+        });
+        await this.appendEvent(client, {
+          eventType: "ChildProfileChanged",
+          aggregateId: aggregateId("CHILD_PROFILE", input.childProfileId),
+          aggregateVersion: next.version,
+          actorId: input.actor.accountId,
+          correlationId: input.command.correlationId,
+          payload: {
+            family_id: input.familyId,
+            child_profile_id: input.childProfileId,
+            change_type: "ARCHIVED",
+            version: next.version
+          }
+        });
+        await this.completeIdempotency(client, idempotencyId, 200, input.childProfileId, input.now);
+        return { outcome: "SUCCESS", value: toChildProfileProjection(next) };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", { current_version: outcome.currentVersion });
+    }
+    throw identityError(outcome.reason);
+  }
 }
 
 export class UnavailableHouseholdRepository implements HouseholdRepository {
@@ -1994,6 +2549,22 @@ export class UnavailableHouseholdRepository implements HouseholdRepository {
   }
 
   public revokeFamilyMember(): Promise<VersionedCommandResult> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public createChildProfile(): Promise<ChildProfileProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public getChildProfile(): Promise<ChildProfileProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public updateChildProfile(): Promise<ChildProfileProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public archiveChildProfile(): Promise<ChildProfileProjection> {
     return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
   }
 }

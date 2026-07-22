@@ -2,8 +2,8 @@
 
 - Status: `IMPLEMENTED_BACKEND_ONLY`
 - Baseline: `IDENTITY-HOUSEHOLD-1.1`
-- Task: `TASK-IH-BE-002..003`
-- Contract subset: `API-IH-HOUSEHOLD-001..003`, `API-IH-INVITE-001..004`, `API-IH-MEMBER-001..003`, `DB-IH-002`, `RLS-IH-002`, `EVT-IH-HOUSEHOLD-001`, `EVT-IH-INVITE-001`, `EVT-IH-MEMBERSHIP-001`
+- Task: `TASK-IH-BE-002..004`
+- Contract subset: `API-IH-HOUSEHOLD-001..003`, `API-IH-INVITE-001..004`, `API-IH-MEMBER-001..003`, `API-IH-CHILD-001..004`, `DB-IH-002`, `RLS-IH-002`, `EVT-IH-HOUSEHOLD-001`, `EVT-IH-INVITE-001`, `EVT-IH-MEMBERSHIP-001`, `EVT-IH-CHILD-001`
 - UI: not changed; no screenshot, manifest or visual-baseline claim is created.
 
 ## Implemented boundary
@@ -23,6 +23,11 @@
 - Owner/Co-admin role boundaries, 15-minute membership-update auth, 5-minute revocation auth and version guards are enforced by `IH-SEC-1.0.0` policy code.
 - Role/scope changes and revocation increment both membership version and authorization version; a revoked membership is denied immediately on the next Household request.
 - Additive migration `006_identity_household_invite_scope.sql` stores invitation scope through same-Household composite foreign keys, forces RLS and grants no client access.
+- ChildProfile create/read/update/archive accepts only nickname, age band and language mode; unknown, credential, exact-birth, photo, voice and free-text fields fail closed before the service boundary.
+- A ChildProfile is a dependent record and never creates or links an authentication principal. The deprecated create route delegates to the same minimal boundary with the released `VI` compatibility default.
+- Owner/Co-admin can create and update; Caregiver reads require explicit scope and an active child profile; archive requires the approved 15-minute recent-auth window.
+- Update/archive use expected versions and idempotency. Archive preserves the record and historical scope while making scoped Caregiver reads fail closed.
+- `ChildProfileChanged.v1` contains only family ID, opaque child-profile ID, change type and version; raw child fields are absent from audit metadata and outbox payloads.
 
 ## Negative and concurrency evidence
 
@@ -38,20 +43,24 @@
 - Accept versus authorized revoke locks the Household then invitation consistently and commits one terminal state/event.
 - Two administrators changing the same membership version produce one winner and one stale loser.
 - Co-admin can change/revoke only Caregiver membership; Owner mutation continues to require the ownership-transfer boundary.
+- Child creation replay produces one dependent record and no `auth.users` row; unscoped Caregiver read is denied and explicit scope permits only the active record.
+- Two administrators updating child version 1 produce one version-2 winner and one stale loser; archive advances to version 3 and denies scoped Caregiver access immediately.
+- Child audit/outbox evidence validates against `ChildProfileChanged.v1` and contains no tested nickname value.
 
 ## Runtime mapping and compatibility
 
-- Released OpenAPI 1.1 and event schemas are unchanged; the explicit invite-scope table is an additive, pre-traffic-compatible data/RLS migration with a fail-closed rollback.
+- Released OpenAPI 1.1 and event schemas are unchanged; BE-004 implements the four published nested ChildProfile operations plus the published deprecated create compatibility route.
+- No ChildProfile migration is required: the released minimal columns, version/check constraints, forced RLS and Core-API-only grants already satisfy the slice. Rollback is application-code rollback with no data-destructive step.
 - The implementation adds a separate `household` Core API module while reusing the Identity bearer/session validation, HMAC digester, clock and correlation contract.
 - Clients retain no direct PostgREST business access; Core API authorization remains authoritative and forced RLS remains defense-in-depth.
-- No provider call, plaintext invite token, raw recipient, child authentication data or production fixture is introduced.
+- No provider call, plaintext invite token, raw recipient, child authentication data, biometric field, exact birth date, unrestricted preferences or production fixture is introduced.
 
 ## Verification evidence
 
-- Core API: 5 files / 26 tests pass.
-- Authz: 1 file / 9 tests pass, including invited-adult binding, Co-admin limits and five-minute member revocation policy.
-- PostgreSQL integration: 2 files / 17 tests pass, including invitation proof binding, declined/expired terminal states, replay, accept/revoke race, member-update race and immediate post-revoke denial.
-- `pnpm db:reset` and `pnpm db:test:rls`: all migrations/seeds apply; 4 pgTAP files / 21 tests pass.
+- Core API: 5 files / 37 tests pass, including strict child payload allowlisting and legacy route compatibility.
+- Authz: 1 file / 12 tests pass, including explicit Caregiver child scope and 15-minute archive authentication.
+- PostgreSQL integration: 2 files / 18 tests pass, including ChildProfile replay, no child principal, scope denial/allow, update race, archive and privacy-safe event evidence.
+- `pnpm db:reset` and `pnpm db:test:rls`: all migrations/seeds apply; 4 pgTAP files / 22 tests pass.
 - Full repository `lint`, `typecheck`, `test`, `test:contract`, `test:integration`, `test:e2e`, `build`, `generate:check` and `format:check` pass; Flutter analyze/test/build-smoke are included.
 - Built `dist/main.js` smoke returns `201/200/200` for create/read/update and advances the Household version to 2; the local database is reset to the clean synthetic seed afterward.
 - Gitleaks reports no leak, pnpm audit reports no known vulnerability, and Terraform format/validation pass.
@@ -59,7 +68,6 @@
 
 ## Remaining task boundaries
 
-- Minimal ChildProfile boundary: `TASK-IH-BE-004`.
 - OpenAPI 1.1 does not publish `IH_INVITE_REVOKE`; repository/domain support and race evidence exist, but no public route is exposed until a versioned contract and compatibility note are approved.
 - Invitation delivery/resend/channel behavior remains `[OWNER DECISION REQUIRED] ODG-020`; BE-003 stores only the one-time proof digest and does not invent a provider workflow.
 - Device/session inventory and device revocation/offline paths: `TASK-IH-BE-005` / `TASK-IH-API-003`.

@@ -63,6 +63,11 @@ const definitions = {
     "Phạm vi trẻ được chọn không còn hợp lệ. Hãy tải lại và chọn lại.",
     true
   ],
+  CHILD_PROFILE_MINIMUM_DATA: [
+    422,
+    "Hãy chọn nhóm tuổi và ngôn ngữ để tiếp tục. Chưa có hồ sơ nào được lưu.",
+    true
+  ],
   IDEMPOTENCY_KEY_REUSED: [409, "Yêu cầu đã thay đổi. Hãy thử lại từ đầu.", false],
   STALE_RESOURCE_VERSION: [
     409,

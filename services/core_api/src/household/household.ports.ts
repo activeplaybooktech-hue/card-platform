@@ -1,5 +1,8 @@
 import type {
   AuthenticatedAdult,
+  ChildAgeBand,
+  ChildLanguageMode,
+  ChildProfileProjection,
   CreateFamilyResult,
   FamilyInviteProjection,
   FamilyMemberProjection,
@@ -127,6 +130,52 @@ export interface HouseholdRepository {
       targetRole: HouseholdRole
     ) => HouseholdAuthorizationDecision;
   }): Promise<VersionedCommandResult>;
+  createChildProfile(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly nickname?: string | null | undefined;
+    readonly ageBand: ChildAgeBand;
+    readonly languageMode: ChildLanguageMode;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<ChildProfileProjection>;
+  getChildProfile(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly childProfileId: string;
+    readonly correlationId: string;
+    readonly now: Date;
+    readonly authorize: (
+      role: HouseholdRole,
+      childScopeGranted: boolean,
+      childProfileActive: boolean
+    ) => HouseholdAuthorizationDecision;
+  }): Promise<ChildProfileProjection>;
+  updateChildProfile(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly childProfileId: string;
+    readonly nickname?: string | null | undefined;
+    readonly ageBand: ChildAgeBand;
+    readonly languageMode: ChildLanguageMode;
+    readonly expectedVersion: number;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<ChildProfileProjection>;
+  archiveChildProfile(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly childProfileId: string;
+    readonly expectedVersion: number;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<ChildProfileProjection>;
 }
 
 export type HouseholdClock = IdentityClock;

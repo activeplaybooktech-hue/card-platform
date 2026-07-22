@@ -1,6 +1,9 @@
 import { evaluateHouseholdCommand } from "@active-playbook/authz";
 import type {
   AuthenticatedAdult,
+  ChildAgeBand,
+  ChildLanguageMode,
+  ChildProfileProjection,
   CreateFamilyResult,
   FamilyInviteProjection,
   FamilyMemberProjection,
@@ -300,6 +303,126 @@ export class HouseholdService {
             membershipActive: true,
             role: actorRole,
             targetRole,
+            authenticatedAt: actor.authenticatedAt
+          },
+          now
+        )
+    });
+  }
+
+  public createChildProfile(
+    actor: AuthenticatedAdult,
+    familyId: string,
+    body: {
+      readonly nickname?: string | null | undefined;
+      readonly age_band: ChildAgeBand;
+      readonly language_mode: ChildLanguageMode;
+    },
+    command: CommandMetadata
+  ): Promise<ChildProfileProjection> {
+    const now = this.clock.now();
+    return this.repository.createChildProfile({
+      actor,
+      familyId,
+      ...(body.nickname === undefined ? {} : { nickname: body.nickname }),
+      ageBand: body.age_band,
+      languageMode: body.language_mode,
+      command,
+      fingerprint: this.digester.fingerprint({ familyId, ...body }),
+      now,
+      authorize: (role: HouseholdRole) =>
+        evaluateHouseholdCommand(
+          "IH_CHILD_CREATE",
+          { actorType: "HOUSEHOLD_MEMBER", membershipActive: true, role },
+          now
+        )
+    });
+  }
+
+  public getChildProfile(
+    actor: AuthenticatedAdult,
+    familyId: string,
+    childProfileId: string,
+    correlationId: string
+  ): Promise<ChildProfileProjection> {
+    const now = this.clock.now();
+    return this.repository.getChildProfile({
+      actor,
+      familyId,
+      childProfileId,
+      correlationId,
+      now,
+      authorize: (role: HouseholdRole, childScopeGranted: boolean, childProfileActive: boolean) =>
+        evaluateHouseholdCommand(
+          "IH_CHILD_READ",
+          {
+            actorType: "HOUSEHOLD_MEMBER",
+            membershipActive: true,
+            role,
+            childScopeGranted,
+            childProfileActive
+          },
+          now
+        )
+    });
+  }
+
+  public updateChildProfile(
+    actor: AuthenticatedAdult,
+    familyId: string,
+    childProfileId: string,
+    body: {
+      readonly nickname?: string | null | undefined;
+      readonly age_band: ChildAgeBand;
+      readonly language_mode: ChildLanguageMode;
+      readonly expected_version: number;
+    },
+    command: CommandMetadata
+  ): Promise<ChildProfileProjection> {
+    const now = this.clock.now();
+    return this.repository.updateChildProfile({
+      actor,
+      familyId,
+      childProfileId,
+      ...(body.nickname === undefined ? {} : { nickname: body.nickname }),
+      ageBand: body.age_band,
+      languageMode: body.language_mode,
+      expectedVersion: body.expected_version,
+      command,
+      fingerprint: this.digester.fingerprint({ familyId, childProfileId, ...body }),
+      now,
+      authorize: (role: HouseholdRole) =>
+        evaluateHouseholdCommand(
+          "IH_CHILD_UPDATE",
+          { actorType: "HOUSEHOLD_MEMBER", membershipActive: true, role },
+          now
+        )
+    });
+  }
+
+  public archiveChildProfile(
+    actor: AuthenticatedAdult,
+    familyId: string,
+    childProfileId: string,
+    body: { readonly expected_version: number },
+    command: CommandMetadata
+  ): Promise<ChildProfileProjection> {
+    const now = this.clock.now();
+    return this.repository.archiveChildProfile({
+      actor,
+      familyId,
+      childProfileId,
+      expectedVersion: body.expected_version,
+      command,
+      fingerprint: this.digester.fingerprint({ familyId, childProfileId, ...body }),
+      now,
+      authorize: (role: HouseholdRole) =>
+        evaluateHouseholdCommand(
+          "IH_CHILD_ARCHIVE",
+          {
+            actorType: "HOUSEHOLD_MEMBER",
+            membershipActive: true,
+            role,
             authenticatedAt: actor.authenticatedAt
           },
           now

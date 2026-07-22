@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/unbound-method -- Vitest assertions intentionally inspect injected method mocks. */
 import type {
   AuthenticatedAdult,
+  ChildProfileProjection,
   CreateFamilyResult,
   FamilyInviteProjection,
   FamilyMemberProjection,
@@ -56,6 +57,15 @@ const memberProjection: FamilyMemberProjection = {
   version: 1,
   authorization_version: 1
 };
+const childProjection: ChildProfileProjection = {
+  child_profile_id: "74000000-0000-4000-8000-000000000021",
+  family_id: createResult.family_id,
+  nickname: "Bé Mây",
+  age_band: "24_35_MONTHS",
+  language_mode: "VI",
+  status: "ACTIVE",
+  version: 1
+};
 
 const createRepository = (): HouseholdRepository => ({
   createFamily: vi.fn(() => Promise.resolve(createResult)),
@@ -76,6 +86,12 @@ const createRepository = (): HouseholdRepository => ({
       version: 2,
       authorization_version: 2
     })
+  ),
+  createChildProfile: vi.fn(() => Promise.resolve(childProjection)),
+  getChildProfile: vi.fn(() => Promise.resolve(childProjection)),
+  updateChildProfile: vi.fn(() => Promise.resolve({ ...childProjection, version: 2 })),
+  archiveChildProfile: vi.fn(() =>
+    Promise.resolve({ ...childProjection, status: "ARCHIVED" as const, version: 2 })
   )
 });
 
@@ -185,5 +201,76 @@ describe("HouseholdService", () => {
       service.acceptFamilyInvite(actor, inviteProjection.invite_id, "p".repeat(32), command)
     ).toThrow(expect.objectContaining({ code: "AUTH_INVALID_CREDENTIALS" }));
     expect(repository.acceptFamilyInvite).not.toHaveBeenCalled();
+  });
+
+  it("delegates only the approved minimal child-profile fields", async () => {
+    const repository = createRepository();
+    const service = new HouseholdService(repository, clock, digester);
+    await service.createChildProfile(
+      actor,
+      projection.family_id,
+      { nickname: "Bé Mây", age_band: "24_35_MONTHS", language_mode: "VI" },
+      command
+    );
+    expect(repository.createChildProfile).toHaveBeenCalledWith(
+      expect.objectContaining({
+        actor,
+        familyId: projection.family_id,
+        nickname: "Bé Mây",
+        ageBand: "24_35_MONTHS",
+        languageMode: "VI",
+        fingerprint: digester.fingerprint({
+          familyId: projection.family_id,
+          nickname: "Bé Mây",
+          age_band: "24_35_MONTHS",
+          language_mode: "VI"
+        })
+      })
+    );
+  });
+
+  it("binds Caregiver reads to explicit active child scope", async () => {
+    const repository = createRepository();
+    const service = new HouseholdService(repository, clock, digester);
+    await service.getChildProfile(
+      actor,
+      projection.family_id,
+      childProjection.child_profile_id,
+      command.correlationId
+    );
+    const request = vi.mocked(repository.getChildProfile).mock.calls[0]?.[0];
+    expect(request?.authorize("CAREGIVER", false, true)).toMatchObject({ allowed: false });
+    expect(request?.authorize("CAREGIVER", true, true)).toMatchObject({ allowed: true });
+    expect(request?.authorize("CAREGIVER", true, false)).toMatchObject({ allowed: false });
+    expect(request?.authorize("FAMILY_ADMIN", false, false)).toMatchObject({ allowed: true });
+  });
+
+  it("requires recent authentication only for child-profile archival", async () => {
+    const repository = createRepository();
+    const service = new HouseholdService(repository, clock, digester);
+    await service.archiveChildProfile(
+      actor,
+      projection.family_id,
+      childProjection.child_profile_id,
+      { expected_version: 1 },
+      command
+    );
+    const request = vi.mocked(repository.archiveChildProfile).mock.calls[0]?.[0];
+    expect(request?.authorize("ACCOUNT_OWNER")).toMatchObject({ allowed: true });
+
+    const staleRepository = createRepository();
+    const staleService = new HouseholdService(staleRepository, clock, digester);
+    await staleService.archiveChildProfile(
+      { ...actor, authenticatedAt: new Date("2026-07-22T09:44:59.999Z") },
+      projection.family_id,
+      childProjection.child_profile_id,
+      { expected_version: 1 },
+      command
+    );
+    const staleRequest = vi.mocked(staleRepository.archiveChildProfile).mock.calls[0]?.[0];
+    expect(staleRequest?.authorize("ACCOUNT_OWNER")).toMatchObject({
+      allowed: false,
+      reason: "RECENT_AUTH_REQUIRED"
+    });
   });
 });

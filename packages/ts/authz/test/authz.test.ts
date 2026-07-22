@@ -126,4 +126,65 @@ describe("authorization foundation", () => {
       )
     ).toMatchObject({ allowed: false, reason: "RECENT_AUTH_REQUIRED" });
   });
+
+  it("allows only Household administrators to create or update a child profile", () => {
+    const now = new Date("2026-07-22T00:00:00.000Z");
+    const member = {
+      actorType: "HOUSEHOLD_MEMBER" as const,
+      membershipActive: true,
+      role: "FAMILY_ADMIN" as const
+    };
+    expect(evaluateHouseholdCommand("IH_CHILD_CREATE", member, now)).toMatchObject({
+      allowed: true
+    });
+    expect(evaluateHouseholdCommand("IH_CHILD_UPDATE", member, now)).toMatchObject({
+      allowed: true
+    });
+    expect(
+      evaluateHouseholdCommand("IH_CHILD_CREATE", { ...member, role: "CAREGIVER" }, now)
+    ).toMatchObject({ allowed: false, reason: "ROLE_NOT_ALLOWED" });
+  });
+
+  it("requires an explicit active child scope for Caregiver reads", () => {
+    const now = new Date("2026-07-22T00:00:00.000Z");
+    const caregiver = {
+      actorType: "HOUSEHOLD_MEMBER" as const,
+      membershipActive: true,
+      role: "CAREGIVER" as const
+    };
+    expect(evaluateHouseholdCommand("IH_CHILD_READ", caregiver, now)).toMatchObject({
+      allowed: false,
+      reason: "EXPLICIT_CHILD_SCOPE_REQUIRED"
+    });
+    expect(
+      evaluateHouseholdCommand(
+        "IH_CHILD_READ",
+        { ...caregiver, childScopeGranted: true, childProfileActive: true },
+        now
+      )
+    ).toMatchObject({ allowed: true, reason: "EXPLICIT_CHILD_SCOPE" });
+    expect(
+      evaluateHouseholdCommand(
+        "IH_CHILD_READ",
+        { ...caregiver, childScopeGranted: true, childProfileActive: false },
+        now
+      )
+    ).toMatchObject({ allowed: false, reason: "EXPLICIT_CHILD_SCOPE_REQUIRED" });
+  });
+
+  it("enforces recent authentication for child-profile archival", () => {
+    const now = new Date("2026-07-22T00:15:00.001Z");
+    expect(
+      evaluateHouseholdCommand(
+        "IH_CHILD_ARCHIVE",
+        {
+          actorType: "HOUSEHOLD_MEMBER",
+          membershipActive: true,
+          role: "ACCOUNT_OWNER",
+          authenticatedAt: new Date("2026-07-22T00:00:00.000Z")
+        },
+        now
+      )
+    ).toMatchObject({ allowed: false, reason: "RECENT_AUTH_REQUIRED" });
+  });
 });

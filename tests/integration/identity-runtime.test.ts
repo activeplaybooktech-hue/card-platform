@@ -690,6 +690,245 @@ describe("Identity PostgreSQL runtime", () => {
     expect(current.rows[0]?.version).toBe(3);
   });
 
+  it("keeps the minimal child-profile lifecycle scoped, versioned, and privacy-safe", async () => {
+    const now = new Date();
+    const owner = { ...householdCreator, authenticatedAt: now };
+    const privateNickname = `Private Child ${randomUUID()}`;
+    const createCommand = {
+      idempotencyKey: `integration-child-create-${randomUUID()}`,
+      correlationId: randomUUID()
+    };
+    const createInput = {
+      actor: owner,
+      familyId: createdHouseholdId,
+      nickname: privateNickname,
+      ageBand: "24_35_MONTHS" as const,
+      languageMode: "VI" as const,
+      command: createCommand,
+      fingerprint: digester.fingerprint({
+        familyId: createdHouseholdId,
+        nickname: privateNickname,
+        age_band: "24_35_MONTHS",
+        language_mode: "VI"
+      }),
+      now,
+      authorize: (role: HouseholdRole) =>
+        evaluateHouseholdCommand(
+          "IH_CHILD_CREATE",
+          { actorType: "HOUSEHOLD_MEMBER", membershipActive: true, role },
+          now
+        )
+    };
+    const created = await householdRepository.createChildProfile(createInput);
+    expect(await householdRepository.createChildProfile(createInput)).toEqual(created);
+    expect(created).toMatchObject({
+      family_id: createdHouseholdId,
+      nickname: privateNickname,
+      age_band: "24_35_MONTHS",
+      language_mode: "VI",
+      status: "ACTIVE",
+      version: 1
+    });
+
+    const principal = await pool.query<{ count: string }>(
+      "select count(*)::text as count from auth.users where id = $1",
+      [created.child_profile_id]
+    );
+    expect(principal.rows[0]?.count).toBe("0");
+
+    const readNow = new Date(now.getTime() + 1000);
+    const caregiverRead = (role: HouseholdRole, childScopeGranted: boolean, active: boolean) =>
+      evaluateHouseholdCommand(
+        "IH_CHILD_READ",
+        {
+          actorType: "HOUSEHOLD_MEMBER",
+          membershipActive: true,
+          role,
+          childScopeGranted,
+          childProfileActive: active
+        },
+        readNow
+      );
+    await expect(
+      householdRepository.getChildProfile({
+        actor: householdCaregiver,
+        familyId: createdHouseholdId,
+        childProfileId: created.child_profile_id,
+        correlationId: randomUUID(),
+        now: readNow,
+        authorize: caregiverRead
+      })
+    ).rejects.toMatchObject({ code: "FAMILY_ACCESS_DENIED" });
+    await pool.query(
+      `insert into family.member_child_scope (membership_id, child_profile_id, created_at)
+       select id, $3, $4 from family.family_member
+       where family_id = $1 and user_id = $2 and status = 'ACTIVE'`,
+      [createdHouseholdId, householdCaregiver.accountId, created.child_profile_id, readNow]
+    );
+    await expect(
+      householdRepository.getChildProfile({
+        actor: householdCaregiver,
+        familyId: createdHouseholdId,
+        childProfileId: created.child_profile_id,
+        correlationId: randomUUID(),
+        now: readNow,
+        authorize: caregiverRead
+      })
+    ).resolves.toEqual(created);
+
+    const candidates = [
+      {
+        actor: owner,
+        nickname: `Owner Child ${randomUUID()}`,
+        ageBand: "36_47_MONTHS" as const,
+        languageMode: "BRIDGE_VI_EN" as const,
+        label: "owner"
+      },
+      {
+        actor: { ...householdAdmin, authenticatedAt: now },
+        nickname: `Admin Child ${randomUUID()}`,
+        ageBand: "48_59_MONTHS" as const,
+        languageMode: "EN" as const,
+        label: "admin"
+      }
+    ];
+    const race = await Promise.allSettled(
+      candidates.map((candidate) =>
+        householdRepository.updateChildProfile({
+          actor: candidate.actor,
+          familyId: createdHouseholdId,
+          childProfileId: created.child_profile_id,
+          nickname: candidate.nickname,
+          ageBand: candidate.ageBand,
+          languageMode: candidate.languageMode,
+          expectedVersion: 1,
+          command: {
+            idempotencyKey: `integration-child-update-${candidate.label}-${randomUUID()}`,
+            correlationId: randomUUID()
+          },
+          fingerprint: digester.fingerprint({
+            childProfileId: created.child_profile_id,
+            nickname: candidate.nickname,
+            ageBand: candidate.ageBand,
+            languageMode: candidate.languageMode,
+            expectedVersion: 1
+          }),
+          now: new Date(now.getTime() + 2000),
+          authorize: (role: HouseholdRole) =>
+            evaluateHouseholdCommand(
+              "IH_CHILD_UPDATE",
+              { actorType: "HOUSEHOLD_MEMBER", membershipActive: true, role },
+              new Date(now.getTime() + 2000)
+            )
+        })
+      )
+    );
+    expect(race.filter((result) => result.status === "fulfilled")).toHaveLength(1);
+    const loser = race.find((result) => result.status === "rejected");
+    expect(loser?.status).toBe("rejected");
+    if (loser?.status !== "rejected") {
+      throw new Error("Expected one stale child-profile update loser");
+    }
+    expect(loser.reason).toMatchObject({ code: "STALE_RESOURCE_VERSION" });
+
+    const archiveNow = new Date(now.getTime() + 3000);
+    const archiveCommand = {
+      idempotencyKey: `integration-child-archive-${randomUUID()}`,
+      correlationId: randomUUID()
+    };
+    const archiveInput = {
+      actor: owner,
+      familyId: createdHouseholdId,
+      childProfileId: created.child_profile_id,
+      expectedVersion: 2,
+      command: archiveCommand,
+      fingerprint: digester.fingerprint({
+        childProfileId: created.child_profile_id,
+        expectedVersion: 2
+      }),
+      now: archiveNow,
+      authorize: (role: HouseholdRole) =>
+        evaluateHouseholdCommand(
+          "IH_CHILD_ARCHIVE",
+          {
+            actorType: "HOUSEHOLD_MEMBER",
+            membershipActive: true,
+            role,
+            authenticatedAt: owner.authenticatedAt
+          },
+          archiveNow
+        )
+    };
+    const archived = await householdRepository.archiveChildProfile(archiveInput);
+    expect(await householdRepository.archiveChildProfile(archiveInput)).toEqual(archived);
+    expect(archived).toMatchObject({ status: "ARCHIVED", version: 3 });
+    await expect(
+      householdRepository.getChildProfile({
+        actor: householdCaregiver,
+        familyId: createdHouseholdId,
+        childProfileId: created.child_profile_id,
+        correlationId: randomUUID(),
+        now: archiveNow,
+        authorize: caregiverRead
+      })
+    ).rejects.toMatchObject({ code: "FAMILY_ACCESS_DENIED" });
+    await expect(
+      householdRepository.getChildProfile({
+        actor: owner,
+        familyId: createdHouseholdId,
+        childProfileId: created.child_profile_id,
+        correlationId: randomUUID(),
+        now: archiveNow,
+        authorize: (role, childScopeGranted, active) =>
+          evaluateHouseholdCommand(
+            "IH_CHILD_READ",
+            {
+              actorType: "HOUSEHOLD_MEMBER",
+              membershipActive: true,
+              role,
+              childScopeGranted,
+              childProfileActive: active
+            },
+            archiveNow
+          )
+      })
+    ).resolves.toEqual(archived);
+
+    const evidence = await pool.query<{
+      event_type: string;
+      payload: Record<string, unknown>;
+      audit_text: string;
+      event_text: string;
+    }>(
+      `select event_type, payload,
+              coalesce((select string_agg(metadata::text, ' ')
+                from audit.audit_log where resource_id = $1), '') as audit_text,
+              coalesce((select string_agg(payload::text, ' ')
+                from audit.domain_event_outbox
+                where event_type = 'ChildProfileChanged'
+                  and payload->>'child_profile_id' = $1), '') as event_text
+       from audit.domain_event_outbox
+       where event_type = 'ChildProfileChanged'
+         and payload->>'child_profile_id' = $1
+       order by aggregate_version`,
+      [created.child_profile_id]
+    );
+    expect(evidence.rows).toHaveLength(3);
+    expect(evidence.rows.map((row) => row.payload.change_type)).toEqual([
+      "CREATED",
+      "UPDATED",
+      "ARCHIVED"
+    ]);
+    for (const event of evidence.rows) {
+      expect(await validateEventPayload(event.event_type, event.payload)).toBe(true);
+    }
+    const serializedEvidence = JSON.stringify(evidence.rows);
+    expect(serializedEvidence).not.toContain(privateNickname);
+    for (const candidate of candidates) {
+      expect(serializedEvidence).not.toContain(candidate.nickname);
+    }
+  });
+
   it("keeps the exact Owner and Co-admin invariants in the database", async () => {
     await expect(
       pool.query(
@@ -1126,6 +1365,7 @@ describe("Identity PostgreSQL runtime", () => {
       idempotencyKey: `integration-audit-failure-${randomUUID()}`,
       correlationId: randomUUID()
     };
+    const childNickname = `Audit rollback child ${randomUUID()}`;
     await pool.query("revoke insert on audit.audit_log from core_api_identity");
     try {
       await expect(
@@ -1148,6 +1388,28 @@ describe("Identity PostgreSQL runtime", () => {
           now: new Date()
         })
       ).rejects.toMatchObject({ code: "AUDIT_WRITE_FAILED" });
+      const childNow = new Date();
+      await expect(
+        householdRepository.createChildProfile({
+          actor: householdCreator,
+          familyId: createdHouseholdId,
+          nickname: childNickname,
+          ageBand: "24_35_MONTHS",
+          languageMode: "VI",
+          command: {
+            idempotencyKey: `integration-child-audit-failure-${randomUUID()}`,
+            correlationId: randomUUID()
+          },
+          fingerprint: digester.fingerprint({ nickname: childNickname }),
+          now: childNow,
+          authorize: (role: HouseholdRole) =>
+            evaluateHouseholdCommand(
+              "IH_CHILD_CREATE",
+              { actorType: "HOUSEHOLD_MEMBER", membershipActive: true, role },
+              childNow
+            )
+        })
+      ).rejects.toMatchObject({ code: "AUDIT_WRITE_FAILED" });
     } finally {
       await pool.query("grant insert on audit.audit_log to core_api_identity");
     }
@@ -1162,9 +1424,16 @@ describe("Identity PostgreSQL runtime", () => {
       [householdAuditFailure.accountId]
     );
     expect(rolledBackHousehold.rows[0]?.count).toBe("0");
+    const rolledBackChild = await pool.query<{ count: string }>(
+      `select count(*)::text as count from family.child_profile
+       where family_id = $1 and nickname = $2`,
+      [createdHouseholdId, childNickname]
+    );
+    expect(rolledBackChild.rows[0]?.count).toBe("0");
   });
 
   it("rolls back Household and membership when the outbox write fails", async () => {
+    const childNickname = `Outbox rollback child ${randomUUID()}`;
     await pool.query("revoke insert on audit.domain_event_outbox from core_api_identity");
     try {
       await expect(
@@ -1179,6 +1448,28 @@ describe("Identity PostgreSQL runtime", () => {
           now: new Date()
         })
       ).rejects.toMatchObject({ code: "AUDIT_WRITE_FAILED" });
+      const childNow = new Date();
+      await expect(
+        householdRepository.createChildProfile({
+          actor: householdCreator,
+          familyId: createdHouseholdId,
+          nickname: childNickname,
+          ageBand: "24_35_MONTHS",
+          languageMode: "VI",
+          command: {
+            idempotencyKey: `integration-child-outbox-failure-${randomUUID()}`,
+            correlationId: randomUUID()
+          },
+          fingerprint: digester.fingerprint({ nickname: childNickname }),
+          now: childNow,
+          authorize: (role: HouseholdRole) =>
+            evaluateHouseholdCommand(
+              "IH_CHILD_CREATE",
+              { actorType: "HOUSEHOLD_MEMBER", membershipActive: true, role },
+              childNow
+            )
+        })
+      ).rejects.toMatchObject({ code: "AUDIT_WRITE_FAILED" });
     } finally {
       await pool.query("grant insert on audit.domain_event_outbox to core_api_identity");
     }
@@ -1189,5 +1480,11 @@ describe("Identity PostgreSQL runtime", () => {
       [householdOutboxFailure.accountId]
     );
     expect(aggregate.rows[0]).toEqual({ family_count: "0", membership_count: "0" });
+    const rolledBackChild = await pool.query<{ count: string }>(
+      `select count(*)::text as count from family.child_profile
+       where family_id = $1 and nickname = $2`,
+      [createdHouseholdId, childNickname]
+    );
+    expect(rolledBackChild.rows[0]?.count).toBe("0");
   });
 });

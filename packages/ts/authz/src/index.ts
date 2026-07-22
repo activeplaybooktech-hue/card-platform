@@ -119,7 +119,11 @@ export type HouseholdCommandId =
   | "IH_INVITE_REVOKE"
   | "IH_MEMBER_LIST"
   | "IH_MEMBER_UPDATE"
-  | "IH_MEMBER_REVOKE";
+  | "IH_MEMBER_REVOKE"
+  | "IH_CHILD_CREATE"
+  | "IH_CHILD_READ"
+  | "IH_CHILD_UPDATE"
+  | "IH_CHILD_ARCHIVE";
 
 export type HouseholdRole = "ACCOUNT_OWNER" | "FAMILY_ADMIN" | "CAREGIVER";
 
@@ -130,6 +134,8 @@ export interface HouseholdActorContext {
   readonly authenticatedAt?: Date;
   readonly targetRole?: HouseholdRole;
   readonly requestedRole?: Exclude<HouseholdRole, "ACCOUNT_OWNER">;
+  readonly childScopeGranted?: boolean;
+  readonly childProfileActive?: boolean;
 }
 
 export const evaluateHouseholdCommand = (
@@ -165,6 +171,15 @@ export const evaluateHouseholdCommand = (
     return { allowed: true, reason: "POLICY_ALLOWED" };
   }
 
+  if (commandId === "IH_CHILD_READ") {
+    if (actor.role !== "CAREGIVER") {
+      return { allowed: true, reason: "POLICY_ALLOWED" };
+    }
+    return actor.childScopeGranted === true && actor.childProfileActive === true
+      ? { allowed: true, reason: "EXPLICIT_CHILD_SCOPE" }
+      : denyByDefault("EXPLICIT_CHILD_SCOPE_REQUIRED");
+  }
+
   if (actor.role !== "ACCOUNT_OWNER" && actor.role !== "FAMILY_ADMIN") {
     return denyByDefault("ROLE_NOT_ALLOWED");
   }
@@ -194,6 +209,10 @@ export const evaluateHouseholdCommand = (
     if (actor.role === "FAMILY_ADMIN" && actor.targetRole !== "CAREGIVER") {
       return denyByDefault("COADMIN_CAREGIVER_ONLY");
     }
+  }
+
+  if (commandId === "IH_CHILD_CREATE" || commandId === "IH_CHILD_UPDATE") {
+    return { allowed: true, reason: "POLICY_ALLOWED" };
   }
 
   if (actor.authenticatedAt === undefined) {
