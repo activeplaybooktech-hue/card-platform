@@ -10,7 +10,8 @@ This review supports `docs/decisions/CATALOGUE_ORDER_PAYMENT_PHASE_7_PROVISIONAL
 
 | Source | Verified fact | Design consequence |
 |---|---|---|
-| [payOS API](https://payos.vn/docs/api/) | payOS publishes HMAC-SHA256 signing for payment creation, signed payment webhooks and payment-request lookup; payout APIs expose an idempotency key. | payOS can be the first adapter-pilot candidate, but provider verification remains server-side and normalized behind the gateway. |
+| [payOS API](https://payos.vn/docs/api/) | payOS publishes HMAC-SHA256 signing for payment creation, signed payment webhooks and payment-request lookup; payout APIs expose an idempotency key. | payOS documentation can seed offline adapter fixtures, but provider verification remains server-side and normalized behind the gateway. |
+| [payOS test environment](https://payos.vn/docs/moi-truong-test/) | payOS says it currently has no separate sandbox/staging and that its suggested integration tests use production API and real transactions. | Provider-connected payOS conformance is fail-closed under the no-production/no-live-money Phase 8 boundary. |
 | [payOS integration overview](https://payos.vn/docs/) | payOS describes return/cancel navigation and a separate merchant webhook. | Platform policy is stricter: return/cancel only drives display/navigation; verified webhook/query/reconciliation is payment proof. |
 | [payOS FAQ](https://payos.vn/docs/cau-hoi-thuong-gap/) | Provider documentation says transfers from 22:00–05:00 may be recorded the next morning. | Move the daily D-1 close from 02:30 to 06:30 Asia/Ho_Chi_Minh and retain the seven-day late window. |
 | [VNPAY FAQ](https://sandbox.vnpayment.vn/apis/docs/faqs/) | VNPAY explicitly distinguishes frontend Return URL from server IPN. | Confirms the FRS return-URL boundary and makes VNPAY a useful second adapter-conformance candidate. |
@@ -28,13 +29,14 @@ This review supports `docs/decisions/CATALOGUE_ORDER_PAYMENT_PHASE_7_PROVISIONAL
 | Status inquiry | Payment-request lookup documented | QueryDr documented | Signed query documented | Required for UNKNOWN recovery |
 | Hosted handoff | Documented | Documented | Documented for supported flows | Client never receives provider secret |
 | Public settlement/SLA evidence reviewed | Insufficient for release decision | Insufficient for release decision | Insufficient for release decision | Use authenticated merchant-bank/acquirer settlement as cash truth; contract due diligence remains |
-| Repository compatibility | Existing payOS-named baseline path | New adapter | New adapter | payOS first pilot candidate; gateway stays neutral |
+| Repository compatibility | Existing payOS-named baseline path | New adapter | New adapter | payOS offline profile only; gateway stays neutral |
+| Separate non-production environment | Not provided in current official guidance | Official sandbox endpoints documented | Not established in this review | payOS connected conformance blocked; no provider selected |
 | Production selection | Not approved | Not approved | Not approved | No provider selected |
 
 ## Decisions
 
 1. Accept OD-COP-018 and OD-COP-020..023 as the provisional Product implementation baseline, with the named release co-signs still pending.
-2. Keep OD-010 provider-neutral and designate payOS only as the first sandbox/adapter-pilot candidate.
+2. Keep OD-010 provider-neutral and use payOS only as the first offline documentation/fixture profile; provider-connected payOS conformance is blocked while no separate sandbox exists.
 3. Replace the 02:30 daily close recommendation with 06:30 Asia/Ho_Chi_Minh.
 4. Permit planning of COP-I1 and formal contract work under separate authorized tasks; do not implement production in this phase.
 5. Keep O-031 `PENDING_HUMAN_REVIEW` and Adjustment provisional.
@@ -50,3 +52,4 @@ This review supports `docs/decisions/CATALOGUE_ORDER_PAYMENT_PHASE_7_PROVISIONAL
 - Formal OpenAPI/event/schema and database/RLS design.
 - Named-human O-031 approval.
 - Separate production task authorization.
+- A separately isolated payOS environment or a different approved non-production provider candidate.

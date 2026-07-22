@@ -4,7 +4,7 @@
 
 - Module: Catalogue, Order & Payment.
 - Phase: 8 — Release Gate Closure & Sandbox Readiness.
-- Current status: `AWAITING_REAL_COSIGNS`.
+- Current status: `RESEARCH_REVIEWED_REVISE_REQUIRED; AWAITING_REAL_COSIGNS`.
 - Production status: `NOT_AUTHORIZED`.
 - Integrated baseline: Phase 1–7 is merged into `master` at `4158105` from documentation commit `d279442`.
 - This packet records evidence and human decisions. Codex may verify repository facts but cannot sign, co-sign, approve a visual baseline or act for Product Owner, Finance, Security, Operations, Legal, Safety or Architecture.
@@ -17,10 +17,10 @@ Phase 8 does not authorize production code, production OpenAPI, database migrati
 |---|---|---|---|
 | 1 | Integrate Phase 1–7 documentation | `PASS` | Merge commit exists on `master`, worktree is clean and the merge contains only authorized paths. |
 | 2 | Real release co-signs | `PENDING` | Named Finance, Security, Operations, Legal, Safety and Architecture reviewers each record an explicit decision with date and evidence. |
-| 3 | O-031 human visual review | `PENDING` | A named human reviewer records `APPROVE`, `REVISE` or `REJECT` for every applicable render; only a complete approval can authorize later baseline promotion. |
-| 4 | Contract candidate review | `NOT_STARTED_BLOCKED_BY_GATE_2_AND_3` | `COP-RECON-CONTRACT-1.0.0-PROPOSAL` is reviewed for API, event, concurrency, audit and outbox compatibility and is explicitly accepted as a candidate. Production OpenAPI remains unchanged. |
-| 5 | payOS sandbox scorecard and conformance plan | `NOT_STARTED_BLOCKED_BY_GATE_4` | A provider-neutral sandbox-only plan is approved without production credentials, production endpoints or live money. |
-| 6 | COP-I1 GO/NO-GO | `NOT_STARTED_BLOCKED_BY_GATE_5` | Authorized humans decide whether a provider-neutral comparison core with a fake adapter may be implemented. |
+| 3 | O-031 human visual review | `REVISE_REQUIRED_BEFORE_HUMAN_DECISION` | Source first shows selected record and exact proposal effect; then a named human records `APPROVE`, `REVISE` or `REJECT` for every applicable render. |
+| 4 | Contract candidate review | `REVISE_REQUIRED; BLOCKED_BY_GATE_2_AND_3` | Concurrency, `If-Match`, backfill proof and reused-event versioning findings are resolved before `COP-RECON-CONTRACT-1.0.0-PROPOSAL` can be accepted as a candidate. Production OpenAPI remains unchanged. |
+| 5 | Provider non-production preflight | `PREFLIGHT_FAIL_CLOSED_NO_PAYOS_SANDBOX` | A provider offers a separately isolated non-production environment, non-production credentials and no-money test instruments. |
+| 6 | COP-I1 GO/NO-GO | `NO_GO_PENDING_GATES` | Authorized humans decide whether a provider-neutral comparison core with a fake adapter may be implemented after all predecessor gates close. |
 
 No later gate may be reported as passed while an earlier gate is pending, revised or rejected.
 
@@ -101,15 +101,16 @@ The authoritative record is `Catalogue_Order_Payment_Phase_8_Release_Gate_Checkl
 
 - The existing 26 O-031 renders are review candidates only.
 - `docs/reviews/O-031_Human_Visual_Review_Checklist.csv` remains the per-state review record.
+- Phase 8 expert pre-review found that DEFAULT does not visibly bind the action to one record and CONFIRMATION/SUCCESS do not show the exact proposal and next controlled step. The affected source rows are `REVISE_REQUIRED`; Codex has not changed any `human_result`.
 - O-031 is not an approved visual baseline until all applicable rows are approved by a named human reviewer and the review packet is reconciled.
 - `SCREEN-COP-OP-ADJUSTMENT` remains `PROVISIONAL_PENDING_ODG_009`.
 - Its final-effect states remain render-blocked and must not be promoted through O-031 approval or Phase 8 documentation.
 
 ## 6. Contract and sandbox hold points
 
-Until Gates 2 and 3 close, `COP-RECON-CONTRACT-1.0.0-PROPOSAL` remains a proposal. Phase 8 must not copy its surfaces into production OpenAPI, generated contracts, migrations or runtime code.
+Until Gates 2 and 3 close and the Phase 8 contract findings are resolved, `COP-RECON-CONTRACT-1.0.0-PROPOSAL` remains a proposal. Phase 8 must not copy its surfaces into production OpenAPI, generated contracts, migrations or runtime code.
 
-Until Gate 4 closes, no payOS sandbox scorecard or conformance execution may be reported as approved. Any later sandbox work must use synthetic identities, sandbox endpoints, sandbox credentials stored outside source control and provider test instruments only. payOS remains a sandbox pilot candidate, not a selected production provider.
+Official payOS documentation currently states that payOS has no separate sandbox/staging and that suggested integration testing uses the production API and real transactions. This fails the Phase 8 non-production preflight. No payOS endpoint may be called, no personal/bank identity may be linked and no live-money test may be run under this task. `Catalogue_Order_Payment_payOS_Non_Production_Preflight_Scorecard.csv` records the evidence; payOS remains unselected for production.
 
 ## 7. COP-I1 decision boundary
 
@@ -121,4 +122,8 @@ Gate 6 may authorize only a provider-neutral comparison core with a fake adapter
 - grant, revoke or mutate Ownership/Entitlement;
 - treat Cart, Order, return URL or an unverified webhook as proof of ownership or payment.
 
-Until a complete signed evidence set exists, the Phase 8 programme decision is `NO_GO_PENDING_GATES`, not a product rejection and not production authorization.
+Until a complete signed evidence set and all remediation evidence exist, the Phase 8 programme decision is `NO_GO_PENDING_GATES`, not a product rejection and not production authorization.
+
+## 8. Expert research disposition
+
+`Catalogue_Order_Payment_Phase_8_Expert_Assessment.md` records the non-signatory expert review. Its recommendation is `REVISE`: human co-signs remain absent, O-031 needs exact-effect context, the contract needs candidate-readiness corrections and payOS provider-connected testing is blocked because no separate sandbox is available.

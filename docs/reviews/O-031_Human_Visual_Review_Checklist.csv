@@ -1,12 +1,12 @@
 screen_id,state,viewport,render_file,applicability,source_status,human_result,reviewer,reviewed_at,notes
-O-031,DEFAULT,1440x1024,design/screens/catalogue-order-payment/O-031/O-031__DEFAULT__1440x1024__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,
-O-031,DEFAULT,1280x800,design/screens/catalogue-order-payment/O-031/O-031__DEFAULT__1280x800__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,
+O-031,DEFAULT,1440x1024,design/screens/catalogue-order-payment/O-031/O-031__DEFAULT__1440x1024__v1.png,APPLICABLE,REVISE_REQUIRED_EXACT_EFFECT_CONTEXT,PENDING,,,CTA is not visibly bound to one selected record
+O-031,DEFAULT,1280x800,design/screens/catalogue-order-payment/O-031/O-031__DEFAULT__1280x800__v1.png,APPLICABLE,REVISE_REQUIRED_EXACT_EFFECT_CONTEXT,PENDING,,,CTA is not visibly bound to one selected record
 O-031,LOADING,1440x1024,design/screens/catalogue-order-payment/O-031/O-031__LOADING__1440x1024__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,
 O-031,LOADING,1280x800,design/screens/catalogue-order-payment/O-031/O-031__LOADING__1280x800__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,
 O-031,EMPTY,1440x1024,design/screens/catalogue-order-payment/O-031/O-031__EMPTY__1440x1024__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,
 O-031,EMPTY,1280x800,design/screens/catalogue-order-payment/O-031/O-031__EMPTY__1280x800__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,
-O-031,SUCCESS,1440x1024,design/screens/catalogue-order-payment/O-031/O-031__SUCCESS__1440x1024__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,Proposal acknowledgement only
-O-031,SUCCESS,1280x800,design/screens/catalogue-order-payment/O-031/O-031__SUCCESS__1280x800__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,Proposal acknowledgement only
+O-031,SUCCESS,1440x1024,design/screens/catalogue-order-payment/O-031/O-031__SUCCESS__1440x1024__v1.png,APPLICABLE,REVISE_REQUIRED_EXACT_EFFECT_CONTEXT,PENDING,,,Show safe proposal reference exact unapplied effect and next controlled step
+O-031,SUCCESS,1280x800,design/screens/catalogue-order-payment/O-031/O-031__SUCCESS__1280x800__v1.png,APPLICABLE,REVISE_REQUIRED_EXACT_EFFECT_CONTEXT,PENDING,,,Show safe proposal reference exact unapplied effect and next controlled step
 O-031,ERROR_RECOVERABLE,1440x1024,design/screens/catalogue-order-payment/O-031/O-031__ERROR_RECOVERABLE__1440x1024__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,
 O-031,ERROR_RECOVERABLE,1280x800,design/screens/catalogue-order-payment/O-031/O-031__ERROR_RECOVERABLE__1280x800__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,
 O-031,ERROR_BLOCKING,1440x1024,design/screens/catalogue-order-payment/O-031/O-031__ERROR_BLOCKING__1440x1024__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,Must make unchanged effect explicit
@@ -19,8 +19,8 @@ O-031,SESSION_EXPIRED,1440x1024,design/screens/catalogue-order-payment/O-031/O-0
 O-031,SESSION_EXPIRED,1280x800,design/screens/catalogue-order-payment/O-031/O-031__SESSION_EXPIRED__1280x800__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,No effect before reauthentication
 O-031,READ_ONLY,1440x1024,design/screens/catalogue-order-payment/O-031/O-031__READ_ONLY__1440x1024__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,No write CTA
 O-031,READ_ONLY,1280x800,design/screens/catalogue-order-payment/O-031/O-031__READ_ONLY__1280x800__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,No write CTA
-O-031,CONFIRMATION,1440x1024,design/screens/catalogue-order-payment/O-031/O-031__CONFIRMATION__1440x1024__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,Confirm proposal only; not apply
-O-031,CONFIRMATION,1280x800,design/screens/catalogue-order-payment/O-031/O-031__CONFIRMATION__1280x800__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,Confirm proposal only; not apply
+O-031,CONFIRMATION,1440x1024,design/screens/catalogue-order-payment/O-031/O-031__CONFIRMATION__1440x1024__v1.png,APPLICABLE,REVISE_REQUIRED_EXACT_EFFECT_CONTEXT,PENDING,,,Restate selected record mismatch exact effect money currency accounting fulfillment rights and unchanged facts
+O-031,CONFIRMATION,1280x800,design/screens/catalogue-order-payment/O-031/O-031__CONFIRMATION__1280x800__v1.png,APPLICABLE,REVISE_REQUIRED_EXACT_EFFECT_CONTEXT,PENDING,,,Restate selected record mismatch exact effect money currency accounting fulfillment rights and unchanged facts
 O-031,REDUCED_MOTION,1440x1024,design/screens/catalogue-order-payment/O-031/O-031__REDUCED_MOTION__1440x1024__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,No essential information depends on motion
 O-031,REDUCED_MOTION,1280x800,design/screens/catalogue-order-payment/O-031/O-031__REDUCED_MOTION__1280x800__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,No essential information depends on motion
 O-031,LARGE_TEXT,1440x1024,design/screens/catalogue-order-payment/O-031/O-031__LARGE_TEXT__1440x1024__v1.png,APPLICABLE,READY_FOR_REVIEW,PENDING,,,Check 200 percent zoom and reflow

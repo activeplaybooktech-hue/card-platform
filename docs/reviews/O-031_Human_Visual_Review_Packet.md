@@ -11,9 +11,12 @@
 | Viewports | `1440x1024`; `1280x800` |
 | Reviewable evidence | 13 states × 2 viewports = 26 PNG |
 | Human visual status | `PENDING` |
+| Expert pre-review | `REVISE_REQUIRED` — exact selected-record/effect context is missing |
 | Baseline | `NOT_CREATED` |
 
 This packet is a review aid. It does not approve the screen, fill a reviewer identity or create a visual baseline.
+
+Phase 8 technical pre-review found a blocking source issue before human decision: DEFAULT shows a global proposal CTA beside multiple records without a visible selection; CONFIRMATION does not restate the selected record and exact proposed effect; SUCCESS does not show a safe proposal reference and next controlled step. The affected `source_status` rows are marked `REVISE_REQUIRED_EXACT_EFFECT_CONTEXT`; `human_result` remains untouched.
 
 ## State disposition
 

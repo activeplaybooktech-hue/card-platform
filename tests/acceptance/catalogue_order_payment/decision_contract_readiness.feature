@@ -84,7 +84,8 @@ Feature: Catalogue Order Payment decision and contract readiness
     Given OD-010 requires a provider-neutral gateway
     And ODG-011 records a provider-named compatibility path
     When the adapter-pilot strategy is reviewed
-    Then payOS is only the first sandbox adapter-pilot candidate
+    Then payOS is only an offline documentation and fixture profile
+    And provider-connected payOS conformance is blocked while no separate sandbox exists
     And VNPAY is only the second adapter-conformance candidate
     And no provider is treated as approved for production
     And no production contract or adapter is changed

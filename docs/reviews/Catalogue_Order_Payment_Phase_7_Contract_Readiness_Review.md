@@ -27,7 +27,7 @@ The Product baseline is selected by direct task directive. This does not fabrica
 | Aging/escalation/SLA | P0–P3 internal pilot SLO; not customer promise | `PRODUCT_BASELINE_SELECTED; OPERATIONS_SECURITY_COSIGN_PENDING` |
 | Correction allowlist | Eleven exact categories, effects, accounting treatment and approval gates | `PRODUCT_BASELINE_SELECTED; FINANCE_LEGAL_SECURITY_SAFETY_COSIGN_PENDING` |
 | No voluntary/self-service refund | Explicit exclusion in decision, contract, API and acceptance artefacts | `PASS_LOCKED_POLICY` |
-| Provider strategy | Provider-neutral gateway; payOS first adapter-pilot candidate; no production provider selected or installed | `PRODUCT_BASELINE_SELECTED; PROVIDER_DUE_DILIGENCE_PENDING` |
+| Provider strategy | Provider-neutral gateway; payOS offline profile only because no separate sandbox is documented; no production provider selected or installed | `PREFLIGHT_FAIL_CLOSED_NO_PAYOS_SANDBOX; PROVIDER_DUE_DILIGENCE_PENDING` |
 | Reconciliation API | Versioned documentation proposal covering run/read/review/propose/decide/apply/close | `PROPOSAL_COMPLETE` |
 | Create/match/review/close events | `EVT-COP-033..036` proposed with minimum payload and effect boundary | `PROPOSAL_COMPLETE` |
 | Idempotency conflict | `RECONCILIATION_IDEMPOTENCY_CONFLICT` proposed as no-effect 409 | `PROPOSAL_COMPLETE` |
@@ -49,7 +49,7 @@ The Product baseline is selected by direct task directive. This does not fabrica
 1. `OD-COP-018` is Product-selected provisionally; Finance/Security co-sign and canonical programme-role propagation remain open.
 2. Schedule, cutoff, late window, aging and service targets are the selected internal pilot baseline, not production policy or public SLA until Operations/Finance/Security co-sign.
 3. Correction categories and accounting treatments require the release co-signs shown in the Decision Package.
-4. OD-010 keeps the gateway provider-neutral. payOS is only the first adapter-pilot candidate; no provider has passed the production scorecard. ODG-011 remains a compatibility/governance gap.
+4. OD-010 keeps the gateway provider-neutral. payOS is only an offline documentation/fixture profile; current official guidance offers no separate sandbox, so connected conformance is blocked. No provider has passed the production scorecard and ODG-011 remains a compatibility/governance gap.
 5. O-031 has source/render evidence but no named human approval or visual baseline.
 6. Production OpenAPI, JSON Schema, database, migration, RLS, services, workers, apps, infrastructure and provider integration remain untouched and unauthorized.
 

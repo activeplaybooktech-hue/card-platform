@@ -583,6 +583,7 @@
   ],
   "blockers": [
     "Product maker-checker and recent-auth baseline is selected; Finance/Security release co-sign, canonical role propagation and formal contract remain pending.",
+    "Phase 8 expert pre-review requires DEFAULT to bind the CTA to one selected record and CONFIRMATION/SUCCESS to show the exact proposal effect and next controlled step before human approval.",
     "Destructive or final-effect states remain blocked; named-human visual review is pending."
   ],
   "status": "PENDING_HUMAN_REVIEW"

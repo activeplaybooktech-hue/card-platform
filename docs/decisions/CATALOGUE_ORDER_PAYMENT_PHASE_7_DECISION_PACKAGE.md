@@ -148,7 +148,7 @@ Phase 7 decision:
 - version/deprecate any provider-named compatibility path only in a separately approved contract task;
 - treat `ODG-011` as the global Commerce provider conflict; do not confuse it with module-prefixed Ownership/Entitlement decision-gap IDs.
 
-payOS is selected only as the first adapter-pilot candidate. Production provider selection remains `PENDING` until Finance/Commerce, Security and Procurement/Legal complete the scorecard and sign a new versioned provider decision.
+payOS is retained only as the first offline documentation/fixture profile. Official payOS guidance states there is no separate sandbox/staging and connected testing uses production API/real transactions, so connected payOS conformance is blocked under the approved boundary. Production provider selection remains `PENDING` until Finance/Commerce, Security and Procurement/Legal complete the scorecard and sign a new versioned provider decision.
 
 ## 6. Required signatures and exit condition
 

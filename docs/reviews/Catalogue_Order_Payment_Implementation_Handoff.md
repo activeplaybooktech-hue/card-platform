@@ -139,7 +139,7 @@ Phase 6 changes documentation, acceptance and traceability only. It does not ins
 Phase 7 prepares COP-I0 evidence and selects a provisional Product baseline without authorizing production COP-I1 or later:
 
 - `docs/decisions/CATALOGUE_ORDER_PAYMENT_PHASE_7_PROVISIONAL_DECISIONS_2026-07-22.md` records Product selection of maker-checker roles, 15/5-minute recent-auth maxima, authenticated bank/acquirer settlement truth, 15-minute incremental runs, the `06:30 Asia/Ho_Chi_Minh` D-1 close, rolling seven-day reread and the correction allowlist. Required Finance/Security/Legal/Safety/Architecture release co-signs remain pending.
-- `docs/reviews/Catalogue_Order_Payment_Phase_7_Research_and_Implementation_Decision.md` records the provider research and implementation decision. The domain stays provider-neutral; payOS is the first sandbox adapter-pilot candidate and VNPAY the second conformance candidate, but no production provider is selected.
+- `docs/reviews/Catalogue_Order_Payment_Phase_7_Research_and_Implementation_Decision.md` records the provider research and implementation decision. The domain stays provider-neutral; payOS is an offline documentation/fixture profile only because no separate sandbox is documented, and VNPAY may be researched later as a non-production conformance candidate. No production provider is selected.
 - `docs/requirements/03_catalogue_order_payment/Reconciliation_Contract_Proposal_v1.md` defines the versioned documentation proposal for API 039–045, event 033–036, idempotency conflict and data/concurrency/audit/outbox boundaries.
 - `docs/reviews/O-031_Human_Visual_Review_Packet.md` is ready for a named human; O-031 remains pending and Adjustment remains provisional.
 
