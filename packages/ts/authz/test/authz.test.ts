@@ -71,4 +71,59 @@ describe("authorization foundation", () => {
       )
     ).toMatchObject({ allowed: false, reason: "RECENT_AUTH_REQUIRED" });
   });
+
+  it("binds invitation actions to the invited adult policy context", () => {
+    const now = new Date("2026-07-22T00:00:00.000Z");
+    expect(
+      evaluateHouseholdCommand("IH_INVITE_ACCEPT", { actorType: "INVITED_ADULT" }, now)
+    ).toMatchObject({ allowed: true });
+    expect(
+      evaluateHouseholdCommand(
+        "IH_INVITE_ACCEPT",
+        { actorType: "HOUSEHOLD_MEMBER", membershipActive: true, role: "ACCOUNT_OWNER" },
+        now
+      )
+    ).toMatchObject({ allowed: false, reason: "INVITED_ADULT_REQUIRED" });
+  });
+
+  it("limits a Co-admin to Caregiver membership changes", () => {
+    const now = new Date("2026-07-22T00:00:00.000Z");
+    const base = {
+      actorType: "HOUSEHOLD_MEMBER" as const,
+      membershipActive: true,
+      role: "FAMILY_ADMIN" as const,
+      authenticatedAt: now
+    };
+    expect(
+      evaluateHouseholdCommand(
+        "IH_MEMBER_UPDATE",
+        { ...base, targetRole: "CAREGIVER", requestedRole: "CAREGIVER" },
+        now
+      )
+    ).toMatchObject({ allowed: true });
+    expect(
+      evaluateHouseholdCommand(
+        "IH_MEMBER_UPDATE",
+        { ...base, targetRole: "CAREGIVER", requestedRole: "FAMILY_ADMIN" },
+        now
+      )
+    ).toMatchObject({ allowed: false, reason: "COADMIN_CAREGIVER_ONLY" });
+  });
+
+  it("uses the five-minute boundary for membership revocation", () => {
+    const now = new Date("2026-07-22T00:05:00.001Z");
+    expect(
+      evaluateHouseholdCommand(
+        "IH_MEMBER_REVOKE",
+        {
+          actorType: "HOUSEHOLD_MEMBER",
+          membershipActive: true,
+          role: "ACCOUNT_OWNER",
+          targetRole: "CAREGIVER",
+          authenticatedAt: new Date("2026-07-22T00:00:00.000Z")
+        },
+        now
+      )
+    ).toMatchObject({ allowed: false, reason: "RECENT_AUTH_REQUIRED" });
+  });
 });

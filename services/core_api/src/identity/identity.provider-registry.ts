@@ -101,7 +101,8 @@ export class LocalSyntheticIdentityProviderRegistry implements IdentityProviderR
       accountId: this.config.accountId,
       sessionId: this.config.sessionId,
       authenticatedAt: this.clock.now(),
-      authorizationVersion: 1
+      authorizationVersion: 1,
+      subjectDigest: this.config.subjectDigest
     });
   }
 

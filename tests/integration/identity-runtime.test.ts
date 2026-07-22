@@ -31,6 +31,7 @@ interface AdultFixture {
   readonly sessionId: string;
   readonly authenticatedAt: Date;
   readonly authorizationVersion: number;
+  readonly subjectDigest: string;
 }
 
 const accountIds: string[] = [];
@@ -56,11 +57,12 @@ const validateEventPayload = async (
 const insertAdult = async (client: PoolClient, label: string): Promise<AdultFixture> => {
   const accountId = randomUUID();
   const sessionId = randomUUID();
+  const subject = `${label}-${accountId}@example.test`.toLocaleLowerCase("en-US");
   accountIds.push(accountId);
   await client.query(
     `insert into auth.users (id, aud, role, email, created_at, updated_at)
      values ($1, 'authenticated', 'authenticated', $2, now(), now())`,
-    [accountId, `${label}-${accountId}@example.test`]
+    [accountId, subject]
   );
   await client.query(
     `insert into iam.profile (user_id, display_name, locale)
@@ -77,7 +79,8 @@ const insertAdult = async (client: PoolClient, label: string): Promise<AdultFixt
     accountId,
     sessionId,
     authenticatedAt: new Date(),
-    authorizationVersion: 1
+    authorizationVersion: 1,
+    subjectDigest: digester.digest(subject)
   };
 };
 
@@ -112,6 +115,10 @@ describe("Identity PostgreSQL runtime", () => {
   let householdCaregiver: AdultFixture;
   let householdAuditFailure: AdultFixture;
   let householdOutboxFailure: AdultFixture;
+  let invitedAdult: AdultFixture;
+  let raceInvitedAdult: AdultFixture;
+  let acceptedMemberId: string;
+  let inviteChildId: string;
   let primaryFamilyId: string;
   let createdHouseholdId: string;
 
@@ -131,6 +138,8 @@ describe("Identity PostgreSQL runtime", () => {
       householdCaregiver = await insertAdult(client, "HouseholdCaregiver");
       householdAuditFailure = await insertAdult(client, "HouseholdAuditFailure");
       householdOutboxFailure = await insertAdult(client, "HouseholdOutboxFailure");
+      invitedAdult = await insertAdult(client, "InvitedAdult");
+      raceInvitedAdult = await insertAdult(client, "RaceInvitedAdult");
       primaryFamilyId = randomUUID();
       familyIds.push(primaryFamilyId);
       await client.query(
@@ -702,6 +711,414 @@ describe("Identity PostgreSQL runtime", () => {
       { role: "ACCOUNT_OWNER", count: "1" },
       { role: "FAMILY_ADMIN", count: "1" }
     ]);
+  });
+
+  it("creates, previews, and accepts one purpose-bound invitation atomically", async () => {
+    const now = new Date();
+    inviteChildId = randomUUID();
+    await pool.query(
+      `insert into family.child_profile (
+         id, family_id, nickname, age_band, language_mode, preferences
+       ) values ($1, $2, 'Synthetic Child', '36_47_MONTHS', 'VI', '{}'::jsonb)`,
+      [inviteChildId, createdHouseholdId]
+    );
+    const proof = `invite-proof-${randomUUID()}`;
+    const createCommand = {
+      idempotencyKey: `integration-invite-create-${randomUUID()}`,
+      correlationId: randomUUID()
+    };
+    const createInput = {
+      actor: householdCreator,
+      familyId: createdHouseholdId,
+      recipientDigest: invitedAdult.subjectDigest,
+      inviteProof: proof,
+      requestedRole: "CAREGIVER" as const,
+      childProfileIds: [inviteChildId],
+      expiresAt: new Date(now.getTime() + 24 * 60 * 60 * 1000),
+      command: createCommand,
+      fingerprint: digester.fingerprint({
+        familyId: createdHouseholdId,
+        requestedRole: "CAREGIVER",
+        childProfileIds: [inviteChildId]
+      }),
+      now,
+      authorize: (role: HouseholdRole) =>
+        evaluateHouseholdCommand(
+          "IH_INVITE_CREATE",
+          {
+            actorType: "HOUSEHOLD_MEMBER",
+            membershipActive: true,
+            role,
+            authenticatedAt: householdCreator.authenticatedAt
+          },
+          now
+        )
+    };
+    const created = await householdRepository.createFamilyInvite(createInput);
+    const replay = await householdRepository.createFamilyInvite(createInput);
+    expect(replay).toEqual(created);
+    expect(created).toMatchObject({
+      family_id: createdHouseholdId,
+      requested_role: "CAREGIVER",
+      child_profile_ids: [inviteChildId],
+      state: "PENDING",
+      version: 1
+    });
+    expect(JSON.stringify(created)).not.toContain(proof);
+
+    await expect(
+      householdRepository.getFamilyInvite({
+        actor: invitedAdult,
+        inviteId: created.invite_id,
+        inviteProof: `wrong-proof-${randomUUID()}`,
+        correlationId: randomUUID(),
+        now
+      })
+    ).rejects.toMatchObject({ code: "AUTH_INVALID_CREDENTIALS" });
+    await expect(
+      householdRepository.getFamilyInvite({
+        actor: invitedAdult,
+        inviteId: created.invite_id,
+        inviteProof: proof,
+        correlationId: randomUUID(),
+        now
+      })
+    ).resolves.toEqual(created);
+
+    const acceptCommand = {
+      idempotencyKey: `integration-invite-accept-${randomUUID()}`,
+      correlationId: randomUUID()
+    };
+    const acceptInput = {
+      actor: invitedAdult,
+      inviteId: created.invite_id,
+      inviteProof: proof,
+      command: acceptCommand,
+      fingerprint: digester.fingerprint({ inviteId: created.invite_id, proof }),
+      now: new Date(now.getTime() + 1000)
+    };
+    const accepted = await householdRepository.acceptFamilyInvite(acceptInput);
+    const acceptedReplay = await householdRepository.acceptFamilyInvite(acceptInput);
+    expect(acceptedReplay).toEqual(accepted);
+    expect(accepted).toMatchObject({
+      family_id: createdHouseholdId,
+      account_id: invitedAdult.accountId,
+      role: "CAREGIVER",
+      status: "ACTIVE",
+      child_profile_ids: [inviteChildId],
+      version: 1,
+      authorization_version: 1
+    });
+    acceptedMemberId = accepted.member_id;
+
+    const selfOnly = await householdRepository.listFamilyMembers({
+      actor: invitedAdult,
+      familyId: createdHouseholdId,
+      correlationId: randomUUID(),
+      now: new Date(now.getTime() + 2000),
+      authorize: (role: HouseholdRole) =>
+        evaluateHouseholdCommand(
+          "IH_MEMBER_LIST",
+          { actorType: "HOUSEHOLD_MEMBER", membershipActive: true, role },
+          new Date(now.getTime() + 2000)
+        )
+    });
+    expect(selfOnly).toEqual([accepted]);
+
+    const stored = await pool.query<{ token_digest: string; payload: Record<string, unknown> }>(
+      `select i.token_digest,
+              (select payload from audit.domain_event_outbox
+               where event_type = 'HouseholdInviteChanged'
+                 and payload->>'invite_id' = i.id::text
+                 and payload->>'state' = 'ACCEPTED') as payload
+       from family.household_invite i where i.id = $1`,
+      [created.invite_id]
+    );
+    expect(stored.rows[0]?.token_digest).not.toBe(proof);
+    expect(stored.rows[0]?.payload).toBeDefined();
+    if (stored.rows[0]?.payload === undefined) {
+      throw new Error("Expected one accepted invitation event");
+    }
+    expect(await validateEventPayload("HouseholdInviteChanged", stored.rows[0].payload)).toBe(true);
+  });
+
+  it("keeps declined and expired invitations terminal without creating membership", async () => {
+    const now = new Date();
+    const createInvite = (recipient: AdultFixture, proof: string, expiresAt: Date, label: string) =>
+      householdRepository.createFamilyInvite({
+        actor: householdCreator,
+        familyId: createdHouseholdId,
+        recipientDigest: recipient.subjectDigest,
+        inviteProof: proof,
+        requestedRole: "CAREGIVER",
+        childProfileIds: [],
+        expiresAt,
+        command: {
+          idempotencyKey: `integration-${label}-create-${randomUUID()}`,
+          correlationId: randomUUID()
+        },
+        fingerprint: digester.fingerprint({ label, recipient: recipient.subjectDigest }),
+        now,
+        authorize: (role: HouseholdRole) =>
+          evaluateHouseholdCommand(
+            "IH_INVITE_CREATE",
+            {
+              actorType: "HOUSEHOLD_MEMBER",
+              membershipActive: true,
+              role,
+              authenticatedAt: householdCreator.authenticatedAt
+            },
+            now
+          )
+      });
+
+    const declineProof = `decline-proof-${randomUUID()}`;
+    const declinedInvite = await createInvite(
+      householdOutsider,
+      declineProof,
+      new Date(now.getTime() + 60 * 60 * 1000),
+      "decline"
+    );
+    const declined = await householdRepository.declineFamilyInvite({
+      actor: householdOutsider,
+      inviteId: declinedInvite.invite_id,
+      inviteProof: declineProof,
+      command: {
+        idempotencyKey: `integration-invite-decline-${randomUUID()}`,
+        correlationId: randomUUID()
+      },
+      fingerprint: digester.fingerprint({ inviteId: declinedInvite.invite_id, action: "decline" }),
+      now: new Date(now.getTime() + 1000)
+    });
+    expect(declined).toMatchObject({ state: "DECLINED", version: 2 });
+    await expect(
+      householdRepository.acceptFamilyInvite({
+        actor: householdOutsider,
+        inviteId: declinedInvite.invite_id,
+        inviteProof: declineProof,
+        command: {
+          idempotencyKey: `integration-declined-accept-${randomUUID()}`,
+          correlationId: randomUUID()
+        },
+        fingerprint: digester.fingerprint({ inviteId: declinedInvite.invite_id, action: "accept" }),
+        now: new Date(now.getTime() + 2000)
+      })
+    ).rejects.toMatchObject({ code: "FAMILY_INVITE_ALREADY_USED" });
+
+    const expiryProof = `expiry-proof-${randomUUID()}`;
+    const expiredInvite = await createInvite(
+      householdAuditFailure,
+      expiryProof,
+      new Date(now.getTime() + 1000),
+      "expiry"
+    );
+    await expect(
+      householdRepository.getFamilyInvite({
+        actor: householdAuditFailure,
+        inviteId: expiredInvite.invite_id,
+        inviteProof: expiryProof,
+        correlationId: randomUUID(),
+        now: new Date(now.getTime() + 2000)
+      })
+    ).rejects.toMatchObject({ code: "FAMILY_INVITE_EXPIRED" });
+    const terminalRows = await pool.query<{ status: string; membership_count: string }>(
+      `select i.status,
+              (select count(*)::text from family.family_member
+               where family_id = i.family_id and user_id = $2) as membership_count
+       from family.household_invite i where i.id = $1`,
+      [expiredInvite.invite_id, householdAuditFailure.accountId]
+    );
+    expect(terminalRows.rows[0]).toEqual({ status: "EXPIRED", membership_count: "0" });
+  });
+
+  it("allows one membership update winner, increments authorization, and denies immediately after revoke", async () => {
+    const now = new Date();
+    const secondChildId = randomUUID();
+    await pool.query(
+      `insert into family.child_profile (
+         id, family_id, nickname, age_band, language_mode, preferences
+       ) values ($1, $2, 'Synthetic Child Two', '36_47_MONTHS', 'VI', '{}'::jsonb)`,
+      [secondChildId, createdHouseholdId]
+    );
+    const candidates = [
+      { actor: householdCreator, childProfileIds: [] as string[], label: "owner" },
+      { actor: householdAdmin, childProfileIds: [secondChildId], label: "admin" }
+    ];
+    const race = await Promise.allSettled(
+      candidates.map((candidate) =>
+        householdRepository.updateFamilyMember({
+          actor: candidate.actor,
+          familyId: createdHouseholdId,
+          memberId: acceptedMemberId,
+          role: "CAREGIVER",
+          childProfileIds: candidate.childProfileIds,
+          expectedVersion: 1,
+          command: {
+            idempotencyKey: `integration-member-update-${candidate.label}-${randomUUID()}`,
+            correlationId: randomUUID()
+          },
+          fingerprint: digester.fingerprint({
+            memberId: acceptedMemberId,
+            childProfileIds: candidate.childProfileIds,
+            expectedVersion: 1
+          }),
+          now,
+          authorize: (actorRole: HouseholdRole, targetRole: HouseholdRole) =>
+            evaluateHouseholdCommand(
+              "IH_MEMBER_UPDATE",
+              {
+                actorType: "HOUSEHOLD_MEMBER",
+                membershipActive: true,
+                role: actorRole,
+                targetRole,
+                requestedRole: "CAREGIVER",
+                authenticatedAt: candidate.actor.authenticatedAt
+              },
+              now
+            )
+        })
+      )
+    );
+    expect(race.filter((result) => result.status === "fulfilled")).toHaveLength(1);
+    const loser = race.find((result) => result.status === "rejected");
+    expect(loser?.status).toBe("rejected");
+    if (loser?.status !== "rejected") {
+      throw new Error("Expected one stale membership update loser");
+    }
+    expect(loser.reason).toMatchObject({ code: "STALE_RESOURCE_VERSION" });
+    const winner = race.find((result) => result.status === "fulfilled");
+    if (winner?.status !== "fulfilled") {
+      throw new Error("Expected one membership update winner");
+    }
+    expect(winner.value).toMatchObject({ version: 2, authorization_version: 2 });
+
+    const revokeCommand = {
+      idempotencyKey: `integration-member-revoke-${randomUUID()}`,
+      correlationId: randomUUID()
+    };
+    const revokeInput = {
+      actor: householdCreator,
+      familyId: createdHouseholdId,
+      memberId: acceptedMemberId,
+      expectedAuthorizationVersion: 2,
+      reasonCode: "ACCESS_REMOVED",
+      command: revokeCommand,
+      fingerprint: digester.fingerprint({ memberId: acceptedMemberId, expectedVersion: 2 }),
+      now: new Date(now.getTime() + 1000),
+      authorize: (actorRole: HouseholdRole, targetRole: HouseholdRole) =>
+        evaluateHouseholdCommand(
+          "IH_MEMBER_REVOKE",
+          {
+            actorType: "HOUSEHOLD_MEMBER",
+            membershipActive: true,
+            role: actorRole,
+            targetRole,
+            authenticatedAt: householdCreator.authenticatedAt
+          },
+          new Date(now.getTime() + 1000)
+        )
+    };
+    const revoked = await householdRepository.revokeFamilyMember(revokeInput);
+    expect(await householdRepository.revokeFamilyMember(revokeInput)).toEqual(revoked);
+    expect(revoked).toMatchObject({
+      resource_id: acceptedMemberId,
+      version: 3,
+      authorization_version: 3
+    });
+    await expect(
+      householdRepository.getFamily({
+        actor: invitedAdult,
+        familyId: createdHouseholdId,
+        correlationId: randomUUID(),
+        now: new Date(now.getTime() + 2000),
+        authorize: householdAuthorization(
+          "IH_HOUSEHOLD_READ",
+          invitedAdult,
+          new Date(now.getTime() + 2000)
+        )
+      })
+    ).rejects.toMatchObject({ code: "FAMILY_ACCESS_DENIED" });
+  });
+
+  it("commits only one terminal result in an invitation accept/revoke race", async () => {
+    const now = new Date();
+    const proof = `race-proof-${randomUUID()}`;
+    const created = await householdRepository.createFamilyInvite({
+      actor: householdCreator,
+      familyId: createdHouseholdId,
+      recipientDigest: raceInvitedAdult.subjectDigest,
+      inviteProof: proof,
+      requestedRole: "CAREGIVER",
+      childProfileIds: [],
+      expiresAt: new Date(now.getTime() + 60 * 60 * 1000),
+      command: {
+        idempotencyKey: `integration-race-invite-create-${randomUUID()}`,
+        correlationId: randomUUID()
+      },
+      fingerprint: digester.fingerprint({ recipient: raceInvitedAdult.subjectDigest }),
+      now,
+      authorize: (role: HouseholdRole) =>
+        evaluateHouseholdCommand(
+          "IH_INVITE_CREATE",
+          {
+            actorType: "HOUSEHOLD_MEMBER",
+            membershipActive: true,
+            role,
+            authenticatedAt: householdCreator.authenticatedAt
+          },
+          now
+        )
+    });
+    const outcomes = await Promise.allSettled([
+      householdRepository.acceptFamilyInvite({
+        actor: raceInvitedAdult,
+        inviteId: created.invite_id,
+        inviteProof: proof,
+        command: {
+          idempotencyKey: `integration-race-invite-accept-${randomUUID()}`,
+          correlationId: randomUUID()
+        },
+        fingerprint: digester.fingerprint({ inviteId: created.invite_id, action: "accept" }),
+        now: new Date(now.getTime() + 1000)
+      }),
+      householdRepository.revokeFamilyInvite({
+        actor: householdCreator,
+        familyId: createdHouseholdId,
+        inviteId: created.invite_id,
+        command: {
+          idempotencyKey: `integration-race-invite-revoke-${randomUUID()}`,
+          correlationId: randomUUID()
+        },
+        fingerprint: digester.fingerprint({ inviteId: created.invite_id, action: "revoke" }),
+        now: new Date(now.getTime() + 1000),
+        authorize: (role: HouseholdRole) =>
+          evaluateHouseholdCommand(
+            "IH_INVITE_REVOKE",
+            {
+              actorType: "HOUSEHOLD_MEMBER",
+              membershipActive: true,
+              role,
+              authenticatedAt: householdCreator.authenticatedAt
+            },
+            new Date(now.getTime() + 1000)
+          )
+      })
+    ]);
+    expect(outcomes.filter((result) => result.status === "fulfilled")).toHaveLength(1);
+    const terminal = await pool.query<{ status: string; terminal_at: Date | null }>(
+      "select status, terminal_at from family.household_invite where id = $1",
+      [created.invite_id]
+    );
+    expect(["ACCEPTED", "REVOKED"]).toContain(terminal.rows[0]?.status);
+    expect(terminal.rows[0]?.terminal_at).not.toBeNull();
+    const terminalEvents = await pool.query<{ count: string }>(
+      `select count(*)::text as count from audit.domain_event_outbox
+       where event_type = 'HouseholdInviteChanged'
+         and payload->>'invite_id' = $1
+         and payload->>'state' in ('ACCEPTED', 'REVOKED')`,
+      [created.invite_id]
+    );
+    expect(terminalEvents.rows[0]?.count).toBe("1");
   });
 
   it("rolls back the business mutation when the immutable audit write fails", async () => {

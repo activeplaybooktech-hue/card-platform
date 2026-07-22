@@ -11,7 +11,8 @@ const actor = {
   accountId: "20000000-0000-4000-8000-000000000022",
   sessionId: "30000000-0000-4000-8000-000000000022",
   authenticatedAt: new Date("2026-07-22T10:00:00.000Z"),
-  authorizationVersion: 1
+  authorizationVersion: 1,
+  subjectDigest: "d".repeat(64)
 };
 const family = {
   family_id: familyId,
@@ -21,6 +22,16 @@ const family = {
   version: 1,
   authorization_version: 1
 };
+const inviteId = "71000000-0000-4000-8000-000000000022";
+const invite = {
+  invite_id: inviteId,
+  family_id: familyId,
+  requested_role: "CAREGIVER" as const,
+  child_profile_ids: [],
+  state: "PENDING" as const,
+  expires_at: "2026-07-23T10:00:00.000Z",
+  version: 1
+};
 
 describe("Household HTTP contract seam", () => {
   let application: NestFastifyApplication;
@@ -28,7 +39,25 @@ describe("Household HTTP contract seam", () => {
   const household = {
     createFamily: vi.fn(() => Promise.resolve({ family_id: familyId })),
     getFamily: vi.fn(() => Promise.resolve(family)),
-    updateFamily: vi.fn(() => Promise.resolve({ ...family, version: 2 }))
+    updateFamily: vi.fn(() => Promise.resolve({ ...family, version: 2 })),
+    createFamilyInvite: vi.fn(() => Promise.resolve(invite)),
+    getFamilyInvite: vi.fn(() => Promise.resolve(invite)),
+    acceptFamilyInvite: vi.fn(() =>
+      Promise.resolve({
+        member_id: "72000000-0000-4000-8000-000000000022",
+        family_id: familyId,
+        account_id: actor.accountId,
+        role: "CAREGIVER",
+        status: "ACTIVE",
+        child_profile_ids: [],
+        version: 1,
+        authorization_version: 1
+      })
+    ),
+    declineFamilyInvite: vi.fn(() => Promise.resolve({ ...invite, state: "DECLINED" })),
+    listFamilyMembers: vi.fn(() => Promise.resolve([])),
+    updateFamilyMember: vi.fn(),
+    revokeFamilyMember: vi.fn()
   };
 
   beforeEach(async () => {
@@ -109,5 +138,49 @@ describe("Household HTTP contract seam", () => {
 
     expect(response.statusCode).toBe(400);
     expect(household.createFamily).not.toHaveBeenCalled();
+  });
+
+  it("creates an explicit-scope invitation through the released contract", async () => {
+    const payload = {
+      recipient: "invited@example.test",
+      requested_role: "CAREGIVER",
+      child_profile_ids: [],
+      expires_in_hours: 24
+    };
+    const response = await application.inject({
+      method: "POST",
+      url: `/v1/families/${familyId}/invites`,
+      headers: {
+        authorization: "Bearer synthetic-token",
+        "idempotency-key": "household-invite-key-0001",
+        "x-correlation-id": correlationId
+      },
+      payload
+    });
+    expect(response.statusCode).toBe(201);
+    expect(response.json()).toEqual(invite);
+    expect(household.createFamilyInvite).toHaveBeenCalledWith(actor, familyId, payload, {
+      idempotencyKey: "household-invite-key-0001",
+      correlationId
+    });
+  });
+
+  it("requires a purpose-bound proof to accept an invitation", async () => {
+    const proof = "p".repeat(32);
+    const response = await application.inject({
+      method: "POST",
+      url: `/v1/family-invites/${inviteId}/accept`,
+      headers: {
+        authorization: "Bearer synthetic-token",
+        "x-invite-proof": proof,
+        "idempotency-key": "household-accept-key-0001",
+        "x-correlation-id": correlationId
+      }
+    });
+    expect(response.statusCode).toBe(200);
+    expect(household.acceptFamilyInvite).toHaveBeenCalledWith(actor, inviteId, proof, {
+      idempotencyKey: "household-accept-key-0001",
+      correlationId
+    });
   });
 });

@@ -72,6 +72,8 @@ export interface AuthenticatedAdult {
   readonly sessionId: string;
   readonly authenticatedAt: Date;
   readonly authorizationVersion: number;
+  /** Purpose-bound digest used to bind adult-only invitations without exposing a raw identifier. */
+  readonly subjectDigest?: string | undefined;
 }
 
 export interface IdentityDomainEvent<Payload extends Readonly<Record<string, unknown>>> {

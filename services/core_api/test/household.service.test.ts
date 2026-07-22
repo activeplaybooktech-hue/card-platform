@@ -2,6 +2,8 @@
 import type {
   AuthenticatedAdult,
   CreateFamilyResult,
+  FamilyInviteProjection,
+  FamilyMemberProjection,
   FamilyProjection
 } from "@active-playbook/domain";
 import { describe, expect, it, vi } from "vitest";
@@ -35,11 +37,46 @@ const projection: FamilyProjection = {
   version: 1,
   authorization_version: 1
 };
+const inviteProjection: FamilyInviteProjection = {
+  invite_id: "71000000-0000-4000-8000-000000000021",
+  family_id: createResult.family_id,
+  requested_role: "CAREGIVER",
+  child_profile_ids: [],
+  state: "PENDING",
+  expires_at: "2026-07-23T10:00:00.000Z",
+  version: 1
+};
+const memberProjection: FamilyMemberProjection = {
+  member_id: "72000000-0000-4000-8000-000000000021",
+  family_id: createResult.family_id,
+  account_id: "73000000-0000-4000-8000-000000000021",
+  role: "CAREGIVER",
+  status: "ACTIVE",
+  child_profile_ids: [],
+  version: 1,
+  authorization_version: 1
+};
 
 const createRepository = (): HouseholdRepository => ({
   createFamily: vi.fn(() => Promise.resolve(createResult)),
   getFamily: vi.fn(() => Promise.resolve(projection)),
-  updateFamily: vi.fn(() => Promise.resolve({ ...projection, version: 2 }))
+  updateFamily: vi.fn(() => Promise.resolve({ ...projection, version: 2 })),
+  createFamilyInvite: vi.fn(() => Promise.resolve(inviteProjection)),
+  getFamilyInvite: vi.fn(() => Promise.resolve(inviteProjection)),
+  acceptFamilyInvite: vi.fn(() => Promise.resolve(memberProjection)),
+  declineFamilyInvite: vi.fn(() => Promise.resolve(inviteProjection)),
+  revokeFamilyInvite: vi.fn(() =>
+    Promise.resolve<FamilyInviteProjection>({ ...inviteProjection, state: "REVOKED" })
+  ),
+  listFamilyMembers: vi.fn(() => Promise.resolve([memberProjection])),
+  updateFamilyMember: vi.fn(() => Promise.resolve(memberProjection)),
+  revokeFamilyMember: vi.fn(() =>
+    Promise.resolve({
+      resource_id: memberProjection.member_id,
+      version: 2,
+      authorization_version: 2
+    })
+  )
 });
 
 describe("HouseholdService", () => {
@@ -114,5 +151,39 @@ describe("HouseholdService", () => {
       allowed: false,
       reason: "RECENT_AUTH_REQUIRED"
     });
+  });
+
+  it("normalizes and digests the invitation recipient without returning the raw proof", async () => {
+    const repository = createRepository();
+    const service = new HouseholdService(repository, clock, digester);
+    await service.createFamilyInvite(
+      actor,
+      projection.family_id,
+      {
+        recipient: "  INVITED@EXAMPLE.TEST ",
+        requested_role: "CAREGIVER",
+        child_profile_ids: [],
+        expires_in_hours: 24
+      },
+      command
+    );
+    const request = vi.mocked(repository.createFamilyInvite).mock.calls[0]?.[0];
+    expect(request).toBeDefined();
+    expect(request?.recipientDigest).toBe(digester.digest("invited@example.test"));
+    expect(request?.inviteProof).toHaveLength(43);
+    expect(request?.authorize("ACCOUNT_OWNER")).toMatchObject({ allowed: true });
+    expect(request?.authorize("CAREGIVER")).toMatchObject({
+      allowed: false,
+      reason: "ROLE_NOT_ALLOWED"
+    });
+  });
+
+  it("fails closed when an authenticated adult has no invitation subject binding", () => {
+    const repository = createRepository();
+    const service = new HouseholdService(repository, clock, digester);
+    expect(() =>
+      service.acceptFamilyInvite(actor, inviteProjection.invite_id, "p".repeat(32), command)
+    ).toThrow(expect.objectContaining({ code: "AUTH_INVALID_CREDENTIALS" }));
+    expect(repository.acceptFamilyInvite).not.toHaveBeenCalled();
   });
 });

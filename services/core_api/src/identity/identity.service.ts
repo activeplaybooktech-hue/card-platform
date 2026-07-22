@@ -38,7 +38,8 @@ const authenticatedAdultSchema = z.object({
   accountId: z.uuid(),
   sessionId: z.uuid(),
   authenticatedAt: z.date(),
-  authorizationVersion: z.number().int().min(1)
+  authorizationVersion: z.number().int().min(1),
+  subjectDigest: z.string().min(32).max(256).optional()
 });
 const challengeReceiptSchema = z.object({
   reference: z.string().min(1),

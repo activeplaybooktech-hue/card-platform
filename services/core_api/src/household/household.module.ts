@@ -2,7 +2,7 @@ import { Module } from "@nestjs/common";
 import { readLocalEnvironment } from "../config.js";
 import { IdentityModule } from "../identity/identity.module.js";
 import { IDENTITY_DIGESTER, type IdentityDigester } from "../identity/identity.ports.js";
-import { HouseholdController } from "./household.controller.js";
+import { FamilyInviteController, HouseholdController } from "./household.controller.js";
 import { HOUSEHOLD_REPOSITORY } from "./household.ports.js";
 import {
   PostgresHouseholdRepository,
@@ -15,7 +15,7 @@ const environment = readLocalEnvironment();
 
 @Module({
   imports: [IdentityModule],
-  controllers: [HouseholdController],
+  controllers: [HouseholdController, FamilyInviteController],
   providers: [
     HouseholdService,
     HouseholdTelemetryInterceptor,

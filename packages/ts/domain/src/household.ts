@@ -14,9 +14,39 @@ export interface CreateFamilyResult {
   readonly family_id: string;
 }
 
+export const familyInviteStates = [
+  "PENDING",
+  "ACCEPTED",
+  "DECLINED",
+  "REVOKED",
+  "EXPIRED"
+] as const;
+export type FamilyInviteState = (typeof familyInviteStates)[number];
+
+export interface FamilyInviteProjection {
+  readonly invite_id: string;
+  readonly family_id: string;
+  readonly requested_role: Exclude<HouseholdRole, "ACCOUNT_OWNER">;
+  readonly child_profile_ids: readonly string[];
+  readonly state: FamilyInviteState;
+  readonly expires_at: string;
+  readonly version: number;
+}
+
+export interface FamilyMemberProjection {
+  readonly member_id: string;
+  readonly family_id: string;
+  readonly account_id: string;
+  readonly role: HouseholdRole;
+  readonly status: "ACTIVE" | "REVOKED";
+  readonly child_profile_ids: readonly string[];
+  readonly version: number;
+  readonly authorization_version: number;
+}
+
 export interface HouseholdDomainEvent<Payload extends Readonly<Record<string, unknown>>> {
   readonly eventId: string;
-  readonly eventType: "HouseholdChanged" | "MembershipChanged";
+  readonly eventType: "HouseholdChanged" | "HouseholdInviteChanged" | "MembershipChanged";
   readonly eventVersion: 1;
   readonly aggregateId: string;
   readonly aggregateVersion: number;

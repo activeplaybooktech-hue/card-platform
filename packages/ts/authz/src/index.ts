@@ -109,15 +109,27 @@ export const evaluateIdentityCommand = (
 };
 
 export type HouseholdCommandId =
-  "IH_HOUSEHOLD_CREATE" | "IH_HOUSEHOLD_READ" | "IH_HOUSEHOLD_UPDATE";
+  | "IH_HOUSEHOLD_CREATE"
+  | "IH_HOUSEHOLD_READ"
+  | "IH_HOUSEHOLD_UPDATE"
+  | "IH_INVITE_CREATE"
+  | "IH_INVITE_READ"
+  | "IH_INVITE_ACCEPT"
+  | "IH_INVITE_DECLINE"
+  | "IH_INVITE_REVOKE"
+  | "IH_MEMBER_LIST"
+  | "IH_MEMBER_UPDATE"
+  | "IH_MEMBER_REVOKE";
 
 export type HouseholdRole = "ACCOUNT_OWNER" | "FAMILY_ADMIN" | "CAREGIVER";
 
 export interface HouseholdActorContext {
-  readonly actorType: "ADULT_AUTHENTICATED" | "HOUSEHOLD_MEMBER";
+  readonly actorType: "ADULT_AUTHENTICATED" | "HOUSEHOLD_MEMBER" | "INVITED_ADULT";
   readonly role?: HouseholdRole;
   readonly membershipActive?: boolean;
   readonly authenticatedAt?: Date;
+  readonly targetRole?: HouseholdRole;
+  readonly requestedRole?: Exclude<HouseholdRole, "ACCOUNT_OWNER">;
 }
 
 export const evaluateHouseholdCommand = (
@@ -125,6 +137,16 @@ export const evaluateHouseholdCommand = (
   actor: HouseholdActorContext,
   now: Date
 ): AuthorizationDecision => {
+  if (
+    commandId === "IH_INVITE_READ" ||
+    commandId === "IH_INVITE_ACCEPT" ||
+    commandId === "IH_INVITE_DECLINE"
+  ) {
+    return actor.actorType === "INVITED_ADULT"
+      ? { allowed: true, reason: "POLICY_ALLOWED" }
+      : denyByDefault("INVITED_ADULT_REQUIRED");
+  }
+
   if (commandId === "IH_HOUSEHOLD_CREATE") {
     return actor.actorType === "ADULT_AUTHENTICATED"
       ? { allowed: true, reason: "POLICY_ALLOWED" }
@@ -139,18 +161,47 @@ export const evaluateHouseholdCommand = (
     return denyByDefault("ACTIVE_MEMBERSHIP_REQUIRED");
   }
 
-  if (commandId === "IH_HOUSEHOLD_READ") {
+  if (commandId === "IH_HOUSEHOLD_READ" || commandId === "IH_MEMBER_LIST") {
     return { allowed: true, reason: "POLICY_ALLOWED" };
   }
 
   if (actor.role !== "ACCOUNT_OWNER" && actor.role !== "FAMILY_ADMIN") {
     return denyByDefault("ROLE_NOT_ALLOWED");
   }
+
+  if (commandId === "IH_MEMBER_UPDATE") {
+    if (actor.targetRole === undefined || actor.requestedRole === undefined) {
+      return denyByDefault("TARGET_CONTEXT_REQUIRED");
+    }
+    if (actor.targetRole === "ACCOUNT_OWNER") {
+      return denyByDefault("OWNER_CHANGE_REQUIRES_TRANSFER");
+    }
+    if (
+      actor.role === "FAMILY_ADMIN" &&
+      (actor.targetRole !== "CAREGIVER" || actor.requestedRole !== "CAREGIVER")
+    ) {
+      return denyByDefault("COADMIN_CAREGIVER_ONLY");
+    }
+  }
+
+  if (commandId === "IH_MEMBER_REVOKE") {
+    if (actor.targetRole === undefined) {
+      return denyByDefault("TARGET_CONTEXT_REQUIRED");
+    }
+    if (actor.targetRole === "ACCOUNT_OWNER") {
+      return denyByDefault("OWNER_CHANGE_REQUIRES_TRANSFER");
+    }
+    if (actor.role === "FAMILY_ADMIN" && actor.targetRole !== "CAREGIVER") {
+      return denyByDefault("COADMIN_CAREGIVER_ONLY");
+    }
+  }
+
   if (actor.authenticatedAt === undefined) {
     return denyByDefault("RECENT_AUTH_REQUIRED");
   }
   const ageMilliseconds = now.getTime() - actor.authenticatedAt.getTime();
-  if (ageMilliseconds < 0 || ageMilliseconds > 900_000) {
+  const maximumAge = commandId === "IH_MEMBER_REVOKE" ? 300_000 : 900_000;
+  if (ageMilliseconds < 0 || ageMilliseconds > maximumAge) {
     return denyByDefault("RECENT_AUTH_REQUIRED");
   }
   return { allowed: true, reason: "RECENT_AUTH_VALID" };

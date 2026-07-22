@@ -3,6 +3,7 @@ import {
   Controller,
   Get,
   Headers,
+  HttpCode,
   Param,
   Patch,
   Post,
@@ -28,6 +29,28 @@ const updateFamilySchema = z.strictObject({
   display_name: displayName.nullable().optional(),
   expected_version: z.number().int().min(1)
 });
+const childProfileIds = z
+  .array(uuid)
+  .refine((values) => new Set(values).size === values.length, "Duplicate child profile");
+const createFamilyInviteSchema = z.strictObject({
+  recipient: z.string().min(3).max(320),
+  requested_role: z.enum(["FAMILY_ADMIN", "CAREGIVER"]),
+  child_profile_ids: childProfileIds,
+  expires_in_hours: z.number().int().min(1).max(168),
+  step_up_intent_id: uuid.optional()
+});
+const updateFamilyMemberSchema = z.strictObject({
+  expected_version: z.number().int().min(1),
+  role: z.enum(["FAMILY_ADMIN", "CAREGIVER"]),
+  child_profile_ids: childProfileIds,
+  step_up_intent_id: uuid.optional()
+});
+const revokeFamilyMemberSchema = z.strictObject({
+  expected_authorization_version: z.number().int().min(1),
+  reason_code: z.string().min(1).max(80),
+  step_up_intent_id: uuid.optional()
+});
+const inviteProof = z.string().min(32).max(512);
 
 const commandMetadata = (request: HouseholdRequest): CommandMetadata => {
   const idempotencyKey = request.headers["idempotency-key"];
@@ -100,6 +123,132 @@ export class HouseholdController {
         expected_version: parsed.expected_version,
         ...(parsed.display_name === undefined ? {} : { display_name: parsed.display_name })
       },
+      commandMetadata(request)
+    );
+  }
+
+  @Post(":familyId/invites")
+  public async createFamilyInvite(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("familyId") familyId: string,
+    @Body() body: unknown,
+    @Req() request: HouseholdRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.household.createFamilyInvite(
+      actor,
+      uuid.parse(familyId),
+      createFamilyInviteSchema.parse(body),
+      commandMetadata(request)
+    );
+  }
+
+  @Get(":familyId/members")
+  public async listFamilyMembers(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("familyId") familyId: string,
+    @Req() request: HouseholdRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.household.listFamilyMembers(
+      actor,
+      uuid.parse(familyId),
+      requestCorrelationId(request)
+    );
+  }
+
+  @Patch(":familyId/members/:memberId")
+  public async updateFamilyMember(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("familyId") familyId: string,
+    @Param("memberId") memberId: string,
+    @Body() body: unknown,
+    @Req() request: HouseholdRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.household.updateFamilyMember(
+      actor,
+      uuid.parse(familyId),
+      uuid.parse(memberId),
+      updateFamilyMemberSchema.parse(body),
+      commandMetadata(request)
+    );
+  }
+
+  @Post(":familyId/members/:memberId/revoke")
+  @HttpCode(200)
+  public async revokeFamilyMember(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("familyId") familyId: string,
+    @Param("memberId") memberId: string,
+    @Body() body: unknown,
+    @Req() request: HouseholdRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.household.revokeFamilyMember(
+      actor,
+      uuid.parse(familyId),
+      uuid.parse(memberId),
+      revokeFamilyMemberSchema.parse(body),
+      commandMetadata(request)
+    );
+  }
+}
+
+@Controller("v1/family-invites")
+@UseInterceptors(HouseholdTelemetryInterceptor)
+export class FamilyInviteController {
+  public constructor(
+    private readonly identity: IdentityService,
+    private readonly household: HouseholdService
+  ) {}
+
+  @Get(":inviteId")
+  public async getFamilyInvite(
+    @Headers("authorization") authorization: string | undefined,
+    @Headers("x-invite-proof") proof: string | undefined,
+    @Param("inviteId") inviteId: string,
+    @Req() request: HouseholdRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.household.getFamilyInvite(
+      actor,
+      uuid.parse(inviteId),
+      inviteProof.parse(proof),
+      requestCorrelationId(request)
+    );
+  }
+
+  @Post(":inviteId/accept")
+  @HttpCode(200)
+  public async acceptFamilyInvite(
+    @Headers("authorization") authorization: string | undefined,
+    @Headers("x-invite-proof") proof: string | undefined,
+    @Param("inviteId") inviteId: string,
+    @Req() request: HouseholdRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.household.acceptFamilyInvite(
+      actor,
+      uuid.parse(inviteId),
+      inviteProof.parse(proof),
+      commandMetadata(request)
+    );
+  }
+
+  @Post(":inviteId/decline")
+  @HttpCode(200)
+  public async declineFamilyInvite(
+    @Headers("authorization") authorization: string | undefined,
+    @Headers("x-invite-proof") proof: string | undefined,
+    @Param("inviteId") inviteId: string,
+    @Req() request: HouseholdRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.household.declineFamilyInvite(
+      actor,
+      uuid.parse(inviteId),
+      inviteProof.parse(proof),
       commandMetadata(request)
     );
   }

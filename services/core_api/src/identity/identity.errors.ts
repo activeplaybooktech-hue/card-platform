@@ -43,6 +43,26 @@ const definitions = {
     "Tài khoản đã đạt giới hạn gia đình được tham gia. Hãy xem lại các gia đình hiện có.",
     false
   ],
+  FAMILY_INVITE_EXPIRED: [
+    410,
+    "Lời mời đã hết hạn. Gia đình và quyền truy cập hiện có chưa bị thay đổi.",
+    false
+  ],
+  FAMILY_INVITE_REVOKED: [
+    410,
+    "Lời mời đã được thu hồi. Gia đình và quyền truy cập hiện có chưa bị thay đổi.",
+    false
+  ],
+  FAMILY_INVITE_ALREADY_USED: [
+    409,
+    "Lời mời này đã được xử lý. Hãy tải lại để xem trạng thái mới nhất.",
+    false
+  ],
+  FAMILY_CHILD_SCOPE_INVALID: [
+    422,
+    "Phạm vi trẻ được chọn không còn hợp lệ. Hãy tải lại và chọn lại.",
+    true
+  ],
   IDEMPOTENCY_KEY_REUSED: [409, "Yêu cầu đã thay đổi. Hãy thử lại từ đầu.", false],
   STALE_RESOURCE_VERSION: [
     409,

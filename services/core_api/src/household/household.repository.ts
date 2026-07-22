@@ -1,10 +1,14 @@
 import type {
   AuthenticatedAdult,
   CreateFamilyResult,
+  FamilyInviteProjection,
+  FamilyInviteState,
+  FamilyMemberProjection,
   FamilyProjection,
-  HouseholdRole
+  HouseholdRole,
+  VersionedCommandResult
 } from "@active-playbook/domain";
-import { randomUUID } from "node:crypto";
+import { randomUUID, timingSafeEqual } from "node:crypto";
 import { Pool, type PoolClient } from "pg";
 import { identityError, IdentityHttpError } from "../identity/identity.errors.js";
 import type { CommandMetadata, IdentityDigester } from "../identity/identity.ports.js";
@@ -41,11 +45,21 @@ interface PolicyRow {
   readonly policy_version: string;
   readonly max_owned_households_per_account: number;
   readonly max_memberships_per_account: number;
+  readonly max_caregivers_per_household: number;
 }
 
 interface AccessFailure {
   readonly outcome: "DENIED";
-  readonly reason: "FAMILY_ACCESS_DENIED" | "FAMILY_MEMBER_LIMIT" | "AUTH_RECENT_LOGIN_REQUIRED";
+  readonly reason:
+    | "AUTH_INVALID_CREDENTIALS"
+    | "AUTH_RECENT_LOGIN_REQUIRED"
+    | "FAMILY_ACCESS_DENIED"
+    | "FAMILY_CHILD_SCOPE_INVALID"
+    | "FAMILY_INVITE_ALREADY_USED"
+    | "FAMILY_INVITE_EXPIRED"
+    | "FAMILY_INVITE_REVOKED"
+    | "FAMILY_LAST_OWNER_REQUIRED"
+    | "FAMILY_MEMBER_LIMIT";
 }
 
 interface VersionFailure {
@@ -57,14 +71,66 @@ type RepositoryOutcome<Result> =
   { readonly outcome: "SUCCESS"; readonly value: Result } | AccessFailure | VersionFailure;
 
 const asNumber = (value: string | number): number => Number(value);
-const targetResource = (kind: "ACCOUNT" | "FAMILY", id: string): string => `${kind}:${id}`;
-const aggregateId = (kind: "HOUSEHOLD" | "MEMBERSHIP", id: string): string => `${kind}:${id}`;
+const targetResource = (kind: "ACCOUNT" | "FAMILY" | "INVITE" | "MEMBERSHIP", id: string): string =>
+  `${kind}:${id}`;
+const aggregateId = (kind: "HOUSEHOLD" | "INVITE" | "MEMBERSHIP", id: string): string =>
+  `${kind}:${id}`;
+
+interface InviteRow {
+  readonly invite_id: string;
+  readonly family_id: string;
+  readonly token_digest: string;
+  readonly recipient_digest: string;
+  readonly requested_role: Exclude<HouseholdRole, "ACCOUNT_OWNER">;
+  readonly state: FamilyInviteState;
+  readonly expires_at: Date;
+  readonly version: number;
+  readonly child_profile_ids: string[];
+}
+
+interface MemberRow {
+  readonly member_id: string;
+  readonly family_id: string;
+  readonly account_id: string;
+  readonly role: HouseholdRole;
+  readonly status: "ACTIVE" | "REVOKED";
+  readonly version: number;
+  readonly authorization_version: string | number;
+  readonly child_profile_ids: string[];
+}
+
+const secureEqual = (left: string, right: string): boolean => {
+  const leftBytes = Buffer.from(left, "utf8");
+  const rightBytes = Buffer.from(right, "utf8");
+  return leftBytes.length === rightBytes.length && timingSafeEqual(leftBytes, rightBytes);
+};
 
 const toFamilyProjection = (row: FamilyRow): FamilyProjection => ({
   family_id: row.family_id,
   display_name: row.display_name,
   role: row.role,
   owner_account_id: row.owner_account_id,
+  version: row.version,
+  authorization_version: asNumber(row.authorization_version)
+});
+
+const toInviteProjection = (row: InviteRow): FamilyInviteProjection => ({
+  invite_id: row.invite_id,
+  family_id: row.family_id,
+  requested_role: row.requested_role,
+  child_profile_ids: row.child_profile_ids,
+  state: row.state,
+  expires_at: row.expires_at.toISOString(),
+  version: row.version
+});
+
+const toMemberProjection = (row: MemberRow): FamilyMemberProjection => ({
+  member_id: row.member_id,
+  family_id: row.family_id,
+  account_id: row.account_id,
+  role: row.role,
+  status: row.status,
+  child_profile_ids: row.child_profile_ids,
   version: row.version,
   authorization_version: asNumber(row.authorization_version)
 });
@@ -109,11 +175,21 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
       if (databaseError.message?.includes("FAMILY_MEMBER_LIMIT") === true) {
         throw identityError("FAMILY_MEMBER_LIMIT");
       }
+      if (databaseError.message?.includes("FAMILY_INVITE_ALREADY_USED") === true) {
+        throw identityError("FAMILY_INVITE_ALREADY_USED");
+      }
       if (
         databaseError.code === "23505" &&
         databaseError.constraint === "family_one_owned_household_per_account_idx"
       ) {
         throw identityError("FAMILY_ACCESS_DENIED");
+      }
+      if (
+        databaseError.code === "23505" &&
+        (databaseError.constraint === "family_one_active_coadmin_idx" ||
+          databaseError.constraint === "family_member_pkey")
+      ) {
+        throw identityError("FAMILY_MEMBER_LIMIT");
       }
       if (
         /(audit_log|domain_event_outbox|AUDIT_WRITE_FAILED)/iu.test(databaseError.message ?? "")
@@ -282,12 +358,13 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
   private async appendEvent(
     client: PoolClient,
     input: {
-      readonly eventType: "HouseholdChanged" | "MembershipChanged";
+      readonly eventType: "HouseholdChanged" | "HouseholdInviteChanged" | "MembershipChanged";
       readonly aggregateId: string;
       readonly aggregateVersion: number;
       readonly actorId: string;
       readonly correlationId: string;
       readonly payload: Readonly<Record<string, unknown>>;
+      readonly actorType?: "USER" | "SERVICE";
     }
   ): Promise<void> {
     await client.query(
@@ -300,7 +377,7 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
         input.eventType,
         input.aggregateId,
         input.aggregateVersion,
-        JSON.stringify({ type: "USER", id: input.actorId }),
+        JSON.stringify({ type: input.actorType ?? "USER", id: input.actorId }),
         input.correlationId,
         JSON.stringify(input.payload)
       ]
@@ -324,6 +401,118 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
       [familyId, actorId]
     );
     return result.rows[0];
+  }
+
+  private async findInvite(
+    client: PoolClient,
+    inviteId: string,
+    lock: boolean
+  ): Promise<InviteRow | undefined> {
+    const result = await client.query<InviteRow>(
+      `select i.id as invite_id, i.family_id, i.token_digest, i.recipient_digest,
+              i.requested_role, i.status as state, i.expires_at, i.version,
+              coalesce((select array_agg(scope.child_profile_id order by scope.child_profile_id)
+                from family.household_invite_child_scope scope
+                where scope.invite_id = i.id), '{}')::uuid[] as child_profile_ids
+       from family.household_invite i
+       where i.id = $1
+       ${lock ? "for update of i" : ""}`,
+      [inviteId]
+    );
+    return result.rows[0];
+  }
+
+  private async findMember(
+    client: PoolClient,
+    memberId: string,
+    familyId: string,
+    lock: boolean
+  ): Promise<MemberRow | undefined> {
+    const result = await client.query<MemberRow>(
+      `select fm.id as member_id, fm.family_id, fm.user_id as account_id,
+              fm.role, fm.status, fm.version, fm.authorization_version,
+              coalesce((select array_agg(scope.child_profile_id order by scope.child_profile_id)
+                from family.member_child_scope scope
+                where scope.membership_id = fm.id), '{}')::uuid[] as child_profile_ids
+       from family.family_member fm
+       where fm.id = $1 and fm.family_id = $2 and fm.status in ('ACTIVE', 'REVOKED')
+       ${lock ? "for update of fm" : ""}`,
+      [memberId, familyId]
+    );
+    return result.rows[0];
+  }
+
+  private inviteFailure(row: InviteRow, now: Date): AccessFailure["reason"] | undefined {
+    if (row.state === "REVOKED") {
+      return "FAMILY_INVITE_REVOKED";
+    }
+    if (row.state === "EXPIRED" || row.expires_at.getTime() <= now.getTime()) {
+      return "FAMILY_INVITE_EXPIRED";
+    }
+    if (row.state !== "PENDING") {
+      return "FAMILY_INVITE_ALREADY_USED";
+    }
+    return undefined;
+  }
+
+  private async expireInviteIfNeeded(
+    client: PoolClient,
+    row: InviteRow,
+    correlationId: string,
+    now: Date
+  ): Promise<InviteRow> {
+    if (row.state !== "PENDING" || row.expires_at.getTime() > now.getTime()) {
+      return row;
+    }
+    const updated = await client.query<InviteRow>(
+      `update family.household_invite
+       set status = 'EXPIRED', terminal_at = $2
+       where id = $1 and status = 'PENDING'
+       returning id as invite_id, family_id, token_digest, recipient_digest,
+                 requested_role, status as state, expires_at, version,
+                 $3::uuid[] as child_profile_ids`,
+      [row.invite_id, now, row.child_profile_ids]
+    );
+    const expired = updated.rows[0];
+    if (expired === undefined) {
+      throw identityError("FAMILY_INVITE_ALREADY_USED");
+    }
+    await this.appendEvent(client, {
+      eventType: "HouseholdInviteChanged",
+      aggregateId: aggregateId("INVITE", row.invite_id),
+      aggregateVersion: expired.version,
+      actorId: "core-api",
+      actorType: "SERVICE",
+      correlationId,
+      payload: {
+        family_id: row.family_id,
+        invite_id: row.invite_id,
+        state: "EXPIRED",
+        version: expired.version
+      }
+    });
+    return expired;
+  }
+
+  private async validateChildScope(
+    client: PoolClient,
+    familyId: string,
+    role: Exclude<HouseholdRole, "ACCOUNT_OWNER">,
+    childProfileIds: readonly string[]
+  ): Promise<boolean> {
+    if (role === "FAMILY_ADMIN" && childProfileIds.length > 0) {
+      return false;
+    }
+    if (childProfileIds.length === 0) {
+      return true;
+    }
+    const result = await client.query<{ valid_count: string }>(
+      `select count(*)::text as valid_count
+       from family.child_profile
+       where family_id = $1 and id = any($2::uuid[]) and archived_at is null`,
+      [familyId, childProfileIds]
+    );
+    return Number(result.rows[0]?.valid_count ?? 0) === childProfileIds.length;
   }
 
   public async createFamily(input: {
@@ -646,6 +835,1121 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
     }
     throw identityError(outcome.reason);
   }
+
+  public async createFamilyInvite(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly recipientDigest: string;
+    readonly inviteProof: string;
+    readonly requestedRole: Exclude<HouseholdRole, "ACCOUNT_OWNER">;
+    readonly childProfileIds: readonly string[];
+    readonly expiresAt: Date;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<FamilyInviteProjection> {
+    const idempotencyInput = {
+      actorId: input.actor.accountId,
+      commandId: "IH_INVITE_CREATE",
+      targetResource: targetResource("FAMILY", input.familyId),
+      command: input.command,
+      fingerprint: input.fingerprint,
+      now: input.now
+    };
+    const outcome = await this.transaction<RepositoryOutcome<FamilyInviteProjection>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const family = await this.findFamilyForActor(
+          client,
+          input.actor.accountId,
+          input.familyId,
+          true
+        );
+        const decision =
+          family?.membership_status !== "ACTIVE"
+            ? { allowed: false, reason: "ACTIVE_MEMBERSHIP_REQUIRED" }
+            : input.authorize(family.role);
+        if (family?.membership_status !== "ACTIVE" || !decision.allowed) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_INVITE_CREATE",
+            resourceId: input.familyId,
+            correlationId: input.command.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "DENY",
+            reason: decision.reason
+          });
+          return {
+            outcome: "DENIED",
+            reason:
+              decision.reason === "RECENT_AUTH_REQUIRED"
+                ? "AUTH_RECENT_LOGIN_REQUIRED"
+                : "FAMILY_ACCESS_DENIED"
+          };
+        }
+
+        const replay = await this.findIdempotency(client, idempotencyInput);
+        if (replay !== undefined) {
+          const existing = await this.findInvite(client, replay.response_reference ?? "", false);
+          if (existing === undefined) {
+            throw identityError("AUDIT_WRITE_FAILED");
+          }
+          return { outcome: "SUCCESS", value: toInviteProjection(existing) };
+        }
+        if (
+          !(await this.validateChildScope(
+            client,
+            input.familyId,
+            input.requestedRole,
+            input.childProfileIds
+          ))
+        ) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_INVITE_CREATE",
+            resourceId: input.familyId,
+            correlationId: input.command.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "ALLOW",
+            reason: "FAMILY_CHILD_SCOPE_INVALID"
+          });
+          return { outcome: "DENIED", reason: "FAMILY_CHILD_SCOPE_INVALID" };
+        }
+
+        const policy = await client.query<PolicyRow>(
+          `select policy_version, max_owned_households_per_account,
+                  max_memberships_per_account, max_caregivers_per_household
+           from iam.authorization_policy where is_active limit 1`
+        );
+        const activePolicy = policy.rows[0];
+        if (activePolicy?.policy_version !== "IH-SEC-1.0.0") {
+          throw identityError("SERVICE_PERMISSION_DENIED");
+        }
+        const roleCount = await client.query<{ count: string }>(
+          `select (
+             (select count(*) from family.family_member
+              where family_id = $1 and role = $2 and status = 'ACTIVE') +
+             (select count(*) from family.household_invite
+              where family_id = $1 and requested_role = $2 and status = 'PENDING'
+                and expires_at > $3)
+           )::text as count`,
+          [input.familyId, input.requestedRole, input.now]
+        );
+        const maximum =
+          input.requestedRole === "FAMILY_ADMIN" ? 1 : activePolicy.max_caregivers_per_household;
+        if (Number(roleCount.rows[0]?.count ?? 0) >= maximum) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_INVITE_CREATE",
+            resourceId: input.familyId,
+            correlationId: input.command.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "ALLOW",
+            reason: "FAMILY_MEMBER_LIMIT",
+            metadata: { policy_version: activePolicy.policy_version }
+          });
+          return { outcome: "DENIED", reason: "FAMILY_MEMBER_LIMIT" };
+        }
+
+        const idempotencyId = await this.beginIdempotency(client, idempotencyInput);
+        const inviteId = randomUUID();
+        const inserted = await client.query<InviteRow>(
+          `insert into family.household_invite (
+             id, family_id, token_digest, recipient_digest, requested_role,
+             expires_at, created_by_user_id, created_at
+           ) values ($1, $2, $3, $4, $5, $6, $7, $8)
+           returning id as invite_id, family_id, token_digest, recipient_digest,
+                     requested_role, status as state, expires_at, version,
+                     '{}'::uuid[] as child_profile_ids`,
+          [
+            inviteId,
+            input.familyId,
+            this.digester.digest(input.inviteProof),
+            input.recipientDigest,
+            input.requestedRole,
+            input.expiresAt,
+            input.actor.accountId,
+            input.now
+          ]
+        );
+        if (input.childProfileIds.length > 0) {
+          await client.query(
+            `insert into family.household_invite_child_scope (
+               invite_id, family_id, child_profile_id, created_at
+             ) select $1, $2, child_id, $4
+               from unnest($3::uuid[]) as child_id`,
+            [inviteId, input.familyId, input.childProfileIds, input.now]
+          );
+        }
+        const row = inserted.rows[0];
+        if (row === undefined) {
+          throw identityError("AUDIT_WRITE_FAILED");
+        }
+        const projection = toInviteProjection({
+          ...row,
+          child_profile_ids: [...input.childProfileIds].sort()
+        });
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_INVITE_CREATE",
+          resourceId: inviteId,
+          correlationId: input.command.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          idempotencyReference: idempotencyId,
+          metadata: {
+            family_id: input.familyId,
+            requested_role: input.requestedRole,
+            child_scope_count: input.childProfileIds.length,
+            policy_version: activePolicy.policy_version,
+            before_version: null,
+            after_version: 1
+          }
+        });
+        await this.appendEvent(client, {
+          eventType: "HouseholdInviteChanged",
+          aggregateId: aggregateId("INVITE", inviteId),
+          aggregateVersion: 1,
+          actorId: input.actor.accountId,
+          correlationId: input.command.correlationId,
+          payload: {
+            family_id: input.familyId,
+            invite_id: inviteId,
+            state: "PENDING",
+            version: 1
+          }
+        });
+        await this.completeIdempotency(client, idempotencyId, 201, inviteId, input.now);
+        return { outcome: "SUCCESS", value: projection };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", { current_version: outcome.currentVersion });
+    }
+    throw identityError(outcome.reason);
+  }
+
+  public async getFamilyInvite(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly inviteId: string;
+    readonly inviteProof: string;
+    readonly correlationId: string;
+    readonly now: Date;
+  }): Promise<FamilyInviteProjection> {
+    const outcome = await this.transaction<RepositoryOutcome<FamilyInviteProjection>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const preview = await this.findInvite(client, input.inviteId, false);
+        const subjectDigest = input.actor.subjectDigest;
+        const previewProofValid =
+          preview !== undefined &&
+          subjectDigest !== undefined &&
+          secureEqual(preview.token_digest, this.digester.digest(input.inviteProof)) &&
+          secureEqual(preview.recipient_digest, subjectDigest);
+        if (!previewProofValid) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_INVITE_READ",
+            resourceId: input.inviteId,
+            correlationId: input.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "DENY",
+            reason: "AUTH_INVALID_CREDENTIALS"
+          });
+          return { outcome: "DENIED", reason: "AUTH_INVALID_CREDENTIALS" };
+        }
+        await client.query("select id from family.family where id = $1 for update", [
+          preview.family_id
+        ]);
+        const row = await this.findInvite(client, input.inviteId, true);
+        const proofValid =
+          row !== undefined &&
+          secureEqual(row.token_digest, this.digester.digest(input.inviteProof)) &&
+          secureEqual(row.recipient_digest, subjectDigest);
+        if (!proofValid) {
+          return { outcome: "DENIED", reason: "AUTH_INVALID_CREDENTIALS" };
+        }
+        const current = await this.expireInviteIfNeeded(
+          client,
+          row,
+          input.correlationId,
+          input.now
+        );
+        const failure = this.inviteFailure(current, input.now);
+        if (failure !== undefined) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_INVITE_READ",
+            resourceId: input.inviteId,
+            correlationId: input.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "ALLOW",
+            reason: failure
+          });
+          return { outcome: "DENIED", reason: failure };
+        }
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_INVITE_READ",
+          resourceId: input.inviteId,
+          correlationId: input.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          metadata: { family_id: row.family_id, version: row.version }
+        });
+        return { outcome: "SUCCESS", value: toInviteProjection(current) };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", { current_version: outcome.currentVersion });
+    }
+    throw identityError(outcome.reason);
+  }
+
+  public async acceptFamilyInvite(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly inviteId: string;
+    readonly inviteProof: string;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+  }): Promise<FamilyMemberProjection> {
+    const idempotencyInput = {
+      actorId: input.actor.accountId,
+      commandId: "IH_INVITE_ACCEPT",
+      targetResource: targetResource("INVITE", input.inviteId),
+      command: input.command,
+      fingerprint: input.fingerprint,
+      now: input.now
+    };
+    const outcome = await this.transaction<RepositoryOutcome<FamilyMemberProjection>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const preview = await this.findInvite(client, input.inviteId, false);
+        const subjectDigest = input.actor.subjectDigest;
+        const previewProofValid =
+          preview !== undefined &&
+          subjectDigest !== undefined &&
+          secureEqual(preview.token_digest, this.digester.digest(input.inviteProof)) &&
+          secureEqual(preview.recipient_digest, subjectDigest);
+        if (!previewProofValid) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_INVITE_ACCEPT",
+            resourceId: input.inviteId,
+            correlationId: input.command.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "DENY",
+            reason: "AUTH_INVALID_CREDENTIALS"
+          });
+          return { outcome: "DENIED", reason: "AUTH_INVALID_CREDENTIALS" };
+        }
+        await client.query("select id from family.family where id = $1 for update", [
+          preview.family_id
+        ]);
+        const row = await this.findInvite(client, input.inviteId, true);
+        const proofValid =
+          row !== undefined &&
+          secureEqual(row.token_digest, this.digester.digest(input.inviteProof)) &&
+          secureEqual(row.recipient_digest, subjectDigest);
+        if (!proofValid) {
+          return { outcome: "DENIED", reason: "AUTH_INVALID_CREDENTIALS" };
+        }
+
+        const replay = await this.findIdempotency(client, idempotencyInput);
+        if (replay !== undefined) {
+          const member = await this.findMember(
+            client,
+            replay.response_reference ?? "",
+            row.family_id,
+            false
+          );
+          if (member === undefined) {
+            throw identityError("AUDIT_WRITE_FAILED");
+          }
+          return { outcome: "SUCCESS", value: toMemberProjection(member) };
+        }
+        const current = await this.expireInviteIfNeeded(
+          client,
+          row,
+          input.command.correlationId,
+          input.now
+        );
+        const failure = this.inviteFailure(current, input.now);
+        if (failure !== undefined) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_INVITE_ACCEPT",
+            resourceId: input.inviteId,
+            correlationId: input.command.correlationId,
+            outcome: "CONFLICT",
+            authorizationDecision: "ALLOW",
+            reason: failure
+          });
+          return { outcome: "DENIED", reason: failure };
+        }
+
+        const eligibility = await client.query<{
+          existing_count: string;
+          membership_count: string;
+          household_role_count: string;
+          max_memberships: number;
+          max_caregivers: number;
+          policy_version: string;
+        }>(
+          `select
+             (select count(*)::text from family.family_member
+              where family_id = $1 and user_id = $2) as existing_count,
+             (select count(*)::text from family.family_member
+              where user_id = $2 and status = 'ACTIVE') as membership_count,
+             (select count(*)::text from family.family_member
+              where family_id = $1 and role = $3 and status = 'ACTIVE') as household_role_count,
+             p.max_memberships_per_account as max_memberships,
+             p.max_caregivers_per_household as max_caregivers,
+             p.policy_version
+           from iam.authorization_policy p where p.is_active limit 1`,
+          [row.family_id, input.actor.accountId, row.requested_role]
+        );
+        const limits = eligibility.rows[0];
+        if (limits?.policy_version !== "IH-SEC-1.0.0") {
+          throw identityError("SERVICE_PERMISSION_DENIED");
+        }
+        if (Number(limits.existing_count) > 0) {
+          return { outcome: "DENIED", reason: "FAMILY_INVITE_ALREADY_USED" };
+        }
+        const roleMaximum = row.requested_role === "FAMILY_ADMIN" ? 1 : limits.max_caregivers;
+        if (
+          Number(limits.membership_count) >= limits.max_memberships ||
+          Number(limits.household_role_count) >= roleMaximum
+        ) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_INVITE_ACCEPT",
+            resourceId: input.inviteId,
+            correlationId: input.command.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "ALLOW",
+            reason: "FAMILY_MEMBER_LIMIT",
+            metadata: { policy_version: limits.policy_version }
+          });
+          return { outcome: "DENIED", reason: "FAMILY_MEMBER_LIMIT" };
+        }
+
+        const idempotencyId = await this.beginIdempotency(client, idempotencyInput);
+        const memberId = randomUUID();
+        const inserted = await client.query<MemberRow>(
+          `insert into family.family_member (
+             id, family_id, user_id, role, status, joined_at, created_at
+           ) values ($1, $2, $3, $4, 'ACTIVE', $5, $5)
+           returning id as member_id, family_id, user_id as account_id, role, status,
+                     version, authorization_version, '{}'::uuid[] as child_profile_ids`,
+          [memberId, row.family_id, input.actor.accountId, row.requested_role, input.now]
+        );
+        if (row.child_profile_ids.length > 0) {
+          await client.query(
+            `insert into family.member_child_scope (membership_id, child_profile_id, created_at)
+             select $1, child_id, $3 from unnest($2::uuid[]) as child_id`,
+            [memberId, row.child_profile_ids, input.now]
+          );
+        }
+        const consumed = await client.query<InviteRow>(
+          `update family.household_invite
+           set status = 'ACCEPTED', accepted_by_user_id = $2, terminal_at = $3
+           where id = $1 and status = 'PENDING'
+           returning id as invite_id, family_id, token_digest, recipient_digest,
+                     requested_role, status as state, expires_at, version,
+                     $4::uuid[] as child_profile_ids`,
+          [input.inviteId, input.actor.accountId, input.now, row.child_profile_ids]
+        );
+        const member = inserted.rows[0];
+        const invite = consumed.rows[0];
+        if (member === undefined || invite === undefined) {
+          throw identityError("FAMILY_INVITE_ALREADY_USED");
+        }
+        const projection = toMemberProjection({
+          ...member,
+          child_profile_ids: row.child_profile_ids
+        });
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_INVITE_ACCEPT",
+          resourceId: input.inviteId,
+          correlationId: input.command.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          idempotencyReference: idempotencyId,
+          metadata: {
+            family_id: row.family_id,
+            membership_id: memberId,
+            requested_role: row.requested_role,
+            child_scope_count: row.child_profile_ids.length,
+            policy_version: limits.policy_version,
+            before_version: row.version,
+            after_version: invite.version
+          }
+        });
+        await this.appendEvent(client, {
+          eventType: "HouseholdInviteChanged",
+          aggregateId: aggregateId("INVITE", input.inviteId),
+          aggregateVersion: invite.version,
+          actorId: input.actor.accountId,
+          correlationId: input.command.correlationId,
+          payload: {
+            family_id: row.family_id,
+            invite_id: input.inviteId,
+            state: "ACCEPTED",
+            version: invite.version,
+            membership_id: memberId
+          }
+        });
+        await this.appendEvent(client, {
+          eventType: "MembershipChanged",
+          aggregateId: aggregateId("MEMBERSHIP", memberId),
+          aggregateVersion: 1,
+          actorId: input.actor.accountId,
+          correlationId: input.command.correlationId,
+          payload: {
+            family_id: row.family_id,
+            membership_id: memberId,
+            change_type: "ACTIVATED",
+            role: row.requested_role,
+            version: 1,
+            authorization_version: 1
+          }
+        });
+        await this.completeIdempotency(client, idempotencyId, 200, memberId, input.now);
+        return { outcome: "SUCCESS", value: projection };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", { current_version: outcome.currentVersion });
+    }
+    throw identityError(outcome.reason);
+  }
+
+  public async declineFamilyInvite(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly inviteId: string;
+    readonly inviteProof: string;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+  }): Promise<FamilyInviteProjection> {
+    const idempotencyInput = {
+      actorId: input.actor.accountId,
+      commandId: "IH_INVITE_DECLINE",
+      targetResource: targetResource("INVITE", input.inviteId),
+      command: input.command,
+      fingerprint: input.fingerprint,
+      now: input.now
+    };
+    const outcome = await this.transaction<RepositoryOutcome<FamilyInviteProjection>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const row = await this.findInvite(client, input.inviteId, true);
+        const subjectDigest = input.actor.subjectDigest;
+        const proofValid =
+          row !== undefined &&
+          subjectDigest !== undefined &&
+          secureEqual(row.token_digest, this.digester.digest(input.inviteProof)) &&
+          secureEqual(row.recipient_digest, subjectDigest);
+        if (!proofValid) {
+          return { outcome: "DENIED", reason: "AUTH_INVALID_CREDENTIALS" };
+        }
+        const replay = await this.findIdempotency(client, idempotencyInput);
+        if (replay !== undefined) {
+          return { outcome: "SUCCESS", value: toInviteProjection(row) };
+        }
+        const current = await this.expireInviteIfNeeded(
+          client,
+          row,
+          input.command.correlationId,
+          input.now
+        );
+        const failure = this.inviteFailure(current, input.now);
+        if (failure !== undefined) {
+          return { outcome: "DENIED", reason: failure };
+        }
+        const idempotencyId = await this.beginIdempotency(client, idempotencyInput);
+        const updated = await client.query<InviteRow>(
+          `update family.household_invite
+           set status = 'DECLINED', terminal_at = $2
+           where id = $1 and status = 'PENDING'
+           returning id as invite_id, family_id, token_digest, recipient_digest,
+                     requested_role, status as state, expires_at, version,
+                     $3::uuid[] as child_profile_ids`,
+          [input.inviteId, input.now, row.child_profile_ids]
+        );
+        const declined = updated.rows[0];
+        if (declined === undefined) {
+          throw identityError("FAMILY_INVITE_ALREADY_USED");
+        }
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_INVITE_DECLINE",
+          resourceId: input.inviteId,
+          correlationId: input.command.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          idempotencyReference: idempotencyId,
+          metadata: {
+            family_id: row.family_id,
+            before_version: row.version,
+            after_version: declined.version
+          }
+        });
+        await this.appendEvent(client, {
+          eventType: "HouseholdInviteChanged",
+          aggregateId: aggregateId("INVITE", input.inviteId),
+          aggregateVersion: declined.version,
+          actorId: input.actor.accountId,
+          correlationId: input.command.correlationId,
+          payload: {
+            family_id: row.family_id,
+            invite_id: input.inviteId,
+            state: "DECLINED",
+            version: declined.version
+          }
+        });
+        await this.completeIdempotency(client, idempotencyId, 200, input.inviteId, input.now);
+        return { outcome: "SUCCESS", value: toInviteProjection(declined) };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", { current_version: outcome.currentVersion });
+    }
+    throw identityError(outcome.reason);
+  }
+
+  public async revokeFamilyInvite(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly inviteId: string;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<FamilyInviteProjection> {
+    const idempotencyInput = {
+      actorId: input.actor.accountId,
+      commandId: "IH_INVITE_REVOKE",
+      targetResource: targetResource("INVITE", input.inviteId),
+      command: input.command,
+      fingerprint: input.fingerprint,
+      now: input.now
+    };
+    const outcome = await this.transaction<RepositoryOutcome<FamilyInviteProjection>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const family = await this.findFamilyForActor(
+          client,
+          input.actor.accountId,
+          input.familyId,
+          true
+        );
+        const decision =
+          family?.membership_status !== "ACTIVE"
+            ? { allowed: false, reason: "ACTIVE_MEMBERSHIP_REQUIRED" }
+            : input.authorize(family.role);
+        if (family?.membership_status !== "ACTIVE" || !decision.allowed) {
+          return {
+            outcome: "DENIED",
+            reason:
+              decision.reason === "RECENT_AUTH_REQUIRED"
+                ? "AUTH_RECENT_LOGIN_REQUIRED"
+                : "FAMILY_ACCESS_DENIED"
+          };
+        }
+        const row = await this.findInvite(client, input.inviteId, true);
+        if (row?.family_id !== input.familyId) {
+          return { outcome: "DENIED", reason: "FAMILY_ACCESS_DENIED" };
+        }
+        const replay = await this.findIdempotency(client, idempotencyInput);
+        if (replay !== undefined) {
+          return { outcome: "SUCCESS", value: toInviteProjection(row) };
+        }
+        const current = await this.expireInviteIfNeeded(
+          client,
+          row,
+          input.command.correlationId,
+          input.now
+        );
+        const failure = this.inviteFailure(current, input.now);
+        if (failure !== undefined) {
+          return { outcome: "DENIED", reason: failure };
+        }
+        const idempotencyId = await this.beginIdempotency(client, idempotencyInput);
+        const updated = await client.query<InviteRow>(
+          `update family.household_invite
+           set status = 'REVOKED', terminal_at = $2
+           where id = $1 and status = 'PENDING'
+           returning id as invite_id, family_id, token_digest, recipient_digest,
+                     requested_role, status as state, expires_at, version,
+                     $3::uuid[] as child_profile_ids`,
+          [input.inviteId, input.now, row.child_profile_ids]
+        );
+        const revoked = updated.rows[0];
+        if (revoked === undefined) {
+          throw identityError("FAMILY_INVITE_ALREADY_USED");
+        }
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_INVITE_REVOKE",
+          resourceId: input.inviteId,
+          correlationId: input.command.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          idempotencyReference: idempotencyId,
+          metadata: {
+            family_id: input.familyId,
+            before_version: row.version,
+            after_version: revoked.version
+          }
+        });
+        await this.appendEvent(client, {
+          eventType: "HouseholdInviteChanged",
+          aggregateId: aggregateId("INVITE", input.inviteId),
+          aggregateVersion: revoked.version,
+          actorId: input.actor.accountId,
+          correlationId: input.command.correlationId,
+          payload: {
+            family_id: input.familyId,
+            invite_id: input.inviteId,
+            state: "REVOKED",
+            version: revoked.version
+          }
+        });
+        await this.completeIdempotency(client, idempotencyId, 200, input.inviteId, input.now);
+        return { outcome: "SUCCESS", value: toInviteProjection(revoked) };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", { current_version: outcome.currentVersion });
+    }
+    throw identityError(outcome.reason);
+  }
+
+  public async listFamilyMembers(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly correlationId: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<readonly FamilyMemberProjection[]> {
+    const outcome = await this.transaction<RepositoryOutcome<readonly FamilyMemberProjection[]>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const family = await this.findFamilyForActor(
+          client,
+          input.actor.accountId,
+          input.familyId,
+          false
+        );
+        const decision =
+          family?.membership_status !== "ACTIVE"
+            ? { allowed: false, reason: "ACTIVE_MEMBERSHIP_REQUIRED" }
+            : input.authorize(family.role);
+        if (family?.membership_status !== "ACTIVE" || !decision.allowed) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_MEMBER_LIST",
+            resourceId: input.familyId,
+            correlationId: input.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "DENY",
+            reason: decision.reason
+          });
+          return { outcome: "DENIED", reason: "FAMILY_ACCESS_DENIED" };
+        }
+        const result = await client.query<MemberRow>(
+          `select fm.id as member_id, fm.family_id, fm.user_id as account_id,
+                  fm.role, fm.status, fm.version, fm.authorization_version,
+                  coalesce((select array_agg(scope.child_profile_id order by scope.child_profile_id)
+                    from family.member_child_scope scope
+                    where scope.membership_id = fm.id), '{}')::uuid[] as child_profile_ids
+           from family.family_member fm
+           where fm.family_id = $1 and fm.status in ('ACTIVE', 'REVOKED')
+             and ($2::boolean = false or fm.user_id = $3)
+           order by fm.created_at, fm.id`,
+          [input.familyId, family.role === "CAREGIVER", input.actor.accountId]
+        );
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_MEMBER_LIST",
+          resourceId: input.familyId,
+          correlationId: input.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          metadata: {
+            projection: family.role === "CAREGIVER" ? "SELF_ONLY" : "HOUSEHOLD",
+            result_count: result.rows.length
+          }
+        });
+        return { outcome: "SUCCESS", value: result.rows.map(toMemberProjection) };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", { current_version: outcome.currentVersion });
+    }
+    throw identityError(outcome.reason);
+  }
+
+  public async updateFamilyMember(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly memberId: string;
+    readonly role: Exclude<HouseholdRole, "ACCOUNT_OWNER">;
+    readonly childProfileIds: readonly string[];
+    readonly expectedVersion: number;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+    readonly authorize: (
+      actorRole: HouseholdRole,
+      targetRole: HouseholdRole
+    ) => HouseholdAuthorizationDecision;
+  }): Promise<FamilyMemberProjection> {
+    const idempotencyInput = {
+      actorId: input.actor.accountId,
+      commandId: "IH_MEMBER_UPDATE",
+      targetResource: targetResource("MEMBERSHIP", input.memberId),
+      command: input.command,
+      fingerprint: input.fingerprint,
+      now: input.now
+    };
+    const outcome = await this.transaction<RepositoryOutcome<FamilyMemberProjection>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const family = await this.findFamilyForActor(
+          client,
+          input.actor.accountId,
+          input.familyId,
+          true
+        );
+        const target = await this.findMember(client, input.memberId, input.familyId, true);
+        if (target?.role === "ACCOUNT_OWNER") {
+          return { outcome: "DENIED", reason: "FAMILY_LAST_OWNER_REQUIRED" };
+        }
+        const decision =
+          family?.membership_status !== "ACTIVE" || target?.status !== "ACTIVE"
+            ? { allowed: false, reason: "ACTIVE_MEMBERSHIP_REQUIRED" }
+            : input.authorize(family.role, target.role);
+        if (
+          family?.membership_status !== "ACTIVE" ||
+          target?.status !== "ACTIVE" ||
+          !decision.allowed
+        ) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_MEMBER_UPDATE",
+            resourceId: input.memberId,
+            correlationId: input.command.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "DENY",
+            reason: decision.reason
+          });
+          return {
+            outcome: "DENIED",
+            reason:
+              decision.reason === "RECENT_AUTH_REQUIRED"
+                ? "AUTH_RECENT_LOGIN_REQUIRED"
+                : "FAMILY_ACCESS_DENIED"
+          };
+        }
+        const replay = await this.findIdempotency(client, idempotencyInput);
+        if (replay !== undefined) {
+          return { outcome: "SUCCESS", value: toMemberProjection(target) };
+        }
+        if (target.version !== input.expectedVersion) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_MEMBER_UPDATE",
+            resourceId: input.memberId,
+            correlationId: input.command.correlationId,
+            outcome: "CONFLICT",
+            authorizationDecision: "ALLOW",
+            reason: "STALE_RESOURCE_VERSION",
+            metadata: {
+              expected_version: input.expectedVersion,
+              current_version: target.version
+            }
+          });
+          return { outcome: "STALE", currentVersion: target.version };
+        }
+        if (
+          !(await this.validateChildScope(
+            client,
+            input.familyId,
+            input.role,
+            input.childProfileIds
+          ))
+        ) {
+          return { outcome: "DENIED", reason: "FAMILY_CHILD_SCOPE_INVALID" };
+        }
+        const requestedScope = [...input.childProfileIds].sort();
+        const currentScope = [...target.child_profile_ids].sort();
+        const roleChanged = target.role !== input.role;
+        const scopeChanged = JSON.stringify(currentScope) !== JSON.stringify(requestedScope);
+        const idempotencyId = await this.beginIdempotency(client, idempotencyInput);
+        if (!roleChanged && !scopeChanged) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_MEMBER_UPDATE",
+            resourceId: input.memberId,
+            correlationId: input.command.correlationId,
+            outcome: "SUCCESS",
+            authorizationDecision: "ALLOW",
+            idempotencyReference: idempotencyId,
+            metadata: {
+              family_id: input.familyId,
+              before_version: target.version,
+              after_version: target.version,
+              changed: false
+            }
+          });
+          await this.completeIdempotency(client, idempotencyId, 200, input.memberId, input.now);
+          return { outcome: "SUCCESS", value: toMemberProjection(target) };
+        }
+
+        const updated = await client.query<MemberRow>(
+          `update family.family_member
+           set role = $3, version = version + 1,
+               authorization_version = authorization_version + 1
+           where id = $1 and family_id = $2 and version = $4 and status = 'ACTIVE'
+           returning id as member_id, family_id, user_id as account_id, role, status,
+                     version, authorization_version, $5::uuid[] as child_profile_ids`,
+          [input.memberId, input.familyId, input.role, target.version, requestedScope]
+        );
+        const member = updated.rows[0];
+        if (member === undefined) {
+          throw identityError("STALE_RESOURCE_VERSION");
+        }
+        await client.query("delete from family.member_child_scope where membership_id = $1", [
+          input.memberId
+        ]);
+        if (requestedScope.length > 0) {
+          await client.query(
+            `insert into family.member_child_scope (membership_id, child_profile_id, created_at)
+             select $1, child_id, $3 from unnest($2::uuid[]) as child_id`,
+            [input.memberId, requestedScope, input.now]
+          );
+        }
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_MEMBER_UPDATE",
+          resourceId: input.memberId,
+          correlationId: input.command.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          idempotencyReference: idempotencyId,
+          metadata: {
+            family_id: input.familyId,
+            before_role: target.role,
+            after_role: member.role,
+            before_scope_count: currentScope.length,
+            after_scope_count: requestedScope.length,
+            before_version: target.version,
+            after_version: member.version
+          }
+        });
+        await this.appendEvent(client, {
+          eventType: "MembershipChanged",
+          aggregateId: aggregateId("MEMBERSHIP", input.memberId),
+          aggregateVersion: member.version,
+          actorId: input.actor.accountId,
+          correlationId: input.command.correlationId,
+          payload: {
+            family_id: input.familyId,
+            membership_id: input.memberId,
+            change_type: roleChanged ? "ROLE_CHANGED" : "SCOPE_CHANGED",
+            role: member.role,
+            version: member.version,
+            authorization_version: asNumber(member.authorization_version)
+          }
+        });
+        await this.completeIdempotency(client, idempotencyId, 200, input.memberId, input.now);
+        return { outcome: "SUCCESS", value: toMemberProjection(member) };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", { current_version: outcome.currentVersion });
+    }
+    throw identityError(outcome.reason);
+  }
+
+  public async revokeFamilyMember(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly memberId: string;
+    readonly expectedAuthorizationVersion: number;
+    readonly reasonCode: string;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+    readonly authorize: (
+      actorRole: HouseholdRole,
+      targetRole: HouseholdRole
+    ) => HouseholdAuthorizationDecision;
+  }): Promise<VersionedCommandResult> {
+    const idempotencyInput = {
+      actorId: input.actor.accountId,
+      commandId: "IH_MEMBER_REVOKE",
+      targetResource: targetResource("MEMBERSHIP", input.memberId),
+      command: input.command,
+      fingerprint: input.fingerprint,
+      now: input.now
+    };
+    const outcome = await this.transaction<RepositoryOutcome<VersionedCommandResult>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const family = await this.findFamilyForActor(
+          client,
+          input.actor.accountId,
+          input.familyId,
+          true
+        );
+        const target = await this.findMember(client, input.memberId, input.familyId, true);
+        if (target?.role === "ACCOUNT_OWNER") {
+          return { outcome: "DENIED", reason: "FAMILY_LAST_OWNER_REQUIRED" };
+        }
+        const decision =
+          family?.membership_status !== "ACTIVE" || target === undefined
+            ? { allowed: false, reason: "ACTIVE_MEMBERSHIP_REQUIRED" }
+            : input.authorize(family.role, target.role);
+        if (family?.membership_status !== "ACTIVE" || target === undefined || !decision.allowed) {
+          return {
+            outcome: "DENIED",
+            reason:
+              decision.reason === "RECENT_AUTH_REQUIRED"
+                ? "AUTH_RECENT_LOGIN_REQUIRED"
+                : "FAMILY_ACCESS_DENIED"
+          };
+        }
+        const replay = await this.findIdempotency(client, idempotencyInput);
+        if (replay !== undefined) {
+          return {
+            outcome: "SUCCESS",
+            value: {
+              resource_id: target.member_id,
+              version: target.version,
+              authorization_version: asNumber(target.authorization_version)
+            }
+          };
+        }
+        if (target.status !== "ACTIVE") {
+          return { outcome: "DENIED", reason: "FAMILY_ACCESS_DENIED" };
+        }
+        if (asNumber(target.authorization_version) !== input.expectedAuthorizationVersion) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_MEMBER_REVOKE",
+            resourceId: input.memberId,
+            correlationId: input.command.correlationId,
+            outcome: "CONFLICT",
+            authorizationDecision: "ALLOW",
+            reason: "STALE_RESOURCE_VERSION",
+            metadata: {
+              expected_authorization_version: input.expectedAuthorizationVersion,
+              current_authorization_version: asNumber(target.authorization_version)
+            }
+          });
+          return {
+            outcome: "STALE",
+            currentVersion: asNumber(target.authorization_version)
+          };
+        }
+
+        const idempotencyId = await this.beginIdempotency(client, idempotencyInput);
+        const updated = await client.query<MemberRow>(
+          `update family.family_member
+           set status = 'REVOKED', revoked_at = $3, version = version + 1,
+               authorization_version = authorization_version + 1
+           where id = $1 and family_id = $2 and status = 'ACTIVE'
+           returning id as member_id, family_id, user_id as account_id, role, status,
+                     version, authorization_version, '{}'::uuid[] as child_profile_ids`,
+          [input.memberId, input.familyId, input.now]
+        );
+        const revoked = updated.rows[0];
+        if (revoked === undefined) {
+          throw identityError("STALE_RESOURCE_VERSION");
+        }
+        await client.query("delete from family.member_child_scope where membership_id = $1", [
+          input.memberId
+        ]);
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_MEMBER_REVOKE",
+          resourceId: input.memberId,
+          correlationId: input.command.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          idempotencyReference: idempotencyId,
+          metadata: {
+            family_id: input.familyId,
+            role: revoked.role,
+            reason_code: input.reasonCode,
+            before_version: target.version,
+            after_version: revoked.version,
+            before_authorization_version: asNumber(target.authorization_version),
+            after_authorization_version: asNumber(revoked.authorization_version)
+          }
+        });
+        await this.appendEvent(client, {
+          eventType: "MembershipChanged",
+          aggregateId: aggregateId("MEMBERSHIP", input.memberId),
+          aggregateVersion: revoked.version,
+          actorId: input.actor.accountId,
+          correlationId: input.command.correlationId,
+          payload: {
+            family_id: input.familyId,
+            membership_id: input.memberId,
+            change_type: "REVOKED",
+            role: revoked.role,
+            version: revoked.version,
+            authorization_version: asNumber(revoked.authorization_version)
+          }
+        });
+        await this.completeIdempotency(client, idempotencyId, 200, input.memberId, input.now);
+        return {
+          outcome: "SUCCESS",
+          value: {
+            resource_id: input.memberId,
+            version: revoked.version,
+            authorization_version: asNumber(revoked.authorization_version)
+          }
+        };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", { current_version: outcome.currentVersion });
+    }
+    throw identityError(outcome.reason);
+  }
 }
 
 export class UnavailableHouseholdRepository implements HouseholdRepository {
@@ -658,6 +1962,38 @@ export class UnavailableHouseholdRepository implements HouseholdRepository {
   }
 
   public updateFamily(): Promise<FamilyProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public createFamilyInvite(): Promise<FamilyInviteProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public getFamilyInvite(): Promise<FamilyInviteProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public acceptFamilyInvite(): Promise<FamilyMemberProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public declineFamilyInvite(): Promise<FamilyInviteProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public revokeFamilyInvite(): Promise<FamilyInviteProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public listFamilyMembers(): Promise<readonly FamilyMemberProjection[]> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public updateFamilyMember(): Promise<FamilyMemberProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public revokeFamilyMember(): Promise<VersionedCommandResult> {
     return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
   }
 }
