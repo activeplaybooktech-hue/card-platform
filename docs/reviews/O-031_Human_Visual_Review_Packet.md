@@ -11,21 +11,21 @@
 | Viewports | `1440x1024`; `1280x800` |
 | Reviewable evidence | 13 states × 2 viewports = 26 PNG |
 | Human visual status | `PENDING` |
-| Expert pre-review | `REVISE_REQUIRED` — exact selected-record/effect context is missing |
+| Expert pre-review | `REMEDIATION_COMPLETE_READY_FOR_HUMAN_REVIEW` |
 | Baseline | `NOT_CREATED` |
 
 This packet is a review aid. It does not approve the screen, fill a reviewer identity or create a visual baseline.
 
-Phase 8 technical pre-review found a blocking source issue before human decision: DEFAULT shows a global proposal CTA beside multiple records without a visible selection; CONFIRMATION does not restate the selected record and exact proposed effect; SUCCESS does not show a safe proposal reference and next controlled step. The affected `source_status` rows are marked `REVISE_REQUIRED_EXACT_EFFECT_CONTEXT`; `human_result` remains untouched.
+Phase 8 remediation now binds the action to selected record `Đối soát •••• 204`, identifies the duplicate-notification mismatch and states the exact zero-money proposal: `0 VND`, no accounting entry, no fulfillment or rights change, and no rewrite of original history. CONFIRMATION restates that operation before submission; SUCCESS shows safe proposal reference `•••• 842`, its unapplied effect and the next independent-review step. The affected rows are `READY_FOR_HUMAN_REVIEW_AFTER_REMEDIATION`; `human_result` remains untouched.
 
 ## State disposition
 
 | State | Applicability | Evidence/result |
 |---|---|---|
-| DEFAULT | APPLICABLE | Two PNG ready for human review |
+| DEFAULT | APPLICABLE | Two remediated PNG; selected record, mismatch and exact effect are visible |
 | LOADING | APPLICABLE | Two PNG ready for human review |
 | EMPTY | APPLICABLE | Two PNG ready for human review |
-| SUCCESS | APPLICABLE | Two PNG ready for human review; acknowledgement is proposal-only |
+| SUCCESS | APPLICABLE | Two remediated PNG; safe reference, unapplied effect and next step are visible |
 | ERROR_RECOVERABLE | APPLICABLE | Two PNG ready for human review |
 | ERROR_BLOCKING | APPLICABLE | Two PNG ready for human review |
 | OFFLINE | APPLICABLE | Two PNG ready for human review |
@@ -33,8 +33,8 @@ Phase 8 technical pre-review found a blocking source issue before human decision
 | PERMISSION_DENIED | APPLICABLE | Two PNG ready for human review |
 | SESSION_EXPIRED | APPLICABLE | Two PNG ready for human review |
 | READ_ONLY | APPLICABLE | Two PNG ready for human review |
-| CONFIRMATION | APPLICABLE | Two PNG ready for human review; confirms safe proposal only |
-| DESTRUCTIVE_CONFIRMATION | APPLICABLE | `RENDER_BLOCKED`; exact final authority/effect is not approved |
+| CONFIRMATION | APPLICABLE | Two remediated PNG; exact selected operation is restated before proposal submission |
+| DESTRUCTIVE_CONFIRMATION | APPLICABLE | `RENDER_BLOCKED_RELEASE_AUTHORITY`; final application is outside the approved documentation scope |
 | REDUCED_MOTION | APPLICABLE | Two PNG ready for human review |
 | LARGE_TEXT | APPLICABLE | Two PNG ready for human review |
 

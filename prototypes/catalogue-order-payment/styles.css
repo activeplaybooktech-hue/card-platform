@@ -25,6 +25,7 @@ a { color: var(--navy); }
 .skip-link:focus { top: 12px; }
 
 .site-header { width: 100%; min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; overflow: hidden; padding: 14px clamp(20px, 5vw, 72px); background: rgba(255, 255, 255, 0.96); border-bottom: 1px solid var(--border); }
+.brand { flex: 0 0 auto; }
 .brand img { display: block; width: 164px; height: auto; }
 nav { display: flex; gap: 8px; }
 nav a { min-height: 48px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 14px; text-decoration: none; font-weight: 650; }
@@ -168,9 +169,31 @@ body.operator main { width: min(1320px, calc(100% - 64px)); padding-top: 44px; }
 .operator-side p { color: var(--ink-soft); line-height: 1.62; }
 .operator-side .status { display: inline-flex; padding: 7px 11px; border-radius: 999px; background: #edf5ff; color: var(--navy); font-weight: 780; }
 .operator-side .button { width: 100%; margin: 12px 0 4px; }
+.selected-record { background: #f1fbfa; box-shadow: inset 4px 0 0 var(--teal); }
+.record-choice { display: grid; gap: 5px; min-width: 100%; min-height: 48px; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 780; text-align: left; cursor: pointer; }
+.record-choice small { padding: 0; color: #067a65; font-size: 0.82rem; font-weight: 780; }
+.effect-list { display: grid; gap: 0; margin: 18px 0; border-top: 1px solid var(--border); }
+.effect-list div { display: grid; grid-template-columns: minmax(120px, 0.8fr) minmax(0, 1.2fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.effect-list dt { color: var(--ink-soft); font-size: 0.9rem; line-height: 1.45; }
+.effect-list dd { margin: 0; color: var(--ink); font-weight: 720; line-height: 1.45; }
+.selected-effect-summary { margin: 16px 0; padding: 15px 16px; border: 1px solid #b8ddd9; border-radius: 18px; background: #f1fbfa; }
+.selected-effect-summary strong { color: var(--navy); }
+.selected-effect-summary p { margin: 6px 0 10px; color: var(--ink); }
+.selected-effect-summary ul { display: grid; gap: 4px; margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.45; }
+.reconciliation-decision { width: min(980px, 100%); margin: 10px auto 50px; padding: clamp(24px, 4vw, 40px); border: 1px solid var(--border); border-radius: 28px; background: var(--surface); box-shadow: var(--shadow); }
+.decision-heading { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
+.decision-heading .state-symbol { margin: 0; }
+.decision-heading h1 { margin: 7px 0 10px; font-size: clamp(1.8rem, 3.4vw, 2.7rem); }
+.decision-heading p:not(.eyebrow), .decision-next p { margin: 0; color: var(--ink-soft); line-height: 1.62; }
+.reconciliation-decision .effect-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 24px 0; }
+.decision-next { padding: 16px 18px; border: 1px solid #b8ddd9; border-radius: 18px; background: #f1fbfa; }
+.decision-next strong { display: block; margin-bottom: 5px; color: var(--navy); }
+.decision-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 22px; }
 body.operator.large-text main { width: min(1180px, calc(100% - 64px)); }
+body.operator.large-text .site-header, body.operator.large-text nav { flex-wrap: wrap; }
 body.operator.large-text .operator-layout, body.operator.large-text .operator-hero { grid-template-columns: 1fr; }
 body.operator.large-text .operator-side { position: static; }
+body.operator.large-text .reconciliation-decision .effect-list { grid-template-columns: 1fr; }
 
 footer { padding: 28px 20px 40px; color: var(--ink-soft); text-align: center; }
 footer p { margin: 0; }
@@ -201,6 +224,7 @@ body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::aft
   .operator-layout, .operator-hero { grid-template-columns: 1fr; }
   .operator-side { position: static; }
   .operator-panel { overflow-x: auto; }
+  .reconciliation-decision .effect-list { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

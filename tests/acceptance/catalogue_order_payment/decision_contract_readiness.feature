@@ -67,6 +67,13 @@ Feature: Catalogue Order Payment decision and contract readiness
     And the proposal identifies ReconciliationClosed version 1
     And no runtime event schema is claimed to be deployed
 
+  Scenario: Mismatch and correction events use explicit documentation successors
+    Given the existing EVT-COP-029 and EVT-COP-032 definitions remain unchanged
+    When the documentation-complete contract candidate is reviewed
+    Then EVT-COP-037 identifies ReconciliationMismatchDetected version 2
+    And EVT-COP-038 identifies PaymentCorrectionApplied version 2
+    And production consumer migration remains subject to Architecture approval
+
   Scenario: Correction apply is atomic and fail closed
     Given an exact correction has independent approval
     When audit or outbox evidence cannot commit with the correction reference
@@ -99,6 +106,7 @@ Feature: Catalogue Order Payment decision and contract readiness
     Given O-031 has 26 reviewable PNG files
     And destructive confirmation is render blocked
     When the Phase 7 review packet is prepared
-    Then human visual approval remains pending
+    Then its remediated source is ready for named-human review
+    And human visual approval remains pending
     And no visual baseline is created
     And the Adjustment screen remains provisional

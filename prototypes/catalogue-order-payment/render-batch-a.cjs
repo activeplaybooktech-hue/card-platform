@@ -57,7 +57,7 @@ const scenarios = Object.fromEntries(
 );
 if (Object.keys(scenarios).length === 0) throw new Error(`Không có kịch bản render cho ${requestedBatch || '*'} / ${requestedScreen || '*'} / ${requestedState || '*'}.`);
 const operatorOnly = Object.keys(scenarios).every(screen => screenBatch[screen] === 'D');
-const virtualTimeBudget = Number(process.env.COP_RENDER_VIRTUAL_TIME_MS || (operatorOnly ? 800 : 3000));
+const virtualTimeBudget = Number(process.env.COP_RENDER_VIRTUAL_TIME_MS || (operatorOnly ? 5000 : 3000));
 const allViewports = operatorOnly
   ? [{ width: 1440, height: 1024 }, { width: 1280, height: 800 }]
   : [{ width: 390, height: 844 }, { width: 1440, height: 1024 }];

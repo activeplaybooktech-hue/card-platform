@@ -333,11 +333,11 @@ const operatorConfigs = {
   'O-031': {
     eyebrow: 'Kiểm soát tài chính', title: 'Đối soát đơn và thanh toán',
     summary: 'So sánh nguồn đã xác minh, giữ nguyên lịch sử và chuyển sai lệch sang quy trình kiểm soát.',
-    primary: 'Gửi đề xuất xử lý', success: 'Đề xuất đã được ghi nhận nhưng chưa được áp dụng.',
+    primary: 'Gửi đề xuất để kiểm tra', success: 'Đề xuất đã được ghi nhận nhưng chưa được áp dụng.',
     guard: 'Không sửa đè lịch sử; thay đổi nhạy cảm cần người khác xác nhận và phải ghi được đầy đủ.',
     columns: ['Hồ sơ', 'Sai lệch', 'Tình trạng'],
-    rows: [['Đối soát •••• 204', 'Kết quả chưa khớp', 'Đang xem xét'], ['Đối soát •••• 177', 'Nguồn đã khớp', 'Đã đóng']],
-    confirm: 'Gửi đề xuất xử lý? Đề xuất vẫn chưa được áp dụng cho đến khi có xác nhận độc lập.'
+    rows: [['Đối soát •••• 204', 'Thông báo thanh toán trùng', 'Sẵn sàng lập đề xuất'], ['Đối soát •••• 177', 'Nguồn đã khớp', 'Đã đóng']],
+    confirm: 'Gửi đề xuất để một người có thẩm quyền khác kiểm tra? Việc gửi chưa áp dụng thay đổi.'
   },
   'SCREEN-COP-OP-FULFILLMENT': {
     eyebrow: 'Giao sản phẩm', title: 'Theo dõi giao sản phẩm',
@@ -368,20 +368,78 @@ const operatorConfigs = {
   }
 };
 
+const reconciliationEffect = [
+  ['Hồ sơ', 'Đối soát •••• 204'],
+  ['Loại sai lệch', 'Thông báo thanh toán trùng'],
+  ['Đề xuất', 'Đánh dấu thông báo lặp là không tạo tác động'],
+  ['Ảnh hưởng tiền', '0 VND'],
+  ['Ghi nhận kế toán', 'Không tạo bút toán'],
+  ['Giao sản phẩm và quyền sử dụng', 'Không thay đổi'],
+  ['Lịch sử gốc', 'Được giữ nguyên']
+];
+
+function reconciliationEffectList() {
+  return `<dl class="effect-list">${reconciliationEffect.map(([term, description]) => `<div><dt>${term}</dt><dd>${description}</dd></div>`).join('')}</dl>`;
+}
+
+function renderReconciliationDecision(mode) {
+  const isSuccess = mode === 'success';
+  return `<section class="reconciliation-decision" aria-labelledby="reconciliation-decision-title">
+    <div class="decision-heading">
+      <div class="state-symbol" aria-hidden="true">${isSuccess ? '✓' : '?'}</div>
+      <div>
+        <p class="eyebrow">${isSuccess ? 'Đã ghi nhận an toàn' : 'Kiểm tra trước khi gửi'}</p>
+        <h1 id="reconciliation-decision-title">${isSuccess ? 'Đề xuất đang chờ người khác kiểm tra' : 'Xác nhận đúng hồ sơ và tác động'}</h1>
+        <p>${isSuccess
+          ? 'Mã tham chiếu đề xuất •••• 842 đã được tạo. Đề xuất chưa được áp dụng và không tự thay đổi tiền, kế toán, giao sản phẩm hoặc quyền sử dụng.'
+          : 'Bạn sắp gửi đề xuất này để một người có thẩm quyền khác kiểm tra. Hãy đối chiếu từng mục; việc gửi chưa áp dụng thay đổi.'}</p>
+      </div>
+    </div>
+    ${reconciliationEffectList()}
+    <div class="decision-next">
+      <strong>${isSuccess ? 'Bước tiếp theo' : 'Điều sẽ xảy ra'}</strong>
+      <p>${isSuccess
+        ? 'Một người khác sẽ kiểm tra đúng đề xuất này. Nếu thông tin thay đổi, đề xuất phải được lập lại; không có tác động tự động.'
+        : 'Đề xuất được khóa theo nội dung đang hiển thị và chuyển sang hàng đợi kiểm tra độc lập. Bạn không thể tự xác nhận đề xuất của mình.'}</p>
+    </div>
+    <div class="decision-actions">
+      <a class="button ${isSuccess ? '' : 'secondary'}" href="?screen=O-031&state=DEFAULT">${isSuccess ? 'Về hồ sơ đối soát' : 'Quay lại kiểm tra'}</a>
+      ${isSuccess ? '' : '<a class="button" href="?screen=O-031&state=SUCCESS">Gửi đề xuất để kiểm tra</a>'}
+    </div>
+  </section>`;
+}
+
+function renderReconciliationWorkspace(config, readOnly) {
+  return `<section class="operator-hero"><div><p class="eyebrow">${config.eyebrow}</p><h1>${config.title}</h1><p class="lede">${config.summary}</p></div><div class="operator-context"><span>${readOnly ? 'Chỉ xem' : 'Phạm vi được giao'}</span><strong>Dữ liệu nhạy cảm đã được che</strong><small>Mọi lần xem và đề nghị thay đổi đều được ghi nhận.</small></div></section>
+    <section class="operator-layout"><div class="operator-panel"><div class="operator-toolbar"><div><h2>Hồ sơ hiện tại</h2><p>Chọn đúng một hồ sơ trước khi lập đề xuất.</p></div><button class="button secondary" type="button">Làm mới</button></div>
+      <div class="operator-table" role="table" aria-label="${config.title}"><div class="operator-row operator-head" role="row">${config.columns.map(value => `<span role="columnheader">${value}</span>`).join('')}</div>
+        <div class="operator-row selected-record" role="row" aria-selected="true"><span role="cell"><button class="record-choice" type="button" aria-pressed="true">Đối soát •••• 204<small>Đang chọn</small></button></span><span role="cell">Thông báo thanh toán trùng</span><span role="cell">Sẵn sàng lập đề xuất</span></div>
+        <div class="operator-row" role="row"><span role="cell">Đối soát •••• 177</span><span role="cell">Nguồn đã khớp</span><span role="cell">Đã đóng</span></div>
+      </div></div>
+      <aside class="operator-side"><span class="status">${readOnly ? 'Không thể thay đổi' : 'Hồ sơ đang chọn'}</span><h2>Đối soát •••• 204</h2>
+        <div class="selected-effect-summary"><strong>Đề xuất đang chuẩn bị</strong><p>Thông báo trùng được đánh dấu là không tạo tác động.</p><ul><li>Tiền: 0 VND</li><li>Kế toán: không tạo bút toán</li><li>Giao sản phẩm và quyền: không đổi</li></ul></div>
+        <a class="button ${readOnly ? 'disabled-link' : ''}" ${readOnly ? 'aria-disabled="true"' : 'href="?screen=O-031&state=CONFIRMATION"'}>${readOnly ? 'Chỉ xem hồ sơ' : config.primary}</a>
+        <p class="helper">Lịch sử không bị sửa. Việc mở hồ sơ hoặc gửi đề xuất không tự áp dụng thay đổi.</p>
+      </aside></section>`;
+}
+
 function renderOperator() {
   const config = operatorConfigs[screen];
   const home = `?screen=${screen}&state=DEFAULT`;
   if (state === 'LOADING') return loadingPanel(`Đang lấy ${config.title.toLowerCase()}`, 'Thông tin mới nhất và quyền truy cập đang được kiểm tra.');
   if (state === 'EMPTY') return statePanel('○', 'Chưa có hồ sơ phù hợp', 'Không có dữ liệu trong phạm vi bạn được phép xem. Không có thay đổi nào được áp dụng.', 'Tải lại', home);
+  if (screen === 'O-031' && state === 'SUCCESS') return renderReconciliationDecision('success');
   if (state === 'SUCCESS') return statePanel('✓', 'Đã ghi nhận', config.success, 'Về màn hình chính', home);
   if (state === 'ERROR_RECOVERABLE') return statePanel('↻', 'Thông tin vừa thay đổi', 'Hãy tải lại để xem bản mới nhất trước khi tiếp tục. Thao tác vừa rồi chưa được áp dụng.', 'Tải lại', home);
   if (state === 'ERROR_BLOCKING') return statePanel('!', 'Chưa thể tiếp tục', 'Nguồn thông tin hoặc nhật ký bắt buộc chưa sẵn sàng. Không có thay đổi nhạy cảm nào được áp dụng.', 'Về màn hình an toàn', '?screen=SCREEN-COP-OP-ORDER-SEARCH&state=DEFAULT');
   if (state === 'OFFLINE') return statePanel('⌁', 'Không có kết nối mạng', 'Bạn cần kết nối để xem thông tin mới nhất. Không có lệnh thay đổi nào được gửi.', 'Thử kết nối lại', home);
   if (state === 'PERMISSION_DENIED') return statePanel('◇', 'Bạn không có quyền truy cập', 'Chỉ những hồ sơ được giao đúng mục đích mới có thể được xem hoặc thay đổi.', 'Về tra cứu đơn hàng', '?screen=SCREEN-COP-OP-ORDER-SEARCH&state=DEFAULT');
   if (state === 'SESSION_EXPIRED') return statePanel('↗', 'Bạn cần đăng nhập lại', 'Hãy đăng nhập lại để tiếp tục. Bản nháp và hồ sơ gốc chưa bị thay đổi.', 'Đăng nhập lại', home);
+  if (screen === 'O-031' && state === 'CONFIRMATION') return renderReconciliationDecision('confirmation');
   if (state === 'CONFIRMATION') return statePanel('?', 'Kiểm tra trước khi gửi', config.confirm, config.primary, `?screen=${screen}&state=SUCCESS`);
   if (state === 'DESTRUCTIVE_CONFIRMATION') return statePanel('!', 'Chưa thể mở bước thay đổi nhạy cảm', 'Quyền xác nhận, ảnh hưởng chính xác và cách ghi nhận bắt buộc chưa được chốt. Không có thay đổi nào được áp dụng.', 'Quay lại', home);
   const readOnly = state === 'READ_ONLY';
+  if (screen === 'O-031') return renderReconciliationWorkspace(config, readOnly);
   return `<section class="operator-hero"><div><p class="eyebrow">${config.eyebrow}</p><h1>${config.title}</h1><p class="lede">${config.summary}</p></div><div class="operator-context"><span>${readOnly ? 'Chỉ xem' : 'Phạm vi được giao'}</span><strong>Dữ liệu nhạy cảm đã được che</strong><small>Mọi lần xem và đề nghị thay đổi đều được ghi nhận.</small></div></section>
     <section class="operator-layout"><div class="operator-panel"><div class="operator-toolbar"><div><h2>Hồ sơ hiện tại</h2><p>Thông tin minh họa xác định, không phải dữ liệu thật.</p></div><button class="button secondary" type="button">Làm mới</button></div>
       <div class="operator-table" role="table" aria-label="${config.title}"><div class="operator-row operator-head" role="row">${config.columns.map(value => `<span role="columnheader">${value}</span>`).join('')}</div>${config.rows.map(row => `<div class="operator-row" role="row">${row.map(value => `<span role="cell">${value}</span>`).join('')}</div>`).join('')}</div></div>
@@ -435,9 +493,17 @@ const ownerDecisionBlocked = (screen === 'F-015' && ['SUCCESS', 'CONFIRMATION'].
   || (screen === 'SCREEN-COP-ORDER-PROBLEM-STATUS' && state === 'SUCCESS')
   || (operatorScreenIds.includes(screen) && state === 'DESTRUCTIVE_CONFIRMATION')
   || (screen === 'SCREEN-COP-OP-ADJUSTMENT' && ['SUCCESS', 'CONFIRMATION'].includes(state));
-document.body.dataset.visualReviewReady = blocked.length === 0 && !ownerDecisionBlocked ? 'true' : 'false';
 if (ownerDecisionBlocked) document.body.classList.add('owner-decision-blocked');
 if (blocked.length) {
   main.innerHTML = statePanel('!', 'Bản xem trước chưa sẵn sàng', 'Nội dung cần được chỉnh lại trước khi xem.', 'Về danh mục');
   document.body.classList.add('user-copy-blocked');
 }
+
+function markVisualReviewReady() {
+  setTimeout(() => {
+    document.body.dataset.visualReviewReady = blocked.length === 0 && !ownerDecisionBlocked ? 'true' : 'false';
+  }, 100);
+}
+
+if (document.readyState === 'complete') markVisualReviewReady();
+else window.addEventListener('load', markVisualReviewReady, { once: true });

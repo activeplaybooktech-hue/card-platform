@@ -43,10 +43,14 @@ Feature: Catalogue Order Payment Operator visual batch D
     And invalid signatures or mismatched financial tuples produce no fulfillment or rights effect
 
   Scenario: Reconciliation never silently rewrites history
-    Given O-031 displays a mismatch between verified sources
+    Given O-031 visibly selects masked record "Đối soát •••• 204"
+    And it identifies a duplicate-notification mismatch
     When a finance operator submits a resolution proposal
-    Then the original transaction and order history remain visible and immutable
+    Then the confirmation restates the exact zero VND effect and no accounting entry
+    And fulfillment and rights remain unchanged
+    And the original transaction and order history remain visible and immutable
     And the proposal remains unapplied pending independent approval
+    And success shows safe proposal reference "•••• 842" and the next independent-review step
     And an audit write failure blocks the sensitive effect
 
   Scenario: Digital and physical fulfillment remain independent

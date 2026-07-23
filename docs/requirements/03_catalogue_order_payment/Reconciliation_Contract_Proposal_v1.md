@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Contract ID | `COP-RECON-CONTRACT-1.0.0-PROPOSAL` |
-| Status | `REVISE_REQUIRED_BEFORE_CANDIDATE_REVIEW; ARCHITECTURE_FINANCE_SECURITY_REVIEW_PENDING` |
+| Status | `CONTRACT_CANDIDATE_DOCUMENTATION_COMPLETE; ARCHITECTURE_FINANCE_SECURITY_REVIEW_PENDING` |
 | Production OpenAPI | `UNCHANGED` |
 | Database/migration/RLS | `UNCHANGED` |
 | Provider | `NEUTRAL; NONE SELECTED` |
@@ -112,14 +112,14 @@ All events use the canonical domain-event envelope, outbox delivery and at-least
 |---|---|---|---|
 | `EVT-COP-033 / ReconciliationRecordCreated.v1` | A comparison record is committed | `record_id`, `run_id`, `comparison_key_hash`, `source_window`, `policy_version`, `created_at`, `correlation_id` | No money/rights effect |
 | `EVT-COP-034 / ReconciliationMatched.v1` | Exact approved tuple matches | `record_id`, `run_id`, `match_profile_version`, `matched_at`, `version`, `correlation_id` | No correction |
-| `EVT-COP-029 / ReconciliationMismatchDetected` | Facts diverge | Existing minimum plus `mismatch_taxonomy_version` in next compatible schema version | Opens controlled review only |
+| `EVT-COP-037 / ReconciliationMismatchDetected.v2` | Versioned facts diverge | `record_id`, `run_id`, `mismatch_category`, `mismatch_taxonomy_version`, `affected_reference_hashes`, `amount_hash`, `detected_at`, `version`, `correlation_id` | Opens controlled review only |
 | `EVT-COP-035 / ReconciliationReviewStarted.v1` | Authorized review is assigned/started | `record_id`, `assignment_ref`, `reason_code`, `version`, `started_at`, `correlation_id` | No correction |
-| `EVT-COP-032 / PaymentCorrectionApplied` | Exact approved correction commits | Existing minimum plus proposal/approval/policy references in next compatible schema version | Original transaction remains; no direct entitlement write |
+| `EVT-COP-038 / PaymentCorrectionApplied.v2` | Exact approved correction commits | `correction_id`, `record_id`, `proposal_id`, `proposal_hash`, `approval_id`, `policy_version`, `original_transaction_reference`, `exact_effect_hash`, `amount`, `currency`, `accounting_reference`, `applied_at`, `version`, `correlation_id` | Original transaction remains; no direct entitlement write |
 | `EVT-COP-036 / ReconciliationClosed.v1` | Matched/resolved record closes | `record_id`, `terminal_result`, `resolution_ref`, `version`, `closed_at`, `correlation_id` | No new correction |
 
 Create/match/review/close events are new proposals. Existing event types are not silently changed; schema updates require compatibility review and versioned consumers.
 
-`EVT-COP-029` and `EVT-COP-032` are not candidate-ready until formal review assigns explicit successor event type/schema versions for the proposed additional fields. The existing unversioned payloads remain unchanged.
+`EVT-COP-029 / ReconciliationMismatchDetected` and `EVT-COP-032 / PaymentCorrectionApplied` remain unchanged for compatibility. This documentation candidate assigns new successor IDs/types `EVT-COP-037 / ReconciliationMismatchDetected.v2` and `EVT-COP-038 / PaymentCorrectionApplied.v2`; no producer may silently publish v2 fields under a v1/unversioned type. Production rollout, dual-publish/consumer migration and retirement rules remain subject to Architecture/API/Event/Data approval.
 
 ## 6. Proposed data contracts
 
@@ -168,6 +168,6 @@ Every access or command records the authenticated actor/service, purpose, role/p
 - Finance/Legal/Security/Safety sign the correction allowlist rows applicable to them.
 - Architecture/API/Event/Data owners sign this proposal or issue a superseding version.
 - O-031 receives named human visual approval before its evidence can become a visual baseline.
-- O-031 must first show the selected reconciliation record and exact proposed effect at confirmation; the current generic confirmation is `REVISE_REQUIRED`.
+- O-031 now binds the proposal CTA to one selected reconciliation record and shows the exact zero-money effect, accounting treatment, unchanged fulfillment/rights and next controlled step. Its source is `READY_FOR_HUMAN_REVIEW`; human visual approval remains pending.
 - `SCREEN-COP-OP-ADJUSTMENT` remains `PROVISIONAL_PENDING_ODG_009` and its final-effect states remain blocked.
 - Production implementation requires a separately authorized task.

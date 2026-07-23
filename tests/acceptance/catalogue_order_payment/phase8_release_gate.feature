@@ -29,16 +29,18 @@ Feature: Catalogue Order Payment Phase 8 release gates
   Scenario: Missing co-sign blocks later gates
     Given at least one required Gate 2 co-sign is pending revised or rejected
     When Phase 8 status is reconciled
-    Then O-031 review cannot close Gate 2
-    And the reconciliation proposal is not promoted to contract candidate
+    Then O-031 human review cannot close Gate 2
+    And the documentation-complete reconciliation candidate is not approved as a production contract
     And payOS provider-connected non-production readiness remains fail-closed
     And COP-I1 remains "NO_GO_PENDING_GATES"
 
-  Scenario: O-031 requires source remediation and named-human review
-    Given O-031 DEFAULT CONFIRMATION and SUCCESS lack exact selected-record and proposal-effect context
+  Scenario: O-031 remediation is complete but named-human review remains mandatory
+    Given O-031 DEFAULT visibly selects reconciliation record "Đối soát •••• 204"
+    And CONFIRMATION restates the duplicate-notification proposal with zero VND effect and unchanged accounting fulfillment rights and history
+    And SUCCESS shows safe proposal reference "•••• 842" and the next independent-review step
     And no named human has approved every applicable state and viewport
     When visual gate status is evaluated
-    Then the affected source rows are marked "REVISE_REQUIRED_EXACT_EFFECT_CONTEXT"
+    Then the affected source rows are marked "READY_FOR_HUMAN_REVIEW_AFTER_REMEDIATION"
     And no human_result is filled by Codex
     And O-031 remains "PENDING_HUMAN_REVIEW"
     And no human-approved visual baseline is created
@@ -68,14 +70,17 @@ Feature: Catalogue Order Payment Phase 8 release gates
   Scenario: Reused events require explicit successor versions
     Given EVT-COP-029 and EVT-COP-032 already have unversioned payloads
     When proposed fields are added
-    Then explicit successor event type and schema versions are required
+    Then EVT-COP-037 ReconciliationMismatchDetected version 2 is the documentation successor to EVT-COP-029
+    And EVT-COP-038 PaymentCorrectionApplied version 2 is the documentation successor to EVT-COP-032
     And existing consumers are not silently changed
+    And production dual-publish consumer migration and retirement require Architecture approval
 
-  Scenario: Contract candidate review does not change production contracts
-    Given all earlier Phase 8 gates have closed
-    And all Phase 8 contract findings are resolved
+  Scenario: Documentation-complete contract candidate does not change production contracts
+    Given Phase 8 documentation findings are resolved
+    And external contract approval remains pending
     When COP-RECON-CONTRACT-1.0.0-PROPOSAL is reviewed
     Then API event concurrency audit and outbox compatibility are reviewed together
+    And candidate status does not mean production approval
     And production OpenAPI is not modified by the documentation review
     And database migration and RLS are not modified by the documentation review
 
@@ -100,3 +105,11 @@ Feature: Catalogue Order Payment Phase 8 release gates
     When Phase 8 evidence is reconciled
     Then voluntary change-of-mind and self-service refund remain absent
     And verified mandatory remedy and chargeback remain controlled audited exceptions
+
+  Scenario: Product Owner approval applies only to the documentation baseline
+    Given the Product Owner documentation decision is recorded on 2026-07-23
+    When Phase 8 status is reported
+    Then the selected business policy and documentation candidate are approved as the Product baseline
+    And Finance Security Operations Legal Safety and Architecture co-signs remain pending
+    And O-031 human visual approval remains pending
+    And production remains unauthorized

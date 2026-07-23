@@ -4,13 +4,13 @@
 
 | Field | Result |
 |---|---|
-| Review date | `2026-07-22` |
+| Review date | `2026-07-22`; remediation reconciled `2026-07-23` |
 | Reviewer capacity | Codex technical/BA assessment; non-signatory |
-| Recommendation | `REVISE` |
-| Phase 8 release gate | `NO_GO_PENDING_HUMAN_GATES_AND_REMEDIATION` |
+| Recommendation | `DOCUMENTATION_REMEDIATION_COMPLETE_READY_FOR_EXTERNAL_REVIEW` |
+| Phase 8 release gate | `NO_GO_PENDING_EXTERNAL_COSIGNS_HUMAN_VISUAL_AND_PROVIDER_READINESS` |
 | Production | `NOT_AUTHORIZED` |
 | payOS connected testing | `FAIL_CLOSED_NO_SEPARATE_SANDBOX` |
-| O-031 | `EXPERT_PRECHECK_REVISE; HUMAN_APPROVAL_STILL_PENDING` |
+| O-031 | `SOURCE_REMEDIATED_READY_FOR_HUMAN_REVIEW; HUMAN_APPROVAL_PENDING` |
 | Adjustment | `PROVISIONAL_NOT_PROMOTED` |
 | COP-I1 | `NO_GO_PENDING_ORDERED_GATES` |
 
@@ -18,14 +18,14 @@ The user authorized Codex to research and make an expert recommendation. That au
 
 ## 2. Executive finding
 
-The provider-neutral domain boundary remains sound, but Phase 8 is not approvable yet.
+The provider-neutral domain boundary remains sound. Product documentation remediation is complete, but the release is not approvable yet.
 
 1. payOS officially states that it does not provide a separate sandbox/staging environment. Its suggested integration tests use the production API and real transactions. That conflicts directly with the approved Phase 8 boundary of no production endpoint, no production credential and no live money.
-2. O-031 does not show the selected record and exact proposed effect in its confirmation render. The generic confirmation cannot demonstrate that the proposer is acknowledging the significant transaction data they intend to submit.
-3. The audit found missing deterministic concurrent first-use behavior, ambiguous `If-Match` applicability, incomplete backfill proof and unversioned successor fields on two reused events. This phase records documentation remediation for the first three findings; explicit successor event versions and Architecture review are still required before candidate status.
+2. O-031 originally lacked selected-record and exact-effect context. The source and deterministic renders now bind the action to one selected record, state the exact zero-money effect and show the next independent-review step. Named-human visual approval is still required.
+3. The audit found missing deterministic concurrent first-use behavior, ambiguous `If-Match` applicability, incomplete backfill proof, catalogue status mismatch and unversioned successor fields. The documentation candidate now resolves these findings, including explicit `EVT-COP-037 / ReconciliationMismatchDetected.v2` and `EVT-COP-038 / PaymentCorrectionApplied.v2`; Architecture and the other external reviewers must still approve the candidate as one unit.
 4. Six organizational co-signs and named-human O-031 approval remain absent.
 
-These are release blockers, not reasons to abandon the module. The correct result is `REVISE`, then repeat the affected gates.
+The remaining items are external release gates, not documentation defects and not reasons to abandon the module. The correct programme result remains `NO_GO_PENDING_GATES`.
 
 ## 3. Official provider evidence
 
@@ -45,7 +45,7 @@ Absence from reviewed public documentation is recorded as `NOT_EVIDENCED`, not a
 
 ## 4. Contract candidate findings
 
-Documentation remediation is applied for COP-P8-F01, F02, F03 and F05 in this branch. COP-P8-F04 and F06 remain open. None of these edits converts the proposal into an approved contract candidate; the review board must verify the complete versioned contract as one unit.
+Documentation remediation is applied for COP-P8-F01 through F05 in this branch. COP-P8-F06 remains open for any real adapter. The document is now a complete contract candidate for external review, but it is not an approved production contract; the review board must verify it as one unit.
 
 ### COP-P8-F01 — concurrent idempotency first use
 
@@ -69,7 +69,7 @@ Documentation remediation is applied for COP-P8-F01, F02, F03 and F05 in this br
 
 - Severity: `P1`.
 - Finding: `EVT-COP-029` and `EVT-COP-032` are reused with proposed additive fields but no explicit successor schema name/version.
-- Required result: formal candidate review assigns explicit successor versions and compatibility rules; no existing consumer is silently changed.
+- Remediation: `EVT-COP-037 / ReconciliationMismatchDetected.v2` and `EVT-COP-038 / PaymentCorrectionApplied.v2` are explicit documentation successors. The existing event definitions remain unchanged; production dual-publish, consumer migration and retirement require Architecture approval.
 
 ### COP-P8-F05 — catalogue status mismatch
 
@@ -85,14 +85,14 @@ Documentation remediation is applied for COP-P8-F01, F02, F03 and F05 in this br
 
 ## 5. O-031 expert pre-review
 
-The Calm Wonder Trust Layer, masking, restrained color use, safe offline/error copy and explicit “not applied” language are directionally sound. The render set is not yet ready for human approval because:
+The Calm Wonder Trust Layer source remediation is complete and the render set is ready for named-human review:
 
-1. `DEFAULT` exposes a global “Gửi đề xuất xử lý” action while showing two records and no visible selection. The user cannot tell which record the action targets.
-2. `CONFIRMATION` says only “Gửi đề xuất xử lý?” and does not display the record reference, mismatch category, exact effect, money/currency effect, fulfillment/rights effect, accounting treatment or unchanged facts.
-3. `SUCCESS` confirms receipt but provides no safe proposal reference, next reviewer/queue status or exact summary of what remains unapplied.
-4. `LARGE_TEXT` requires named-human 200% zoom, keyboard and scroll/reflow verification; a screenshot alone cannot close that gate.
+1. `DEFAULT` visibly selects `Đối soát •••• 204` and binds the CTA to its duplicate-notification mismatch and exact zero-money proposal.
+2. `CONFIRMATION` restates the reference, mismatch, `0 VND` effect, no accounting entry, unchanged fulfillment/rights and immutable original history before submission.
+3. `SUCCESS` shows proposal reference `•••• 842`, the exact unapplied effect and the next independent-review step.
+4. `LARGE_TEXT` reflows in deterministic evidence, while keyboard, screen-reader and 200% zoom checks still require a named human.
 
-The expert recommendation is `REVISE`. `human_result` remains untouched in the human checklist.
+The expert source disposition is `REMEDIATION_COMPLETE_READY_FOR_HUMAN_REVIEW`. `human_result` remains untouched in the human checklist; no baseline is approved.
 
 ## 6. payOS preflight result
 
@@ -111,7 +111,7 @@ Codex attests only that this assessment reflects its technical analysis. Codex d
 Required next decisions:
 
 1. Named Finance, Security, Operations, Legal, Safety and Architecture reviewers co-sign or issue versioned objections.
-2. O-031 source is revised to bind the selected record and exact effect, re-rendered, then reviewed by a named human.
-3. Architecture reviews the corrected proposal and explicit event successor versions.
+2. A named human reviews the remediated O-031 renders and records approval, revision or rejection.
+3. Architecture reviews the completed documentation candidate and explicit event successor versions.
 4. Product/Finance/Security/Legal decide whether to obtain an isolated payOS test arrangement, evaluate a provider with a true sandbox or keep provider-connected work blocked.
 5. Only then may the ordered GO/NO-GO for COP-I1 be recorded.
