@@ -1,6 +1,6 @@
 begin;
 
-select plan(7);
+select plan(8);
 
 select is_empty(
   $$
@@ -89,6 +89,21 @@ select is(
   ),
   1,
   'ChildProfile compatibility preferences remain constrained to an empty object'
+);
+
+select is_empty(
+  $$
+    select table_name || '.' || column_name
+    from information_schema.columns
+    where table_schema = 'iam'
+      and table_name in ('device_registration', 'adult_session')
+      and column_name in (
+        'ip_address', 'last_ip_address', 'gps', 'latitude', 'longitude',
+        'precise_location', 'camera_frame', 'raw_integrity_token',
+        'integrity_token', 'access_token', 'refresh_token'
+      )
+  $$,
+  'device and adult-session tables contain no forbidden location, camera, raw integrity or token fields'
 );
 
 select * from finish();

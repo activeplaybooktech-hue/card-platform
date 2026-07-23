@@ -1,8 +1,10 @@
 /* eslint-disable @typescript-eslint/unbound-method -- Vitest assertions intentionally inspect injected method mocks. */
 import type {
+  AdultSessionProjection,
   AuthChallengeAcknowledgement,
   AuthSessionResult,
   AuthenticatedAdult,
+  DeviceProjection,
   StepUpIntentProjection,
   VersionedCommandResult
 } from "@active-playbook/domain";
@@ -40,6 +42,26 @@ const stepUpResult: StepUpIntentProjection = {
   expires_at: "2026-07-22T10:05:00.000Z",
   methods: ["PASSKEY", "EMAIL_OTP"]
 };
+const deviceResult: DeviceProjection = {
+  device_id: "70000000-0000-4000-8000-000000000001",
+  display_name: "Điện thoại gia đình",
+  platform: "ANDROID",
+  app_version: "1.0.0",
+  trust_state: "UNTRUSTED",
+  last_seen_at: now.toISOString(),
+  version: 1,
+  authorization_version: 1
+};
+const listedSession: AdultSessionProjection = {
+  session_id: sessionResult.session_id,
+  device_id: deviceResult.device_id,
+  state: "ACTIVE",
+  issued_at: "2026-07-22T09:00:00.000Z",
+  last_seen_at: now.toISOString(),
+  expires_at: "2026-07-22T11:00:00.000Z",
+  version: 1,
+  authorization_version: 1
+};
 
 const createRepository = (): IdentityRepository => ({
   getAdult: vi.fn(() =>
@@ -53,6 +75,11 @@ const createRepository = (): IdentityRepository => ({
     })
   ),
   listFamilies: vi.fn(() => Promise.resolve([])),
+  listDevices: vi.fn(() => Promise.resolve([deviceResult])),
+  registerDevice: vi.fn(() => Promise.resolve(deviceResult)),
+  revokeDevice: vi.fn(() => Promise.resolve(versionedResult)),
+  listSessions: vi.fn(() => Promise.resolve([listedSession])),
+  revokeSession: vi.fn(() => Promise.resolve(versionedResult)),
   replayChallengeRequest: vi.fn(() => Promise.resolve(undefined)),
   storeChallenge: vi.fn(() => Promise.resolve(acknowledgement)),
   getChallenge: vi.fn(() => Promise.resolve(undefined)),
@@ -194,6 +221,31 @@ describe("IdentityService", () => {
     expect(provider.verifyChallenge).not.toHaveBeenCalled();
   });
 
+  it("creates a five-minute purpose-bound step-up intent for device revocation", async () => {
+    const repository = createRepository();
+    const service = new IdentityService(repository, createProvider(), clock, digester);
+    const actor: AuthenticatedAdult = {
+      accountId: sessionResult.account_id,
+      sessionId: sessionResult.session_id,
+      authenticatedAt: now,
+      authorizationVersion: 1
+    };
+
+    await service.createStepUpIntent(
+      actor,
+      { purpose: "DEVICE_REVOKE", return_intent: "security-device-list" },
+      metadata
+    );
+
+    expect(repository.createStepUpIntent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        purpose: "DEVICE_REVOKE",
+        actionDigest: digester.digest("step-up:DEVICE_REVOKE"),
+        expiresAt: new Date("2026-07-22T10:05:00.000Z")
+      })
+    );
+  });
+
   it("rejects revoke-all when recent authentication is older than five minutes", async () => {
     const repository = createRepository();
     const service = new IdentityService(repository, createProvider(), clock, digester);
@@ -238,6 +290,104 @@ describe("IdentityService", () => {
       expect.objectContaining({
         actor,
         actionDigest: digester.digest("step-up:FACTOR_CHANGE"),
+        stepUpIntentId: stepUpResult.step_up_intent_id
+      })
+    );
+  });
+
+  it("digests an installation reference and never passes raw integrity evidence to persistence", async () => {
+    const repository = createRepository();
+    const service = new IdentityService(repository, createProvider(), clock, digester);
+    const actor: AuthenticatedAdult = {
+      accountId: sessionResult.account_id,
+      sessionId: sessionResult.session_id,
+      authenticatedAt: now,
+      authorizationVersion: 1
+    };
+    const installationReference = "synthetic-installation-reference-0001";
+    const integrityReference = "80000000-0000-4000-8000-000000000001";
+
+    await expect(
+      service.registerCurrentAdultDevice(
+        actor,
+        {
+          installation_reference: installationReference,
+          platform: "ANDROID",
+          app_version: "1.0.0",
+          display_name: "Điện thoại gia đình",
+          integrity_result_reference: integrityReference
+        },
+        metadata
+      )
+    ).resolves.toEqual(deviceResult);
+
+    const persisted = vi.mocked(repository.registerDevice).mock.calls[0]?.[0];
+    expect(persisted).toBeDefined();
+    expect(persisted?.installationReferenceDigest).toBe(digester.digest(installationReference));
+    expect(persisted?.integrityResultProvided).toBe(true);
+    expect(JSON.stringify(persisted)).not.toContain(installationReference);
+    expect(JSON.stringify(persisted)).not.toContain(integrityReference);
+  });
+
+  it("enforces the device five-minute and session fifteen-minute recent-login boundaries", async () => {
+    const repository = createRepository();
+    const service = new IdentityService(repository, createProvider(), clock, digester);
+    const deviceActor: AuthenticatedAdult = {
+      accountId: sessionResult.account_id,
+      sessionId: sessionResult.session_id,
+      authenticatedAt: new Date("2026-07-22T09:54:59.999Z"),
+      authorizationVersion: 1
+    };
+    const sessionActor: AuthenticatedAdult = {
+      ...deviceActor,
+      authenticatedAt: new Date("2026-07-22T09:44:59.999Z")
+    };
+
+    await expect(
+      service.revokeCurrentAdultDevice(
+        deviceActor,
+        deviceResult.device_id,
+        { expected_authorization_version: 1, reason_code: "USER_REQUEST" },
+        metadata
+      )
+    ).rejects.toMatchObject({ code: "AUTH_RECENT_LOGIN_REQUIRED" });
+    await expect(
+      service.revokeCurrentAdultSession(
+        sessionActor,
+        listedSession.session_id,
+        { expected_authorization_version: 1, reason_code: "USER_REQUEST" },
+        metadata
+      )
+    ).rejects.toMatchObject({ code: "AUTH_RECENT_LOGIN_REQUIRED" });
+    expect(repository.revokeDevice).not.toHaveBeenCalled();
+    expect(repository.revokeSession).not.toHaveBeenCalled();
+  });
+
+  it("binds revoke commands to their step-up purpose and allowlists free-form reasons", async () => {
+    const repository = createRepository();
+    const service = new IdentityService(repository, createProvider(), clock, digester);
+    const actor: AuthenticatedAdult = {
+      accountId: sessionResult.account_id,
+      sessionId: sessionResult.session_id,
+      authenticatedAt: now,
+      authorizationVersion: 1
+    };
+
+    await service.revokeCurrentAdultSession(
+      actor,
+      listedSession.session_id,
+      {
+        expected_authorization_version: 1,
+        reason_code: "ghi chú có thể chứa dữ liệu riêng tư",
+        step_up_intent_id: stepUpResult.step_up_intent_id
+      },
+      metadata
+    );
+
+    expect(repository.revokeSession).toHaveBeenCalledWith(
+      expect.objectContaining({
+        reasonCode: "UNSPECIFIED",
+        actionDigest: digester.digest("step-up:SESSION_REVOKE"),
         stepUpIntentId: stepUpResult.step_up_intent_id
       })
     );

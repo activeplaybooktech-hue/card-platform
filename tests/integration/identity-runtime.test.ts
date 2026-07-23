@@ -84,6 +84,20 @@ const insertAdult = async (client: PoolClient, label: string): Promise<AdultFixt
   };
 };
 
+const insertAdditionalSession = async (
+  client: PoolClient,
+  adult: AdultFixture
+): Promise<AdultFixture> => {
+  const sessionId = randomUUID();
+  await client.query(
+    `insert into iam.adult_session (
+       id, user_id, session_reference_digest, expires_at, authorization_version
+     ) values ($1, $2, $3, now() + interval '1 hour', $4)`,
+    [sessionId, adult.accountId, digester.digest(sessionId), adult.authorizationVersion]
+  );
+  return { ...adult, sessionId };
+};
+
 const householdAuthorization =
   (
     commandId: Extract<HouseholdCommandId, "IH_HOUSEHOLD_READ" | "IH_HOUSEHOLD_UPDATE">,
@@ -109,6 +123,11 @@ describe("Identity PostgreSQL runtime", () => {
   let auditFailure: AdultFixture;
   let factorAdult: AdultFixture;
   let recoveryAdult: AdultFixture;
+  let deviceAdult: AdultFixture;
+  let deviceControl: AdultFixture;
+  let sessionAdult: AdultFixture;
+  let sessionTarget: AdultFixture;
+  let quotaAdult: AdultFixture;
   let householdCreator: AdultFixture;
   let householdOutsider: AdultFixture;
   let householdAdmin: AdultFixture;
@@ -132,6 +151,11 @@ describe("Identity PostgreSQL runtime", () => {
       auditFailure = await insertAdult(client, "AuditFailure");
       factorAdult = await insertAdult(client, "Factor");
       recoveryAdult = await insertAdult(client, "Recovery");
+      deviceAdult = await insertAdult(client, "Device");
+      deviceControl = await insertAdditionalSession(client, deviceAdult);
+      sessionAdult = await insertAdult(client, "Session");
+      sessionTarget = await insertAdditionalSession(client, sessionAdult);
+      quotaAdult = await insertAdult(client, "DeviceQuota");
       householdCreator = await insertAdult(client, "HouseholdCreator");
       householdOutsider = await insertAdult(client, "HouseholdOutsider");
       householdAdmin = await insertAdult(client, "HouseholdAdmin");
@@ -288,6 +312,296 @@ describe("Identity PostgreSQL runtime", () => {
       throw new Error("Expected one SessionRevoked event");
     }
     expect(await validateEventPayload("SessionRevoked", event.payload)).toBe(true);
+  });
+
+  it("registers minimal device metadata and revokes every linked authorization path atomically", async () => {
+    const now = new Date();
+    const installationReference = `synthetic-installation-${randomUUID()}`;
+    const integrityReference = randomUUID();
+    const registrationCommand = {
+      idempotencyKey: `integration-device-register-${randomUUID()}`,
+      correlationId: randomUUID()
+    };
+    const registrationInput = {
+      actor: deviceAdult,
+      installationReferenceDigest: digester.digest(installationReference),
+      platform: "ANDROID" as const,
+      appVersion: "1.0.0",
+      displayName: "Synthetic family phone",
+      integrityResultProvided: true,
+      command: registrationCommand,
+      fingerprint: digester.fingerprint({
+        installationReference,
+        integrityReference,
+        platform: "ANDROID"
+      }),
+      now
+    };
+
+    const registered = await repository.registerDevice(registrationInput);
+    expect(await repository.registerDevice(registrationInput)).toEqual(registered);
+    expect(registered).toMatchObject({
+      platform: "ANDROID",
+      trust_state: "UNTRUSTED",
+      version: 1,
+      authorization_version: 1
+    });
+    await expect(repository.listDevices(deviceAdult, randomUUID())).resolves.toEqual([registered]);
+
+    const stored = await pool.query<{
+      installation_reference_digest: string;
+      integrity_state: string;
+      device_id: string | null;
+      serialized_audit: string;
+      serialized_event: string;
+    }>(
+      `select d.installation_reference_digest, d.integrity_state, s.device_id,
+              coalesce((select string_agg(metadata::text, ' ')
+                from audit.audit_log where resource_id = d.id::text), '') as serialized_audit,
+              coalesce((select string_agg(payload::text, ' ')
+                from audit.domain_event_outbox
+                where event_type = 'DeviceTrustChanged'
+                  and payload->>'device_id' = d.id::text), '') as serialized_event
+       from iam.device_registration d
+       join iam.adult_session s on s.id = $2
+       where d.id = $1`,
+      [registered.device_id, deviceAdult.sessionId]
+    );
+    expect(stored.rows[0]).toMatchObject({
+      installation_reference_digest: digester.digest(installationReference),
+      integrity_state: "UNKNOWN",
+      device_id: registered.device_id
+    });
+    expect(JSON.stringify(stored.rows[0])).not.toContain(installationReference);
+    expect(JSON.stringify(stored.rows[0])).not.toContain(integrityReference);
+
+    await expect(
+      repository.revokeDevice({
+        actor: outsider,
+        deviceId: registered.device_id,
+        expectedAuthorizationVersion: 1,
+        reasonCode: "USER_REQUEST",
+        actionDigest: digester.digest("step-up:DEVICE_REVOKE"),
+        command: {
+          idempotencyKey: `integration-device-foreign-${randomUUID()}`,
+          correlationId: randomUUID()
+        },
+        fingerprint: digester.fingerprint({ deviceId: registered.device_id, foreign: true }),
+        now: new Date(now.getTime() + 1000)
+      })
+    ).rejects.toMatchObject({ code: "SERVICE_PERMISSION_DENIED" });
+    await expect(
+      repository.revokeDevice({
+        actor: deviceControl,
+        deviceId: registered.device_id,
+        expectedAuthorizationVersion: 99,
+        reasonCode: "USER_REQUEST",
+        actionDigest: digester.digest("step-up:DEVICE_REVOKE"),
+        command: {
+          idempotencyKey: `integration-device-stale-${randomUUID()}`,
+          correlationId: randomUUID()
+        },
+        fingerprint: digester.fingerprint({ deviceId: registered.device_id, expected: 99 }),
+        now: new Date(now.getTime() + 2000)
+      })
+    ).rejects.toMatchObject({
+      code: "STALE_RESOURCE_VERSION",
+      details: { current_version: 1 }
+    });
+
+    const revokeCommand = {
+      idempotencyKey: `integration-device-revoke-${randomUUID()}`,
+      correlationId: randomUUID()
+    };
+    const revokeInput = {
+      actor: deviceControl,
+      deviceId: registered.device_id,
+      expectedAuthorizationVersion: 1,
+      reasonCode: "USER_REQUEST",
+      actionDigest: digester.digest("step-up:DEVICE_REVOKE"),
+      command: revokeCommand,
+      fingerprint: digester.fingerprint({ deviceId: registered.device_id, expected: 1 }),
+      now: new Date(now.getTime() + 3000)
+    };
+    const revoked = await repository.revokeDevice(revokeInput);
+    expect(await repository.revokeDevice(revokeInput)).toEqual(revoked);
+    expect(revoked).toMatchObject({
+      resource_id: registered.device_id,
+      version: 2,
+      authorization_version: 2
+    });
+    await expect(repository.getAdult(deviceAdult, randomUUID())).rejects.toMatchObject({
+      code: "SESSION_REVOKED"
+    });
+    await expect(repository.getAdult(deviceControl, randomUUID())).resolves.toMatchObject({
+      account_id: deviceControl.accountId
+    });
+    await expect(repository.listDevices(deviceControl, randomUUID())).resolves.toEqual([
+      expect.objectContaining({
+        device_id: registered.device_id,
+        trust_state: "REVOKED",
+        version: 2,
+        authorization_version: 2
+      })
+    ]);
+    await expect(
+      repository.revokeDevice({
+        ...revokeInput,
+        actor: deviceControl,
+        command: {
+          idempotencyKey: `integration-device-terminal-${randomUUID()}`,
+          correlationId: randomUUID()
+        },
+        fingerprint: digester.fingerprint({ deviceId: registered.device_id, terminal: true })
+      })
+    ).rejects.toMatchObject({ code: "DEVICE_ALREADY_REVOKED" });
+    await expect(
+      repository.registerDevice({
+        ...registrationInput,
+        actor: deviceControl,
+        command: {
+          idempotencyKey: `integration-device-reregister-${randomUUID()}`,
+          correlationId: randomUUID()
+        },
+        fingerprint: digester.fingerprint({ installationReference, reregister: true }),
+        now: new Date(now.getTime() + 4000)
+      })
+    ).rejects.toMatchObject({ code: "DEVICE_ALREADY_REVOKED" });
+
+    const events = await pool.query<{ event_type: string; payload: Record<string, unknown> }>(
+      `select event_type, payload from audit.domain_event_outbox
+       where payload->>'device_id' = $1
+         and event_type in ('DeviceTrustChanged', 'SessionRevoked')
+       order by occurred_at, event_type`,
+      [registered.device_id]
+    );
+    expect(events.rows.map((event) => event.event_type).sort()).toEqual([
+      "DeviceTrustChanged",
+      "DeviceTrustChanged",
+      "SessionRevoked"
+    ]);
+    for (const event of events.rows) {
+      expect(await validateEventPayload(event.event_type, event.payload)).toBe(true);
+    }
+  });
+
+  it("revokes one owned session with stale, terminal, replay, and cross-account guards", async () => {
+    const now = new Date();
+    const sessionsBefore = await repository.listSessions(sessionAdult, randomUUID());
+    expect(sessionsBefore.map((session) => session.session_id)).toEqual(
+      expect.arrayContaining([sessionAdult.sessionId, sessionTarget.sessionId])
+    );
+
+    await expect(
+      repository.revokeSession({
+        actor: outsider,
+        sessionId: sessionTarget.sessionId,
+        expectedAuthorizationVersion: 1,
+        reasonCode: "USER_REQUEST",
+        actionDigest: digester.digest("step-up:SESSION_REVOKE"),
+        command: {
+          idempotencyKey: `integration-session-foreign-${randomUUID()}`,
+          correlationId: randomUUID()
+        },
+        fingerprint: digester.fingerprint({ sessionId: sessionTarget.sessionId, foreign: true }),
+        now
+      })
+    ).rejects.toMatchObject({ code: "SERVICE_PERMISSION_DENIED" });
+    await expect(
+      repository.revokeSession({
+        actor: sessionAdult,
+        sessionId: sessionTarget.sessionId,
+        expectedAuthorizationVersion: 99,
+        reasonCode: "USER_REQUEST",
+        actionDigest: digester.digest("step-up:SESSION_REVOKE"),
+        command: {
+          idempotencyKey: `integration-session-stale-${randomUUID()}`,
+          correlationId: randomUUID()
+        },
+        fingerprint: digester.fingerprint({ sessionId: sessionTarget.sessionId, expected: 99 }),
+        now
+      })
+    ).rejects.toMatchObject({
+      code: "STALE_RESOURCE_VERSION",
+      details: { current_version: 1 }
+    });
+
+    const command = {
+      idempotencyKey: `integration-session-revoke-${randomUUID()}`,
+      correlationId: randomUUID()
+    };
+    const input = {
+      actor: sessionAdult,
+      sessionId: sessionTarget.sessionId,
+      expectedAuthorizationVersion: 1,
+      reasonCode: "USER_REQUEST",
+      actionDigest: digester.digest("step-up:SESSION_REVOKE"),
+      command,
+      fingerprint: digester.fingerprint({ sessionId: sessionTarget.sessionId, expected: 1 }),
+      now: new Date(now.getTime() + 1000)
+    };
+    const revoked = await repository.revokeSession(input);
+    expect(await repository.revokeSession(input)).toEqual(revoked);
+    expect(revoked).toMatchObject({
+      resource_id: sessionTarget.sessionId,
+      version: 2,
+      authorization_version: 2
+    });
+    await expect(repository.getAdult(sessionTarget, randomUUID())).rejects.toMatchObject({
+      code: "SESSION_REVOKED"
+    });
+    await expect(
+      repository.revokeSession({
+        ...input,
+        command: {
+          idempotencyKey: `integration-session-terminal-${randomUUID()}`,
+          correlationId: randomUUID()
+        },
+        fingerprint: digester.fingerprint({ sessionId: sessionTarget.sessionId, terminal: true })
+      })
+    ).rejects.toMatchObject({ code: "SESSION_ALREADY_REVOKED" });
+
+    const event = await pool.query<{ event_type: string; payload: Record<string, unknown> }>(
+      `select event_type, payload from audit.domain_event_outbox
+       where event_type = 'SessionRevoked' and payload->>'session_id' = $1`,
+      [sessionTarget.sessionId]
+    );
+    expect(event.rows).toHaveLength(1);
+    const payload = event.rows[0]?.payload;
+    expect(payload).toBeDefined();
+    if (payload === undefined) {
+      throw new Error("Expected one targeted SessionRevoked event");
+    }
+    expect(await validateEventPayload("SessionRevoked", payload)).toBe(true);
+  });
+
+  it("enforces trusted-device capacity from the active authorization policy", async () => {
+    const policy = await pool.query<{ maximum: number }>(
+      `select max_trusted_devices_per_account as maximum
+       from iam.authorization_policy where is_active`
+    );
+    expect(policy.rows[0]?.maximum).toBe(3);
+    for (let index = 0; index < 3; index += 1) {
+      await pool.query(
+        `insert into iam.device_registration (
+           user_id, installation_reference_digest, platform, app_version,
+           trust_state, authorization_version, last_seen_at
+         ) values ($1, $2, 'WEB', '1.0.0', 'TRUSTED', 1, now())`,
+        [
+          quotaAdult.accountId,
+          digester.digest(`quota-device-${quotaAdult.accountId}-${String(index)}`)
+        ]
+      );
+    }
+    await expect(
+      pool.query(
+        `insert into iam.device_registration (
+           user_id, installation_reference_digest, platform, app_version,
+           trust_state, authorization_version, last_seen_at
+         ) values ($1, $2, 'WEB', '1.0.0', 'TRUSTED', 1, now())`,
+        [quotaAdult.accountId, digester.digest(`quota-device-${quotaAdult.accountId}-overflow`)]
+      )
+    ).rejects.toThrow(/DEVICE_LIMIT_REACHED/u);
   });
 
   it("binds a consumed step-up intent to one factor change and emits a valid event", async () => {
@@ -1366,8 +1680,25 @@ describe("Identity PostgreSQL runtime", () => {
       correlationId: randomUUID()
     };
     const childNickname = `Audit rollback child ${randomUUID()}`;
+    const failedInstallationDigest = digester.digest(`audit-failure-device-${randomUUID()}`);
     await pool.query("revoke insert on audit.audit_log from core_api_identity");
     try {
+      await expect(
+        repository.registerDevice({
+          actor: auditFailure,
+          installationReferenceDigest: failedInstallationDigest,
+          platform: "WEB",
+          appVersion: "1.0.0",
+          displayName: null,
+          integrityResultProvided: false,
+          command: {
+            idempotencyKey: `integration-device-audit-failure-${randomUUID()}`,
+            correlationId: randomUUID()
+          },
+          fingerprint: digester.fingerprint({ failedInstallationDigest }),
+          now: new Date()
+        })
+      ).rejects.toMatchObject({ code: "AUDIT_WRITE_FAILED" });
       await expect(
         repository.revokeCurrentSession({
           actor: auditFailure,
@@ -1419,6 +1750,12 @@ describe("Identity PostgreSQL runtime", () => {
       [auditFailure.sessionId]
     );
     expect(session.rows[0]).toEqual({ state: "ACTIVE", version: 1 });
+    const rolledBackDevice = await pool.query<{ count: string }>(
+      `select count(*)::text as count from iam.device_registration
+       where user_id = $1 and installation_reference_digest = $2`,
+      [auditFailure.accountId, failedInstallationDigest]
+    );
+    expect(rolledBackDevice.rows[0]?.count).toBe("0");
     const rolledBackHousehold = await pool.query<{ count: string }>(
       "select count(*)::text as count from family.family where owner_user_id = $1",
       [householdAuditFailure.accountId]
@@ -1434,8 +1771,25 @@ describe("Identity PostgreSQL runtime", () => {
 
   it("rolls back Household and membership when the outbox write fails", async () => {
     const childNickname = `Outbox rollback child ${randomUUID()}`;
+    const failedInstallationDigest = digester.digest(`outbox-failure-device-${randomUUID()}`);
     await pool.query("revoke insert on audit.domain_event_outbox from core_api_identity");
     try {
+      await expect(
+        repository.registerDevice({
+          actor: auditFailure,
+          installationReferenceDigest: failedInstallationDigest,
+          platform: "WEB",
+          appVersion: "1.0.0",
+          displayName: null,
+          integrityResultProvided: false,
+          command: {
+            idempotencyKey: `integration-device-outbox-failure-${randomUUID()}`,
+            correlationId: randomUUID()
+          },
+          fingerprint: digester.fingerprint({ failedInstallationDigest }),
+          now: new Date()
+        })
+      ).rejects.toMatchObject({ code: "AUDIT_WRITE_FAILED" });
       await expect(
         householdRepository.createFamily({
           actor: householdOutboxFailure,
@@ -1480,6 +1834,12 @@ describe("Identity PostgreSQL runtime", () => {
       [householdOutboxFailure.accountId]
     );
     expect(aggregate.rows[0]).toEqual({ family_count: "0", membership_count: "0" });
+    const rolledBackDevice = await pool.query<{ count: string }>(
+      `select count(*)::text as count from iam.device_registration
+       where user_id = $1 and installation_reference_digest = $2`,
+      [auditFailure.accountId, failedInstallationDigest]
+    );
+    expect(rolledBackDevice.rows[0]?.count).toBe("0");
     const rolledBackChild = await pool.query<{ count: string }>(
       `select count(*)::text as count from family.child_profile
        where family_id = $1 and nickname = $2`,

@@ -1,9 +1,13 @@
 import type {
   AdultAccountProjection,
+  AdultSessionProjection,
   AuthChallengeAcknowledgement,
   AuthSessionResult,
   AuthenticatedAdult,
   AuthenticationMethod,
+  DevicePlatform,
+  DeviceProjection,
+  DeviceTrustState,
   FamilySummary,
   IdentityPurpose,
   StepUpIntentProjection,
@@ -66,6 +70,27 @@ interface SessionRow {
   readonly expires_at: Date;
 }
 
+interface AdultSessionRow extends SessionRow {
+  readonly device_id: string | null;
+  readonly issued_at: Date;
+  readonly last_seen_at: Date | null;
+}
+
+interface DeviceRow {
+  readonly id: string;
+  readonly user_id: string;
+  readonly installation_reference_digest: string;
+  readonly display_name: string | null;
+  readonly platform: DevicePlatform;
+  readonly app_version: string;
+  readonly trust_state: DeviceTrustState;
+  readonly version: number;
+  readonly authorization_version: string | number;
+  readonly last_seen_at: Date | null;
+  readonly revoked_at: Date | null;
+  readonly created_at: Date;
+}
+
 interface FamilySummaryRow {
   readonly family_id: string;
   readonly display_name: string | null;
@@ -95,6 +120,29 @@ const toStoredChallenge = (row: ChallengeRow): StoredChallenge => ({
   maxAttempts: row.max_attempts,
   expiresAt: row.expires_at,
   accountId: row.account_user_id,
+  version: row.version
+});
+
+const toDeviceProjection = (row: DeviceRow): DeviceProjection => ({
+  device_id: row.id,
+  display_name: row.display_name,
+  platform: row.platform,
+  app_version: row.app_version,
+  trust_state: row.trust_state,
+  last_seen_at: row.last_seen_at?.toISOString() ?? null,
+  version: row.version,
+  authorization_version: asNumber(row.authorization_version)
+});
+
+const toSessionProjection = (row: AdultSessionRow, now: Date): AdultSessionProjection => ({
+  session_id: row.id,
+  device_id: row.device_id,
+  state:
+    row.state === "ACTIVE" && row.expires_at.getTime() <= now.getTime() ? "EXPIRED" : row.state,
+  issued_at: row.issued_at.toISOString(),
+  last_seen_at: row.last_seen_at?.toISOString() ?? null,
+  expires_at: row.expires_at.toISOString(),
+  authorization_version: asNumber(row.authorization_version),
   version: row.version
 });
 
@@ -132,6 +180,9 @@ export class PostgresIdentityRepository implements IdentityRepository {
         throw error;
       }
       const databaseError = error as { code?: string; message?: string };
+      if (/DEVICE_LIMIT_REACHED/iu.test(databaseError.message ?? "")) {
+        throw identityError("DEVICE_LIMIT_REACHED");
+      }
       if (databaseError.code === "23505") {
         throw identityError("AUTH_ACCOUNT_CONFLICT");
       }
@@ -323,6 +374,7 @@ export class PostgresIdentityRepository implements IdentityRepository {
         | "IdentityAccountChanged"
         | "AuthenticationFactorChanged"
         | "RecoveryChanged"
+        | "DeviceTrustChanged"
         | "SessionRevoked";
       readonly aggregateId: string;
       readonly aggregateVersion: number;
@@ -442,6 +494,168 @@ export class PostgresIdentityRepository implements IdentityRepository {
         version: row.version,
         authorization_version: asNumber(row.authorization_version)
       }));
+    });
+  }
+
+  public async listDevices(
+    actor: AuthenticatedAdult,
+    correlationId: string
+  ): Promise<readonly DeviceProjection[]> {
+    void correlationId;
+    return this.transaction(async (client) => {
+      await this.requireActiveActor(client, actor, new Date());
+      const result = await client.query<DeviceRow>(
+        `select id, user_id, installation_reference_digest, display_name, platform,
+                app_version, trust_state, version, authorization_version,
+                last_seen_at, revoked_at, created_at
+         from iam.device_registration
+         where user_id = $1
+         order by created_at desc, id
+         limit 50`,
+        [actor.accountId]
+      );
+      return result.rows.map(toDeviceProjection);
+    });
+  }
+
+  public async registerDevice(
+    input: Parameters<IdentityRepository["registerDevice"]>[0]
+  ): Promise<DeviceProjection> {
+    return this.transaction(async (client) => {
+      const idempotency = await this.beginIdempotency(client, {
+        actorId: input.actor.accountId,
+        commandId: "IH_DEVICE_REGISTER",
+        targetResource: input.actor.accountId,
+        command: input.command,
+        fingerprint: input.fingerprint,
+        now: input.now
+      });
+      if (idempotency.replayed) {
+        const replay = await client.query<DeviceRow>(
+          `select id, user_id, installation_reference_digest, display_name, platform,
+                  app_version, trust_state, version, authorization_version,
+                  last_seen_at, revoked_at, created_at
+           from iam.device_registration where id = $1 and user_id = $2`,
+          [idempotency.responseReference, input.actor.accountId]
+        );
+        return toDeviceProjection(requireConsistentRow(replay.rows[0]));
+      }
+
+      const { profile, session } = await this.requireActiveActor(client, input.actor, input.now);
+      const policy = requireConsistentRow(
+        (
+          await client.query<{
+            policy_version: string;
+            max_trusted_devices_per_account: number;
+            max_trusted_devices_per_household: number;
+          }>(
+            `select policy_version, max_trusted_devices_per_account,
+                    max_trusted_devices_per_household
+             from iam.authorization_policy where is_active limit 1`
+          )
+        ).rows[0]
+      );
+      const existing = await client.query<DeviceRow>(
+        `select id, user_id, installation_reference_digest, display_name, platform,
+                app_version, trust_state, version, authorization_version,
+                last_seen_at, revoked_at, created_at
+         from iam.device_registration
+         where user_id = $1 and installation_reference_digest = $2
+         for update`,
+        [profile.user_id, input.installationReferenceDigest]
+      );
+      let device = existing.rows[0];
+      let created = false;
+      if (device?.trust_state === "REVOKED") {
+        throw identityError("DEVICE_ALREADY_REVOKED");
+      }
+      if (device === undefined) {
+        const inserted = await client.query<DeviceRow>(
+          `insert into iam.device_registration (
+             user_id, installation_reference_digest, display_name, platform,
+             app_version, integrity_state, trust_state, authorization_version,
+             last_seen_at, created_at
+           ) values ($1, $2, $3, $4, $5, 'UNKNOWN', 'UNTRUSTED', $6, $7, $7)
+           returning id, user_id, installation_reference_digest, display_name, platform,
+                     app_version, trust_state, version, authorization_version,
+                     last_seen_at, revoked_at, created_at`,
+          [
+            profile.user_id,
+            input.installationReferenceDigest,
+            input.displayName,
+            input.platform,
+            input.appVersion,
+            asNumber(profile.authorization_version),
+            input.now
+          ]
+        );
+        device = requireConsistentRow(inserted.rows[0]);
+        created = true;
+      }
+
+      await client.query(
+        `update iam.adult_session
+         set device_id = $2, last_seen_at = $3, version = version + 1
+         where id = $1 and device_id is distinct from $2`,
+        [session.id, device.id, input.now]
+      );
+      await this.appendAudit(client, {
+        actorType: "USER",
+        actorId: profile.user_id,
+        action: "IH_DEVICE_REGISTER",
+        resourceType: "device_registration",
+        resourceId: device.id,
+        correlationId: input.command.correlationId,
+        idempotencyReference: idempotency.id,
+        metadata: {
+          created,
+          platform: input.platform,
+          integrity_result_provided: input.integrityResultProvided,
+          trust_state: device.trust_state,
+          policy_version: policy.policy_version,
+          max_trusted_devices_per_account: policy.max_trusted_devices_per_account,
+          max_trusted_devices_per_household: policy.max_trusted_devices_per_household
+        }
+      });
+      if (created) {
+        await this.appendEvent(client, {
+          eventType: "DeviceTrustChanged",
+          aggregateId: aggregateId("DEVICE", device.id),
+          aggregateVersion: device.version,
+          actorId: profile.user_id,
+          correlationId: input.command.correlationId,
+          payload: {
+            account_id: profile.user_id,
+            device_id: device.id,
+            state: device.trust_state,
+            version: device.version,
+            authorization_version: asNumber(device.authorization_version)
+          }
+        });
+      }
+      await this.completeIdempotency(client, idempotency.id, 201, device.id, input.now);
+      return toDeviceProjection(device);
+    });
+  }
+
+  public async listSessions(
+    actor: AuthenticatedAdult,
+    correlationId: string
+  ): Promise<readonly AdultSessionProjection[]> {
+    void correlationId;
+    return this.transaction(async (client) => {
+      const now = new Date();
+      await this.requireActiveActor(client, actor, now);
+      const result = await client.query<AdultSessionRow>(
+        `select id, user_id, device_id, state, issued_at, last_seen_at, expires_at,
+                version, authorization_version
+         from iam.adult_session
+         where user_id = $1
+         order by issued_at desc, id
+         limit 100`,
+        [actor.accountId]
+      );
+      return result.rows.map((row) => toSessionProjection(row, now));
     });
   }
 
@@ -1249,6 +1463,247 @@ export class PostgresIdentityRepository implements IdentityRepository {
     });
   }
 
+  public async revokeDevice(
+    input: Parameters<IdentityRepository["revokeDevice"]>[0]
+  ): Promise<VersionedCommandResult> {
+    return this.transaction(async (client) => {
+      const idempotency = await this.beginIdempotency(client, {
+        actorId: input.actor.accountId,
+        commandId: "IH_DEVICE_REVOKE",
+        targetResource: input.deviceId,
+        command: input.command,
+        fingerprint: input.fingerprint,
+        now: input.now
+      });
+      if (idempotency.replayed) {
+        const replay = await client.query<DeviceRow>(
+          `select id, user_id, installation_reference_digest, display_name, platform,
+                  app_version, trust_state, version, authorization_version,
+                  last_seen_at, revoked_at, created_at
+           from iam.device_registration where id = $1 and user_id = $2`,
+          [input.deviceId, input.actor.accountId]
+        );
+        const row = requireConsistentRow(replay.rows[0]);
+        return {
+          resource_id: row.id,
+          version: row.version,
+          authorization_version: asNumber(row.authorization_version)
+        };
+      }
+
+      const { profile } = await this.requireActiveActor(client, input.actor, input.now);
+      const selected = await client.query<DeviceRow>(
+        `select id, user_id, installation_reference_digest, display_name, platform,
+                app_version, trust_state, version, authorization_version,
+                last_seen_at, revoked_at, created_at
+         from iam.device_registration where id = $1 and user_id = $2 for update`,
+        [input.deviceId, profile.user_id]
+      );
+      const device = selected.rows[0];
+      if (device === undefined) {
+        throw identityError("SERVICE_PERMISSION_DENIED");
+      }
+      if (device.trust_state === "REVOKED") {
+        throw identityError("DEVICE_ALREADY_REVOKED");
+      }
+      if (asNumber(device.authorization_version) !== input.expectedAuthorizationVersion) {
+        throw identityError("STALE_RESOURCE_VERSION", {
+          current_version: asNumber(device.authorization_version)
+        });
+      }
+      if (input.stepUpIntentId !== undefined) {
+        await this.requireUnusedStepUp(client, {
+          intentId: input.stepUpIntentId,
+          accountId: profile.user_id,
+          actionDigest: input.actionDigest,
+          now: input.now
+        });
+      }
+
+      const nextVersion = device.version + 1;
+      const nextAuthorizationVersion = asNumber(device.authorization_version) + 1;
+      await client.query(
+        `update iam.device_registration
+         set trust_state = 'REVOKED', revoked_at = $2, version = $3,
+             authorization_version = $4
+         where id = $1`,
+        [device.id, input.now, nextVersion, nextAuthorizationVersion]
+      );
+      const revokedSessions = await client.query<{
+        id: string;
+        device_id: string | null;
+        version: number;
+        authorization_version: string | number;
+      }>(
+        `update iam.adult_session
+         set state = 'REVOKED', revoked_at = $2, version = version + 1,
+             authorization_version = authorization_version + 1
+         where device_id = $1 and user_id = $3 and state = 'ACTIVE'
+         returning id, device_id, version, authorization_version`,
+        [device.id, input.now, profile.user_id]
+      );
+      await this.appendAudit(client, {
+        actorType: "USER",
+        actorId: profile.user_id,
+        action: "IH_DEVICE_REVOKE",
+        resourceType: "device_registration",
+        resourceId: device.id,
+        correlationId: input.command.correlationId,
+        idempotencyReference: idempotency.id,
+        metadata: {
+          ...(input.stepUpIntentId === undefined
+            ? {}
+            : { step_up_intent_id: input.stepUpIntentId }),
+          reason_code: input.reasonCode,
+          before_version: device.version,
+          after_version: nextVersion,
+          revoked_session_count: revokedSessions.rowCount
+        }
+      });
+      await this.appendEvent(client, {
+        eventType: "DeviceTrustChanged",
+        aggregateId: aggregateId("DEVICE", device.id),
+        aggregateVersion: nextVersion,
+        actorId: profile.user_id,
+        correlationId: input.command.correlationId,
+        payload: {
+          account_id: profile.user_id,
+          device_id: device.id,
+          state: "REVOKED",
+          version: nextVersion,
+          authorization_version: nextAuthorizationVersion,
+          reason_code: input.reasonCode
+        }
+      });
+      for (const session of revokedSessions.rows) {
+        await this.appendEvent(client, {
+          eventType: "SessionRevoked",
+          aggregateId: aggregateId("SESSION", session.id),
+          aggregateVersion: session.version,
+          actorId: profile.user_id,
+          correlationId: input.command.correlationId,
+          payload: {
+            account_id: profile.user_id,
+            session_id: session.id,
+            ...(session.device_id === null ? {} : { device_id: session.device_id }),
+            authorization_version: asNumber(session.authorization_version),
+            reason_code: "DEVICE_REVOKED"
+          }
+        });
+      }
+      await this.completeIdempotency(client, idempotency.id, 200, device.id, input.now);
+      return {
+        resource_id: device.id,
+        version: nextVersion,
+        authorization_version: nextAuthorizationVersion
+      };
+    });
+  }
+
+  public async revokeSession(
+    input: Parameters<IdentityRepository["revokeSession"]>[0]
+  ): Promise<VersionedCommandResult> {
+    return this.transaction(async (client) => {
+      const idempotency = await this.beginIdempotency(client, {
+        actorId: input.actor.accountId,
+        commandId: "IH_SESSION_REVOKE",
+        targetResource: input.sessionId,
+        command: input.command,
+        fingerprint: input.fingerprint,
+        now: input.now
+      });
+      if (idempotency.replayed) {
+        const replay = await client.query<AdultSessionRow>(
+          `select id, user_id, device_id, state, issued_at, last_seen_at, expires_at,
+                  version, authorization_version
+           from iam.adult_session where id = $1 and user_id = $2`,
+          [input.sessionId, input.actor.accountId]
+        );
+        const row = requireConsistentRow(replay.rows[0]);
+        return {
+          resource_id: row.id,
+          version: row.version,
+          authorization_version: asNumber(row.authorization_version)
+        };
+      }
+
+      const { profile } = await this.requireActiveActor(client, input.actor, input.now);
+      const selected = await client.query<AdultSessionRow>(
+        `select id, user_id, device_id, state, issued_at, last_seen_at, expires_at,
+                version, authorization_version
+         from iam.adult_session where id = $1 and user_id = $2 for update`,
+        [input.sessionId, profile.user_id]
+      );
+      const session = selected.rows[0];
+      if (session === undefined) {
+        throw identityError("SERVICE_PERMISSION_DENIED");
+      }
+      if (session.state !== "ACTIVE" || session.expires_at.getTime() <= input.now.getTime()) {
+        throw identityError("SESSION_ALREADY_REVOKED");
+      }
+      if (asNumber(session.authorization_version) !== input.expectedAuthorizationVersion) {
+        throw identityError("STALE_RESOURCE_VERSION", {
+          current_version: asNumber(session.authorization_version)
+        });
+      }
+      if (input.stepUpIntentId !== undefined) {
+        await this.requireUnusedStepUp(client, {
+          intentId: input.stepUpIntentId,
+          accountId: profile.user_id,
+          actionDigest: input.actionDigest,
+          now: input.now
+        });
+      }
+
+      const nextVersion = session.version + 1;
+      const nextAuthorizationVersion = asNumber(session.authorization_version) + 1;
+      await client.query(
+        `update iam.adult_session
+         set state = 'REVOKED', revoked_at = $2, version = $3,
+             authorization_version = $4
+         where id = $1`,
+        [session.id, input.now, nextVersion, nextAuthorizationVersion]
+      );
+      await this.appendAudit(client, {
+        actorType: "USER",
+        actorId: profile.user_id,
+        action: "IH_SESSION_REVOKE",
+        resourceType: "adult_session",
+        resourceId: session.id,
+        correlationId: input.command.correlationId,
+        idempotencyReference: idempotency.id,
+        metadata: {
+          ...(input.stepUpIntentId === undefined
+            ? {}
+            : { step_up_intent_id: input.stepUpIntentId }),
+          reason_code: input.reasonCode,
+          before_version: session.version,
+          after_version: nextVersion
+        }
+      });
+      await this.appendEvent(client, {
+        eventType: "SessionRevoked",
+        aggregateId: aggregateId("SESSION", session.id),
+        aggregateVersion: nextVersion,
+        actorId: profile.user_id,
+        correlationId: input.command.correlationId,
+        payload: {
+          account_id: profile.user_id,
+          session_id: session.id,
+          ...(session.device_id === null ? {} : { device_id: session.device_id }),
+          authorization_version: nextAuthorizationVersion,
+          reason_code: "SECURITY_ACTION"
+        }
+      });
+      await this.completeIdempotency(client, idempotency.id, 200, session.id, input.now);
+      return {
+        resource_id: session.id,
+        version: nextVersion,
+        authorization_version: nextAuthorizationVersion
+      };
+    });
+  }
+
   public async revokeCurrentSession(
     input: Parameters<IdentityRepository["revokeCurrentSession"]>[0]
   ): Promise<VersionedCommandResult> {
@@ -1276,11 +1731,13 @@ export class PostgresIdentityRepository implements IdentityRepository {
       }
       const { profile, session } = await this.requireActiveActor(client, input.actor, input.now);
       const nextVersion = session.version + 1;
+      const nextAuthorizationVersion = asNumber(session.authorization_version) + 1;
       await client.query(
         `update iam.adult_session
-         set state = 'REVOKED', revoked_at = $2, version = $3
+         set state = 'REVOKED', revoked_at = $2, version = $3,
+             authorization_version = $4
          where id = $1`,
-        [session.id, input.now, nextVersion]
+        [session.id, input.now, nextVersion, nextAuthorizationVersion]
       );
       await this.appendAudit(client, {
         actorType: "USER",
@@ -1300,7 +1757,7 @@ export class PostgresIdentityRepository implements IdentityRepository {
         payload: {
           account_id: profile.user_id,
           session_id: session.id,
-          authorization_version: asNumber(profile.authorization_version),
+          authorization_version: nextAuthorizationVersion,
           reason_code: "CURRENT_LOGOUT"
         }
       });
@@ -1308,7 +1765,7 @@ export class PostgresIdentityRepository implements IdentityRepository {
       return {
         resource_id: session.id,
         version: nextVersion,
-        authorization_version: asNumber(profile.authorization_version)
+        authorization_version: nextAuthorizationVersion
       };
     });
   }
@@ -1356,10 +1813,11 @@ export class PostgresIdentityRepository implements IdentityRepository {
       const nextAuthorizationVersion = asNumber(profile.authorization_version) + 1;
       const revoked = await client.query<{ id: string; version: number }>(
         `update iam.adult_session
-         set state = 'REVOKED', revoked_at = $2, version = version + 1
+         set state = 'REVOKED', revoked_at = $2, version = version + 1,
+             authorization_version = $3
          where user_id = $1 and state = 'ACTIVE'
          returning id, version`,
-        [profile.user_id, input.now]
+        [profile.user_id, input.now, nextAuthorizationVersion]
       );
       await client.query(
         `update iam.profile
@@ -1418,6 +1876,26 @@ export class UnavailableIdentityRepository implements IdentityRepository {
   }
 
   public listFamilies(): Promise<readonly FamilySummary[]> {
+    return this.unavailable();
+  }
+
+  public listDevices(): Promise<readonly DeviceProjection[]> {
+    return this.unavailable();
+  }
+
+  public registerDevice(): Promise<DeviceProjection> {
+    return this.unavailable();
+  }
+
+  public revokeDevice(): Promise<VersionedCommandResult> {
+    return this.unavailable();
+  }
+
+  public listSessions(): Promise<readonly AdultSessionProjection[]> {
+    return this.unavailable();
+  }
+
+  public revokeSession(): Promise<VersionedCommandResult> {
     return this.unavailable();
   }
 

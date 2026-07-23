@@ -27,7 +27,7 @@
 ## Verification evidence
 
 - `pnpm db:reset`: migration and synthetic seed pass.
-- `pnpm db:test:rls`: 3 pgTAP files / 17 tests pass.
+- `pnpm db:test:rls`: 4 pgTAP files / 23 tests pass.
 - `pnpm test:contract`: OpenAPI and JSON Schema tests pass.
 - `pnpm test:integration`: replay/conflict, forged session, factor/step-up, recovery/session rotation, audit rollback and event-schema checks pass.
 - Core API unit/HTTP tests cover validation, required headers, uniform challenge response, provider bypass on completed replay and recent-auth denial.
@@ -36,7 +36,7 @@
 ## Remaining task boundaries
 
 - Household aggregate create/read/update is implemented under `TASK-IH-BE-002`; evidence is recorded in `HOUSEHOLD_IMPLEMENTATION_STATUS.md`.
-- Invitations, membership lifecycle and ChildProfile commands: `TASK-IH-BE-003..004`.
-- Device/session inventory and device revocation/offline paths: `TASK-IH-BE-005` / `TASK-IH-API-003`.
+- Invitations, membership lifecycle and ChildProfile commands are implemented under `TASK-IH-BE-003..004`; evidence is recorded in `HOUSEHOLD_IMPLEMENTATION_STATUS.md` and `TRACEABILITY_UPDATE.md`.
+- Device/session inventory, registration and revocation are implemented under `TASK-IH-BE-005`; evidence and remaining trust/offline boundaries are recorded in `DEVICE_SESSION_IMPLEMENTATION_STATUS.md`.
 - Privacy/deactivation workflows, production provider adapter, outbox publisher/consumer deployment and operational rate limiter require their approved follow-on tasks.
 - Mobile/operator UI, deterministic renders and human visual approval remain untouched.

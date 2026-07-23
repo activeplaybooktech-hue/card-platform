@@ -1,9 +1,12 @@
 import type {
   AdultAccountProjection,
+  AdultSessionProjection,
   AuthChallengeAcknowledgement,
   AuthSessionResult,
   AuthenticatedAdult,
   AuthenticationMethod,
+  DevicePlatform,
+  DeviceProjection,
   FamilySummary,
   IdentityPurpose,
   StepUpIntentProjection,
@@ -93,6 +96,47 @@ export interface StoredChallenge {
 export interface IdentityRepository {
   getAdult(actor: AuthenticatedAdult, correlationId: string): Promise<AdultAccountProjection>;
   listFamilies(actor: AuthenticatedAdult, correlationId: string): Promise<readonly FamilySummary[]>;
+  listDevices(
+    actor: AuthenticatedAdult,
+    correlationId: string
+  ): Promise<readonly DeviceProjection[]>;
+  registerDevice(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly installationReferenceDigest: string;
+    readonly platform: DevicePlatform;
+    readonly appVersion: string;
+    readonly displayName: string | null;
+    readonly integrityResultProvided: boolean;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+  }): Promise<DeviceProjection>;
+  revokeDevice(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly deviceId: string;
+    readonly expectedAuthorizationVersion: number;
+    readonly reasonCode: string;
+    readonly stepUpIntentId?: string;
+    readonly actionDigest: string;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+  }): Promise<VersionedCommandResult>;
+  listSessions(
+    actor: AuthenticatedAdult,
+    correlationId: string
+  ): Promise<readonly AdultSessionProjection[]>;
+  revokeSession(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly sessionId: string;
+    readonly expectedAuthorizationVersion: number;
+    readonly reasonCode: string;
+    readonly stepUpIntentId?: string;
+    readonly actionDigest: string;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+  }): Promise<VersionedCommandResult>;
   replayChallengeRequest(input: {
     readonly purpose: IdentityPurpose;
     readonly subjectDigest: string;

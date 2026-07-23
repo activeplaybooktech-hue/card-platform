@@ -39,6 +39,52 @@ describe("authorization foundation", () => {
     ).toMatchObject({ allowed: false, reason: "RECENT_AUTH_REQUIRED" });
   });
 
+  it("allows self-service device/session reads but denies support and security actors", () => {
+    const now = new Date("2026-07-22T00:00:00.000Z");
+    for (const commandId of ["IH_DEVICE_LIST", "IH_DEVICE_REGISTER", "IH_SESSION_LIST"] as const) {
+      expect(
+        evaluateIdentityCommand(
+          commandId,
+          { actorType: "ADULT_AUTHENTICATED", authenticatedAt: now },
+          now
+        )
+      ).toMatchObject({ allowed: true });
+      expect(evaluateIdentityCommand(commandId, { actorType: "SUPPORT" }, now)).toMatchObject({
+        allowed: false,
+        reason: "ACTOR_NOT_ALLOWED"
+      });
+      expect(evaluateIdentityCommand(commandId, { actorType: "SECURITY" }, now)).toMatchObject({
+        allowed: false,
+        reason: "ACTOR_NOT_ALLOWED"
+      });
+    }
+  });
+
+  it("uses five minutes for device revoke and fifteen minutes for session revoke", () => {
+    const authenticatedAt = new Date("2026-07-22T00:00:00.000Z");
+    expect(
+      evaluateIdentityCommand(
+        "IH_DEVICE_REVOKE",
+        { actorType: "ADULT_AUTHENTICATED", authenticatedAt },
+        new Date("2026-07-22T00:05:00.001Z")
+      )
+    ).toMatchObject({ allowed: false, reason: "RECENT_AUTH_REQUIRED" });
+    expect(
+      evaluateIdentityCommand(
+        "IH_SESSION_REVOKE",
+        { actorType: "ADULT_AUTHENTICATED", authenticatedAt },
+        new Date("2026-07-22T00:14:59.999Z")
+      )
+    ).toMatchObject({ allowed: true, reason: "RECENT_AUTH_VALID" });
+    expect(
+      evaluateIdentityCommand(
+        "IH_SESSION_REVOKE",
+        { actorType: "ADULT_AUTHENTICATED", authenticatedAt },
+        new Date("2026-07-22T00:15:00.001Z")
+      )
+    ).toMatchObject({ allowed: false, reason: "RECENT_AUTH_REQUIRED" });
+  });
+
   it("allows every active Household role to read but only administrators to update", () => {
     const now = new Date("2026-07-22T00:15:00.000Z");
     const caregiver = {

@@ -8,6 +8,7 @@ const correlationId = "60000000-0000-4000-8000-000000000010";
 const accountId = "20000000-0000-4000-8000-000000000010";
 const sessionId = "30000000-0000-4000-8000-000000000010";
 const challengeId = "10000000-0000-4000-8000-000000000010";
+const deviceId = "70000000-0000-4000-8000-000000000010";
 const actor = {
   accountId,
   sessionId,
@@ -36,6 +37,52 @@ describe("Identity HTTP contract seam", () => {
       })
     ),
     listCurrentAdultFamilies: vi.fn(() => Promise.resolve([])),
+    listCurrentAdultDevices: vi.fn(() =>
+      Promise.resolve([
+        {
+          device_id: deviceId,
+          display_name: null,
+          platform: "ANDROID",
+          app_version: "1.0.0",
+          trust_state: "UNTRUSTED",
+          last_seen_at: "2026-07-22T10:00:00.000Z",
+          version: 1,
+          authorization_version: 1
+        }
+      ])
+    ),
+    registerCurrentAdultDevice: vi.fn(() =>
+      Promise.resolve({
+        device_id: deviceId,
+        display_name: null,
+        platform: "ANDROID",
+        app_version: "1.0.0",
+        trust_state: "UNTRUSTED",
+        last_seen_at: "2026-07-22T10:00:00.000Z",
+        version: 1,
+        authorization_version: 1
+      })
+    ),
+    revokeCurrentAdultDevice: vi.fn(() =>
+      Promise.resolve({ resource_id: deviceId, version: 2, authorization_version: 2 })
+    ),
+    listCurrentAdultSessions: vi.fn(() =>
+      Promise.resolve([
+        {
+          session_id: sessionId,
+          device_id: deviceId,
+          state: "ACTIVE",
+          issued_at: "2026-07-22T09:00:00.000Z",
+          last_seen_at: "2026-07-22T10:00:00.000Z",
+          expires_at: "2026-07-22T11:00:00.000Z",
+          version: 1,
+          authorization_version: 1
+        }
+      ])
+    ),
+    revokeCurrentAdultSession: vi.fn(() =>
+      Promise.resolve({ resource_id: sessionId, version: 2, authorization_version: 2 })
+    ),
     requestChallenge: vi.fn(() =>
       Promise.resolve({
         challenge_id: challengeId,
@@ -142,6 +189,125 @@ describe("Identity HTTP contract seam", () => {
       expect(identity.getCurrentPermissions).toHaveBeenCalledWith(actor, correlationId);
     } else {
       expect(identity.listCurrentAdultFamilies).toHaveBeenCalledWith(actor, correlationId);
+    }
+  });
+
+  it.each([
+    ["/v1/me/devices", "listCurrentAdultDevices"],
+    ["/v1/me/sessions", "listCurrentAdultSessions"]
+  ] as const)("exposes the minimal security projection at %s", async (url, method) => {
+    const response = await application.inject({
+      method: "GET",
+      url,
+      headers: { authorization: "Bearer synthetic-token", "x-correlation-id": correlationId }
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.headers["x-correlation-id"]).toBe(correlationId);
+    if (method === "listCurrentAdultDevices") {
+      expect(identity.listCurrentAdultDevices).toHaveBeenCalledWith(actor, correlationId);
+    } else {
+      expect(identity.listCurrentAdultSessions).toHaveBeenCalledWith(actor, correlationId);
+    }
+  });
+
+  it("registers a provider-neutral device with the required command headers", async () => {
+    const response = await application.inject({
+      method: "POST",
+      url: "/v1/me/devices",
+      headers: {
+        authorization: "Bearer synthetic-token",
+        "idempotency-key": "http-device-register-000001",
+        "x-correlation-id": correlationId
+      },
+      payload: {
+        installation_reference: "synthetic-installation-reference-0001",
+        platform: "ANDROID",
+        app_version: "1.0.0",
+        integrity_result_reference: "80000000-0000-4000-8000-000000000010"
+      }
+    });
+
+    expect(response.statusCode).toBe(201);
+    expect(response.json()).toMatchObject({
+      device_id: deviceId,
+      trust_state: "UNTRUSTED",
+      authorization_version: 1
+    });
+    expect(identity.registerCurrentAdultDevice).toHaveBeenCalledWith(
+      actor,
+      {
+        installation_reference: "synthetic-installation-reference-0001",
+        platform: "ANDROID",
+        app_version: "1.0.0",
+        integrity_result_reference: "80000000-0000-4000-8000-000000000010"
+      },
+      { idempotencyKey: "http-device-register-000001", correlationId }
+    );
+  });
+
+  it("rejects forbidden device metadata before the service boundary", async () => {
+    const response = await application.inject({
+      method: "POST",
+      url: "/v1/me/devices",
+      headers: {
+        authorization: "Bearer synthetic-token",
+        "idempotency-key": "http-device-register-000002",
+        "x-correlation-id": correlationId
+      },
+      payload: {
+        installation_reference: "synthetic-installation-reference-0002",
+        platform: "ANDROID",
+        app_version: "1.0.0",
+        ip_address: "192.0.2.10",
+        precise_location: { latitude: 0, longitude: 0 },
+        camera_frame: "not-allowed",
+        raw_integrity_token: "not-allowed"
+      }
+    });
+
+    expect(response.statusCode).toBe(400);
+    expect(identity.registerCurrentAdultDevice).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["/v1/me/devices/70000000-0000-4000-8000-000000000010/revoke", "revokeCurrentAdultDevice"],
+    ["/v1/me/sessions/30000000-0000-4000-8000-000000000010/revoke", "revokeCurrentAdultSession"]
+  ] as const)("validates and dispatches the revoke command at %s", async (url, method) => {
+    const response = await application.inject({
+      method: "POST",
+      url,
+      headers: {
+        authorization: "Bearer synthetic-token",
+        "idempotency-key": `http-${method}-000001`,
+        "x-correlation-id": correlationId
+      },
+      payload: { expected_authorization_version: 1, reason_code: "USER_REQUEST" }
+    });
+
+    expect(response.statusCode).toBe(200);
+    const expectedBody = {
+      expected_authorization_version: 1,
+      reason_code: "USER_REQUEST"
+    };
+    const expectedMetadata = {
+      idempotencyKey: `http-${method}-000001`,
+      correlationId
+    };
+    if (method === "revokeCurrentAdultDevice") {
+      expect(identity.revokeCurrentAdultDevice).toHaveBeenCalledWith(
+        actor,
+        deviceId,
+        expectedBody,
+        expectedMetadata
+      );
+    } else {
+      expect(identity.revokeCurrentAdultSession).toHaveBeenCalledWith(
+        actor,
+        sessionId,
+        expectedBody,
+        expectedMetadata
+      );
     }
   });
 });

@@ -1,4 +1,5 @@
 import {
+  deviceSessionSliceCommands,
   evaluateIdentityCommand,
   firstIdentitySliceCommands,
   identityPolicyVersion,
@@ -7,10 +8,13 @@ import {
 import {
   normalizeIdentitySubject,
   type AdultAccountProjection,
+  type AdultSessionProjection,
   type AuthChallengeAcknowledgement,
   type AuthSessionResult,
   type AuthenticatedAdult,
   type AuthenticationMethod,
+  type DevicePlatform,
+  type DeviceProjection,
   type FamilySummary,
   type IdentityPurpose,
   type PermissionProjection,
@@ -59,6 +63,9 @@ const recoveryReceiptSchema = z.object({
   factorReference: z.uuid(),
   sessionExpiresAt: z.date()
 });
+
+const normalizeReasonCode = (reasonCode: string): string =>
+  /^[A-Z][A-Z0-9_]{0,79}$/u.test(reasonCode) ? reasonCode : "UNSPECIFIED";
 
 @Injectable()
 export class IdentityService {
@@ -117,18 +124,20 @@ export class IdentityService {
     const now = this.clock.now();
     return {
       policy_version: identityPolicyVersion,
-      permissions: firstIdentitySliceCommands.map((commandId) => {
-        const decision = evaluateIdentityCommand(
-          commandId,
-          { actorType: "ADULT_AUTHENTICATED", authenticatedAt: actor.authenticatedAt },
-          now
-        );
-        return {
-          command_id: commandId,
-          decision: decision.allowed ? "ALLOW" : "DENY",
-          guard: decision.reason
-        };
-      })
+      permissions: [...firstIdentitySliceCommands, ...deviceSessionSliceCommands].map(
+        (commandId) => {
+          const decision = evaluateIdentityCommand(
+            commandId,
+            { actorType: "ADULT_AUTHENTICATED", authenticatedAt: actor.authenticatedAt },
+            now
+          );
+          return {
+            command_id: commandId,
+            decision: decision.allowed ? "ALLOW" : "DENY",
+            guard: decision.reason
+          };
+        }
+      )
     };
   }
 
@@ -276,7 +285,8 @@ export class IdentityService {
       "RECOVERY",
       "FACTOR_CHANGE",
       "OWNER_TRANSFER",
-      "REVOKE_ALL"
+      "REVOKE_ALL",
+      "DEVICE_REVOKE"
     ]);
     const ttlMilliseconds = (highRisk.has(body.purpose) ? 300 : 900) * 1000;
     const now = this.clock.now();
@@ -381,6 +391,112 @@ export class IdentityService {
     });
   }
 
+  public async listCurrentAdultDevices(
+    actor: AuthenticatedAdult,
+    correlationId: string
+  ): Promise<readonly DeviceProjection[]> {
+    this.assertAllowed("IH_DEVICE_LIST", {
+      actorType: "ADULT_AUTHENTICATED",
+      authenticatedAt: actor.authenticatedAt
+    });
+    return this.repository.listDevices(actor, correlationId);
+  }
+
+  public async registerCurrentAdultDevice(
+    actor: AuthenticatedAdult,
+    body: {
+      readonly installation_reference: string;
+      readonly platform: DevicePlatform;
+      readonly app_version: string;
+      readonly display_name?: string | null;
+      readonly integrity_result_reference?: string | null;
+    },
+    command: CommandMetadata
+  ): Promise<DeviceProjection> {
+    this.assertAllowed("IH_DEVICE_REGISTER", {
+      actorType: "ADULT_AUTHENTICATED",
+      authenticatedAt: actor.authenticatedAt
+    });
+    return this.repository.registerDevice({
+      actor,
+      installationReferenceDigest: this.digester.digest(body.installation_reference),
+      platform: body.platform,
+      appVersion: body.app_version,
+      displayName: body.display_name ?? null,
+      integrityResultProvided: body.integrity_result_reference != null,
+      command,
+      fingerprint: this.digester.fingerprint(body),
+      now: this.clock.now()
+    });
+  }
+
+  public async revokeCurrentAdultDevice(
+    actor: AuthenticatedAdult,
+    deviceId: string,
+    body: {
+      readonly expected_authorization_version: number;
+      readonly reason_code: string;
+      readonly step_up_intent_id?: string;
+    },
+    command: CommandMetadata
+  ): Promise<VersionedCommandResult> {
+    this.assertAllowed("IH_DEVICE_REVOKE", {
+      actorType: "ADULT_AUTHENTICATED",
+      authenticatedAt:
+        body.step_up_intent_id === undefined ? actor.authenticatedAt : this.clock.now()
+    });
+    return this.repository.revokeDevice({
+      actor,
+      deviceId,
+      expectedAuthorizationVersion: body.expected_authorization_version,
+      reasonCode: normalizeReasonCode(body.reason_code),
+      ...(body.step_up_intent_id === undefined ? {} : { stepUpIntentId: body.step_up_intent_id }),
+      actionDigest: this.digester.digest("step-up:DEVICE_REVOKE"),
+      command,
+      fingerprint: this.digester.fingerprint({ deviceId, ...body }),
+      now: this.clock.now()
+    });
+  }
+
+  public async listCurrentAdultSessions(
+    actor: AuthenticatedAdult,
+    correlationId: string
+  ): Promise<readonly AdultSessionProjection[]> {
+    this.assertAllowed("IH_SESSION_LIST", {
+      actorType: "ADULT_AUTHENTICATED",
+      authenticatedAt: actor.authenticatedAt
+    });
+    return this.repository.listSessions(actor, correlationId);
+  }
+
+  public async revokeCurrentAdultSession(
+    actor: AuthenticatedAdult,
+    sessionId: string,
+    body: {
+      readonly expected_authorization_version: number;
+      readonly reason_code: string;
+      readonly step_up_intent_id?: string;
+    },
+    command: CommandMetadata
+  ): Promise<VersionedCommandResult> {
+    this.assertAllowed("IH_SESSION_REVOKE", {
+      actorType: "ADULT_AUTHENTICATED",
+      authenticatedAt:
+        body.step_up_intent_id === undefined ? actor.authenticatedAt : this.clock.now()
+    });
+    return this.repository.revokeSession({
+      actor,
+      sessionId,
+      expectedAuthorizationVersion: body.expected_authorization_version,
+      reasonCode: normalizeReasonCode(body.reason_code),
+      ...(body.step_up_intent_id === undefined ? {} : { stepUpIntentId: body.step_up_intent_id }),
+      actionDigest: this.digester.digest("step-up:SESSION_REVOKE"),
+      command,
+      fingerprint: this.digester.fingerprint({ sessionId, ...body }),
+      now: this.clock.now()
+    });
+  }
+
   public async revokeAllSessions(
     actor: AuthenticatedAdult,
     body: {
@@ -398,7 +514,7 @@ export class IdentityService {
     return this.repository.revokeAllSessions({
       actor,
       expectedAuthorizationVersion: body.expected_authorization_version,
-      reasonCode: body.reason_code,
+      reasonCode: normalizeReasonCode(body.reason_code),
       ...(body.step_up_intent_id === undefined ? {} : { stepUpIntentId: body.step_up_intent_id }),
       actionDigest: this.digester.digest("step-up:REVOKE_ALL"),
       command,

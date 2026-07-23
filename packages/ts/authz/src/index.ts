@@ -42,7 +42,12 @@ export type IdentityCommandId =
   | "IH_AUTH_LOGOUT_CURRENT"
   | "IH_AUTH_REVOKE_ALL"
   | "IH_IDENTITY_FACTOR_CHANGE"
-  | "IH_IDENTITY_RECOVERY_COMPLETE";
+  | "IH_IDENTITY_RECOVERY_COMPLETE"
+  | "IH_DEVICE_LIST"
+  | "IH_DEVICE_REGISTER"
+  | "IH_DEVICE_REVOKE"
+  | "IH_SESSION_LIST"
+  | "IH_SESSION_REVOKE";
 
 export const firstIdentitySliceCommands = [
   "IH_AUTH_CHALLENGE_REQUEST",
@@ -54,8 +59,16 @@ export const firstIdentitySliceCommands = [
   "IH_IDENTITY_RECOVERY_COMPLETE"
 ] as const satisfies readonly IdentityCommandId[];
 
+export const deviceSessionSliceCommands = [
+  "IH_DEVICE_LIST",
+  "IH_DEVICE_REGISTER",
+  "IH_DEVICE_REVOKE",
+  "IH_SESSION_LIST",
+  "IH_SESSION_REVOKE"
+] as const satisfies readonly IdentityCommandId[];
+
 export interface IdentityActorContext {
-  readonly actorType: "ADULT_PUBLIC" | "ADULT_AUTHENTICATED";
+  readonly actorType: "ADULT_PUBLIC" | "ADULT_AUTHENTICATED" | "SUPPORT" | "SECURITY";
   readonly authenticatedAt?: Date;
   readonly riskRequiresStepUp?: boolean;
 }
@@ -73,13 +86,21 @@ const authenticatedCommands = new Set<IdentityCommandId>([
   "IH_AUTH_LOGOUT_CURRENT",
   "IH_AUTH_REVOKE_ALL",
   "IH_IDENTITY_FACTOR_CHANGE",
-  "IH_IDENTITY_RECOVERY_COMPLETE"
+  "IH_IDENTITY_RECOVERY_COMPLETE",
+  "IH_DEVICE_LIST",
+  "IH_DEVICE_REGISTER",
+  "IH_DEVICE_REVOKE",
+  "IH_SESSION_LIST",
+  "IH_SESSION_REVOKE"
 ]);
 
 const fiveMinuteRecentAuthCommands = new Set<IdentityCommandId>([
   "IH_AUTH_REVOKE_ALL",
-  "IH_IDENTITY_FACTOR_CHANGE"
+  "IH_IDENTITY_FACTOR_CHANGE",
+  "IH_DEVICE_REVOKE"
 ]);
+
+const fifteenMinuteRecentAuthCommands = new Set<IdentityCommandId>(["IH_SESSION_REVOKE"]);
 
 export const evaluateIdentityCommand = (
   commandId: IdentityCommandId,
@@ -87,12 +108,19 @@ export const evaluateIdentityCommand = (
   now: Date
 ): AuthorizationDecision => {
   const allowedCommands =
-    actor.actorType === "ADULT_AUTHENTICATED" ? authenticatedCommands : publicCommands;
+    actor.actorType === "ADULT_AUTHENTICATED"
+      ? authenticatedCommands
+      : actor.actorType === "ADULT_PUBLIC"
+        ? publicCommands
+        : new Set<IdentityCommandId>();
   if (!allowedCommands.has(commandId)) {
     return denyByDefault("ACTOR_NOT_ALLOWED");
   }
 
-  if (!fiveMinuteRecentAuthCommands.has(commandId)) {
+  if (
+    !fiveMinuteRecentAuthCommands.has(commandId) &&
+    !fifteenMinuteRecentAuthCommands.has(commandId)
+  ) {
     return { allowed: true, reason: "POLICY_ALLOWED" };
   }
 
@@ -101,7 +129,8 @@ export const evaluateIdentityCommand = (
   }
 
   const ageMilliseconds = now.getTime() - actor.authenticatedAt.getTime();
-  if (ageMilliseconds < 0 || ageMilliseconds > 300_000) {
+  const maximumAge = fifteenMinuteRecentAuthCommands.has(commandId) ? 900_000 : 300_000;
+  if (ageMilliseconds < 0 || ageMilliseconds > maximumAge) {
     return denyByDefault("RECENT_AUTH_REQUIRED");
   }
 

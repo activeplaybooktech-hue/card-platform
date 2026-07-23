@@ -54,6 +54,13 @@ const revokeSchema = z.strictObject({
   reason_code: z.string().min(1).max(80),
   step_up_intent_id: uuid.optional()
 });
+const registerDeviceSchema = z.strictObject({
+  installation_reference: z.string().min(16).max(256),
+  platform: z.enum(["IOS", "ANDROID", "WEB"]),
+  app_version: z.string().min(1).max(40),
+  display_name: z.string().max(80).nullable().optional(),
+  integrity_result_reference: uuid.nullable().optional()
+});
 
 const commandMetadata = (request: IdentityRequest): CommandMetadata => {
   const idempotencyKey = request.headers["idempotency-key"];
@@ -185,6 +192,96 @@ export class IdentityController {
   ) {
     const actor = await this.identity.authenticate(authorization);
     return this.identity.revokeCurrentSession(actor, commandMetadata(request));
+  }
+
+  @Get("me/devices")
+  public async listCurrentAdultDevices(
+    @Headers("authorization") authorization: string | undefined,
+    @Req() request: IdentityRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.identity.listCurrentAdultDevices(actor, correlationId(request));
+  }
+
+  @Post("me/devices")
+  @HttpCode(201)
+  public async registerCurrentAdultDevice(
+    @Headers("authorization") authorization: string | undefined,
+    @Body() body: unknown,
+    @Req() request: IdentityRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    const parsed = registerDeviceSchema.parse(body);
+    return this.identity.registerCurrentAdultDevice(
+      actor,
+      {
+        installation_reference: parsed.installation_reference,
+        platform: parsed.platform,
+        app_version: parsed.app_version,
+        ...(parsed.display_name === undefined ? {} : { display_name: parsed.display_name }),
+        ...(parsed.integrity_result_reference === undefined
+          ? {}
+          : { integrity_result_reference: parsed.integrity_result_reference })
+      },
+      commandMetadata(request)
+    );
+  }
+
+  @Post("me/devices/:deviceId/revoke")
+  @HttpCode(200)
+  public async revokeCurrentAdultDevice(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("deviceId") deviceId: string,
+    @Body() body: unknown,
+    @Req() request: IdentityRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    const parsed = revokeSchema.parse(body);
+    return this.identity.revokeCurrentAdultDevice(
+      actor,
+      uuid.parse(deviceId),
+      {
+        expected_authorization_version: parsed.expected_authorization_version,
+        reason_code: parsed.reason_code,
+        ...(parsed.step_up_intent_id === undefined
+          ? {}
+          : { step_up_intent_id: parsed.step_up_intent_id })
+      },
+      commandMetadata(request)
+    );
+  }
+
+  @Get("me/sessions")
+  public async listCurrentAdultSessions(
+    @Headers("authorization") authorization: string | undefined,
+    @Req() request: IdentityRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.identity.listCurrentAdultSessions(actor, correlationId(request));
+  }
+
+  @Post("me/sessions/:sessionId/revoke")
+  @HttpCode(200)
+  public async revokeCurrentAdultSession(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("sessionId") sessionId: string,
+    @Body() body: unknown,
+    @Req() request: IdentityRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    const parsed = revokeSchema.parse(body);
+    return this.identity.revokeCurrentAdultSession(
+      actor,
+      uuid.parse(sessionId),
+      {
+        expected_authorization_version: parsed.expected_authorization_version,
+        reason_code: parsed.reason_code,
+        ...(parsed.step_up_intent_id === undefined
+          ? {}
+          : { step_up_intent_id: parsed.step_up_intent_id })
+      },
+      commandMetadata(request)
+    );
   }
 
   @Post("me/sessions/revoke-all")

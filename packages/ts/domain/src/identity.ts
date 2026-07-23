@@ -67,6 +67,34 @@ export interface VersionedCommandResult {
   readonly authorization_version: number;
 }
 
+export const devicePlatforms = ["IOS", "ANDROID", "WEB"] as const;
+export type DevicePlatform = (typeof devicePlatforms)[number];
+
+export const deviceTrustStates = ["UNTRUSTED", "TRUST_PENDING", "TRUSTED", "REVOKED"] as const;
+export type DeviceTrustState = (typeof deviceTrustStates)[number];
+
+export interface DeviceProjection {
+  readonly device_id: string;
+  readonly display_name: string | null;
+  readonly platform: DevicePlatform;
+  readonly app_version: string;
+  readonly trust_state: DeviceTrustState;
+  readonly last_seen_at: string | null;
+  readonly version: number;
+  readonly authorization_version: number;
+}
+
+export interface AdultSessionProjection {
+  readonly session_id: string;
+  readonly device_id: string | null;
+  readonly state: "ACTIVE" | "REVOKED" | "EXPIRED";
+  readonly issued_at: string;
+  readonly last_seen_at: string | null;
+  readonly expires_at: string;
+  readonly authorization_version: number;
+  readonly version: number;
+}
+
 export interface AuthenticatedAdult {
   readonly accountId: string;
   readonly sessionId: string;
@@ -79,7 +107,11 @@ export interface AuthenticatedAdult {
 export interface IdentityDomainEvent<Payload extends Readonly<Record<string, unknown>>> {
   readonly eventId: string;
   readonly eventType:
-    "IdentityAccountChanged" | "AuthenticationFactorChanged" | "RecoveryChanged" | "SessionRevoked";
+    | "IdentityAccountChanged"
+    | "AuthenticationFactorChanged"
+    | "RecoveryChanged"
+    | "DeviceTrustChanged"
+    | "SessionRevoked";
   readonly eventVersion: 1;
   readonly aggregateId: string;
   readonly aggregateVersion: number;

@@ -75,9 +75,16 @@ const definitions = {
     true
   ],
   SESSION_REVOKED: [401, "Phiên đăng nhập đã kết thúc. Vui lòng đăng nhập lại.", false],
+  DEVICE_ALREADY_REVOKED: [409, "Thiết bị này đã không còn quyền truy cập.", false],
+  SESSION_ALREADY_REVOKED: [409, "Phiên đăng nhập này đã kết thúc.", false],
+  DEVICE_LIMIT_REACHED: [
+    409,
+    "Đã đạt số thiết bị được tin cậy. Hãy thu hồi một thiết bị cũ trước.",
+    false
+  ],
   RATE_LIMITED: [429, "Bạn thao tác quá nhanh. Vui lòng thử lại sau.", true],
   AUDIT_WRITE_FAILED: [503, "Hệ thống tạm thời chưa thể thực hiện thao tác này.", true],
-  SERVICE_PERMISSION_DENIED: [503, "Dịch vụ tạm thời chưa sẵn sàng.", true],
+  SERVICE_PERMISSION_DENIED: [403, "Bạn không có quyền thực hiện thao tác này.", false],
   TRACE_CONTEXT_MISSING: [400, "Yêu cầu chưa đầy đủ. Vui lòng thử lại.", true]
 } as const;
 
