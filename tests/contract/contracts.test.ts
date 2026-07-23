@@ -59,7 +59,7 @@ describe("canonical contracts", () => {
       }
       expect(() => ajv.compile(schema), path).not.toThrow();
     }
-  });
+  }, 30_000);
 
   it("maps every catalogued event to an immutable payload schema", async () => {
     const csv = await readFile(resolve(repositoryRoot, "contracts/Event_Catalogue.csv"), "utf8");

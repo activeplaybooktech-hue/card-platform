@@ -53,7 +53,11 @@ const schemaFiles = (directory) =>
   readdirSync(resolve(repositoryRoot, directory), { withFileTypes: true })
     .flatMap((entry) => {
       const path = `${directory}/${entry.name}`;
-      return entry.isDirectory() ? schemaFiles(path) : entry.name.endsWith(".json") ? [path] : [];
+      return entry.isDirectory()
+        ? schemaFiles(path)
+        : entry.name.endsWith(".schema.json")
+          ? [path]
+          : [];
     })
     .sort((left, right) => left.localeCompare(right));
 

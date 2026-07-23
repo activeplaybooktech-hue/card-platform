@@ -15,3 +15,5 @@ TEST-REL-002,DR,Rollback,Last-known-good release restored within target,P0
 TEST-TWIN-001,Contract,Twin parity,Mismatched visual/edition/event fails validation,P0
 TEST-PHYS-001,Physical,Public/private code separation,Public identifier cannot activate ownership,P0
 TEST-PRIV-001,Privacy,Camera persistence,No camera frame written by default,P0
+TEST-FAM-002,Security/Integration,Invitation terminal race,Accept and authorized revoke commit exactly one terminal invitation outcome,P0
+TEST-FAM-003,Security/Integration,Membership authorization version,Concurrent updates have one winner and revoked membership loses Household access immediately,P0

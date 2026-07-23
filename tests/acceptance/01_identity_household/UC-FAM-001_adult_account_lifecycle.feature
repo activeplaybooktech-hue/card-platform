@@ -1,4 +1,4 @@
-@baseline_IDENTITY-HOUSEHOLD-1.0 @UC-FAM-001
+@baseline_IDENTITY-HOUSEHOLD-1.1 @UC-FAM-001 @backend_implemented @ui_pending
 Feature: Adult account lifecycle
 
   Rule: Adult authentication commands are idempotent and do not enumerate accounts
@@ -34,4 +34,3 @@ Feature: Adult account lifecycle
       When the client submits a child password or login credential
       Then the backend rejects the field
       And no authentication principal is created for the child
-

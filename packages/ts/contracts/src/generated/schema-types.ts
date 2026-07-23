@@ -225,6 +225,432 @@ version: number
 authorization_version: number
 }
 
+// Source: contracts/schemas/events/ownership-entitlement/1.2/ChargebackReviewRequired.payload.schema.json
+export interface ChargebackReviewRequiredPayloadV12 {
+event_id: string
+occurred_at: string
+case_ref: string
+source_ref: string
+reason_category: string
+risk_tier: string
+state: string
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/EffectiveEntitlementChanged.payload.schema.json
+export interface EffectiveEntitlementChangedPayloadV12 {
+event_id: string
+occurred_at: string
+subject_scope_ref: string
+source_categories: string[]
+availability: ("ALLOW" | "DENY" | "REVALIDATION_REQUIRED")
+effective_until: string
+projection_version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/GiftClaimed.payload.schema.json
+export interface GiftClaimedPayloadV12 {
+event_id: string
+occurred_at: string
+gift_ref: string
+ownership_ref: string
+recipient_ref: string
+claimed_at: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/GiftPrepared.payload.schema.json
+export interface GiftPreparedPayloadV12 {
+event_id: string
+occurred_at: string
+gift_ref: string
+source_ref: string
+recipient_binding_type: string
+expires_at: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/GiftStateChanged.payload.schema.json
+export interface GiftStateChangedPayloadV12 {
+event_id: string
+occurred_at: string
+gift_ref: string
+from_state: string
+to_state: string
+reason_category: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/HouseholdAccessGranted.payload.schema.json
+export interface HouseholdAccessGrantedPayloadV12 {
+event_id: string
+occurred_at: string
+grant_ref: string
+ownership_ref: string
+household_ref: string
+scope_ref: string
+state: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/HouseholdAccessGrantStateChanged.payload.schema.json
+export interface HouseholdAccessGrantStateChangedPayloadV12 {
+event_id: string
+occurred_at: string
+grant_ref: string
+ownership_ref: string
+from_state: string
+to_state: string
+scope_digest: string
+reason_category: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/HouseholdAccessRevoked.payload.schema.json
+export interface HouseholdAccessRevokedPayloadV12 {
+event_id: string
+occurred_at: string
+grant_ref: string
+ownership_ref: string
+scope_ref: string
+revoked_at: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/MandatoryRemedyAdjustmentRecorded.payload.schema.json
+export interface MandatoryRemedyAdjustmentRecordedPayloadV12 {
+event_id: string
+occurred_at: string
+adjustment_ref: string
+source_type: string
+affected_source_ref: string
+effect_category: string
+state: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/OfflineLicenseIssued.payload.schema.json
+export interface OfflineLicenseIssuedPayloadV12 {
+event_id: string
+occurred_at: string
+license_ref: string
+lineage_ref: string
+device_ref: string
+scope_digest: string
+issued_at: string
+expires_at: string
+policy_version: number
+revocation_version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/OfflineLicenseReplaced.payload.schema.json
+export interface OfflineLicenseReplacedPayloadV12 {
+event_id: string
+occurred_at: string
+old_license_ref: string
+new_license_ref: string
+lineage_ref: string
+expires_at: string
+policy_version: number
+revocation_version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/OfflineLicenseRevoked.payload.schema.json
+export interface OfflineLicenseRevokedPayloadV12 {
+event_id: string
+occurred_at: string
+license_ref: string
+lineage_ref: string
+reason_category: string
+revoked_at: string
+revocation_version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/OfflineLicenseStateChanged.payload.schema.json
+export interface OfflineLicenseStateChangedPayloadV12 {
+event_id: string
+occurred_at: string
+license_ref: string
+lineage_ref: string
+from_state: string
+to_state: string
+reason_category: string
+expires_at: string
+revocation_version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/OwnershipRightCreated.payload.schema.json
+export interface OwnershipRightCreatedPayloadV12 {
+event_id: string
+occurred_at: string
+ownership_ref: string
+owner_person_ref: string
+source_type: string
+source_ref: string
+state: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/OwnershipRightStateChanged.payload.schema.json
+export interface OwnershipRightStateChangedPayloadV12 {
+event_id: string
+occurred_at: string
+ownership_ref: string
+from_state: string
+to_state: string
+reason_category: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/OwnershipTransferAccepted.payload.schema.json
+export interface OwnershipTransferAcceptedPayloadV12 {
+event_id: string
+occurred_at: string
+transfer_ref: string
+ownership_ref: string
+recipient_ref: string
+accepted_at: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/OwnershipTransferred.payload.schema.json
+export interface OwnershipTransferredPayloadV12 {
+event_id: string
+occurred_at: string
+transfer_ref: string
+ownership_ref: string
+prior_owner_ref: string
+new_owner_ref: string
+completed_at: string
+ownership_version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/OwnershipTransferRequested.payload.schema.json
+export interface OwnershipTransferRequestedPayloadV12 {
+event_id: string
+occurred_at: string
+transfer_ref: string
+ownership_ref: string
+owner_ref: string
+recipient_ref: string
+expires_at: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/OwnershipTransferStateChanged.payload.schema.json
+export interface OwnershipTransferStateChangedPayloadV12 {
+event_id: string
+occurred_at: string
+transfer_ref: string
+ownership_ref: string
+from_state: string
+to_state: string
+reason_category: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/PackActivated.payload.schema.json
+export interface PackActivatedPayloadV12 {
+event_id: string
+occurred_at: string
+pack_ref: string
+ownership_ref: string
+actor_ref: string
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/PackActivationCredentialStateChanged.payload.schema.json
+export interface PackActivationCredentialStateChangedPayloadV12 {
+event_id: string
+occurred_at: string
+credential_ref: string
+pack_ref: string
+from_state: string
+to_state: string
+reason_category: string
+key_version: number
+consumed_outcome_ref: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/PackClaimDisputeStateChanged.payload.schema.json
+export interface PackClaimDisputeStateChangedPayloadV12 {
+event_id: string
+occurred_at: string
+case_ref: string
+requester_ref: string
+from_state: string
+to_state: string
+reason_category: string
+evidence_count: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/RecallActivated.payload.schema.json
+export interface RecallActivatedPayloadV12 {
+event_id: string
+occurred_at: string
+recall_ref: string
+scope_digest: string
+severity: string
+effective_at: string
+recall_version: number
+approval_ref: string
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/RecallSuperseded.payload.schema.json
+export interface RecallSupersededPayloadV12 {
+event_id: string
+occurred_at: string
+recall_ref: string
+prior_version: number
+new_version: number
+effective_at: string
+approval_ref: string
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/SubscriptionActivated.payload.schema.json
+export interface SubscriptionActivatedPayloadV12 {
+event_id: string
+occurred_at: string
+subscription_ref: string
+person_ref: string
+period_start: string
+period_end: string
+source_version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/SubscriptionStateChanged.payload.schema.json
+export interface SubscriptionStateChangedPayloadV12 {
+event_id: string
+occurred_at: string
+subscription_ref: string
+from_state: string
+to_state: string
+effective_at: string
+reason_category: string
+source_version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/SupportAdjustmentApplied.payload.schema.json
+export interface SupportAdjustmentAppliedPayloadV12 {
+event_id: string
+occurred_at: string
+adjustment_ref: string
+case_ref: string
+domain_outcome_ref: string
+action_category: string
+applied_at: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/SupportAdjustmentApproved.payload.schema.json
+export interface SupportAdjustmentApprovedPayloadV12 {
+event_id: string
+occurred_at: string
+adjustment_ref: string
+case_ref: string
+approver_ref: string
+approval_ref: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/SupportAdjustmentProposed.payload.schema.json
+export interface SupportAdjustmentProposedPayloadV12 {
+event_id: string
+occurred_at: string
+adjustment_ref: string
+case_ref: string
+action_category: string
+resource_ref: string
+proposer_ref: string
+expires_at: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/SupportAdjustmentRejected.payload.schema.json
+export interface SupportAdjustmentRejectedPayloadV12 {
+event_id: string
+occurred_at: string
+adjustment_ref: string
+case_ref: string
+reviewer_ref: string
+reason_category: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
+// Source: contracts/schemas/events/ownership-entitlement/1.2/SupportAdjustmentStateChanged.payload.schema.json
+export interface SupportAdjustmentStateChangedPayloadV12 {
+event_id: string
+occurred_at: string
+adjustment_ref: string
+case_ref: string
+from_state: string
+to_state: string
+reason_category: string
+version: number
+correlation_id: string
+schema_version: number
+}
+
 // Source: contracts/schemas/events/PackActivated.payload.schema.json
 export interface PackActivated {
 pack_id: string

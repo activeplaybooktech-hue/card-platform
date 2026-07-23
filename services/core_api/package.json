@@ -6,7 +6,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "dev": "tsx watch src/main.ts",
+    "dev": "node --conditions=development --env-file-if-exists=../../.env.local --import tsx --watch src/main.ts",
     "start": "node dist/main.js",
     "lint": "eslint src test --no-error-on-unmatched-pattern",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -14,6 +14,8 @@
     "test:unit": "vitest run"
   },
   "dependencies": {
+    "@active-playbook/authz": "workspace:*",
+    "@active-playbook/domain": "workspace:*",
     "@active-playbook/errors": "workspace:*",
     "@active-playbook/telemetry": "workspace:*",
     "@nestjs/common": "11.1.28",

@@ -15,6 +15,7 @@ if (existsSync("pnpm-lock.yaml")) {
   await run(packageManager, ["install", "--frozen-lockfile"]);
 }
 await run(flutter, ["pub", "get"]);
+await run(flutter, ["pub", "get"], { cwd: "prototypes/ownership-entitlement" });
 await run(packageManager, ["generate:check"]);
 
 console.log("Bootstrap complete. Playwright browsers are installed separately with:");

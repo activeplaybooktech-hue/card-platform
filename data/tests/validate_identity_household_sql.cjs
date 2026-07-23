@@ -5,6 +5,8 @@ const root = path.resolve(__dirname, '..', '..');
 const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), 'utf8');
 const migration = read('data/migrations/004_identity_household_v1_1.sql');
 const policies = read('data/policies/005_identity_household_rls.sql');
+const inviteScopeMigration = read('data/migrations/006_identity_household_invite_scope.sql');
+const inviteScopeRollback = read('data/rollback/006_identity_household_invite_scope_pre_traffic.sql');
 const rollback = read('data/rollback/004_identity_household_v1_1_pre_traffic.sql');
 const contractTests = read('data/tests/006_identity_household_contract_checks.sql');
 const rlsTests = read('data/tests/007_identity_household_rls.sql');
@@ -23,13 +25,18 @@ function checkDollarQuotes(name, sql) {
   }
 }
 
-for (const [name, sql] of Object.entries({ migration, policies, rollback, rlsTests })) {
+for (const [name, sql] of Object.entries({ migration, policies, inviteScopeMigration, rollback, inviteScopeRollback, rlsTests })) {
   check(/^begin;$/im.test(sql), `${name} must start a transaction`);
   check(/^commit;$/im.test(sql) || /^rollback;$/im.test(sql), `${name} must terminate its transaction`);
   check(!/disable\s+row\s+level\s+security/i.test(sql), `${name} attempts to disable RLS`);
   check(!/\bbypassrls\b(?!\s*=\s*false)/i.test(sql), `${name} contains a BYPASSRLS grant or role`);
   checkDollarQuotes(name, sql);
 }
+check(inviteScopeMigration.includes('create table family.household_invite_child_scope'), 'Invitation child scope table is missing');
+check(inviteScopeMigration.includes('enable row level security') && inviteScopeMigration.includes('force row level security'), 'Invitation child scope must enable and force RLS');
+check(inviteScopeMigration.includes('core_api_identity'), 'Invitation child scope Core API policy is missing');
+check(/revoke\s+all\s+privileges[\s\S]*from\s+anon\s*,\s*authenticated/i.test(inviteScopeMigration), 'Invitation child scope client privileges are not revoked');
+check(inviteScopeRollback.includes('FORWARD_FIX_REQUIRED'), 'Invitation child scope rollback does not fail closed after data exists');
 checkDollarQuotes('contractTests', contractTests);
 check(!/disable\s+row\s+level\s+security/i.test(contractTests), 'contractTests attempts to disable RLS');
 

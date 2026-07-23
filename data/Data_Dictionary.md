@@ -34,6 +34,7 @@
 | `family.family` | MOD-IAM | Household aggregate | Optional display name; exactly one active Owner; one owned Household/account |
 | `family.family_member` | MOD-IAM | Adult role in a Household | One Owner, at most one Co-admin, at most four active Caregivers; at most five active Household memberships/account |
 | `family.household_invite` | MOD-IAM | Expiring one-time adult invitation | Token and recipient digests only; one terminal transition |
+| `family.household_invite_child_scope` | MOD-IAM | Explicit child scope requested by an adult invitation | Same-Household composite foreign keys; no child authentication data; Core API only |
 | `family.member_child_scope` | MOD-IAM | Explicit Caregiver-to-child scope | Composite uniqueness; no implicit share-all |
 | `family.ownership_transfer` | MOD-IAM | Target-accepted Owner transfer | One pending transfer/Household; source and target differ |
 | `family.child_profile` | MOD-IAM | Minimal dependent profile | Nickname optional; age band and language required; deprecated preferences remains empty; no auth account |
