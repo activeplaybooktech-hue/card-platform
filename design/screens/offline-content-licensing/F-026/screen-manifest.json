@@ -1,0 +1,732 @@
+{
+  "screen_id": "F-026",
+  "screen_id_authority": "CANONICAL_APPROVED",
+  "name": "Trung tâm nội dung ngoại tuyến",
+  "module": "MOD-PACK",
+  "actor": "Authenticated adult in scoped Household/device context",
+  "feature_ids": [
+    "PACK-001"
+  ],
+  "use_case_ids": [
+    "OCL-SF-001",
+    "OCL-SF-002",
+    "OCL-SF-003",
+    "OCL-SF-004",
+    "OCL-SF-005",
+    "OCL-SF-006",
+    "OCL-SF-007",
+    "OCL-SF-008",
+    "OCL-SF-009",
+    "OCL-SF-010"
+  ],
+  "business_rule_ids": [
+    "BR-OFFPACK-005",
+    "BR-OFFLIC-001",
+    "BR-OFFLIC-002",
+    "BR-OFFLIC-003",
+    "BR-OFFLIC-004",
+    "BR-OFFLIC-007",
+    "BR-DOWNLOAD-001",
+    "BR-DOWNLOAD-002",
+    "BR-DOWNLOAD-003",
+    "BR-DOWNLOAD-005",
+    "BR-DOWNLOAD-006",
+    "BR-DOWNLOAD-007",
+    "BR-STORAGE-002",
+    "BR-STORAGE-003",
+    "BR-STORAGE-004",
+    "BR-STORAGE-006",
+    "BR-INTEGRITY-001",
+    "BR-INTEGRITY-002",
+    "BR-INTEGRITY-003",
+    "BR-INTEGRITY-006",
+    "BR-INSTALL-001",
+    "BR-INSTALL-002",
+    "BR-INSTALL-003",
+    "BR-INSTALL-005",
+    "BR-UPDATE-003",
+    "BR-UPDATE-004",
+    "BR-ROLLBACK-001",
+    "BR-ROLLBACK-002",
+    "BR-ROLLBACK-004",
+    "BR-OFFRUN-001",
+    "BR-OFFRUN-002",
+    "BR-OFFRUN-003",
+    "BR-OFFRUN-004",
+    "BR-OFFRUN-005",
+    "BR-OFFRUN-006",
+    "BR-OFFRUN-008",
+    "BR-RECALL-001",
+    "BR-RECALL-002",
+    "BR-RECALL-003",
+    "BR-RECALL-004"
+  ],
+  "plane": "PARENT",
+  "layer": "TRUST",
+  "source": {
+    "requirement_file": "docs/requirements/04_offline_content_licensing/screens/F-026.md",
+    "prototype_source": "prototypes/offline-content-licensing/F-026/index.html",
+    "render_method": "STATIC_HTML_CHROME_HEADLESS"
+  },
+  "token_version": "1.0.0",
+  "brand_assets": [],
+  "logo_variant": "NOT_APPLICABLE",
+  "states": {
+    "DEFAULT": {
+      "applicability": "APPLICABLE",
+      "reason": "Stable verified active-pack overview and explicit management entry.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=DEFAULT"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__DEFAULT__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__DEFAULT__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__DEFAULT__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__DEFAULT__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    },
+    "LOADING": {
+      "applicability": "APPLICABLE",
+      "reason": "Pack, license and safety state refresh must not claim readiness before completion.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=LOADING"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__LOADING__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__LOADING__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__LOADING__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__LOADING__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    },
+    "EMPTY": {
+      "applicability": "APPLICABLE",
+      "reason": "The device can have no installed offline pack and needs a truthful discovery path.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=EMPTY"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__EMPTY__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__EMPTY__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__EMPTY__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__EMPTY__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    },
+    "SUCCESS": {
+      "applicability": "APPLICABLE",
+      "reason": "Verification and atomic activation require an explicit terminal result.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=SUCCESS"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__SUCCESS__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__SUCCESS__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__SUCCESS__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__SUCCESS__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    },
+    "ERROR_RECOVERABLE": {
+      "applicability": "APPLICABLE",
+      "reason": "Transfer or target verification can fail while the old active version remains safe.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=ERROR_RECOVERABLE"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__ERROR_RECOVERABLE__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__ERROR_RECOVERABLE__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__ERROR_RECOVERABLE__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__ERROR_RECOVERABLE__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    },
+    "ERROR_BLOCKING": {
+      "applicability": "APPLICABLE",
+      "reason": "Recall, compromise or absence of a safe path requires calm adult guidance.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=ERROR_BLOCKING"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__ERROR_BLOCKING__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__ERROR_BLOCKING__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__ERROR_BLOCKING__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__ERROR_BLOCKING__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    },
+    "OFFLINE": {
+      "applicability": "APPLICABLE",
+      "reason": "Verified local content remains usable without implying cached authorization defeats recall.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=OFFLINE"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__OFFLINE__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__OFFLINE__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__OFFLINE__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__OFFLINE__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    },
+    "PERMISSION_REQUIRED": {
+      "applicability": "APPLICABLE",
+      "reason": "Background execution permission is explained just in time outside Child Play.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=PERMISSION_REQUIRED"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__PERMISSION_REQUIRED__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__PERMISSION_REQUIRED__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__PERMISSION_REQUIRED__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__PERMISSION_REQUIRED__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    },
+    "PERMISSION_DENIED": {
+      "applicability": "APPLICABLE",
+      "reason": "OS denial needs a foreground recovery path and truthful waiting state.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=PERMISSION_DENIED"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__PERMISSION_DENIED__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__PERMISSION_DENIED__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__PERMISSION_DENIED__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__PERMISSION_DENIED__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    },
+    "SESSION_EXPIRED": {
+      "applicability": "APPLICABLE",
+      "reason": "Adult authentication or license refresh may be required without deleting local content.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=SESSION_EXPIRED"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__SESSION_EXPIRED__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__SESSION_EXPIRED__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__SESSION_EXPIRED__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__SESSION_EXPIRED__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    },
+    "READ_ONLY": {
+      "applicability": "APPLICABLE",
+      "reason": "A scoped actor may inspect readiness without local mutation authority.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=READ_ONLY"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__READ_ONLY__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__READ_ONLY__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__READ_ONLY__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__READ_ONLY__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    },
+    "CONFIRMATION": {
+      "applicability": "APPLICABLE",
+      "reason": "Every new metered DownloadIntent requires explicit adult confirmation.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=CONFIRMATION"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__CONFIRMATION__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__CONFIRMATION__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__CONFIRMATION__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__CONFIRMATION__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    },
+    "DESTRUCTIVE_CONFIRMATION": {
+      "applicability": "APPLICABLE",
+      "reason": "Local removal must explain session protection and unchanged rights.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=DESTRUCTIVE_CONFIRMATION"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__DESTRUCTIVE_CONFIRMATION__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__DESTRUCTIVE_CONFIRMATION__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__DESTRUCTIVE_CONFIRMATION__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__DESTRUCTIVE_CONFIRMATION__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    },
+    "REDUCED_MOTION": {
+      "applicability": "APPLICABLE",
+      "reason": "The same meaning and actions must remain without decorative motion.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=REDUCED_MOTION"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__REDUCED_MOTION__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__REDUCED_MOTION__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__REDUCED_MOTION__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__REDUCED_MOTION__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    },
+    "LARGE_TEXT": {
+      "applicability": "APPLICABLE",
+      "reason": "Facts and actions must reflow without horizontal crop at increased text size.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "360x800",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/offline-content-licensing/F-026/index.html?state=LARGE_TEXT"
+      ],
+      "render_files": [
+        "design/screens/offline-content-licensing/F-026/F-026__LARGE_TEXT__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__LARGE_TEXT__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__LARGE_TEXT__430x932__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__LARGE_TEXT__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature"
+      ],
+      "codex_task_refs": [
+        "TASK-OCL-FRS-001"
+      ]
+    }
+  },
+  "emotional_trust_design": {
+    "desired_emotional_state": "Calm, informed and confident that a failed download or update cannot damage the safe active pack.",
+    "primary_perceived_risk": "Losing in-use content, paying unexpected data cost, mistaking downloaded bytes for ready content, or exposing complex failures to a child.",
+    "trust_evidence": "The screen distinguishes active, staged, verified, blocked and local-removal effects and always states the recovery path.",
+    "cognitive_load_budget": "One notice, at most three facts, one primary action and one safe secondary action.",
+    "autonomy": "Adults can defer, go back, choose foreground-only transfer, confirm each metered intent or request local removal.",
+    "competence": "Plain-language state labels explain what completed, what did not and what remains protected.",
+    "relatedness": "Calm Vietnamese copy supports without blame, shame or technical jargon.",
+    "delight_moment": "A restrained abstract constellation identifies the content surface without distracting from trust work.",
+    "ethical_conversion": "No price, upsell, urgency, scarcity, default consent, fake badge or dark pattern.",
+    "child_safety": "Parent-only technical surface; Child Play receives only usable, fallback or safe-stop projection with SCREEN_HANDOFF and no AI, paywall or autoplay.",
+    "exit_feeling": "The adult knows which content is safe, what is pending and that rights and active-session content were not silently removed."
+  },
+  "traceability": [
+    {
+      "use_case_id": "OCL-SF-001;OCL-SF-007",
+      "business_rule_id": "BR-OFFPACK-005;BR-INSTALL-003;BR-UPDATE-004",
+      "screen_id": "F-026",
+      "state_id": "DEFAULT",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=DEFAULT",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__DEFAULT__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__DEFAULT__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__DEFAULT__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__DEFAULT__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "OCL-SF-003;OCL-SF-005;OCL-SF-006",
+      "business_rule_id": "BR-DOWNLOAD-007;BR-INTEGRITY-001;BR-INSTALL-002",
+      "screen_id": "F-026",
+      "state_id": "LOADING",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=LOADING",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__LOADING__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__LOADING__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__LOADING__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__LOADING__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "OCL-SF-001",
+      "business_rule_id": "BR-OFFLIC-003;BR-DOWNLOAD-001",
+      "screen_id": "F-026",
+      "state_id": "EMPTY",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=EMPTY",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__EMPTY__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__EMPTY__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__EMPTY__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__EMPTY__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "OCL-SF-005;OCL-SF-006",
+      "business_rule_id": "BR-INTEGRITY-002;BR-INSTALL-002;BR-INSTALL-005",
+      "screen_id": "F-026",
+      "state_id": "SUCCESS",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=SUCCESS",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__SUCCESS__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__SUCCESS__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__SUCCESS__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__SUCCESS__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "OCL-SF-003;OCL-SF-005;OCL-SF-007",
+      "business_rule_id": "BR-INTEGRITY-006;BR-UPDATE-004;BR-DOWNLOAD-003",
+      "screen_id": "F-026",
+      "state_id": "ERROR_RECOVERABLE",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=ERROR_RECOVERABLE",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__ERROR_RECOVERABLE__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__ERROR_RECOVERABLE__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__ERROR_RECOVERABLE__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__ERROR_RECOVERABLE__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "OCL-SF-008;OCL-SF-010",
+      "business_rule_id": "BR-RECALL-001;BR-RECALL-004;BR-ROLLBACK-004",
+      "screen_id": "F-026",
+      "state_id": "ERROR_BLOCKING",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=ERROR_BLOCKING",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__ERROR_BLOCKING__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__ERROR_BLOCKING__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__ERROR_BLOCKING__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__ERROR_BLOCKING__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "OCL-SF-009",
+      "business_rule_id": "BR-OFFRUN-001;BR-OFFRUN-002;BR-OFFRUN-006",
+      "screen_id": "F-026",
+      "state_id": "OFFLINE",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=OFFLINE",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__OFFLINE__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__OFFLINE__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__OFFLINE__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__OFFLINE__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "OCL-SF-003",
+      "business_rule_id": "BR-DOWNLOAD-005;BR-DOWNLOAD-006",
+      "screen_id": "F-026",
+      "state_id": "PERMISSION_REQUIRED",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=PERMISSION_REQUIRED",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__PERMISSION_REQUIRED__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__PERMISSION_REQUIRED__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__PERMISSION_REQUIRED__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__PERMISSION_REQUIRED__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "OCL-SF-003",
+      "business_rule_id": "BR-DOWNLOAD-005;BR-DOWNLOAD-006",
+      "screen_id": "F-026",
+      "state_id": "PERMISSION_DENIED",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=PERMISSION_DENIED",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__PERMISSION_DENIED__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__PERMISSION_DENIED__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__PERMISSION_DENIED__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__PERMISSION_DENIED__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "OCL-SF-002;OCL-SF-009",
+      "business_rule_id": "BR-OFFLIC-003;BR-OFFLIC-007;BR-OFFRUN-005",
+      "screen_id": "F-026",
+      "state_id": "SESSION_EXPIRED",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=SESSION_EXPIRED",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__SESSION_EXPIRED__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__SESSION_EXPIRED__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__SESSION_EXPIRED__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__SESSION_EXPIRED__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "OCL-SF-001",
+      "business_rule_id": "BR-OFFLIC-002;BR-INSTALL-005",
+      "screen_id": "F-026",
+      "state_id": "READ_ONLY",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=READ_ONLY",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__READ_ONLY__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__READ_ONLY__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__READ_ONLY__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__READ_ONLY__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "OCL-SF-003",
+      "business_rule_id": "BR-DOWNLOAD-001;BR-DOWNLOAD-005",
+      "screen_id": "F-026",
+      "state_id": "CONFIRMATION",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=CONFIRMATION",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__CONFIRMATION__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__CONFIRMATION__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__CONFIRMATION__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__CONFIRMATION__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "OCL-SF-004",
+      "business_rule_id": "BR-STORAGE-002;BR-STORAGE-003;BR-STORAGE-006",
+      "screen_id": "F-026",
+      "state_id": "DESTRUCTIVE_CONFIRMATION",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=DESTRUCTIVE_CONFIRMATION",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__DESTRUCTIVE_CONFIRMATION__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__DESTRUCTIVE_CONFIRMATION__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__DESTRUCTIVE_CONFIRMATION__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__DESTRUCTIVE_CONFIRMATION__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "OCL-SF-009",
+      "business_rule_id": "BR-OFFRUN-003;BR-OFFRUN-004",
+      "screen_id": "F-026",
+      "state_id": "REDUCED_MOTION",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=REDUCED_MOTION",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__REDUCED_MOTION__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__REDUCED_MOTION__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__REDUCED_MOTION__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__REDUCED_MOTION__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "OCL-SF-001;OCL-SF-009",
+      "business_rule_id": "BR-OFFRUN-004;BR-STORAGE-003",
+      "screen_id": "F-026",
+      "state_id": "LARGE_TEXT",
+      "prototype_source": "prototypes/offline-content-licensing/F-026/index.html?state=LARGE_TEXT",
+      "screenshot": "design/screens/offline-content-licensing/F-026/F-026__LARGE_TEXT__390x844__v1.png;design/screens/offline-content-licensing/F-026/F-026__LARGE_TEXT__360x800__v1.png;design/screens/offline-content-licensing/F-026/F-026__LARGE_TEXT__430x932__v1.png;design/screens/offline-content-licensing/F-026/F-026__LARGE_TEXT__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/offline_content_licensing/ui/F-026_offline_content_visual.feature;@OCL-AC-UI-001",
+      "codex_task": "TASK-OCL-FRS-001",
+      "status": "READY_FOR_REVIEW"
+    }
+  ],
+  "review_evidence": {
+    "accessibility": {
+      "applicability": "APPLICABLE",
+      "reason": "The screen includes responsive controls, large text, reduced motion and recovery states.",
+      "status": "PASSED",
+      "reviewer": "Codex — independent accessibility reviewer",
+      "reviewed_at": "2026-07-23T19:30:00+07:00",
+      "evidence": [
+        "docs/reviews/F-026_SCREEN_REVIEW.md",
+        "design/screens/offline-content-licensing/F-026/F-026__LARGE_TEXT__360x800__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__REDUCED_MOTION__390x844__v1.png"
+      ]
+    },
+    "trust": {
+      "applicability": "APPLICABLE",
+      "reason": "Offline readiness, data cost, access freshness, recall and local removal are Parent Trust Layer decisions.",
+      "status": "PASSED",
+      "reviewer": "Codex — independent trust reviewer",
+      "reviewed_at": "2026-07-23T19:30:00+07:00",
+      "evidence": [
+        "docs/reviews/F-026_SCREEN_REVIEW.md",
+        "design/screens/offline-content-licensing/F-026/F-026__ERROR_RECOVERABLE__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__CONFIRMATION__390x844__v1.png"
+      ]
+    },
+    "child_safety": {
+      "applicability": "APPLICABLE",
+      "reason": "The parent surface controls content later consumed in Child Play and must preserve a safe projection.",
+      "status": "PASSED",
+      "reviewer": "Codex — independent child-safety reviewer",
+      "reviewed_at": "2026-07-23T19:30:00+07:00",
+      "evidence": [
+        "docs/reviews/F-026_SCREEN_REVIEW.md",
+        "design/screens/offline-content-licensing/F-026/F-026__ERROR_BLOCKING__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__OFFLINE__390x844__v1.png"
+      ]
+    },
+    "ethical_conversion": {
+      "applicability": "APPLICABLE",
+      "reason": "Metered consent, blocking states and storage pressure must not become upsell or coercive prompts.",
+      "status": "PASSED",
+      "reviewer": "Codex — independent ethical-conversion reviewer",
+      "reviewed_at": "2026-07-23T19:30:00+07:00",
+      "evidence": [
+        "docs/reviews/F-026_SCREEN_REVIEW.md",
+        "design/screens/offline-content-licensing/F-026/F-026__CONFIRMATION__390x844__v1.png",
+        "design/screens/offline-content-licensing/F-026/F-026__DESTRUCTIVE_CONFIRMATION__390x844__v1.png"
+      ]
+    }
+  },
+  "human_visual_approval": {
+    "approval_authority": "HUMAN_ONLY",
+    "status": "PENDING",
+    "reviewer": null,
+    "reviewed_at": null,
+    "evidence": [
+      "docs/requirements/04_offline_content_licensing/screens/F-026.md",
+      "docs/reviews/F-026_SCREEN_REVIEW.md",
+      "design/screens/offline-content-licensing/F-026/F-026_RENDER_INVENTORY.csv"
+    ],
+    "approved_baseline_files": []
+  },
+  "owner_decisions": [
+    "OCL-OD-003",
+    "OCL-OD-005",
+    "OCL-OD-006",
+    "OCL-OD-007",
+    "OCL-OD-008",
+    "OCL-OD-009",
+    "OCL-OD-010",
+    "OCL-OD-011",
+    "OCL-OD-012",
+    "OCL-OD-013",
+    "OCL-OD-014",
+    "OCL-OD-015",
+    "OCL-OD-016",
+    "OCL-OD-017",
+    "OCL-OD-018",
+    "OCL-OD-019",
+    "OCL-OD-022",
+    "OCL-OD-023",
+    "OCL-OD-027",
+    "ODG-009"
+  ],
+  "blockers": [],
+  "status": "PENDING_HUMAN_REVIEW"
+}
