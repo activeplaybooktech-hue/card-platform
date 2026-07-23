@@ -43,15 +43,15 @@ final class FixtureFactory {
 final class ApGoldenHarness extends StatelessWidget {
   const ApGoldenHarness({
     required this.child,
-    this.logicalSize = const Size(390, 844),
-    this.largeText = false,
+    this.logicalSize = ApGoldenViewports.mobileMedium,
+    this.textScale = 1,
     this.reducedMotion = false,
     super.key,
   });
 
   final Widget child;
   final Size logicalSize;
-  final bool largeText;
+  final double textScale;
   final bool reducedMotion;
 
   @override
@@ -60,10 +60,31 @@ final class ApGoldenHarness extends StatelessWidget {
       size: logicalSize,
       devicePixelRatio: 1,
       disableAnimations: reducedMotion,
-      textScaler: TextScaler.linear(largeText ? 1.3 : 1),
+      textScaler: TextScaler.linear(textScale),
     ),
     child: child,
   );
 }
 
 MockMotionPlayer fakeMotionPlayer() => MockMotionPlayer();
+
+abstract final class ApGoldenViewports {
+  static const Size mobileSmall = Size(360, 800);
+  static const Size mobileMedium = Size(390, 844);
+  static const Size mobileLarge = Size(430, 932);
+  static const Size tablet = Size(1024, 1366);
+
+  static const List<Size> mobile = <Size>[
+    mobileSmall,
+    mobileMedium,
+    mobileLarge,
+  ];
+}
+
+abstract final class ApGoldenTextScales {
+  static const double normal = 1;
+  static const double large = 1.3;
+  static const double accessibility = 2;
+
+  static const List<double> all = <double>[normal, large, accessibility];
+}

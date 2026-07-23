@@ -4,6 +4,9 @@ abstract final class ApTokens {
   static const double accessibilityContrastNormal = 4.5;
   static const double accessibilityTouchTargetMin = 44.0;
   static const double accessibilityTouchTargetPreferred = 48.0;
+  static const double breakpointCompact = 600.0;
+  static const double breakpointExpanded = 1200.0;
+  static const double breakpointMedium = 840.0;
   static const String colorBorderDefault = "#DDE5F0";
   static const String colorBrandBlue = "#018BFD";
   static const String colorBrandCoral = "#FD5149";
@@ -17,6 +20,13 @@ abstract final class ApTokens {
   static const String colorCanvasWarm = "#FFF9F3";
   static const String colorInkPrimary = "#081A36";
   static const String colorInkSoft = "#52637B";
+  static const double componentButtonMinHeight = 48.0;
+  static const double componentNoticeBorderWidth = 4.0;
+  static const double componentProgressSize = 20.0;
+  static const double componentProgressStroke = 2.0;
+  static const double componentStateIconSize = 40.0;
+  static const double elevationDialog = 12.0;
+  static const double elevationSurface = 0.0;
   static const double motionCardPortalMs = 750.0;
   static const double motionComponentMs = 280.0;
   static const double motionMicroMs = 200.0;
@@ -32,9 +42,14 @@ abstract final class ApTokens {
   static const double spaceGroupGapLg = 36.0;
   static const double spaceGroupGapSm = 28.0;
   static const double spaceMobileMargin = 20.0;
+  static const double typographyBodyLineHeight = 1.5;
   static const double typographyBodyMax = 18.0;
   static const double typographyBodyMin = 16.0;
+  static const double typographyDisplay = 42.0;
+  static const double typographyDisplayLineHeight = 1.1;
   static const String typographyFamily = "Be Vietnam Pro Variable";
+  static const double typographyHeadline = 26.0;
   static const double typographyLabelMax = 16.0;
   static const double typographyLabelMin = 14.0;
+  static const double typographyLargeTextFactor = 1.3;
 }

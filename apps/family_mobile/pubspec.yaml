@@ -14,12 +14,21 @@ dependencies:
   ap_motion: 0.0.0
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   flutter_riverpod: 3.3.2
   go_router: 17.3.0
+  intl: 0.20.2
 
 dev_dependencies:
+  ap_testing: 0.0.0
   flutter_test:
     sdk: flutter
 
 flutter:
+  assets:
+    - design/brand/active-playbook-lockup-horizontal.png
+    - design/brand/active-playbook-lockup-vertical.png
+    - design/brand/active-playbook-mark.png
+  generate: true
   uses-material-design: true

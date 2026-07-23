@@ -65,6 +65,42 @@
       "value": 36
     }
   },
+  "elevation": {
+    "surface": {
+      "value": 0
+    },
+    "dialog": {
+      "value": 12
+    }
+  },
+  "breakpoint": {
+    "compact": {
+      "value": 600
+    },
+    "medium": {
+      "value": 840
+    },
+    "expanded": {
+      "value": 1200
+    }
+  },
+  "component": {
+    "buttonMinHeight": {
+      "value": 48
+    },
+    "progressSize": {
+      "value": 20
+    },
+    "progressStroke": {
+      "value": 2
+    },
+    "stateIconSize": {
+      "value": 40
+    },
+    "noticeBorderWidth": {
+      "value": 4
+    }
+  },
   "space": {
     "mobileMargin": {
       "value": 20
@@ -117,6 +153,21 @@
     },
     "labelMax": {
       "value": 16
+    },
+    "display": {
+      "value": 42
+    },
+    "headline": {
+      "value": 26
+    },
+    "displayLineHeight": {
+      "value": 1.08
+    },
+    "bodyLineHeight": {
+      "value": 1.5
+    },
+    "largeTextFactor": {
+      "value": 1.25
     }
   },
   "accessibility": {

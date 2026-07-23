@@ -66,6 +66,42 @@ export const activePlaybookTokens = {
       "value": 36
     }
   },
+  "elevation": {
+    "surface": {
+      "value": 0
+    },
+    "dialog": {
+      "value": 12
+    }
+  },
+  "breakpoint": {
+    "compact": {
+      "value": 600
+    },
+    "medium": {
+      "value": 840
+    },
+    "expanded": {
+      "value": 1200
+    }
+  },
+  "component": {
+    "buttonMinHeight": {
+      "value": 48
+    },
+    "progressSize": {
+      "value": 20
+    },
+    "progressStroke": {
+      "value": 2
+    },
+    "stateIconSize": {
+      "value": 40
+    },
+    "noticeBorderWidth": {
+      "value": 4
+    }
+  },
   "space": {
     "mobileMargin": {
       "value": 20
@@ -118,6 +154,21 @@ export const activePlaybookTokens = {
     },
     "labelMax": {
       "value": 16
+    },
+    "display": {
+      "value": 42
+    },
+    "headline": {
+      "value": 26
+    },
+    "displayLineHeight": {
+      "value": 1.08
+    },
+    "bodyLineHeight": {
+      "value": 1.5
+    },
+    "largeTextFactor": {
+      "value": 1.25
     }
   },
   "accessibility": {
@@ -152,6 +203,18 @@ export const tokenEntries = [
   {
     "path": "accessibility.touchTargetPreferred",
     "value": 48
+  },
+  {
+    "path": "breakpoint.compact",
+    "value": 600
+  },
+  {
+    "path": "breakpoint.expanded",
+    "value": 1200
+  },
+  {
+    "path": "breakpoint.medium",
+    "value": 840
   },
   {
     "path": "color.border.default",
@@ -204,6 +267,34 @@ export const tokenEntries = [
   {
     "path": "color.ink.soft",
     "value": "#52637B"
+  },
+  {
+    "path": "component.buttonMinHeight",
+    "value": 48
+  },
+  {
+    "path": "component.noticeBorderWidth",
+    "value": 4
+  },
+  {
+    "path": "component.progressSize",
+    "value": 20
+  },
+  {
+    "path": "component.progressStroke",
+    "value": 2
+  },
+  {
+    "path": "component.stateIconSize",
+    "value": 40
+  },
+  {
+    "path": "elevation.dialog",
+    "value": 12
+  },
+  {
+    "path": "elevation.surface",
+    "value": 0
   },
   {
     "path": "motion.cardPortalMs",
@@ -266,6 +357,10 @@ export const tokenEntries = [
     "value": 20
   },
   {
+    "path": "typography.bodyLineHeight",
+    "value": 1.5
+  },
+  {
     "path": "typography.bodyMax",
     "value": 18
   },
@@ -274,8 +369,20 @@ export const tokenEntries = [
     "value": 16
   },
   {
+    "path": "typography.display",
+    "value": 42
+  },
+  {
+    "path": "typography.displayLineHeight",
+    "value": 1.08
+  },
+  {
     "path": "typography.family",
     "value": "Be Vietnam Pro Variable"
+  },
+  {
+    "path": "typography.headline",
+    "value": 26
   },
   {
     "path": "typography.labelMax",
@@ -284,5 +391,9 @@ export const tokenEntries = [
   {
     "path": "typography.labelMin",
     "value": 14
+  },
+  {
+    "path": "typography.largeTextFactor",
+    "value": 1.25
   }
 ] as const;

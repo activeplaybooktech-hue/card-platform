@@ -9,6 +9,9 @@ environment:
 
 dependencies:
   ap_foundation: 0.0.0
+  flutter:
+    sdk: flutter
 
 dev_dependencies:
-  test: 1.31.0
+  flutter_test:
+    sdk: flutter

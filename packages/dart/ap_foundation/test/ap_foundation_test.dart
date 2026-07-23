@@ -17,4 +17,22 @@ void main() {
 
     expect((result as ApFailed<String>).failure.correlationId, correlationId);
   });
+
+  test('screen state variants are mutually exclusive', () {
+    const ApScreenState<String> state = ApScreenOfflineWithCache<String>(
+      'synthetic-cache',
+    );
+
+    expect(state, isA<ApScreenOfflineWithCache<String>>());
+    expect(state, isNot(isA<ApScreenLoading<String>>()));
+    expect(state, isNot(isA<ApScreenEmpty<String>>()));
+  });
+
+  test('action failure retains structured failure', () {
+    const ApActionState state = ApActionFailed(
+      ApFailure(code: ApErrorCode.timeout, message: 'synthetic'),
+    );
+
+    expect((state as ApActionFailed).failure.code, ApErrorCode.timeout);
+  });
 }

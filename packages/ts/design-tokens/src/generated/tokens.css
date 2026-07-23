@@ -4,6 +4,9 @@
   --ap-accessibility-contrastNormal: 4.5;
   --ap-accessibility-touchTargetMin: 44px;
   --ap-accessibility-touchTargetPreferred: 48px;
+  --ap-breakpoint-compact: 600;
+  --ap-breakpoint-expanded: 1200;
+  --ap-breakpoint-medium: 840;
   --ap-color-border-default: #DDE5F0;
   --ap-color-brand-blue: #018BFD;
   --ap-color-brand-coral: #FD5149;
@@ -17,6 +20,13 @@
   --ap-color-canvas-warm: #FFF9F3;
   --ap-color-ink-primary: #081A36;
   --ap-color-ink-soft: #52637B;
+  --ap-component-buttonMinHeight: 48;
+  --ap-component-noticeBorderWidth: 4;
+  --ap-component-progressSize: 20;
+  --ap-component-progressStroke: 2;
+  --ap-component-stateIconSize: 40;
+  --ap-elevation-dialog: 12;
+  --ap-elevation-surface: 0;
   --ap-motion-cardPortalMs: 750ms;
   --ap-motion-componentMs: 280ms;
   --ap-motion-microMs: 200ms;
@@ -32,9 +42,14 @@
   --ap-space-groupGapLg: 36px;
   --ap-space-groupGapSm: 28px;
   --ap-space-mobileMargin: 20px;
+  --ap-typography-bodyLineHeight: 1.5px;
   --ap-typography-bodyMax: 18px;
   --ap-typography-bodyMin: 16px;
+  --ap-typography-display: 42px;
+  --ap-typography-displayLineHeight: 1.08px;
   --ap-typography-family: Be Vietnam Pro Variable;
+  --ap-typography-headline: 26px;
   --ap-typography-labelMax: 16px;
   --ap-typography-labelMin: 14px;
+  --ap-typography-largeTextFactor: 1.25px;
 }

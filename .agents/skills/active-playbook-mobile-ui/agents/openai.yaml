@@ -1,0 +1,4 @@
+interface:
+  display_name: "Active Playbook Mobile UI"
+  short_description: "Build safe, reusable Calm Wonder mobile UI"
+  default_prompt: "Use $active-playbook-mobile-ui to implement a Flutter screen with shared states, localization, accessibility, and motion safety."

@@ -1,6 +1,40 @@
-# Family mobile local rules
+# Family Mobile Rules
 
-- Keep Parent Mode and Child Play Mode visibly distinct; Child Play has one primary action and a natural stop.
-- Never enable autoplay, production networking, real authentication, camera capture, or production data in CODEX-000.
-- Component Gallery and Motion Lab are development-only routes and must not enter production navigation.
-- Golden baselines require human visual approval before creation or replacement.
+## Architecture and ownership
+
+- Use feature-first UI/application/domain/data separation.
+- Search `docs/mobile/COMPONENT_CATALOGUE.md` before creating a widget.
+- Do not create `common`, `utils`, `helpers`, `misc`, or `shared` dumping grounds.
+- Keep a domain component in its feature until stable reuse justifies promotion.
+- Widgets must not import Dio, Drift, secure storage, permission, scanner, video, audio, Lottie, Rive, or other provider libraries.
+- Use Riverpod for state/composition and named go_router abstractions for app navigation.
+- Do not call `Navigator` except for an approved local dialog or nested flow.
+
+## UI foundation
+
+- Use `ApScreenState<T>` and `ApStateView<T>`; do not combine independent loading/error/offline/empty booleans.
+- Reuse explicit headers and shells. Do not create another generic or universal header.
+- Use design tokens; do not hard-code color, spacing, radius, elevation, typography, breakpoint, or motion duration.
+- Render logo only through `ApLogo` with supplied approved brand assets.
+- Source all visible and accessibility copy from semantic localization keys.
+- Every shared component needs widget and semantics coverage.
+- Test applicable screens at text scales `1.0`, `1.3`, and `2.0`.
+
+## Child Play and motion
+
+- Keep Parent Mode and Child Play visually distinct.
+- Child Play has one primary action, no commerce, and a natural stopping point.
+- Never autoplay dynamic content or the next episode.
+- Dynamic content must end in `HANDOFF_REQUIRED`.
+- Route motion through `ap_motion`; do not import renderer packages from features.
+- Reject decorative/infinite loops and provide reduced-motion behavior.
+- Rive remains spike-only and must not be installed without separate approval.
+
+## Safety and evidence
+
+- Never enable production networking, real authentication, camera persistence, runtime generative AI/media, or production data in CODEX-MOBILE-000.
+- Connectivity is only a network-type hint, never proof of Internet reachability.
+- Never log credentials or secure-storage values.
+- Development galleries must be absent from production routes.
+- Use deterministic synthetic fixtures.
+- Golden candidates must be rendered from code; approved baselines require explicit human visual approval.

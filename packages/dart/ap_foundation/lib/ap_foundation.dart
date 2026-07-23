@@ -77,3 +77,87 @@ abstract interface class ApLogger {
     Map<String, Object?> attributes = const {},
   });
 }
+
+sealed class ApScreenState<T> {
+  const ApScreenState();
+}
+
+final class ApScreenInitial<T> extends ApScreenState<T> {
+  const ApScreenInitial();
+}
+
+final class ApScreenLoading<T> extends ApScreenState<T> {
+  const ApScreenLoading();
+}
+
+final class ApScreenContent<T> extends ApScreenState<T> {
+  const ApScreenContent(this.value);
+
+  final T value;
+}
+
+final class ApScreenEmpty<T> extends ApScreenState<T> {
+  const ApScreenEmpty();
+}
+
+final class ApScreenOfflineWithCache<T> extends ApScreenState<T> {
+  const ApScreenOfflineWithCache(this.value);
+
+  final T value;
+}
+
+final class ApScreenOfflineWithoutCache<T> extends ApScreenState<T> {
+  const ApScreenOfflineWithoutCache();
+}
+
+final class ApScreenRecoverableError<T> extends ApScreenState<T> {
+  const ApScreenRecoverableError(this.failure);
+
+  final ApFailure failure;
+}
+
+final class ApScreenBlockingError<T> extends ApScreenState<T> {
+  const ApScreenBlockingError(this.failure);
+
+  final ApFailure failure;
+}
+
+final class ApScreenPermissionRequired<T> extends ApScreenState<T> {
+  const ApScreenPermissionRequired();
+}
+
+final class ApScreenPermissionDenied<T> extends ApScreenState<T> {
+  const ApScreenPermissionDenied();
+}
+
+final class ApScreenSessionExpired<T> extends ApScreenState<T> {
+  const ApScreenSessionExpired();
+}
+
+final class ApScreenReadOnly<T> extends ApScreenState<T> {
+  const ApScreenReadOnly([this.value]);
+
+  final T? value;
+}
+
+sealed class ApActionState {
+  const ApActionState();
+}
+
+final class ApActionIdle extends ApActionState {
+  const ApActionIdle();
+}
+
+final class ApActionRunning extends ApActionState {
+  const ApActionRunning();
+}
+
+final class ApActionSucceeded extends ApActionState {
+  const ApActionSucceeded();
+}
+
+final class ApActionFailed extends ApActionState {
+  const ApActionFailed(this.failure);
+
+  final ApFailure failure;
+}

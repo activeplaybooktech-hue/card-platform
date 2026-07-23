@@ -54,6 +54,29 @@ Policy: exact direct dependency versions; transitive versions are locked by `pnp
 | GitHub Actions foundations | Checkout, Node, Java and Flutter | CI | checkout `34e1148`; setup-node `49933ea`; setup-java `c1e3236`; flutter-action `1a44944` | MIT | upstream GitHub repositories | Tags resolved 2026-07-17 | Self-hosted scripts | Third-party CI execution; macOS runner usage for iOS smoke | CI only | Full SHA pins and read-only permissions | APPROVED |
 | Gitleaks release CLI | Secret scan without an action-specific organization gate | CI | `8.30.1`; Linux x64 archive SHA-256 `551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb` | MIT | official Gitleaks GitHub release | Version and archive digest pinned 2026-07-18 | Local Gitleaks CLI | Release download availability | CI only | HTTPS download plus SHA-256 verification before execution | APPROVED |
 
+## CODEX-MOBILE-000 reviewed dependency entries
+
+Review date: `2026-07-23`. Packages marked `APPROVED_PENDING_INSTALL` remain uninstalled until their owning adapter is implemented and the installation gate is rerun. Rive remains uninstalled.
+
+| Package | Exact version | Publisher/repository | License | Owning package | Alternative | Primary risk | Status |
+|---|---:|---|---|---|---|---|---|
+| riverpod_annotation | `4.0.3` | Riverpod / dash-overflow.net | MIT | Family app application layer | Manual providers | Generator/runtime family alignment | APPROVED_PENDING_INSTALL |
+| riverpod_generator | `4.0.4` | Riverpod / dash-overflow.net | MIT | Family app dev tooling | Manual providers | Analyzer/build compatibility | APPROVED_PENDING_INSTALL |
+| riverpod_lint | `3.1.4` | Riverpod | MIT | Workspace dev tooling | Standard analyzer rules | custom_lint compatibility | APPROVED_PENDING_INSTALL |
+| custom_lint | `0.8.1` | Invertase | Apache-2.0 | Workspace dev tooling | Analyzer-only rules | Analyzer plugin compatibility | APPROVED_PENDING_INSTALL |
+| freezed_annotation | `3.1.0` | dash-overflow.net | MIT | Model-owning package | Manual sealed classes | Generated-code drift | APPROVED_PENDING_INSTALL |
+| json_annotation | `4.12.0` | google.dev | BSD-3-Clause | Serialization boundary owner | Manual codecs | Generator version alignment | APPROVED_PENDING_INSTALL |
+| flutter_secure_storage | `10.3.1` | steenbakker.dev | BSD-3-Clause | `ap_auth` | Native keychain/keystore API | Android min SDK, migration and platform configuration | APPROVED_PENDING_INSTALL |
+| permission_handler | `12.0.3` | Baseflow | MIT | Platform permission adapter | Native permission APIs | Manifest/Info.plist privacy declarations | APPROVED_PENDING_INSTALL |
+| just_audio | `0.10.5` | Ryan Heise | MIT | `ap_dynamic_player` | Native audio API | Audio focus and lifecycle | APPROVED_PENDING_INSTALL |
+| flutter_animate | `4.5.2` | flutter_animate project | MIT | `ap_motion` | Flutter native animations | Feature import leakage | APPROVED_PENDING_INSTALL |
+| intl | `0.20.2` | Dart team | BSD-3-Clause | Family app localization | SDK-only formatting | Flutter SDK compatibility | APPROVED_INSTALLED |
+| flutter_localizations | Flutter SDK `3.44.6` | Flutter team | BSD-3-Clause | Family app localization | None | SDK coupling | APPROVED_SDK |
+| drift_dev | `2.34.2+1` | simonbinder.eu | MIT | `ap_persistence` dev tooling | Manual SQL | Generator/runtime alignment | APPROVED_PENDING_INSTALL |
+| very_good_analysis | `10.3.0` | verygood.ventures | MIT | Workspace dev tooling | Repository lint rules | Rule churn | APPROVED_PENDING_INSTALL |
+| mocktail | `1.0.4` | verygood.ventures | MIT | Test-only | Hand-written fakes | Dynamic mocking | APPROVED_PENDING_INSTALL |
+| integration_test | Flutter SDK `3.44.6` | Flutter team | BSD-3-Clause | Family app tests | Device harness | Native runner availability | APPROVED_SDK |
+
 ## Repository license
 
 The repository has no approved `LICENSE`. Root `package.json` therefore uses `UNLICENSED`. Adding an open-source or commercial license remains an Owner/legal decision and is not inferred by CODEX-000.

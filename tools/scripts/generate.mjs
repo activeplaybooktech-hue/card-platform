@@ -1,11 +1,9 @@
 import { readFileSync, readdirSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { compile } from "json-schema-to-typescript";
-import openapiTS, { astToString } from "openapi-typescript";
-
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const checkOnly = process.argv.includes("--check");
+const tokensOnly = process.argv.includes("--tokens-only");
 const changedTargets = [];
 
 const normalize = (value) => `${value.trimEnd()}\n`.replaceAll("\r\n", "\n");
@@ -38,6 +36,7 @@ const generatedHeader = (source) =>
   `// DO NOT EDIT MANUALLY. Generated from ${source} by tools/scripts/generate.mjs.\n`;
 
 const generateOpenApi = async (version) => {
+  const { default: openapiTS, astToString } = await import("openapi-typescript");
   const source = `contracts/openapi/platform-api-${version}.yaml`;
   const document = await openapiTS(pathToFileURL(resolve(repositoryRoot, source)), {
     alphabetize: true,
@@ -62,6 +61,7 @@ const schemaFiles = (directory) =>
     .sort((left, right) => left.localeCompare(right));
 
 const generateSchemas = async () => {
+  const { compile } = await import("json-schema-to-typescript");
   const sources = schemaFiles("contracts/schemas");
   const sections = [];
 
@@ -158,7 +158,9 @@ const generateTokens = () => {
   );
 };
 
-await Promise.all([generateOpenApi("1.0"), generateOpenApi("1.1"), generateSchemas()]);
+if (!tokensOnly) {
+  await Promise.all([generateOpenApi("1.0"), generateOpenApi("1.1"), generateSchemas()]);
+}
 generateTokens();
 
 if (changedTargets.length > 0) {
