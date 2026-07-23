@@ -16,10 +16,24 @@ Revision 1.1 incorporates the approved `OD-001..006`, `OD-065..067`, `ODG-007`, 
 | `INVENTORIED` | An item has been indexed; no detailed requirement is implied. |
 | `REQUIREMENT_DRAFTED` | A testable requirement exists but approval or dependencies remain. |
 | `REQUIREMENT_APPROVED_WITH_BLOCKERS` | The requirement baseline is approved; named Owner Decisions still block affected behaviour. |
+| `REQUIREMENT_APPROVED` | Product/security requirement and its named contract dependencies are approved for the stated baseline. |
+| `IMPLEMENTED_BACKEND_ONLY` | The approved backend task is implemented and verified; UI and production operational gates are tracked separately. |
+| `PARTIAL_RELEASED_BOUNDARY` | A released contract/runtime subset exists, while an explicitly named operation or downstream workflow remains outside the completion claim. |
+| `DEFERRED_OWNER_DECISION` | The behaviour is outside the approved runtime slice and remains blocked by its named decision/task. |
 | `EVIDENCE_COMPLETE` | Required tests and deterministic evidence exist and pass. |
 | `HUMAN_APPROVED` | A designated human approved visual evidence. Codex cannot assign this status. |
 
 Counting 15 screen states means only that applicability was inventoried. It is not evidence of reachability, implementation, rendering or approval.
+
+## Canonical requirement sources
+
+- `Identity_Household_FRS.md` is the module FRS for baseline 1.1.
+- `UC-FAM-001_adult_account_lifecycle.md`, `UC-FAM-002_household_care_circle.md` and `UC-FAM-003_device_session_trust.md` in this directory are the only canonical Use Case files for these IDs.
+- Superseded `0.1`/`DRAFT` copies under `use-cases/` were removed during the backend documentation close-out. A second file with the same Use Case ID must not be introduced.
+- Canonical acceptance paths are under `tests/acceptance/01_identity_household/`.
+- OpenAPI 1.1, released event/error/state/data artifacts and `tasks/identity_household/TRACEABILITY_UPDATE.md` provide implementation trace; they do not approve UI or visual baselines.
+
+Backend tasks `TASK-IH-BE-001..005` are `IMPLEMENTED_BACKEND_ONLY`. Production provider adapters, operational outbox delivery/rate limiting, mobile UI and human visual approval remain independent gates.
 
 ## Command contract
 

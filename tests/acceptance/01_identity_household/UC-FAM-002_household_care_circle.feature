@@ -1,4 +1,4 @@
-@baseline_IDENTITY-HOUSEHOLD-1.0 @UC-FAM-002
+@baseline_IDENTITY-HOUSEHOLD-1.1 @UC-FAM-002 @backend_implemented @ui_pending
 Feature: Household care circle
 
   @screen_F-007 @state_DEFAULT

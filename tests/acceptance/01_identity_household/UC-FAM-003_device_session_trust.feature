@@ -1,4 +1,4 @@
-@baseline_IDENTITY-HOUSEHOLD-1.0 @UC-FAM-003
+@baseline_IDENTITY-HOUSEHOLD-1.1 @UC-FAM-003 @backend_implemented @ui_pending
 Feature: Device and session trust
 
   Scenario: Revocation races with refresh
@@ -30,4 +30,3 @@ Feature: Device and session trust
     When that device requests synchronization or a new offline authorization
     Then the old authorization is rejected
     And no new offline authorization is issued from the stale version
-
