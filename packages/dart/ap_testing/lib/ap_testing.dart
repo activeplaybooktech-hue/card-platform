@@ -1,6 +1,9 @@
+import 'package:ap_feature_flags/ap_feature_flags.dart';
 import 'package:ap_foundation/ap_foundation.dart';
 import 'package:ap_motion/ap_motion.dart';
 import 'package:ap_networking/ap_networking.dart';
+import 'package:ap_runtime_config/ap_runtime_config.dart';
+import 'package:ap_telemetry/ap_telemetry.dart';
 import 'package:flutter/widgets.dart';
 
 const String syntheticFixtureMarker = 'SYNTHETIC_NON_PRODUCTION';
@@ -87,4 +90,41 @@ abstract final class ApGoldenTextScales {
   static const double accessibility = 2;
 
   static const List<double> all = <double>[normal, large, accessibility];
+}
+
+final class FakeFeatureFlagSource implements FeatureFlagSource {
+  const FakeFeatureFlagSource(this.snapshot);
+  final FeatureFlagSnapshot snapshot;
+
+  @override
+  Future<FeatureFlagSnapshot> loadCached() async => snapshot;
+}
+
+final class FakeRuntimeConfigLoader implements ApRuntimeConfigLoader {
+  const FakeRuntimeConfigLoader(this.config);
+  final ApRuntimeConfig config;
+
+  @override
+  Future<ApRuntimeConfig> load() async => config;
+}
+
+final class FakeTelemetry implements AppLogger {
+  final List<AppLogRecord> records = <AppLogRecord>[];
+
+  @override
+  void log(AppLogRecord record) => records.add(record);
+}
+
+final class TestEnvironmentBuilder {
+  TestEnvironmentBuilder({
+    required this.config,
+    this.flags = const FeatureFlagSnapshot(<String, Object?>{}),
+  });
+
+  final ApRuntimeConfig config;
+  final FeatureFlagSnapshot flags;
+
+  FakeRuntimeConfigLoader configLoader() => FakeRuntimeConfigLoader(config);
+  FakeFeatureFlagSource flagSource() => FakeFeatureFlagSource(flags);
+  FakeTelemetry telemetry() => FakeTelemetry();
 }

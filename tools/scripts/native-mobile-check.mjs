@@ -42,7 +42,12 @@ for (const relativePath of [
 
 expectText(androidGradle, 'namespace = "com.activeplaybook.family"', "Android Gradle config");
 expectText(androidGradle, 'applicationId = "com.activeplaybook.family"', "Android Gradle config");
-expectText(androidManifest, 'android:label="Active Playbook"', "Android manifest");
+expectText(androidManifest, 'android:label="${appName}"', "Android manifest");
+expectText(androidGradle, 'create("dev")', "Android Gradle flavors");
+expectText(androidGradle, 'applicationIdSuffix = ".dev"', "Android dev flavor");
+expectText(androidGradle, 'create("staging")', "Android Gradle flavors");
+expectText(androidGradle, 'applicationIdSuffix = ".staging"', "Android staging flavor");
+expectText(androidGradle, 'create("prod")', "Android Gradle flavors");
 expectText(mainActivity, "package com.activeplaybook.family", "Android MainActivity");
 expectText(iosProject, "PRODUCT_BUNDLE_IDENTIFIER = com.activeplaybook.family;", "iOS project");
 expectText(
@@ -89,5 +94,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  "Native mobile structure/configuration is valid: com.activeplaybook.family / Active Playbook."
+  "Native mobile structure/configuration is valid for dev/staging/prod Android flavors and the baseline iOS runner."
 );

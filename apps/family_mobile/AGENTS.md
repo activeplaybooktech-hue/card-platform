@@ -38,3 +38,18 @@
 - Development galleries must be absent from production routes.
 - Use deterministic synthetic fixtures.
 - Golden candidates must be rendered from code; approved baselines require explicit human visual approval.
+
+## Platform core
+
+- Do not create a second app bootstrap, root pubspec, or cross-cutting package.
+- Features must consume typed `ApRuntimeConfig`; they must not read environment values directly.
+- Feature flags use typed `FeatureFlagKey<T>` values and safe defaults, never loose strings.
+- Uncaught errors are owned by the application boundary, not individual screens.
+- Use the canonical breakpoint policy and never lock orientation without an approved decision.
+- Preserve large-text and reduced-motion behavior.
+- Never log a raw model or call an observability vendor directly.
+- Model presentation with sealed states, not independent booleans.
+- Register and approve every dependency before installation.
+- Debug-mode performance results are not production benchmarks.
+- Client integrity hints never act as the only hard-block signal.
+- Feature tasks must not weaken the shared security policy.

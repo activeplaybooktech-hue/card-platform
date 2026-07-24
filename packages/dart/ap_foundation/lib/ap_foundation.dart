@@ -39,6 +39,7 @@ final class ApFailure {
 }
 
 extension type const ApCorrelationId(String value) {}
+
 extension type const ApIdempotencyKey(String value) {}
 
 final class ApEntityVersion {
@@ -51,6 +52,37 @@ final class ApEntityVersion {
 abstract interface class ApClock {
   DateTime nowUtc();
 }
+
+final class SystemApClock implements ApClock {
+  const SystemApClock();
+
+  @override
+  DateTime nowUtc() => DateTime.now().toUtc();
+}
+
+abstract interface class ApCancellationToken {
+  bool get isCancelled;
+
+  void throwIfCancelled();
+}
+
+final class ApOperationCancelled implements Exception {
+  const ApOperationCancelled();
+}
+
+final class ApPageResult<T> {
+  const ApPageResult({
+    required this.items,
+    required this.hasMore,
+    this.nextCursor,
+  });
+
+  final List<T> items;
+  final bool hasMore;
+  final String? nextCursor;
+}
+
+extension type const ApIdentifier(String value) {}
 
 abstract interface class ApLogger {
   void debug(
@@ -160,4 +192,42 @@ final class ApActionFailed extends ApActionState {
   const ApActionFailed(this.failure);
 
   final ApFailure failure;
+}
+
+sealed class ApOperationState<T> {
+  const ApOperationState();
+}
+
+final class ApOperationIdle<T> extends ApOperationState<T> {
+  const ApOperationIdle();
+}
+
+final class ApOperationRunning<T> extends ApOperationState<T> {
+  const ApOperationRunning();
+}
+
+final class ApOperationSucceeded<T> extends ApOperationState<T> {
+  const ApOperationSucceeded(this.value);
+  final T value;
+}
+
+final class ApOperationFailed<T> extends ApOperationState<T> {
+  const ApOperationFailed(this.failure);
+  final ApFailure failure;
+}
+
+enum ApRefreshState { idle, refreshing, failed }
+
+final class ApPaginationState<T> {
+  const ApPaginationState({
+    this.items = const [],
+    this.nextCursor,
+    this.isLoadingMore = false,
+    this.failure,
+  });
+
+  final List<T> items;
+  final String? nextCursor;
+  final bool isLoadingMore;
+  final ApFailure? failure;
 }

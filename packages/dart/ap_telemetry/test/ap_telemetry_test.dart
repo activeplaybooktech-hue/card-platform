@@ -11,4 +11,15 @@ void main() {
       <String, Object?>{'token': '[REDACTED]', 'state': 'synthetic'},
     );
   });
+
+  test('redacts nested sensitive values', () {
+    expect(
+      const PrivacyRedactor().redact(<String, Object?>{
+        'nested': <String, Object?>{'paymentPayload': 'must-not-leak'},
+      }),
+      <String, Object?>{
+        'nested': <String, Object?>{'paymentPayload': '[REDACTED]'},
+      },
+    );
+  });
 }

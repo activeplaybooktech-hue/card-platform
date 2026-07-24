@@ -7,6 +7,9 @@ environment:
 workspace:
   - apps/family_mobile
   - packages/dart/ap_foundation
+  - packages/dart/ap_runtime_config
+  - packages/dart/ap_feature_flags
+  - packages/dart/ap_security
   - packages/dart/ap_design_system
   - packages/dart/ap_motion
   - packages/dart/ap_networking

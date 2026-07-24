@@ -1,8 +1,4 @@
-import 'package:family_mobile/app.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ap_runtime_config/ap_runtime_config.dart';
+import 'package:family_mobile/app/bootstrap/run_family_mobile.dart';
 
-void main() {
-  WidgetsFlutterBinding.ensureInitialized();
-  runApp(const ProviderScope(child: FamilyMobileApp()));
-}
+Future<void> main() => runFamilyMobile(ApFlavor.dev);

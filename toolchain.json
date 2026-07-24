@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "flutter": "3.44.6",
+  "dart": "3.12.2",
+  "java": "21",
+  "android": {
+    "compileSdk": 36,
+    "buildTools": "36.0.0"
+  },
+  "ios": {
+    "requiresMacOS": true,
+    "requiresXcode": true,
+    "dependencyManager": "swift-package-manager-or-cocoapods-as-required"
+  }
+}
