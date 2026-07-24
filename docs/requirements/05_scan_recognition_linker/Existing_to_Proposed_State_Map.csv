@@ -1,0 +1,54 @@
+source_state,source_catalogue,proposed_state,relationship,reason,status
+READY,operations/Screen_State_Catalogue.csv,READY,SAME,"Permission/device ready and camera may start",PRESERVED
+SCANNING,operations/Screen_State_Catalogue.csv,SCANNING,SAME,"Active volatile capture and local decode",PRESERVED
+RECOGNIZED,operations/Screen_State_Catalogue.csv,CARD_CONFIRMED,ALIAS,"Clarifies that recognition passed mapping/edition checks and selection update",PRESERVED_ALIAS
+DUPLICATE_IGNORED,operations/Screen_State_Catalogue.csv,DUPLICATE_IGNORED,SAME,"No second selection effect",PRESERVED
+NOT_RECOGNIZED,operations/Screen_State_Catalogue.csv,NOT_RECOGNIZED,SAME,"No unambiguous mapping",PRESERVED
+RECALLED,operations/Screen_State_Catalogue.csv,EDITION_RECALLED,ALIAS,"Makes edition safety source explicit",PRESERVED_ALIAS
+PERMISSION_DENIED,operations/Screen_State_Catalogue.csv,PERMISSION_DENIED,SAME,"OS permission denied/restricted",PRESERVED
+N/A,Phase 1 proposal,IDLE,ADDITIVE,"Camera closed stable entry state",PROPOSED
+N/A,Phase 1 proposal,PERMISSION_REQUIRED,ADDITIVE,"Just-in-time permission explanation",PROPOSED
+N/A,Phase 1 proposal,CANDIDATE_DETECTED,ADDITIVE,"Decode candidate is not yet domain truth",PROPOSED
+N/A,Phase 1 proposal,VALIDATING_CARD,ADDITIVE,"Mapping edition recall and compatibility evaluation",PROPOSED
+N/A,Phase 1 proposal,EDITION_RETIRED,ADDITIVE,"Distinct from safety recall",PROPOSED
+N/A,Phase 1 proposal,OFFLINE_LOOKUP,ADDITIVE,"Verified cached/manual projection path",PROPOSED_BLOCKED_OD_021
+N/A,Phase 1 proposal,MANUAL_SELECTION,ADDITIVE,"Camera-independent selection path",PROPOSED
+N/A,Phase 1 proposal,CLOSING,ADDITIVE,"Capture/buffer release in progress",PROPOSED
+N/A,Phase 1 proposal,CLOSED,ADDITIVE,"Capture/buffer released",PROPOSED
+N/A,OD-020,MULTI_OBJECT_DETECTING,NOT_ADDED,"Single-card versus multi-card camera UX is open",BLOCKED_OD_020
+PARTIAL,ux/Screen_Spec_Catalogue.csv,SELECTION_DRAFT,SEMANTIC_CLARIFICATION,"One or more validated selections are editable and not yet submitted",PROPOSED_PHASE_2
+RESOLVED,ux/Screen_Spec_Catalogue.csv,SELECTION_SUBMITTED,AMBIGUOUS_SOURCE_TERM,"Source state may mean scan selection complete but conflicts with Linker resolution vocabulary; proposed state means only exact selection submitted and no Linker result",PROPOSED_PENDING_SOURCE_REVIEW
+N/A,Phase 2 proposal,SUBMITTING_SELECTION,ADDITIVE,"Exact set version constraint and Session transition transaction in progress",PROPOSED_PHASE_2
+N/A,Phase 2 proposal,SELECTION_CONSTRAINT_BLOCKED,ADDITIVE,"Count/order/role/profile prevents submission while draft remains editable",PROPOSED_BLOCKED_OD_023_OD_024
+RESOLVING,operations/Screen_State_Catalogue.csv,RESOLVING,SAME,"Runtime is evaluating one exact submitted selection and compatible released tuple",PRESERVED_PHASE_3
+FACTUAL,operations/Screen_State_Catalogue.csv,FACTUAL,SAME,"Explicit released factual outcome",PRESERVED_PHASE_3
+CONTEXTUAL,operations/Screen_State_Catalogue.csv,CONTEXTUAL,SAME,"Released qualified/contextual outcome",PRESERVED_PHASE_3
+IMAGINARY,operations/Screen_State_Catalogue.csv,IMAGINARY,SAME,"Released imaginative outcome distinct from factual reality",PRESERVED_PHASE_3
+UNRESOLVED,operations/Screen_State_Catalogue.csv,UNRESOLVED,SAME,"No compatible explicit released relation; no runtime generation",PRESERVED_PHASE_3
+SAFETY_BLOCKED,operations/Screen_State_Catalogue.csv,SAFETY_BLOCKED,SAME,"Released safety rule blocks and client cannot override",PRESERVED_PHASE_3
+VERSION_MISMATCH,operations/Screen_State_Catalogue.csv,VERSION_MISMATCH,SAME,"Projection/rule/release compatibility failed",PRESERVED_PHASE_3
+VALID,ux/Screen_Spec_Catalogue.csv,"FACTUAL or CONTEXTUAL",LEGACY_DISPLAY_ALIAS_NOT_CANONICAL,"F-030 VALID is retained only as a legacy display alias; canonical ResolutionResult must carry FACTUAL or CONTEXTUAL explicitly and consumers may not persist or emit VALID as a semantic type",PROPOSED_OWNER_STATE_MAP_SIGNATURE_REQUIRED
+UNSUPPORTED,ux/Screen_Spec_Catalogue.csv,"UNRESOLVED or CONTENT_NOT_AVAILABLE",LEGACY_DISPLAY_ALIAS_NOT_CANONICAL,"F-030 UNSUPPORTED is retained only as a legacy display alias; canonical output keeps UNRESOLVED semantic truth separate from CONTENT_NOT_AVAILABLE availability and consumers may not persist or emit UNSUPPORTED as either axis",PROPOSED_OWNER_STATE_MAP_SIGNATURE_REQUIRED
+N/A,Phase 3 proposal,VALIDATING_SELECTION,ADDITIVE,"Validate exact submitted set Session and approved grammar/profile versions",PROPOSED_PHASE_3
+N/A,Phase 3 proposal,LOADING_RULES,ADDITIVE,"Load and verify exact released projection/rule/version tuple",PROPOSED_PHASE_3
+N/A,Phase 3 proposal,CONTENT_NOT_AVAILABLE,ORTHOGONAL_AVAILABILITY,"Semantic truth may exist without compatible released content",PROPOSED_BLOCKED_ODG_LINK_005
+N/A,Phase 3 proposal,ENTITLEMENT_REQUIRED,ORTHOGONAL_ACCESS,"Independent access decision cannot rewrite semantic result or grant rights",PROPOSED_BLOCKED_ODG_LINK_003
+N/A,Phase 3 proposal,OFFLINE_DATA_MISSING,ORTHOGONAL_AVAILABILITY,"Verified active pack lacks required compatible data",PROPOSED_DEFERRED_PHASE_4
+N/A,Phase 3 proposal,READY_FOR_PLAY,NOT_ADDED_AS_RESOLUTION_TYPE,"Play readiness combines semantic safety content and access decisions and belongs at Linker/Session boundary",PROPOSED_REQUIRES_OWNER_CONTRACT_REVIEW
+DRAFT,ux/Screen_Spec_Catalogue.csv,DRAFT,SAME,"Editable operator relation version is not runtime eligible",PRESERVED_O_008
+VALID,ux/Screen_Spec_Catalogue.csv,VALID,SAME_WITH_CLARIFICATION,"Validation success does not approve or publish",PRESERVED_O_008
+INVALID,ux/Screen_Spec_Catalogue.csv,INVALID,SAME,"Draft fails validation and remains non-runtime",PRESERVED_O_008
+N/A,Phase 3 proposal,READ_ONLY_RELEASED,ADDITIVE,"Released relation/projection cannot be edited in place",PROPOSED_O_008
+OFFLINE_LOOKUP,operations/Screen_State_Catalogue.csv,OFFLINE_CONTEXT_VALIDATING,REFINEMENT,"Validate one active verified pack generation and its coherent mapping edition release rule safety routing fallback and recall tuple before local use",PROPOSED_PHASE_4
+VERSION_MISMATCH,operations/Screen_State_Catalogue.csv,OFFLINE_CONTEXT_VERSION_MISMATCH,REFINEMENT_ALIAS,"Offline cause retains the canonical VERSION_MISMATCH outcome and adds exact pack generation release and digest evidence",PROPOSED_PHASE_4
+OFFLINE_DATA_MISSING,Phase 3 proposal,OFFLINE_DATA_MISSING,SAME_WITH_CLARIFICATION,"Missing verified local mapping status relation rule safety routing content or approved fallback fails safely without guessing or generation mixing",PROPOSED_PHASE_4
+SAFETY_BLOCKED,operations/Screen_State_Catalogue.csv,OFFLINE_RECALL_BLOCKED,REFINEMENT_ALIAS,"Applicable highest-observed trusted recall remains a non-overridable safety block for its exact scope",INHERITED_EXTENDED_PHASE_4
+ACTIVE,docs/requirements/04_offline_content_licensing/Pack_Compatibility_Model.md,OFFLINE_CONTEXT_READY,CROSS_MODULE_PROJECTION,"Only one atomically active verified compatible generation may supply a pinned offline Scan/Linker context",INHERITED_PHASE_4
+DRAFT,ux/Screen_Spec_Catalogue.csv,DRAFT,SAME_WITH_PHASE_5_CLARIFICATION,"Relation draft may be edited validated golden-tested compared or linked but never becomes runtime truth directly",PRESERVED_PHASE_5
+VALID,ux/Screen_Spec_Catalogue.csv,GOLDEN_PASSED,ORTHOGONAL_VALIDATION_EVIDENCE,"Golden success is evidence for an exact tuple and does not replace VALID or mean approved/published",PROPOSED_PHASE_5
+INVALID,ux/Screen_Spec_Catalogue.csv,GOLDEN_FAILED,ORTHOGONAL_VALIDATION_EVIDENCE,"Golden failure conflict blocked or mismatch remains separate from the source draft INVALID meaning",PROPOSED_PHASE_5
+READY,ux/Screen_Spec_Catalogue.csv,O-003_UNRESOLVED_QUEUE,CROSS_SCREEN_BOUNDARY,"O-003 owns generic queue assignment while O-008 owns Linker-specific minimized investigation",PROPOSED_BLOCKED_ODG_OPS_LINK_002
+N/A,Phase 5 proposal,COMPARE_READY,ADDITIVE_READ_MODEL,"Exact read-only rule projection release golden recall diff is complete",PROPOSED_PHASE_5
+N/A,Phase 5 proposal,COMPARE_INCOMPLETE,ADDITIVE_READ_MODEL,"Missing unknown restricted or stale comparison fields cannot be treated as equal",PROPOSED_PHASE_5
+N/A,Phase 5 proposal,RECALL_IMPACT,ADDITIVE_READ_MODEL,"O-008 may display exact-scope impact evidence but cannot issue or clear recall",PROPOSED_PHASE_5
+N/A,Phase 5 proposal,RECALL_IMPACT_BLOCKED,ADDITIVE_READ_MODEL,"Incomplete or unauthorized impact evidence blocks a safety/release conclusion and hands off to O-027/O-025",PROPOSED_PHASE_5

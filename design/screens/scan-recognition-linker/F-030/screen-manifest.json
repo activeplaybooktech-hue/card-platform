@@ -1,0 +1,668 @@
+{
+  "screen_id": "F-030",
+  "screen_id_authority": "PROVISIONAL_PENDING_ODG_009",
+  "name": "Kết quả kết hợp thẻ",
+  "module": "MOD-LINKER at MOD-SESSION boundary",
+  "actor": "Caregiver và trẻ cùng xem trong ngữ cảnh được phép",
+  "feature_ids": [
+    "LINK-001"
+  ],
+  "use_case_ids": [
+    "UC-LINK-001.01",
+    "UC-LINK-001.02",
+    "UC-LINK-001.03",
+    "UC-LINK-001.04",
+    "UC-LINK-001.05"
+  ],
+  "business_rule_ids": [
+    "BR-LINK-001",
+    "BR-LINK-002",
+    "BR-LINK-004",
+    "BR-LINK-005",
+    "BR-LINK-006",
+    "BR-LINK-007",
+    "BR-LINK-008",
+    "BR-LINK-013",
+    "BR-LINK-018"
+  ],
+  "plane": "CHILD_PLAY",
+  "layer": "WONDER",
+  "source": {
+    "requirement_file": "docs/requirements/05_scan_recognition_linker/screens/F-030.md",
+    "prototype_source": "prototypes/scan-recognition-linker/index.html",
+    "render_method": "STATIC_HTML_PLAYWRIGHT"
+  },
+  "token_version": "1.0.0",
+  "brand_assets": [
+    "design/brand/active-playbook-mark.png"
+  ],
+  "logo_variant": "MARK",
+  "states": {
+    "DEFAULT": {
+      "applicability": "APPLICABLE",
+      "reason": "Stable entry before result request/display",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=DEFAULT"
+      ],
+      "render_files": [
+        "design/screens/scan-recognition-linker/F-030/F-030__DEFAULT__360x800__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__DEFAULT__390x844__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__DEFAULT__430x932__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__DEFAULT__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    },
+    "LOADING": {
+      "applicability": "APPLICABLE",
+      "reason": "Resolution/provenance read may take time",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=LOADING"
+      ],
+      "render_files": [
+        "design/screens/scan-recognition-linker/F-030/F-030__LOADING__360x800__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__LOADING__390x844__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__LOADING__430x932__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__LOADING__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    },
+    "EMPTY": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "F-030 requires at least one submitted selection; empty belongs selection screens",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    },
+    "SUCCESS": {
+      "applicability": "APPLICABLE",
+      "reason": "Factual/contextual/imaginary typed result may be ready",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=SUCCESS&variant=FACTUAL",
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=SUCCESS&variant=CONTEXTUAL",
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=SUCCESS&variant=IMAGINARY"
+      ],
+      "render_files": [
+        "design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__360x800__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__390x844__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__430x932__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__1024x1366__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__360x800__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__390x844__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__430x932__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__1024x1366__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__360x800__v3.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__390x844__v3.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__430x932__v3.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__1024x1366__v3.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    },
+    "ERROR_RECOVERABLE": {
+      "applicability": "APPLICABLE",
+      "reason": "Unresolved or content-not-available has a safe next step",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=ERROR_RECOVERABLE&variant=UNRESOLVED",
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=ERROR_RECOVERABLE&variant=CONTENT_NOT_AVAILABLE"
+      ],
+      "render_files": [
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__360x800__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__390x844__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__430x932__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__1024x1366__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__360x800__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__390x844__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__430x932__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__1024x1366__v2.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    },
+    "ERROR_BLOCKING": {
+      "applicability": "APPLICABLE",
+      "reason": "Safety, version mismatch or incomplete provenance prevents continuation",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=ERROR_BLOCKING&variant=SAFETY_BLOCKED",
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=ERROR_BLOCKING&variant=VERSION_MISMATCH",
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=ERROR_BLOCKING&variant=PROVENANCE_INCOMPLETE"
+      ],
+      "render_files": [
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__360x800__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__390x844__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__430x932__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__1024x1366__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__360x800__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__390x844__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__430x932__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__1024x1366__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__360x800__v3.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__390x844__v3.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__430x932__v3.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__1024x1366__v3.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    },
+    "OFFLINE": {
+      "applicability": "APPLICABLE",
+      "reason": "Verified local data is missing or an observed recall blocks affected scope",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=OFFLINE&variant=OFFLINE_DATA_MISSING",
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=OFFLINE&variant=OFFLINE_RECALL_BLOCKED"
+      ],
+      "render_files": [
+        "design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__360x800__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__390x844__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__430x932__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__1024x1366__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__360x800__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__390x844__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__430x932__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__1024x1366__v2.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    },
+    "PERMISSION_REQUIRED": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "F-030 requests no device permission",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    },
+    "PERMISSION_DENIED": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Camera permission belongs F-028; no new permission here",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    },
+    "SESSION_EXPIRED": {
+      "applicability": "APPLICABLE",
+      "reason": "Adult authorization may expire before command/read",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=SESSION_EXPIRED"
+      ],
+      "render_files": [
+        "design/screens/scan-recognition-linker/F-030/F-030__SESSION_EXPIRED__360x800__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__SESSION_EXPIRED__390x844__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__SESSION_EXPIRED__430x932__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__SESSION_EXPIRED__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    },
+    "READ_ONLY": {
+      "applicability": "APPLICABLE",
+      "reason": "Semantic result may be viewable while play is unavailable",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=READ_ONLY"
+      ],
+      "render_files": [
+        "design/screens/scan-recognition-linker/F-030/F-030__READ_ONLY__360x800__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__READ_ONLY__390x844__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__READ_ONLY__430x932__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__READ_ONLY__1024x1366__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    },
+    "CONFIRMATION": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "No durable RealityMode/start-confirmation state is approved; fail closed instead of inventing a control",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    },
+    "DESTRUCTIVE_CONFIRMATION": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "No destructive action belongs on F-030",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    },
+    "REDUCED_MOTION": {
+      "applicability": "APPLICABLE",
+      "reason": "Card Portal/Wonder transition must have non-motion variant",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=REDUCED_MOTION&variant=FACTUAL",
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=REDUCED_MOTION&variant=CONTEXTUAL",
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=REDUCED_MOTION&variant=IMAGINARY"
+      ],
+      "render_files": [
+        "design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__360x800__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__390x844__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__430x932__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__1024x1366__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__360x800__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__390x844__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__430x932__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__1024x1366__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__360x800__v3.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__390x844__v3.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__430x932__v3.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__1024x1366__v3.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    },
+    "LARGE_TEXT": {
+      "applicability": "APPLICABLE",
+      "reason": "Caregiver copy and safety distinction must reflow",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "360x800",
+        "390x844",
+        "430x932",
+        "1024x1366"
+      ],
+      "prototype_refs": [
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=LARGE_TEXT&variant=FACTUAL",
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=LARGE_TEXT&variant=CONTEXTUAL",
+        "prototypes/scan-recognition-linker/index.html?screen=F-030&state=LARGE_TEXT&variant=IMAGINARY"
+      ],
+      "render_files": [
+        "design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__360x800__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__390x844__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__430x932__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__1024x1366__v1.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__360x800__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__390x844__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__430x932__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__1024x1366__v2.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__360x800__v3.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__390x844__v3.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__430x932__v3.png",
+        "design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__1024x1366__v3.png"
+      ],
+      "acceptance_test_refs": [
+        "tests/acceptance/scan_recognition_linker/visual_batches.feature"
+      ],
+      "codex_task_refs": [
+        "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md"
+      ]
+    }
+  },
+  "emotional_trust_design": {
+    "desired_emotional_state": "Bình tĩnh, tò mò và hiểu rõ điều có thật, có điều kiện hoặc tưởng tượng.",
+    "primary_perceived_risk": "Người dùng có thể nhầm tưởng tượng là thật, hiểu kết quả như điểm số hoặc nghĩ nội dung tự phát.",
+    "trust_evidence": "Reality wording rõ, safety block không có nút tiếp tục và mọi start đều là hành động chủ động.",
+    "cognitive_load_budget": "Ba nhóm: thẻ, lời giải thích, hành động tiếp theo.",
+    "autonomy": "Có thể tiếp tục khi outcome cho phép, đổi thẻ hoặc dừng; imaginary result không có play action khi confirmation policy chưa được duyệt.",
+    "competence": "Kết quả giải thích điều hệ thống biết mà không chấm đúng sai.",
+    "relatedness": "Copy khuyến khích khám phá cùng nhau.",
+    "delight_moment": "Card Portal chỉ là chuyển tiếp tiết chế và bị loại trong reduced-motion.",
+    "ethical_conversion": "Không commerce, urgency, upsell hoặc child paywall.",
+    "child_safety": "Không wrong-answer, score, runtime AI, autoplay hoặc safety override.",
+    "exit_feeling": "Người dùng biết kết quả, giới hạn và quyền dừng lại."
+  },
+  "traceability": [
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "DEFAULT",
+      "prototype_source": "prototypes/scan-recognition-linker/index.html?screen=F-030&state=DEFAULT",
+      "screenshot": "design/screens/scan-recognition-linker/F-030/F-030__DEFAULT__360x800__v1.png;design/screens/scan-recognition-linker/F-030/F-030__DEFAULT__390x844__v1.png;design/screens/scan-recognition-linker/F-030/F-030__DEFAULT__430x932__v1.png;design/screens/scan-recognition-linker/F-030/F-030__DEFAULT__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "LOADING",
+      "prototype_source": "prototypes/scan-recognition-linker/index.html?screen=F-030&state=LOADING",
+      "screenshot": "design/screens/scan-recognition-linker/F-030/F-030__LOADING__360x800__v1.png;design/screens/scan-recognition-linker/F-030/F-030__LOADING__390x844__v1.png;design/screens/scan-recognition-linker/F-030/F-030__LOADING__430x932__v1.png;design/screens/scan-recognition-linker/F-030/F-030__LOADING__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "EMPTY",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "SUCCESS",
+      "prototype_source": "prototypes/scan-recognition-linker/index.html?screen=F-030&state=SUCCESS&variant=FACTUAL;prototypes/scan-recognition-linker/index.html?screen=F-030&state=SUCCESS&variant=CONTEXTUAL;prototypes/scan-recognition-linker/index.html?screen=F-030&state=SUCCESS&variant=IMAGINARY",
+      "screenshot": "design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__360x800__v1.png;design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__390x844__v1.png;design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__430x932__v1.png;design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__1024x1366__v1.png;design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__360x800__v2.png;design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__390x844__v2.png;design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__430x932__v2.png;design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__1024x1366__v2.png;design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__360x800__v3.png;design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__390x844__v3.png;design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__430x932__v3.png;design/screens/scan-recognition-linker/F-030/F-030__SUCCESS__1024x1366__v3.png",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "ERROR_RECOVERABLE",
+      "prototype_source": "prototypes/scan-recognition-linker/index.html?screen=F-030&state=ERROR_RECOVERABLE&variant=UNRESOLVED;prototypes/scan-recognition-linker/index.html?screen=F-030&state=ERROR_RECOVERABLE&variant=CONTENT_NOT_AVAILABLE",
+      "screenshot": "design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__360x800__v1.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__390x844__v1.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__430x932__v1.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__1024x1366__v1.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__360x800__v2.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__390x844__v2.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__430x932__v2.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_RECOVERABLE__1024x1366__v2.png",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "ERROR_BLOCKING",
+      "prototype_source": "prototypes/scan-recognition-linker/index.html?screen=F-030&state=ERROR_BLOCKING&variant=SAFETY_BLOCKED;prototypes/scan-recognition-linker/index.html?screen=F-030&state=ERROR_BLOCKING&variant=VERSION_MISMATCH;prototypes/scan-recognition-linker/index.html?screen=F-030&state=ERROR_BLOCKING&variant=PROVENANCE_INCOMPLETE",
+      "screenshot": "design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__360x800__v1.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__390x844__v1.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__430x932__v1.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__1024x1366__v1.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__360x800__v2.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__390x844__v2.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__430x932__v2.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__1024x1366__v2.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__360x800__v3.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__390x844__v3.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__430x932__v3.png;design/screens/scan-recognition-linker/F-030/F-030__ERROR_BLOCKING__1024x1366__v3.png",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "OFFLINE",
+      "prototype_source": "prototypes/scan-recognition-linker/index.html?screen=F-030&state=OFFLINE&variant=OFFLINE_DATA_MISSING;prototypes/scan-recognition-linker/index.html?screen=F-030&state=OFFLINE&variant=OFFLINE_RECALL_BLOCKED",
+      "screenshot": "design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__360x800__v1.png;design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__390x844__v1.png;design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__430x932__v1.png;design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__1024x1366__v1.png;design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__360x800__v2.png;design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__390x844__v2.png;design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__430x932__v2.png;design/screens/scan-recognition-linker/F-030/F-030__OFFLINE__1024x1366__v2.png",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "PERMISSION_REQUIRED",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "PERMISSION_DENIED",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "SESSION_EXPIRED",
+      "prototype_source": "prototypes/scan-recognition-linker/index.html?screen=F-030&state=SESSION_EXPIRED",
+      "screenshot": "design/screens/scan-recognition-linker/F-030/F-030__SESSION_EXPIRED__360x800__v1.png;design/screens/scan-recognition-linker/F-030/F-030__SESSION_EXPIRED__390x844__v1.png;design/screens/scan-recognition-linker/F-030/F-030__SESSION_EXPIRED__430x932__v1.png;design/screens/scan-recognition-linker/F-030/F-030__SESSION_EXPIRED__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "READ_ONLY",
+      "prototype_source": "prototypes/scan-recognition-linker/index.html?screen=F-030&state=READ_ONLY",
+      "screenshot": "design/screens/scan-recognition-linker/F-030/F-030__READ_ONLY__360x800__v1.png;design/screens/scan-recognition-linker/F-030/F-030__READ_ONLY__390x844__v1.png;design/screens/scan-recognition-linker/F-030/F-030__READ_ONLY__430x932__v1.png;design/screens/scan-recognition-linker/F-030/F-030__READ_ONLY__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "CONFIRMATION",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "DESTRUCTIVE_CONFIRMATION",
+      "prototype_source": "[NOT APPLICABLE]",
+      "screenshot": "[NOT APPLICABLE]",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "REDUCED_MOTION",
+      "prototype_source": "prototypes/scan-recognition-linker/index.html?screen=F-030&state=REDUCED_MOTION&variant=FACTUAL;prototypes/scan-recognition-linker/index.html?screen=F-030&state=REDUCED_MOTION&variant=CONTEXTUAL;prototypes/scan-recognition-linker/index.html?screen=F-030&state=REDUCED_MOTION&variant=IMAGINARY",
+      "screenshot": "design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__360x800__v1.png;design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__390x844__v1.png;design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__430x932__v1.png;design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__1024x1366__v1.png;design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__360x800__v2.png;design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__390x844__v2.png;design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__430x932__v2.png;design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__1024x1366__v2.png;design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__360x800__v3.png;design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__390x844__v3.png;design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__430x932__v3.png;design/screens/scan-recognition-linker/F-030/F-030__REDUCED_MOTION__1024x1366__v3.png",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-LINK-001.01;UC-LINK-001.02;UC-LINK-001.03;UC-LINK-001.04;UC-LINK-001.05",
+      "business_rule_id": "BR-LINK-001;BR-LINK-002;BR-LINK-004;BR-LINK-005;BR-LINK-006;BR-LINK-007;BR-LINK-008;BR-LINK-013;BR-LINK-018",
+      "screen_id": "F-030",
+      "state_id": "LARGE_TEXT",
+      "prototype_source": "prototypes/scan-recognition-linker/index.html?screen=F-030&state=LARGE_TEXT&variant=FACTUAL;prototypes/scan-recognition-linker/index.html?screen=F-030&state=LARGE_TEXT&variant=CONTEXTUAL;prototypes/scan-recognition-linker/index.html?screen=F-030&state=LARGE_TEXT&variant=IMAGINARY",
+      "screenshot": "design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__360x800__v1.png;design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__390x844__v1.png;design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__430x932__v1.png;design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__1024x1366__v1.png;design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__360x800__v2.png;design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__390x844__v2.png;design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__430x932__v2.png;design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__1024x1366__v2.png;design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__360x800__v3.png;design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__390x844__v3.png;design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__430x932__v3.png;design/screens/scan-recognition-linker/F-030/F-030__LARGE_TEXT__1024x1366__v3.png",
+      "acceptance_test": "tests/acceptance/scan_recognition_linker/visual_batches.feature",
+      "codex_task": "docs/requirements/05_scan_recognition_linker/Scan_Recognition_Linker_FRS.md",
+      "status": "READY_FOR_REVIEW"
+    }
+  ],
+  "review_evidence": {
+    "accessibility": {
+      "applicability": "APPLICABLE",
+      "reason": "Cần human/device review cho keyboard, assistive technology, large text, reduced motion, contrast và target size.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/SCAN_RECOGNITION_LINKER_VISUAL_BATCHES_ACCESSIBILITY.md"
+      ]
+    },
+    "trust": {
+      "applicability": "APPLICABLE",
+      "reason": "Scan, safety, entitlement, recall, truth scope và Operator governance cần Trust review.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/SCAN_RECOGNITION_LINKER_VISUAL_BATCHES_REVIEW.md"
+      ]
+    },
+    "child_safety": {
+      "applicability": "APPLICABLE",
+      "reason": "Phải xác nhận không autoplay, wrong-answer, child paywall, safety override hoặc runtime AI.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/SCAN_RECOGNITION_LINKER_VISUAL_BATCHES_REVIEW.md"
+      ]
+    },
+    "ethical_conversion": {
+      "applicability": "APPLICABLE",
+      "reason": "Phải xác nhận không urgency, upsell, dark pattern hoặc claim quyền chưa được xác minh.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/SCAN_RECOGNITION_LINKER_VISUAL_BATCHES_REVIEW.md"
+      ]
+    }
+  },
+  "human_visual_approval": {
+    "approval_authority": "HUMAN_ONLY",
+    "status": "PENDING",
+    "reviewer": null,
+    "reviewed_at": null,
+    "evidence": [],
+    "approved_baseline_files": []
+  },
+  "owner_decisions": [
+    "OD-023",
+    "OD-024",
+    "OD-025",
+    "ODG-LINK-001",
+    "ODG-LINK-003",
+    "ODG-LINK-005",
+    "ODG-OFF-001",
+    "ODG-OFF-002"
+  ],
+  "blockers": [
+    "CONFIRMATION is NOT_APPLICABLE until a durable RealityMode confirmation policy is approved; no control or screenshot is inferred.",
+    "READ_ONLY presents only coarse play availability and never exposes entitlement sequencing or paywall language.",
+    "Human visual approval remains PENDING."
+  ],
+  "status": "PENDING_HUMAN_REVIEW"
+}
