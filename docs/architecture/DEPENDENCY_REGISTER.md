@@ -77,6 +77,20 @@ Review date: `2026-07-23`. Packages marked `APPROVED_PENDING_INSTALL` remain uni
 | mocktail | `1.0.4` | verygood.ventures | MIT | Test-only | Hand-written fakes | Dynamic mocking | APPROVED_PENDING_INSTALL |
 | integration_test | Flutter SDK `3.44.6` | Flutter team | BSD-3-Clause | Family app tests | Device harness | Native runner availability | APPROVED_SDK |
 
+## CODEX-MOBILE-010 internal package disposition
+
+Review date: `2026-07-23`. No new external dependency was installed.
+
+| Package | Source/license | Owner | Purpose | Native/network access | Exit strategy | Status |
+|---|---|---|---|---|---|---|
+| `ap_runtime_config` | Repository internal / `UNLICENSED` | Mobile platform | Typed public config and validation | None | Keep config contract provider-neutral | IMPLEMENTED_INTERNAL |
+| `ap_feature_flags` | Repository internal / `UNLICENSED` | Mobile platform | Typed safe flags and update decisions | None | Replace source behind port | IMPLEMENTED_INTERNAL |
+| `ap_security` | Repository internal / `UNLICENSED` | Mobile security | Integrity and recent-auth policy ports | None | Replace provider behind port | IMPLEMENTED_INTERNAL |
+
+`ap_telemetry` remains the observability owner and `ap_foundation` remains the
+common UI-state owner. Duplicate `ap_observability` and `ap_ui_state` packages
+were intentionally not created.
+
 ## Repository license
 
 The repository has no approved `LICENSE`. Root `package.json` therefore uses `UNLICENSED`. Adding an open-source or commercial license remains an Owner/legal decision and is not inferred by CODEX-000.

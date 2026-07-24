@@ -9,8 +9,11 @@ environment:
 
 dependencies:
   ap_foundation: 0.0.0
+  ap_feature_flags: 0.0.0
   ap_motion: 0.0.0
   ap_networking: 0.0.0
+  ap_runtime_config: 0.0.0
+  ap_telemetry: 0.0.0
   flutter:
     sdk: flutter
 

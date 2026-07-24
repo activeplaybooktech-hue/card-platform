@@ -42,7 +42,32 @@ const actions = {
   },
   "native-check": async () => run("node", ["tools/scripts/native-mobile-check.mjs"]),
   "build-smoke": async () => run(flutter, ["build", "bundle", "--debug"], { cwd: appPath }),
-  "build-android-debug": async () => run(flutter, ["build", "apk", "--debug"], { cwd: appPath }),
+  "run-dev": async () =>
+    run(flutter, ["run", "--flavor", "dev", "-t", "lib/main_dev.dart"], { cwd: appPath }),
+  "run-staging": async () =>
+    run(flutter, ["run", "--flavor", "staging", "-t", "lib/main_staging.dart"], {
+      cwd: appPath
+    }),
+  "build-dev": async () =>
+    run(flutter, ["build", "apk", "--debug", "--flavor", "dev", "-t", "lib/main_dev.dart"], {
+      cwd: appPath
+    }),
+  "build-staging": async () =>
+    run(
+      flutter,
+      ["build", "apk", "--debug", "--flavor", "staging", "-t", "lib/main_staging.dart"],
+      { cwd: appPath }
+    ),
+  "build-prod": async () =>
+    run(
+      flutter,
+      ["build", "appbundle", "--release", "--flavor", "prod", "-t", "lib/main_prod.dart"],
+      { cwd: appPath }
+    ),
+  "build-android-debug": async () =>
+    run(flutter, ["build", "apk", "--debug", "--flavor", "dev", "-t", "lib/main_dev.dart"], {
+      cwd: appPath
+    }),
   "build-ios-debug": async () => {
     if (process.platform !== "darwin") {
       throw new Error("iOS build smoke requires macOS/Xcode; run native-check on other platforms.");

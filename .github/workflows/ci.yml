@@ -55,12 +55,14 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - run: dart run tools/scripts/mobile-doctor.dart
       - run: dart format --output=none --set-exit-if-changed apps/family_mobile packages/dart
       - run: flutter analyze
       - run: node tools/scripts/flutter-workspace.mjs test
       - run: node tools/scripts/flutter-workspace.mjs native-check
       - run: node tools/scripts/flutter-workspace.mjs build-smoke
-      - run: node tools/scripts/flutter-workspace.mjs build-android-debug
+      - run: node tools/scripts/flutter-workspace.mjs build-dev
+      - run: node tools/scripts/flutter-workspace.mjs build-staging
 
   ios-native:
     name: iOS no-codesign build smoke

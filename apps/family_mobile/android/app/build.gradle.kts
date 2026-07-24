@@ -24,6 +24,31 @@ android {
         versionName = flutter.versionName
     }
 
+    flavorDimensions += "environment"
+    productFlavors {
+        create("dev") {
+            dimension = "environment"
+            applicationIdSuffix = ".dev"
+            manifestPlaceholders["appName"] = "Active Playbook Dev"
+            buildConfigField("String", "AP_ENVIRONMENT", "\"dev\"")
+        }
+        create("staging") {
+            dimension = "environment"
+            applicationIdSuffix = ".staging"
+            manifestPlaceholders["appName"] = "Active Playbook Staging"
+            buildConfigField("String", "AP_ENVIRONMENT", "\"staging\"")
+        }
+        create("prod") {
+            dimension = "environment"
+            manifestPlaceholders["appName"] = "Active Playbook"
+            buildConfigField("String", "AP_ENVIRONMENT", "\"prod\"")
+        }
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
     buildTypes {
         release {
             // Production signing is intentionally not configured in CODEX-000.

@@ -49,6 +49,11 @@ Use `active-playbook-screen-design` as well when a screen or meaningful UI state
 - `ap_design_system`: tokens, theme, shared components, states, headers and shells.
 - `family_mobile`: composition, providers, localization and named navigation only.
 
+Platform-core tasks must reuse the single `AppBootstrapCoordinator`, typed
+runtime configuration, typed feature flags, global error boundary, lifecycle
+coordinator and provider-neutral telemetry/security ports. A feature must not
+create local replacements or read compile-time environment values directly.
+
 Do not create global `common`, `utils`, `helpers`, `misc`, or `shared` folders.
 
 ## Child Play and motion safety
