@@ -41,6 +41,56 @@ Implement the approved production baseline for the Dynamic Phygital Knowledge Ca
 19. No autoplay; `SCREEN_HANDOFF` is mandatory after dynamic content.
 20. No child score, ranking, diagnosis or “wrong answer” state.
 
+## DEPENDENCY AND COST POLICY
+
+1. Không được cài dependency, SDK hoặc cloud service
+   nếu chưa xác định:
+   - license;
+   - phí runtime;
+   - phí export;
+   - phí theo seat;
+   - phí theo MAU;
+   - phí theo request;
+   - phí theo storage/egress;
+   - giới hạn free tier.
+
+2. Mọi dependency phải ghi:
+   - `FREE_OPEN_SOURCE`;
+   - `FREE_WITH_LIMITS`;
+   - `PAID_OPTIONAL`;
+   - `PAID_REQUIRED`;
+   - `SPIKE_REQUIRED`.
+
+3. Không được:
+   - tạo tài khoản dịch vụ trả phí;
+   - bắt đầu trial;
+   - nhập thẻ thanh toán;
+   - bật auto-upgrade;
+   - dùng paid API;
+   - vượt free-tier quota;
+   nếu chưa có Owner Approval.
+
+4. Rive:
+   - runtime MIT;
+   - editor/export production có thể cần paid plan;
+   - không mua hoặc export production trước Owner Approval.
+
+5. Widgetbook:
+   - dùng OSS/local mặc định;
+   - không kết nối Widgetbook Cloud trước Owner Approval.
+
+6. Supabase:
+   - local development mặc định;
+   - không tạo paid project trước Owner Approval.
+
+7. Temporal:
+   - local/self-host development mặc định;
+   - không tạo Temporal Cloud namespace trả phí trước Owner Approval.
+
+8. Mọi task phải cập nhật:
+   - `docs/architecture/DEPENDENCY_REGISTER.md`;
+   - `docs/architecture/COST_REGISTER.md`.
+
 <!-- ACTIVE_PLAYBOOK_CALM_WONDER_UI_UX_BEGIN -->
 
 ## Active Playbook Calm Wonder UI/UX — Mandatory Rules
