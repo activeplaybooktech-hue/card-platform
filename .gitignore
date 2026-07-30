@@ -20,11 +20,17 @@ test-results/
 .packages
 build/
 *.iml
+/.metadata
+/devtools_options.yaml
+/lib/
+/web/
+/windows/
 
 # Local services and environment
 .env
 .env.*
 !.env.example
+config/local-real/
 config/staging/mobile.dart-defines.json
 config/staging/core-api.env
 apps/family_mobile/android/key.properties
@@ -44,6 +50,10 @@ temporal-data/
 
 # Editors / OS
 .idea/
-.vscode/settings.json
+.vscode/
 .DS_Store
 Thumbs.db
+
+# Local UI audit and runner logs
+/tmp-ui-audit/
+/flutter_*.log
