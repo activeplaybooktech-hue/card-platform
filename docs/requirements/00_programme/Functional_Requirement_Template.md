@@ -205,7 +205,7 @@ Mỗi màn hình phải có đủ đúng 15 dòng dưới đây. Cột `Áp dụ
 |---|---|---|---|---|---|---|
 | `<SCREEN-ID>` | `<390x844; 360x800; 430x932; 1024x1366; 1440x1024; 1280x800 theo plane>` | `<rule>` | `<component>` | `<canonical source>` | `<state>` | `<focus/label/touch target>` |
 
-Không tự thêm font file. Dùng **Be Vietnam Pro Variable**, body 16–18 px, label 14–16 px, không quá bốn font weight; touch target tối thiểu 44×44 và ưu tiên 48×48. Logo chỉ dùng asset được cung cấp trên nền sáng; nhu cầu SVG, nền trong hoặc bản đảo màu phải ghi `[OWNER DECISION REQUIRED]`.
+Không tự thêm font file chưa được Owner duyệt. Dùng binary **Be Vietnam Pro Variable** đã ghim trong `ap_design_system`, body 16–18 px, label 14–16 px, không quá bốn font weight; touch target tối thiểu 44×44 và ưu tiên 48×48. Logo chỉ dùng asset được cung cấp trên nền sáng; nhu cầu SVG, nền trong hoặc bản đảo màu phải ghi `[OWNER DECISION REQUIRED]`.
 
 ### 12.7 Prototype, render và screen manifest
 

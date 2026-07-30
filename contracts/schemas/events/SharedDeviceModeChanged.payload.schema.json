@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.activeplaybook.local/events/SharedDeviceModeChanged.payload.schema.json",
+  "title": "SharedDeviceModeChangedPayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "family_id",
+    "device_id",
+    "from_state",
+    "to_state",
+    "version",
+    "authorization_version"
+  ],
+  "properties": {
+    "family_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "device_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "from_state": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        null,
+        "ADULT_READY",
+        "PARENT_MODE",
+        "DISABLED",
+        "REVOKED"
+      ]
+    },
+    "to_state": {
+      "type": "string",
+      "enum": [
+        "ADULT_READY",
+        "PARENT_MODE",
+        "DISABLED",
+        "REVOKED"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "authorization_version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "x-event-id": "IH-EVT-025",
+  "x-producer": "MOD-IAM",
+  "x-privacy-classification": "PERSONAL;SECURITY_METADATA",
+  "x-partition-key": "device_id",
+  "x-ordering-version": "version",
+  "x-idempotency-key": "event_id"
+}

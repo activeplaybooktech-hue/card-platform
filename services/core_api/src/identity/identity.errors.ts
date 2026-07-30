@@ -77,6 +77,16 @@ const definitions = {
   SESSION_REVOKED: [401, "Phiên đăng nhập đã kết thúc. Vui lòng đăng nhập lại.", false],
   DEVICE_ALREADY_REVOKED: [409, "Thiết bị này đã không còn quyền truy cập.", false],
   SESSION_ALREADY_REVOKED: [409, "Phiên đăng nhập này đã kết thúc.", false],
+  SECURITY_ALERT_ALREADY_ACKNOWLEDGED: [409, "Cảnh báo này đã được xác nhận trước đó.", false],
+  RESOURCE_NOT_FOUND: [404, "Không tìm thấy thông tin được yêu cầu.", false],
+  SHARED_DEVICE_STATE_CONFLICT: [
+    409,
+    "Chế độ dùng chung vừa thay đổi. Hãy tải lại trước khi tiếp tục.",
+    true
+  ],
+  SHARED_DEVICE_MODE_DISABLED: [409, "Chế độ dùng chung hiện đã tắt.", false],
+  SHARED_DEVICE_MODE_POLICY_DENIED: [403, "Thiết bị này chưa thể dùng chế độ dùng chung.", false],
+  SHARED_DEVICE_NO_ELIGIBLE_ADULT: [409, "Chưa có người lớn đủ điều kiện để tiếp tục.", true],
   DEVICE_LIMIT_REACHED: [
     409,
     "Đã đạt số thiết bị được tin cậy. Hãy thu hồi một thiết bị cũ trước.",

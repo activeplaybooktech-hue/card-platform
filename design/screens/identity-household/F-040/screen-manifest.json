@@ -621,6 +621,7 @@
       "reviewer": null,
       "reviewed_at": null,
       "evidence": [
+        "docs/reviews/F-040_SCREEN_REVIEW.md",
         "docs/requirements/01_identity_household/screens/F-040.md#18-accessibility-acceptance",
         "prototypes/identity-household/assets/child-access.css",
         "prototypes/identity-household/assets/child-access.js"
@@ -633,6 +634,7 @@
       "reviewer": null,
       "reviewed_at": null,
       "evidence": [
+        "docs/reviews/F-040_SCREEN_REVIEW.md",
         "docs/requirements/01_identity_household/screens/F-040.md#emotional-and-trust-design"
       ]
     },
@@ -643,6 +645,7 @@
       "reviewer": null,
       "reviewed_at": null,
       "evidence": [
+        "docs/reviews/F-040_SCREEN_REVIEW.md",
         "docs/requirements/01_identity_household/screens/F-040.md#child-safety"
       ]
     },
@@ -653,6 +656,7 @@
       "reviewer": null,
       "reviewed_at": null,
       "evidence": [
+        "docs/reviews/F-040_SCREEN_REVIEW.md",
         "docs/requirements/01_identity_household/screens/F-040.md#ethical-conversion"
       ]
     }
@@ -673,6 +677,8 @@
     "ODG-013"
   ],
   "blockers": [
+    "OpenAPI 1.1 has no authorized collection projection containing the target Caregiver, current child scope and every active child-profile summary that may be newly selected; production routing remains fail closed.",
+    "The 52 Flutter implementation candidates remain pending and are not an approved visual baseline.",
     "Human visual review is pending; screenshots are not approved baselines."
   ],
   "status": "PENDING_HUMAN_REVIEW"

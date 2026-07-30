@@ -1,6 +1,20 @@
 # Identity & Household Screen Gallery
 
-Gallery baseline 1.1 kiểm kê 21 manifest canonical: 18 màn đã render tổng cộng 801 PNG và 3 màn mới chỉ có Requirement/manifest. Manifest và filesystem phải khớp tuyệt đối; prototype generic phải fail closed và metadata kỹ thuật không được dùng làm UI review candidate. Human visual approval của toàn bộ màn vẫn `PENDING`.
+Gallery baseline 1.1 kiểm kê 21 manifest canonical: 19 màn đã render tổng cộng 888 PNG và 2 màn mới chỉ có Requirement/manifest. Manifest và filesystem phải khớp tuyệt đối; prototype generic phải fail closed và metadata kỹ thuật không được dùng làm UI review candidate. Human visual approval của toàn bộ màn vẫn `PENDING`.
+
+## SCREEN-IH-PARENT-HOME — Không gian gia đình
+
+- Authority: `PROVISIONAL_PENDING_ODG_009`; cần cấp canonical `F-*`.
+- Direction: Editorial Family Hub; Product Owner chọn hướng triển khai ngày
+  `2026-07-29`.
+- Implementation render: 11 state áp dụng × 4 viewport = 44 Flutter
+  candidates từ production widget.
+- Final Flutter visual parity approval: `PENDING`.
+- [Requirement](../../requirements/01_identity_household/screens/SCREEN-IH-PARENT-HOME.md)
+  · [Manifest](../../../design/screens/identity-household/SCREEN-IH-PARENT-HOME/screen-manifest.json)
+  · [390×844](../../../apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__DEFAULT__390x844__v1.png)
+  · [1024×1366](../../../apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__DEFAULT__1024x1366__v1.png)
+  · [1440×900](../../../apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__DEFAULT__1440x900__v1.png)
 
 ## F-001 — Khởi động ứng dụng và kiểm tra phiên
 
@@ -13,100 +27,105 @@ Gallery baseline 1.1 kiểm kê 21 manifest canonical: 18 màn đã render tổn
 
 - Source: `prototypes/identity-household/index.html?screen=F-001&state=<STATE_ID>&captureWidth=<WIDTH>`
 - Render method: `STATIC_HTML_CHROME_HEADLESS`
-- Token: `1.0.0`
+- Token: `1.1.0`
 - Logo: `design/brand/active-playbook-lockup-vertical.png`
 - Visual direction: production high-fidelity Trust Layer; không phải BA wireframe.
+- Adaptive direction: full-viewport background; Trust rail tối đa `960`, rail
+  đọc/CTA tối đa `520`; header theo rail và short-height reflow hai cột. Không
+  dùng fixed phone canvas hoặc orientation/device branch.
 - Human visual approval: `PENDING`
 
 ### F-001 / DEFAULT
 
-- [390x844](../../../design/screens/identity-household/F-001/F-001__DEFAULT__390x844__v4.png)
-- [360x800](../../../design/screens/identity-household/F-001/F-001__DEFAULT__360x800__v4.png)
-- [430x932](../../../design/screens/identity-household/F-001/F-001__DEFAULT__430x932__v4.png)
-- [1024x1366](../../../design/screens/identity-household/F-001/F-001__DEFAULT__1024x1366__v4.png)
+- [390x844](../../../design/screens/identity-household/F-001/F-001__DEFAULT__390x844__v5.png)
+- [360x800](../../../design/screens/identity-household/F-001/F-001__DEFAULT__360x800__v5.png)
+- [430x932](../../../design/screens/identity-household/F-001/F-001__DEFAULT__430x932__v5.png)
+- [1024x1366](../../../design/screens/identity-household/F-001/F-001__DEFAULT__1024x1366__v5.png)
 
 ### F-001 / LOADING
 
-- [390x844](../../../design/screens/identity-household/F-001/F-001__LOADING__390x844__v4.png)
-- [360x800](../../../design/screens/identity-household/F-001/F-001__LOADING__360x800__v4.png)
-- [430x932](../../../design/screens/identity-household/F-001/F-001__LOADING__430x932__v4.png)
-- [1024x1366](../../../design/screens/identity-household/F-001/F-001__LOADING__1024x1366__v4.png)
+- [390x844](../../../design/screens/identity-household/F-001/F-001__LOADING__390x844__v5.png)
+- [360x800](../../../design/screens/identity-household/F-001/F-001__LOADING__360x800__v5.png)
+- [430x932](../../../design/screens/identity-household/F-001/F-001__LOADING__430x932__v5.png)
+- [1024x1366](../../../design/screens/identity-household/F-001/F-001__LOADING__1024x1366__v5.png)
 
 ### F-001 / SUCCESS
 
-- [390x844](../../../design/screens/identity-household/F-001/F-001__SUCCESS__390x844__v4.png)
-- [360x800](../../../design/screens/identity-household/F-001/F-001__SUCCESS__360x800__v4.png)
-- [430x932](../../../design/screens/identity-household/F-001/F-001__SUCCESS__430x932__v4.png)
-- [1024x1366](../../../design/screens/identity-household/F-001/F-001__SUCCESS__1024x1366__v4.png)
+- [390x844](../../../design/screens/identity-household/F-001/F-001__SUCCESS__390x844__v5.png)
+- [360x800](../../../design/screens/identity-household/F-001/F-001__SUCCESS__360x800__v5.png)
+- [430x932](../../../design/screens/identity-household/F-001/F-001__SUCCESS__430x932__v5.png)
+- [1024x1366](../../../design/screens/identity-household/F-001/F-001__SUCCESS__1024x1366__v5.png)
 
 ### F-001 / ERROR_RECOVERABLE
 
-- [390x844](../../../design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__390x844__v4.png)
-- [360x800](../../../design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__360x800__v4.png)
-- [430x932](../../../design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__430x932__v4.png)
-- [1024x1366](../../../design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__1024x1366__v4.png)
+- [390x844](../../../design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__390x844__v5.png)
+- [360x800](../../../design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__360x800__v5.png)
+- [430x932](../../../design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__430x932__v5.png)
+- [1024x1366](../../../design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__1024x1366__v5.png)
 
 ### F-001 / ERROR_BLOCKING
 
-- [390x844](../../../design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__390x844__v4.png)
-- [360x800](../../../design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__360x800__v4.png)
-- [430x932](../../../design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__430x932__v4.png)
-- [1024x1366](../../../design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__1024x1366__v4.png)
+- [390x844](../../../design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__390x844__v5.png)
+- [360x800](../../../design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__360x800__v5.png)
+- [430x932](../../../design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__430x932__v5.png)
+- [1024x1366](../../../design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__1024x1366__v5.png)
 
 ### F-001 / OFFLINE
 
-- [390x844](../../../design/screens/identity-household/F-001/F-001__OFFLINE__390x844__v4.png)
-- [360x800](../../../design/screens/identity-household/F-001/F-001__OFFLINE__360x800__v4.png)
-- [430x932](../../../design/screens/identity-household/F-001/F-001__OFFLINE__430x932__v4.png)
-- [1024x1366](../../../design/screens/identity-household/F-001/F-001__OFFLINE__1024x1366__v4.png)
+- [390x844](../../../design/screens/identity-household/F-001/F-001__OFFLINE__390x844__v5.png)
+- [360x800](../../../design/screens/identity-household/F-001/F-001__OFFLINE__360x800__v5.png)
+- [430x932](../../../design/screens/identity-household/F-001/F-001__OFFLINE__430x932__v5.png)
+- [1024x1366](../../../design/screens/identity-household/F-001/F-001__OFFLINE__1024x1366__v5.png)
 
 ### F-001 / SESSION_EXPIRED
 
-- [390x844](../../../design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__390x844__v4.png)
-- [360x800](../../../design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__360x800__v4.png)
-- [430x932](../../../design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__430x932__v4.png)
-- [1024x1366](../../../design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__1024x1366__v4.png)
+- [390x844](../../../design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__390x844__v5.png)
+- [360x800](../../../design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__360x800__v5.png)
+- [430x932](../../../design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__430x932__v5.png)
+- [1024x1366](../../../design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__1024x1366__v5.png)
 
 ### F-001 / READ_ONLY
 
-- [390x844](../../../design/screens/identity-household/F-001/F-001__READ_ONLY__390x844__v4.png)
-- [360x800](../../../design/screens/identity-household/F-001/F-001__READ_ONLY__360x800__v4.png)
-- [430x932](../../../design/screens/identity-household/F-001/F-001__READ_ONLY__430x932__v4.png)
-- [1024x1366](../../../design/screens/identity-household/F-001/F-001__READ_ONLY__1024x1366__v4.png)
+- [390x844](../../../design/screens/identity-household/F-001/F-001__READ_ONLY__390x844__v5.png)
+- [360x800](../../../design/screens/identity-household/F-001/F-001__READ_ONLY__360x800__v5.png)
+- [430x932](../../../design/screens/identity-household/F-001/F-001__READ_ONLY__430x932__v5.png)
+- [1024x1366](../../../design/screens/identity-household/F-001/F-001__READ_ONLY__1024x1366__v5.png)
 
 ### F-001 / REDUCED_MOTION
 
-- [390x844](../../../design/screens/identity-household/F-001/F-001__REDUCED_MOTION__390x844__v4.png)
-- [360x800](../../../design/screens/identity-household/F-001/F-001__REDUCED_MOTION__360x800__v4.png)
-- [430x932](../../../design/screens/identity-household/F-001/F-001__REDUCED_MOTION__430x932__v4.png)
-- [1024x1366](../../../design/screens/identity-household/F-001/F-001__REDUCED_MOTION__1024x1366__v4.png)
+- [390x844](../../../design/screens/identity-household/F-001/F-001__REDUCED_MOTION__390x844__v5.png)
+- [360x800](../../../design/screens/identity-household/F-001/F-001__REDUCED_MOTION__360x800__v5.png)
+- [430x932](../../../design/screens/identity-household/F-001/F-001__REDUCED_MOTION__430x932__v5.png)
+- [1024x1366](../../../design/screens/identity-household/F-001/F-001__REDUCED_MOTION__1024x1366__v5.png)
 
 ### F-001 / LARGE_TEXT
 
-- [390x844](../../../design/screens/identity-household/F-001/F-001__LARGE_TEXT__390x844__v4.png)
-- [360x800](../../../design/screens/identity-household/F-001/F-001__LARGE_TEXT__360x800__v4.png)
-- [430x932](../../../design/screens/identity-household/F-001/F-001__LARGE_TEXT__430x932__v4.png)
-- [1024x1366](../../../design/screens/identity-household/F-001/F-001__LARGE_TEXT__1024x1366__v4.png)
+- [390x844](../../../design/screens/identity-household/F-001/F-001__LARGE_TEXT__390x844__v5.png)
+- [360x800](../../../design/screens/identity-household/F-001/F-001__LARGE_TEXT__360x800__v5.png)
+- [430x932](../../../design/screens/identity-household/F-001/F-001__LARGE_TEXT__430x932__v5.png)
+- [1024x1366](../../../design/screens/identity-household/F-001/F-001__LARGE_TEXT__1024x1366__v5.png)
 
 ## F-003 — Đăng nhập hoặc đăng ký người lớn
 
 - Direction: `Spatial Identity`, production high-fidelity Trust Layer; không hiển thị quy tắc vận hành nội bộ như nội dung hướng dẫn người dùng.
 - Source: `prototypes/identity-household/index.html?screen=F-003&state=<STATE_ID>&variant=spatial&captureWidth=<WIDTH>`
 - Render method: `STATIC_HTML_CHROME_HEADLESS`
-- Coverage: 8 state áp dụng × 4 viewport = 32 PNG v4.
+- Coverage: 8 state áp dụng × 4 viewport = 32 PNG v5; full-viewport background
+  và capture width đã được xác nhận ở phone/tablet.
+- Flutter source: `apps/family_mobile/lib/features/identity/adult_entry/`
 - Account-enumeration safety: SUCCESS dùng phản hồi trung tính, không xác nhận email có tài khoản hay không.
 - Human visual approval: `PENDING`
 
 ### Visual evidence
 
-- **DEFAULT:** [390x844](../../../design/screens/identity-household/F-003/F-003__DEFAULT__390x844__v4.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__DEFAULT__360x800__v4.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__DEFAULT__430x932__v4.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__DEFAULT__1024x1366__v4.png)
-- **LOADING:** [390x844](../../../design/screens/identity-household/F-003/F-003__LOADING__390x844__v4.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__LOADING__360x800__v4.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__LOADING__430x932__v4.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__LOADING__1024x1366__v4.png)
-- **SUCCESS:** [390x844](../../../design/screens/identity-household/F-003/F-003__SUCCESS__390x844__v4.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__SUCCESS__360x800__v4.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__SUCCESS__430x932__v4.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__SUCCESS__1024x1366__v4.png)
-- **ERROR_RECOVERABLE:** [390x844](../../../design/screens/identity-household/F-003/F-003__ERROR_RECOVERABLE__390x844__v4.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__ERROR_RECOVERABLE__360x800__v4.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__ERROR_RECOVERABLE__430x932__v4.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__ERROR_RECOVERABLE__1024x1366__v4.png)
-- **ERROR_BLOCKING:** [390x844](../../../design/screens/identity-household/F-003/F-003__ERROR_BLOCKING__390x844__v4.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__ERROR_BLOCKING__360x800__v4.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__ERROR_BLOCKING__430x932__v4.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__ERROR_BLOCKING__1024x1366__v4.png)
-- **OFFLINE:** [390x844](../../../design/screens/identity-household/F-003/F-003__OFFLINE__390x844__v4.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__OFFLINE__360x800__v4.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__OFFLINE__430x932__v4.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__OFFLINE__1024x1366__v4.png)
-- **REDUCED_MOTION:** [390x844](../../../design/screens/identity-household/F-003/F-003__REDUCED_MOTION__390x844__v4.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__REDUCED_MOTION__360x800__v4.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__REDUCED_MOTION__430x932__v4.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__REDUCED_MOTION__1024x1366__v4.png)
-- **LARGE_TEXT:** [390x844](../../../design/screens/identity-household/F-003/F-003__LARGE_TEXT__390x844__v4.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__LARGE_TEXT__360x800__v4.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__LARGE_TEXT__430x932__v4.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__LARGE_TEXT__1024x1366__v4.png)
+- **DEFAULT:** [390x844](../../../design/screens/identity-household/F-003/F-003__DEFAULT__390x844__v5.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__DEFAULT__360x800__v5.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__DEFAULT__430x932__v5.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__DEFAULT__1024x1366__v5.png)
+- **LOADING:** [390x844](../../../design/screens/identity-household/F-003/F-003__LOADING__390x844__v5.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__LOADING__360x800__v5.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__LOADING__430x932__v5.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__LOADING__1024x1366__v5.png)
+- **SUCCESS:** [390x844](../../../design/screens/identity-household/F-003/F-003__SUCCESS__390x844__v5.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__SUCCESS__360x800__v5.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__SUCCESS__430x932__v5.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__SUCCESS__1024x1366__v5.png)
+- **ERROR_RECOVERABLE:** [390x844](../../../design/screens/identity-household/F-003/F-003__ERROR_RECOVERABLE__390x844__v5.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__ERROR_RECOVERABLE__360x800__v5.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__ERROR_RECOVERABLE__430x932__v5.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__ERROR_RECOVERABLE__1024x1366__v5.png)
+- **ERROR_BLOCKING:** [390x844](../../../design/screens/identity-household/F-003/F-003__ERROR_BLOCKING__390x844__v5.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__ERROR_BLOCKING__360x800__v5.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__ERROR_BLOCKING__430x932__v5.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__ERROR_BLOCKING__1024x1366__v5.png)
+- **OFFLINE:** [390x844](../../../design/screens/identity-household/F-003/F-003__OFFLINE__390x844__v5.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__OFFLINE__360x800__v5.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__OFFLINE__430x932__v5.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__OFFLINE__1024x1366__v5.png)
+- **REDUCED_MOTION:** [390x844](../../../design/screens/identity-household/F-003/F-003__REDUCED_MOTION__390x844__v5.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__REDUCED_MOTION__360x800__v5.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__REDUCED_MOTION__430x932__v5.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__REDUCED_MOTION__1024x1366__v5.png)
+- **LARGE_TEXT:** [390x844](../../../design/screens/identity-household/F-003/F-003__LARGE_TEXT__390x844__v5.png) · [360x800](../../../design/screens/identity-household/F-003/F-003__LARGE_TEXT__360x800__v5.png) · [430x932](../../../design/screens/identity-household/F-003/F-003__LARGE_TEXT__430x932__v5.png) · [1024x1366](../../../design/screens/identity-household/F-003/F-003__LARGE_TEXT__1024x1366__v5.png)
 
 ## F-004 — Đăng ký hoặc xác thực bằng Passkey
 
@@ -180,41 +199,54 @@ Gallery baseline 1.1 kiểm kê 21 manifest canonical: 18 màn đã render tổn
 ## F-007 — Đồng thuận và dữ liệu tối thiểu
 
 - Direction: `Transparent Data Map`, production high-fidelity Trust Layer theo ngôn ngữ hiện đại, khoa học và tiết chế.
-- Source: `prototypes/identity-household/index.html?screen=F-007&state=<STATE_ID>&captureWidth=<WIDTH>`
-- Render method: `STATIC_HTML_CHROME_HEADLESS`
-- Coverage: 11 state áp dụng × 4 viewport = `44 PNG v1 / READY_FOR_REVIEW`.
-- Owner Decision boundary: không hiển thị loại, số lượng, default hoặc toggle đồng thuận khi `OD-043` còn mở; CTA chỉ điều hướng, không ghi consent.
+- Source: `apps/family_mobile/lib/features/household/data_transparency/presentation/data_transparency_screen.dart`
+- Render method: `FLUTTER_GOLDEN`
+- Coverage: 11 state áp dụng × 4 viewport = `44 PNG v1 / PENDING_HUMAN_REVIEW`.
+- Owner Decision boundary: không hiển thị loại, số lượng, default hoặc toggle
+  đồng thuận khi `OD-043` còn mở; CTA đầu chỉ mở xác nhận và destination chi
+  tiết fail closed, không ghi consent.
 - User-language gate: `PASSED` trên 11 state; bốn state không áp dụng fail closed.
 - Human visual approval: `PENDING`
 
 ### Visual evidence
 
-- **DEFAULT:** [360x800](../../../design/screens/identity-household/F-007/F-007__DEFAULT__360x800__v1.png) · [390x844](../../../design/screens/identity-household/F-007/F-007__DEFAULT__390x844__v1.png) · [430x932](../../../design/screens/identity-household/F-007/F-007__DEFAULT__430x932__v1.png) · [1024x1366](../../../design/screens/identity-household/F-007/F-007__DEFAULT__1024x1366__v1.png)
-- **LOADING:** [360x800](../../../design/screens/identity-household/F-007/F-007__LOADING__360x800__v1.png) · [390x844](../../../design/screens/identity-household/F-007/F-007__LOADING__390x844__v1.png) · [430x932](../../../design/screens/identity-household/F-007/F-007__LOADING__430x932__v1.png) · [1024x1366](../../../design/screens/identity-household/F-007/F-007__LOADING__1024x1366__v1.png)
-- **SUCCESS:** [360x800](../../../design/screens/identity-household/F-007/F-007__SUCCESS__360x800__v1.png) · [390x844](../../../design/screens/identity-household/F-007/F-007__SUCCESS__390x844__v1.png) · [430x932](../../../design/screens/identity-household/F-007/F-007__SUCCESS__430x932__v1.png) · [1024x1366](../../../design/screens/identity-household/F-007/F-007__SUCCESS__1024x1366__v1.png)
-- **ERROR_RECOVERABLE:** [360x800](../../../design/screens/identity-household/F-007/F-007__ERROR_RECOVERABLE__360x800__v1.png) · [390x844](../../../design/screens/identity-household/F-007/F-007__ERROR_RECOVERABLE__390x844__v1.png) · [430x932](../../../design/screens/identity-household/F-007/F-007__ERROR_RECOVERABLE__430x932__v1.png) · [1024x1366](../../../design/screens/identity-household/F-007/F-007__ERROR_RECOVERABLE__1024x1366__v1.png)
-- **ERROR_BLOCKING:** [360x800](../../../design/screens/identity-household/F-007/F-007__ERROR_BLOCKING__360x800__v1.png) · [390x844](../../../design/screens/identity-household/F-007/F-007__ERROR_BLOCKING__390x844__v1.png) · [430x932](../../../design/screens/identity-household/F-007/F-007__ERROR_BLOCKING__430x932__v1.png) · [1024x1366](../../../design/screens/identity-household/F-007/F-007__ERROR_BLOCKING__1024x1366__v1.png)
-- **OFFLINE:** [360x800](../../../design/screens/identity-household/F-007/F-007__OFFLINE__360x800__v1.png) · [390x844](../../../design/screens/identity-household/F-007/F-007__OFFLINE__390x844__v1.png) · [430x932](../../../design/screens/identity-household/F-007/F-007__OFFLINE__430x932__v1.png) · [1024x1366](../../../design/screens/identity-household/F-007/F-007__OFFLINE__1024x1366__v1.png)
-- **SESSION_EXPIRED:** [360x800](../../../design/screens/identity-household/F-007/F-007__SESSION_EXPIRED__360x800__v1.png) · [390x844](../../../design/screens/identity-household/F-007/F-007__SESSION_EXPIRED__390x844__v1.png) · [430x932](../../../design/screens/identity-household/F-007/F-007__SESSION_EXPIRED__430x932__v1.png) · [1024x1366](../../../design/screens/identity-household/F-007/F-007__SESSION_EXPIRED__1024x1366__v1.png)
-- **READ_ONLY:** [360x800](../../../design/screens/identity-household/F-007/F-007__READ_ONLY__360x800__v1.png) · [390x844](../../../design/screens/identity-household/F-007/F-007__READ_ONLY__390x844__v1.png) · [430x932](../../../design/screens/identity-household/F-007/F-007__READ_ONLY__430x932__v1.png) · [1024x1366](../../../design/screens/identity-household/F-007/F-007__READ_ONLY__1024x1366__v1.png)
-- **CONFIRMATION:** [360x800](../../../design/screens/identity-household/F-007/F-007__CONFIRMATION__360x800__v1.png) · [390x844](../../../design/screens/identity-household/F-007/F-007__CONFIRMATION__390x844__v1.png) · [430x932](../../../design/screens/identity-household/F-007/F-007__CONFIRMATION__430x932__v1.png) · [1024x1366](../../../design/screens/identity-household/F-007/F-007__CONFIRMATION__1024x1366__v1.png)
-- **REDUCED_MOTION:** [360x800](../../../design/screens/identity-household/F-007/F-007__REDUCED_MOTION__360x800__v1.png) · [390x844](../../../design/screens/identity-household/F-007/F-007__REDUCED_MOTION__390x844__v1.png) · [430x932](../../../design/screens/identity-household/F-007/F-007__REDUCED_MOTION__430x932__v1.png) · [1024x1366](../../../design/screens/identity-household/F-007/F-007__REDUCED_MOTION__1024x1366__v1.png)
-- **LARGE_TEXT:** [360x800](../../../design/screens/identity-household/F-007/F-007__LARGE_TEXT__360x800__v1.png) · [390x844](../../../design/screens/identity-household/F-007/F-007__LARGE_TEXT__390x844__v1.png) · [430x932](../../../design/screens/identity-household/F-007/F-007__LARGE_TEXT__430x932__v1.png) · [1024x1366](../../../design/screens/identity-household/F-007/F-007__LARGE_TEXT__1024x1366__v1.png)
+- **DEFAULT:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__DEFAULT__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__DEFAULT__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__DEFAULT__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__DEFAULT__1024x1366__v1.png)
+- **LOADING:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__LOADING__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__LOADING__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__LOADING__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__LOADING__1024x1366__v1.png)
+- **SUCCESS:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__SUCCESS__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__SUCCESS__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__SUCCESS__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__SUCCESS__1024x1366__v1.png)
+- **ERROR_RECOVERABLE:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__ERROR_RECOVERABLE__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__ERROR_RECOVERABLE__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__ERROR_RECOVERABLE__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__ERROR_RECOVERABLE__1024x1366__v1.png)
+- **ERROR_BLOCKING:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__ERROR_BLOCKING__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__ERROR_BLOCKING__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__ERROR_BLOCKING__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__ERROR_BLOCKING__1024x1366__v1.png)
+- **OFFLINE:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__OFFLINE__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__OFFLINE__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__OFFLINE__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__OFFLINE__1024x1366__v1.png)
+- **SESSION_EXPIRED:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__SESSION_EXPIRED__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__SESSION_EXPIRED__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__SESSION_EXPIRED__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__SESSION_EXPIRED__1024x1366__v1.png)
+- **READ_ONLY:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__READ_ONLY__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__READ_ONLY__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__READ_ONLY__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__READ_ONLY__1024x1366__v1.png)
+- **CONFIRMATION:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__CONFIRMATION__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__CONFIRMATION__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__CONFIRMATION__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__CONFIRMATION__1024x1366__v1.png)
+- **REDUCED_MOTION:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__REDUCED_MOTION__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__REDUCED_MOTION__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__REDUCED_MOTION__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__REDUCED_MOTION__1024x1366__v1.png)
+- **LARGE_TEXT:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__LARGE_TEXT__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__LARGE_TEXT__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__LARGE_TEXT__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-007__LARGE_TEXT__1024x1366__v1.png)
 
 ## F-008 — Tạo không gian gia đình
 
 - Direction: `Shared Home Blueprint`, high-fidelity Trust Layer bình tĩnh, sáng và có cấu trúc.
-- Source: `prototypes/identity-household/index.html?screen=F-008&state=DEFAULT&captureWidth=390`
-- Render method: `STATIC_HTML_CHROME_HEADLESS`
-- First review coverage: `DEFAULT / 390×844 / 1 PNG v1`; các state/viewport còn lại `NOT_STARTED`.
+- Canonical source: `apps/family_mobile/lib/features/household/household_creation/presentation/household_creation_screen.dart`
+- Deterministic renderer: `apps/family_mobile/test/features/household/household_creation/household_creation_golden_test.dart`
+- Render method: `FLUTTER_GOLDEN`
+- Coverage: 10 state áp dụng × 4 viewport = 40 PNG v1; `EMPTY`, `PERMISSION_REQUIRED`, `READ_ONLY`, `CONFIRMATION`, `DESTRUCTIVE_CONFIRMATION` NOT APPLICABLE.
 - Product boundary: tên hiển thị là tùy chọn; tạo đúng một Owner ban đầu; giới hạn và transfer policy được Core API thực thi, không tạo upgrade path.
 - Trust boundary: nói rõ người tạo quản lý không gian trước tiên và chưa có hồ sơ trẻ/lời mời nào được tạo.
-- User-language gate: `PASSED`; không có thuật ngữ code/vận hành hoặc ID nội bộ trên UI.
+- Responsive boundary: một background liên tục trên phone/tablet/wide window; content rail co giãn và cuộn tới CTA khi bàn phím mở hoặc text scale 200%.
+- User-language gate: automated `PASSED`; không có thuật ngữ code/vận hành hoặc ID nội bộ trên UI.
 - Human visual approval: `PENDING`
 
 ### Visual evidence
 
-- **DEFAULT:** [390x844](../../../design/screens/identity-household/F-008/F-008__DEFAULT__390x844__v1.png)
+- **DEFAULT:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__DEFAULT__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__DEFAULT__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__DEFAULT__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__DEFAULT__1024x1366__v1.png)
+- **LOADING:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__LOADING__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__LOADING__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__LOADING__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__LOADING__1024x1366__v1.png)
+- **SUCCESS:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__SUCCESS__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__SUCCESS__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__SUCCESS__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__SUCCESS__1024x1366__v1.png)
+- **ERROR_RECOVERABLE:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__ERROR_RECOVERABLE__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__ERROR_RECOVERABLE__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__ERROR_RECOVERABLE__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__ERROR_RECOVERABLE__1024x1366__v1.png)
+- **ERROR_BLOCKING:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__ERROR_BLOCKING__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__ERROR_BLOCKING__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__ERROR_BLOCKING__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__ERROR_BLOCKING__1024x1366__v1.png)
+- **OFFLINE:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__OFFLINE__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__OFFLINE__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__OFFLINE__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__OFFLINE__1024x1366__v1.png)
+- **PERMISSION_DENIED:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__PERMISSION_DENIED__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__PERMISSION_DENIED__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__PERMISSION_DENIED__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__PERMISSION_DENIED__1024x1366__v1.png)
+- **SESSION_EXPIRED:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__SESSION_EXPIRED__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__SESSION_EXPIRED__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__SESSION_EXPIRED__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__SESSION_EXPIRED__1024x1366__v1.png)
+- **REDUCED_MOTION:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__REDUCED_MOTION__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__REDUCED_MOTION__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__REDUCED_MOTION__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__REDUCED_MOTION__1024x1366__v1.png)
+- **LARGE_TEXT:** [360x800](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__LARGE_TEXT__360x800__v1.png) · [390x844](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__LARGE_TEXT__390x844__v1.png) · [430x932](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__LARGE_TEXT__430x932__v1.png) · [1024x1366](../../../apps/family_mobile/test/goldens/pending/identity_household/F-008__LARGE_TEXT__1024x1366__v1.png)
 
 ## F-038 — Mời một người lớn
 
@@ -337,26 +369,29 @@ Gallery baseline 1.1 kiểm kê 21 manifest canonical: 18 màn đã render tổn
 | F-004 | Đăng ký hoặc xác thực bằng Passkey | UC-FAM-001;UC-SEC-001 | [Requirement](../../requirements/01_identity_household/screens/F-004.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-004&state=DEFAULT) | 48 PNG / PENDING_HUMAN_REVIEW | PENDING |
 | F-005 | Xác minh Email OTP fallback | UC-FAM-001 | [Requirement](../../requirements/01_identity_household/screens/F-005.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-005&state=DEFAULT) | 32 PNG / PENDING_HUMAN_REVIEW | PENDING |
 | F-006 | Khôi phục tài khoản người lớn | UC-FAM-001 | [Requirement](../../requirements/01_identity_household/screens/F-006.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-006&state=DEFAULT) | 40 PNG / PENDING_HUMAN_REVIEW | PENDING |
-| F-053 | Xác thực tăng cường cho hành động nhạy cảm | UC-FAM-001;UC-SEC-001 | [Requirement](../../requirements/01_identity_household/screens/F-053.md) | [Manifest](../../../design/screens/identity-household/F-053/screen-manifest.json) | 0 PNG / DEDICATED_RENDERER_PENDING | PENDING |
-| F-007 | Đồng thuận và dữ liệu tối thiểu | UC-FAM-002;UC-PRIV-001 | [Requirement](../../requirements/01_identity_household/screens/F-007.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-007&state=DEFAULT&captureWidth=390) | 44 PNG / PENDING_HUMAN_REVIEW | PENDING |
-| F-008 | Tạo Household | UC-FAM-002 | [Requirement](../../requirements/01_identity_household/screens/F-008.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-008&state=DEFAULT&captureWidth=390) | 1 PNG / PENDING_HUMAN_REVIEW | PENDING |
+| F-053 | Xác thực tăng cường cho hành động nhạy cảm | UC-FAM-001;UC-SEC-001 | [Requirement](../../requirements/01_identity_household/screens/F-053.md) | [Flutter source](../../../apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart) | 48 PNG / PENDING_HUMAN_REVIEW | PENDING |
+| F-007 | Đồng thuận và dữ liệu tối thiểu | UC-FAM-002;UC-PRIV-001 | [Requirement](../../requirements/01_identity_household/screens/F-007.md) | [Flutter source](../../../apps/family_mobile/lib/features/household/data_transparency/presentation/data_transparency_screen.dart) | 44 PNG / PENDING_HUMAN_REVIEW | PENDING |
+| F-008 | Tạo Household | UC-FAM-002 | [Requirement](../../requirements/01_identity_household/screens/F-008.md) | [Flutter source](../../../apps/family_mobile/lib/features/household/household_creation/presentation/household_creation_screen.dart) | 40 PNG / PENDING_HUMAN_REVIEW | PENDING |
 | F-038 | Tạo và gửi lời mời thành viên | UC-FAM-002 | [Requirement](../../requirements/01_identity_household/screens/F-038.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-038&state=DEFAULT&captureWidth=390) | 44 PNG / PENDING_HUMAN_REVIEW | PENDING |
 | F-009 | Xem chấp nhận hoặc từ chối lời mời | UC-FAM-002 | [Requirement](../../requirements/01_identity_household/screens/F-009.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-009&state=DEFAULT&captureWidth=390) | 48 PNG / PENDING_HUMAN_REVIEW | PENDING |
 | F-037 | Danh sách thành viên và lời mời đang chờ | UC-FAM-002 | [Requirement](../../requirements/01_identity_household/screens/F-037.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-037&state=DEFAULT&captureWidth=390) | 48 PNG / PENDING_HUMAN_REVIEW | PENDING |
 | F-039 | Chi tiết thành viên, thay đổi quyền hoặc thu hồi | UC-FAM-002 | [Requirement](../../requirements/01_identity_household/screens/F-039.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-039&state=DEFAULT&captureWidth=390) | 56 PNG / PENDING_HUMAN_REVIEW | PENDING |
 | F-040 | Chọn hồ sơ trẻ người chăm sóc được xem | UC-FAM-002 | [Requirement](../../requirements/01_identity_household/screens/F-040.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-040&state=DEFAULT&captureWidth=390) | 52 PNG / PENDING_HUMAN_REVIEW | PENDING |
 | F-010 | Tạo ChildProfile tối thiểu | UC-FAM-002 | [Requirement](../../requirements/01_identity_household/screens/F-010.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-010&state=DEFAULT&captureWidth=390) | 44 PNG / PENDING_HUMAN_REVIEW | PENDING |
-| F-054 | Xem sửa hoặc lưu trữ ChildProfile | UC-FAM-002 | [Requirement](../../requirements/01_identity_household/screens/F-054.md) | [Manifest](../../../design/screens/identity-household/F-054/screen-manifest.json) | 0 PNG / DEDICATED_RENDERER_PENDING | PENDING |
+| F-054 | Xem sửa hoặc lưu trữ ChildProfile | UC-FAM-002 | [Requirement](../../requirements/01_identity_household/screens/F-054.md) | [Flutter source](../../../apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart) | 52 PNG / PENDING_HUMAN_REVIEW | PENDING |
 | F-041 | Thiết bị đang dùng tài khoản | UC-FAM-003;UC-SEC-001 | [Requirement](../../requirements/01_identity_household/screens/F-041.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-041&state=DEFAULT&captureWidth=390) | 56 PNG / PENDING_HUMAN_REVIEW | PENDING |
 | F-042 | Chi tiết thiết bị phiên và thu hồi | UC-FAM-003;UC-SEC-001 | [Requirement](../../requirements/01_identity_household/screens/F-042.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-042&state=DEFAULT&captureWidth=390) | 52 PNG / PENDING_HUMAN_REVIEW | PENDING |
 | F-043 | Quản lý Passkey MFA và yếu tố khôi phục | UC-FAM-001;UC-SEC-001 | [Requirement](../../requirements/01_identity_household/screens/F-043.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-043&state=DEFAULT&captureWidth=390) | 60 PNG / PENDING_HUMAN_REVIEW | PENDING |
 | F-044 | Cảnh báo bảo mật | UC-FAM-003;UC-SEC-001 | [Requirement](../../requirements/01_identity_household/screens/F-044.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-044&state=DEFAULT&captureWidth=390) | 52 PNG / PENDING_HUMAN_REVIEW | PENDING |
-| F-055 | Cấu hình hoặc thoát Shared Household Device Mode | UC-FAM-002;UC-FAM-003 | [Requirement](../../requirements/01_identity_household/screens/F-055.md) | [Manifest](../../../design/screens/identity-household/F-055/screen-manifest.json) | 0 PNG / DEDICATED_RENDERER_PENDING | PENDING |
+| F-055 | Cấu hình hoặc thoát Shared Household Device Mode | UC-FAM-002;UC-FAM-003 | [Requirement](../../requirements/01_identity_household/screens/F-055.md) | [Flutter source](../../../apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart) | 56 PNG / PENDING_HUMAN_REVIEW | PENDING |
 | F-051 | Cài đặt accessibility thông báo và data saver | UC-FAM-001 | [Requirement](../../requirements/01_identity_household/screens/F-051.md) | [Prototype](../../../prototypes/identity-household/index.html?screen=F-051&state=DEFAULT&captureWidth=390) | 52 PNG / PENDING_HUMAN_REVIEW | PENDING |
 
 ## Implementation-pending evidence
 
-`F-053`, `F-054` và `F-055` là ID canonical và đã có manifest/state inventory. Dedicated renderer cùng PNG chưa được tạo; F-054 còn phụ thuộc OD-036/041 và F-055 còn phụ thuộc OD-016. Đây không phải human-approved baseline.
+`F-054` có 52 candidate/13 state và `F-055` có 56 candidate/14 state tại bốn
+viewport. `OD-076` đã resolve `ODG-016`; F-055 có production adapter/controller/
+route và contract 1.2. Các provider/deployment boundary và human visual approval
+được theo dõi riêng. Mọi candidate vẫn chưa phải human-approved baseline.
 
 ## Review gate
 

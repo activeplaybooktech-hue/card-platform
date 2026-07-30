@@ -13,6 +13,61 @@ Feature: Household screen trust and child-data design
     Then the Screen Requirement records the blocker
     And frontend visibility is not described as backend authorization
 
+  @screen_F-008
+  Scenario Outline: F-008 applicable states use the canonical Flutter renderer
+    Given the F-008 Flutter fixture uses only deterministic synthetic data
+    When F-008 renders <state> at <viewport>
+    Then the visible result matches the state contract
+    And visible and accessibility copy pass the user-facing language gate
+    And the PNG dimensions equal <viewport>
+    And the visual remains pending human approval
+
+    Examples:
+      | state               | viewport  |
+      | DEFAULT             | 390x844   |
+      | LOADING             | 360x800   |
+      | SUCCESS             | 430x932   |
+      | ERROR_RECOVERABLE   | 390x844   |
+      | ERROR_BLOCKING      | 1024x1366 |
+      | OFFLINE             | 360x800   |
+      | PERMISSION_DENIED   | 390x844   |
+      | SESSION_EXPIRED     | 390x844   |
+      | REDUCED_MOTION      | 390x844   |
+      | LARGE_TEXT          | 360x800   |
+
+  @screen_F-008 @states_not_applicable
+  Scenario Outline: F-008 non-applicable states fail closed
+    When visual evidence is requested for F-008 <state>
+    Then no prototype reference or PNG is recorded for the state
+    And the manifest records a concrete not-applicable reason
+
+    Examples:
+      | state                    |
+      | EMPTY                    |
+      | PERMISSION_REQUIRED      |
+      | READ_ONLY                |
+      | CONFIRMATION             |
+      | DESTRUCTIVE_CONFIRMATION |
+
+  @screen_F-008 @state_DEFAULT
+  Scenario: F-008 explains the atomic Household result before creation
+    Given an authenticated adult opens F-008
+    When the default creation form is shown
+    Then the Household display name is optional
+    And region and language remain local setup context rather than create-command fields
+    And the screen states that the adult becomes the initial manager
+    And no child profile or invitation is implied
+    And opening the screen performs no write
+
+  @screen_F-008 @accessibility
+  Scenario: F-008 remains usable across supported window and accessibility sizes
+    Given a supported phone, tablet or desktop-sized Flutter window
+    When F-008 is rendered with large text, reduced motion or an open keyboard
+    Then the full window has one continuous background
+    And content reflows without clipping or a fixed phone canvas
+    And the create action remains reachable
+    And interactive controls are at least 48 by 48 logical pixels
+
   @screen_F-038
   Scenario Outline: F-038 applicable states use a dedicated deterministic renderer
     Given the F-038 static prototype uses only synthetic local data

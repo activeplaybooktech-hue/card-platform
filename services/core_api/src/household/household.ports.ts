@@ -5,9 +5,11 @@ import type {
   ChildProfileProjection,
   CreateFamilyResult,
   FamilyInviteProjection,
+  FamilyDirectoryProjection,
   FamilyMemberProjection,
   FamilyProjection,
   HouseholdRole,
+  SharedDeviceModeProjection,
   VersionedCommandResult
 } from "@active-playbook/domain";
 import type {
@@ -52,6 +54,7 @@ export interface HouseholdRepository {
     readonly actor: AuthenticatedAdult;
     readonly familyId: string;
     readonly recipientDigest: string;
+    readonly recipientHint: string;
     readonly inviteProof: string;
     readonly requestedRole: Exclude<HouseholdRole, "ACCOUNT_OWNER">;
     readonly childProfileIds: readonly string[];
@@ -101,6 +104,13 @@ export interface HouseholdRepository {
     readonly now: Date;
     readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
   }): Promise<readonly FamilyMemberProjection[]>;
+  getFamilyDirectory(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly correlationId: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<FamilyDirectoryProjection>;
   updateFamilyMember(input: {
     readonly actor: AuthenticatedAdult;
     readonly familyId: string;
@@ -153,6 +163,17 @@ export interface HouseholdRepository {
       childProfileActive: boolean
     ) => HouseholdAuthorizationDecision;
   }): Promise<ChildProfileProjection>;
+  listChildProfiles(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly correlationId: string;
+    readonly now: Date;
+    readonly authorize: (
+      role: HouseholdRole,
+      childScopeGranted: boolean,
+      childProfileActive: boolean
+    ) => HouseholdAuthorizationDecision;
+  }): Promise<readonly ChildProfileProjection[]>;
   updateChildProfile(input: {
     readonly actor: AuthenticatedAdult;
     readonly familyId: string;
@@ -176,6 +197,55 @@ export interface HouseholdRepository {
     readonly now: Date;
     readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
   }): Promise<ChildProfileProjection>;
+  getSharedDeviceMode(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly deviceId: string;
+    readonly correlationId: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<SharedDeviceModeProjection>;
+  enableSharedDeviceMode(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly deviceId: string;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<SharedDeviceModeProjection>;
+  enterSharedDeviceParentMode(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly deviceId: string;
+    readonly expectedVersion: number;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<SharedDeviceModeProjection>;
+  exitSharedDeviceParentMode(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly deviceId: string;
+    readonly expectedVersion: number;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<SharedDeviceModeProjection>;
+  disableSharedDeviceMode(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly familyId: string;
+    readonly deviceId: string;
+    readonly expectedVersion: number;
+    readonly stepUpIntentId: string;
+    readonly actionDigest: string;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+    readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+  }): Promise<SharedDeviceModeProjection>;
 }
 
 export type HouseholdClock = IdentityClock;

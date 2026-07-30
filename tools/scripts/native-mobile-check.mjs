@@ -27,6 +27,12 @@ const mainActivity = requireFile(
 );
 const iosProject = requireFile("ios/Runner.xcodeproj/project.pbxproj");
 const iosInfo = requireFile("ios/Runner/Info.plist");
+const webIndex = requireFile("web/index.html");
+const webManifest = requireFile("web/manifest.json");
+const windowsCmake = requireFile("windows/CMakeLists.txt");
+const windowsMain = requireFile("windows/runner/main.cpp");
+const windowsResources = requireFile("windows/runner/Runner.rc");
+const windowsWindow = requireFile("windows/runner/win32_window.cpp");
 const metadata = requireFile(".metadata");
 
 for (const relativePath of [
@@ -35,7 +41,12 @@ for (const relativePath of [
   "ios/Runner/SceneDelegate.swift",
   "ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
   "ios/Runner.xcworkspace/contents.xcworkspacedata",
-  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json"
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+  "windows/flutter/CMakeLists.txt",
+  "windows/runner/CMakeLists.txt",
+  "windows/runner/flutter_window.cpp",
+  "web/index.html",
+  "web/manifest.json"
 ]) {
   requireFile(relativePath);
 }
@@ -43,11 +54,18 @@ for (const relativePath of [
 expectText(androidGradle, 'namespace = "com.activeplaybook.family"', "Android Gradle config");
 expectText(androidGradle, 'applicationId = "com.activeplaybook.family"', "Android Gradle config");
 expectText(androidManifest, 'android:label="${appName}"', "Android manifest");
+expectText(
+  androidManifest,
+  '<uses-permission android:name="android.permission.INTERNET"/>',
+  "Android manifest"
+);
 expectText(androidGradle, 'create("dev")', "Android Gradle flavors");
 expectText(androidGradle, 'applicationIdSuffix = ".dev"', "Android dev flavor");
 expectText(androidGradle, 'create("staging")', "Android Gradle flavors");
 expectText(androidGradle, 'applicationIdSuffix = ".staging"', "Android staging flavor");
 expectText(androidGradle, 'create("prod")', "Android Gradle flavors");
+expectText(androidGradle, 'rootProject.file("key.properties")', "Android release signing");
+expectText(androidGradle, 'create("release")', "Android release signing");
 expectText(mainActivity, "package com.activeplaybook.family", "Android MainActivity");
 expectText(iosProject, "PRODUCT_BUNDLE_IDENTIFIER = com.activeplaybook.family;", "iOS project");
 expectText(
@@ -57,8 +75,30 @@ expectText(
 );
 expectText(iosProject, 'ORGANIZATIONNAME = "Active Playbook";', "iOS project organization");
 expectText(iosInfo, "<string>Active Playbook</string>", "iOS Info.plist");
+expectText(webIndex, "<title>Active Playbook</title>", "Web index");
+expectText(webManifest, '"name": "Active Playbook"', "Web manifest");
+expectText(webManifest, '"orientation": "any"', "Web manifest");
+expectText(webManifest, '"background_color": "#F4F7FB"', "Web manifest");
+expectText(webManifest, '"theme_color": "#01235E"', "Web manifest");
+expectText(windowsCmake, 'set(BINARY_NAME "active_playbook_family_dev")', "Windows CMake config");
+expectText(windowsMain, 'window.Create(L"Active Playbook"', "Windows runner");
+expectText(windowsResources, 'VALUE "ProductName", "Active Playbook"', "Windows resources");
+expectText(windowsWindow, "LoadIcon(nullptr, IDI_APPLICATION)", "Windows runner icon fallback");
 expectText(metadata, "- platform: android", "Flutter metadata");
 expectText(metadata, "- platform: ios", "Flutter metadata");
+expectText(metadata, "- platform: web", "Flutter metadata");
+expectText(metadata, "- platform: windows", "Flutter metadata");
+
+for (const placeholderPath of [
+  "web/favicon.png",
+  "web/icons/Icon-192.png",
+  "web/icons/Icon-512.png",
+  "windows/runner/resources/app_icon.ico"
+]) {
+  if (existsSync(resolve(mobileRoot, placeholderPath))) {
+    failures.push(`Unapproved generated placeholder icon remains: ${placeholderPath}`);
+  }
+}
 
 for (const forbidden of [
   "com.activeplaybook.family_mobile",
@@ -66,9 +106,19 @@ for (const forbidden of [
   'signingConfig = signingConfigs.getByName("debug")'
 ]) {
   if (
-    [androidGradle, androidManifest, mainActivity, iosProject, iosInfo].some((text) =>
-      text.includes(forbidden)
-    )
+    [
+      androidGradle,
+      androidManifest,
+      mainActivity,
+      iosProject,
+      iosInfo,
+      webIndex,
+      webManifest,
+      windowsCmake,
+      windowsMain,
+      windowsResources,
+      windowsWindow
+    ].some((text) => text.includes(forbidden))
   ) {
     failures.push(`Forbidden native scaffold value remains: ${forbidden}`);
   }
@@ -93,6 +143,4 @@ if (failures.length > 0) {
   );
 }
 
-console.log(
-  "Native mobile structure/configuration is valid for dev/staging/prod Android flavors and the baseline iOS runner."
-);
+console.log("Family runner structure/configuration is valid for Android, iOS, Web and Windows.");

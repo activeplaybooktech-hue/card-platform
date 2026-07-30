@@ -7,6 +7,7 @@ import {
 } from "@active-playbook/authz";
 import {
   normalizeIdentitySubject,
+  type AccountPreferencesProjection,
   type AdultAccountProjection,
   type AdultSessionProjection,
   type AuthChallengeAcknowledgement,
@@ -18,6 +19,7 @@ import {
   type FamilySummary,
   type IdentityPurpose,
   type PermissionProjection,
+  type SecurityAlertProjection,
   type StepUpIntentProjection,
   type StepUpPurpose,
   type VersionedCommandResult
@@ -100,9 +102,11 @@ export class IdentityService {
     if (token.length === 0) {
       throw identityError("AUTH_INVALID_CREDENTIALS");
     }
-    const actor = authenticatedAdultSchema.safeParse(
-      await this.providerRegistry.verifyBearerToken(token)
-    );
+    const candidate = await this.repository.authenticateSessionToken({
+      tokenDigest: this.digester.digest(token),
+      now: this.clock.now()
+    });
+    const actor = authenticatedAdultSchema.safeParse(candidate);
     if (!actor.success) {
       throw identityError("AUTH_INVALID_CREDENTIALS");
     }
@@ -205,7 +209,7 @@ export class IdentityService {
 
   public async verifyChallenge(
     challengeId: string,
-    body: { readonly proof: string },
+    body: { readonly proof: string; readonly subject?: string },
     command: CommandMetadata
   ): Promise<AuthSessionResult> {
     this.assertAllowed("IH_AUTH_CHALLENGE_VERIFY", { actorType: "ADULT_PUBLIC" });
@@ -230,12 +234,21 @@ export class IdentityService {
     if (challenge.status !== "PENDING") {
       throw identityError("AUTH_OTP_REPLAYED");
     }
+    const normalizedSubject =
+      body.subject === undefined ? undefined : normalizeIdentitySubject(body.subject);
+    if (
+      normalizedSubject !== undefined &&
+      this.digester.digest(normalizedSubject) !== challenge.subjectDigest
+    ) {
+      throw identityError("AUTH_INVALID_CREDENTIALS");
+    }
     const providerVerification = await this.providerRegistry.verifyChallenge({
       challengeId,
       purpose: challenge.purpose,
       method: challenge.method,
       subjectDigest: challenge.subjectDigest,
-      proof: body.proof
+      proof: body.proof,
+      ...(normalizedSubject === undefined ? {} : { subject: normalizedSubject })
     });
     if (!providerVerification.verified) {
       await this.repository.recordChallengeFailure({
@@ -286,7 +299,8 @@ export class IdentityService {
       "FACTOR_CHANGE",
       "OWNER_TRANSFER",
       "REVOKE_ALL",
-      "DEVICE_REVOKE"
+      "DEVICE_REVOKE",
+      "SHARED_DEVICE_DISABLE"
     ]);
     const ttlMilliseconds = (highRisk.has(body.purpose) ? 300 : 900) * 1000;
     const now = this.clock.now();
@@ -467,6 +481,88 @@ export class IdentityService {
       authenticatedAt: actor.authenticatedAt
     });
     return this.repository.listSessions(actor, correlationId);
+  }
+
+  public async getSecurityAlert(
+    actor: AuthenticatedAdult,
+    alertId: string,
+    correlationId: string
+  ): Promise<SecurityAlertProjection> {
+    this.assertAllowed("IH_SECURITY_ALERT_READ", {
+      actorType: "ADULT_AUTHENTICATED",
+      authenticatedAt: actor.authenticatedAt
+    });
+    return this.repository.getSecurityAlert({
+      actor,
+      alertId,
+      correlationId,
+      now: this.clock.now()
+    });
+  }
+
+  public async acknowledgeSecurityAlert(
+    actor: AuthenticatedAdult,
+    alertId: string,
+    body: { readonly expected_version: number },
+    command: CommandMetadata
+  ): Promise<SecurityAlertProjection> {
+    this.assertAllowed("IH_SECURITY_ALERT_ACKNOWLEDGE", {
+      actorType: "ADULT_AUTHENTICATED",
+      authenticatedAt: actor.authenticatedAt
+    });
+    return this.repository.acknowledgeSecurityAlert({
+      actor,
+      alertId,
+      expectedVersion: body.expected_version,
+      command,
+      fingerprint: this.digester.fingerprint({ alertId, ...body }),
+      now: this.clock.now()
+    });
+  }
+
+  public async getAccountPreferences(
+    actor: AuthenticatedAdult,
+    correlationId: string
+  ): Promise<AccountPreferencesProjection> {
+    this.assertAllowed("IH_ACCOUNT_PREFERENCES_READ", {
+      actorType: "ADULT_AUTHENTICATED",
+      authenticatedAt: actor.authenticatedAt
+    });
+    return this.repository.getAccountPreferences({
+      actor,
+      correlationId,
+      now: this.clock.now()
+    });
+  }
+
+  public async saveAccountPreferences(
+    actor: AuthenticatedAdult,
+    body: {
+      readonly text_size: AccountPreferencesProjection["text_size"];
+      readonly reduce_motion: boolean;
+      readonly captions: boolean;
+      readonly language: AccountPreferencesProjection["language"];
+      readonly data_saver: boolean;
+      readonly expected_version: number;
+    },
+    command: CommandMetadata
+  ): Promise<AccountPreferencesProjection> {
+    this.assertAllowed("IH_ACCOUNT_PREFERENCES_SAVE", {
+      actorType: "ADULT_AUTHENTICATED",
+      authenticatedAt: actor.authenticatedAt
+    });
+    return this.repository.saveAccountPreferences({
+      actor,
+      textSize: body.text_size,
+      reduceMotion: body.reduce_motion,
+      captions: body.captions,
+      language: body.language,
+      dataSaver: body.data_saver,
+      expectedVersion: body.expected_version,
+      command,
+      fingerprint: this.digester.fingerprint(body),
+      now: this.clock.now()
+    });
   }
 
   public async revokeCurrentAdultSession(

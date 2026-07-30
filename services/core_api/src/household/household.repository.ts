@@ -4,11 +4,14 @@ import type {
   ChildLanguageMode,
   ChildProfileProjection,
   CreateFamilyResult,
+  FamilyDirectoryProjection,
   FamilyInviteProjection,
   FamilyInviteState,
   FamilyMemberProjection,
   FamilyProjection,
   HouseholdRole,
+  SharedDeviceModeProjection,
+  SharedDeviceModeState,
   VersionedCommandResult
 } from "@active-playbook/domain";
 import { randomUUID, timingSafeEqual } from "node:crypto";
@@ -63,7 +66,9 @@ interface AccessFailure {
     | "FAMILY_INVITE_EXPIRED"
     | "FAMILY_INVITE_REVOKED"
     | "FAMILY_LAST_OWNER_REQUIRED"
-    | "FAMILY_MEMBER_LIMIT";
+    | "FAMILY_MEMBER_LIMIT"
+    | "RESOURCE_NOT_FOUND"
+    | "SHARED_DEVICE_MODE_POLICY_DENIED";
 }
 
 interface VersionFailure {
@@ -76,11 +81,11 @@ type RepositoryOutcome<Result> =
 
 const asNumber = (value: string | number): number => Number(value);
 const targetResource = (
-  kind: "ACCOUNT" | "FAMILY" | "INVITE" | "MEMBERSHIP" | "CHILD_PROFILE",
+  kind: "ACCOUNT" | "FAMILY" | "INVITE" | "MEMBERSHIP" | "CHILD_PROFILE" | "SHARED_DEVICE",
   id: string
 ): string => `${kind}:${id}`;
 const aggregateId = (
-  kind: "HOUSEHOLD" | "INVITE" | "MEMBERSHIP" | "CHILD_PROFILE",
+  kind: "HOUSEHOLD" | "INVITE" | "MEMBERSHIP" | "CHILD_PROFILE" | "SHARED_DEVICE",
   id: string
 ): string => `${kind}:${id}`;
 
@@ -89,6 +94,7 @@ interface InviteRow {
   readonly family_id: string;
   readonly token_digest: string;
   readonly recipient_digest: string;
+  readonly recipient_hint?: string | null;
   readonly requested_role: Exclude<HouseholdRole, "ACCOUNT_OWNER">;
   readonly state: FamilyInviteState;
   readonly expires_at: Date;
@@ -100,6 +106,7 @@ interface MemberRow {
   readonly member_id: string;
   readonly family_id: string;
   readonly account_id: string;
+  readonly display_name?: string | null;
   readonly role: HouseholdRole;
   readonly status: "ACTIVE" | "REVOKED";
   readonly version: number;
@@ -115,6 +122,38 @@ interface ChildProfileRow {
   readonly language_mode: ChildLanguageMode;
   readonly archived_at: Date | null;
   readonly version: number;
+}
+
+interface SharedDeviceModeRow {
+  readonly mode_id: string;
+  readonly family_id: string;
+  readonly device_id: string;
+  readonly state: SharedDeviceModeState;
+  readonly parent_mode_expires_at: Date | null;
+  readonly version: number;
+  readonly authorization_version: string | number;
+}
+
+interface SharedDeviceTransitionInput {
+  readonly actor: AuthenticatedAdult;
+  readonly familyId: string;
+  readonly deviceId: string;
+  readonly expectedVersion: number;
+  readonly stepUpIntentId?: string;
+  readonly actionDigest?: string;
+  readonly command: CommandMetadata;
+  readonly fingerprint: string;
+  readonly now: Date;
+  readonly authorize: (role: HouseholdRole) => HouseholdAuthorizationDecision;
+}
+
+interface SharedDeviceStepUpRow {
+  readonly id: string;
+  readonly purpose: string;
+  readonly secret_digest: string | null;
+  readonly status: string;
+  readonly account_user_id: string | null;
+  readonly expires_at: Date;
 }
 
 const secureEqual = (left: string, right: string): boolean => {
@@ -139,7 +178,8 @@ const toInviteProjection = (row: InviteRow): FamilyInviteProjection => ({
   child_profile_ids: row.child_profile_ids,
   state: row.state,
   expires_at: row.expires_at.toISOString(),
-  version: row.version
+  version: row.version,
+  masked_recipient: row.recipient_hint ?? null
 });
 
 const toMemberProjection = (row: MemberRow): FamilyMemberProjection => ({
@@ -150,7 +190,8 @@ const toMemberProjection = (row: MemberRow): FamilyMemberProjection => ({
   status: row.status,
   child_profile_ids: row.child_profile_ids,
   version: row.version,
-  authorization_version: asNumber(row.authorization_version)
+  authorization_version: asNumber(row.authorization_version),
+  display_name: row.display_name ?? null
 });
 
 const toChildProfileProjection = (row: ChildProfileRow): ChildProfileProjection => ({
@@ -162,6 +203,31 @@ const toChildProfileProjection = (row: ChildProfileRow): ChildProfileProjection 
   status: row.archived_at === null ? "ACTIVE" : "ARCHIVED",
   version: row.version
 });
+
+const toSharedDeviceModeProjection = (
+  row: SharedDeviceModeRow,
+  role: HouseholdRole,
+  now: Date
+): SharedDeviceModeProjection => {
+  const parentModeExpired =
+    row.state === "PARENT_MODE" &&
+    row.parent_mode_expires_at !== null &&
+    row.parent_mode_expires_at.getTime() <= now.getTime();
+  return {
+    mode_id: row.mode_id,
+    family_id: row.family_id,
+    device_id: row.device_id,
+    state: parentModeExpired ? "ADULT_READY" : row.state,
+    parent_mode_expires_at: parentModeExpired
+      ? null
+      : (row.parent_mode_expires_at?.toISOString() ?? null),
+    offline_authorization: null,
+    parent_inactivity_seconds: 300,
+    access: role === "ACCOUNT_OWNER" ? "CONFIGURE" : "USE",
+    version: row.version,
+    authorization_version: asNumber(row.authorization_version)
+  };
+};
 
 export class PostgresHouseholdRepository implements HouseholdRepository {
   private readonly pool: Pool;
@@ -387,7 +453,11 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
     client: PoolClient,
     input: {
       readonly eventType:
-        "HouseholdChanged" | "HouseholdInviteChanged" | "MembershipChanged" | "ChildProfileChanged";
+        | "HouseholdChanged"
+        | "HouseholdInviteChanged"
+        | "MembershipChanged"
+        | "ChildProfileChanged"
+        | "SharedDeviceModeChanged";
       readonly aggregateId: string;
       readonly aggregateVersion: number;
       readonly actorId: string;
@@ -440,6 +510,7 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
   ): Promise<InviteRow | undefined> {
     const result = await client.query<InviteRow>(
       `select i.id as invite_id, i.family_id, i.token_digest, i.recipient_digest,
+              i.recipient_hint,
               i.requested_role, i.status as state, i.expires_at, i.version,
               coalesce((select array_agg(scope.child_profile_id order by scope.child_profile_id)
                 from family.household_invite_child_scope scope
@@ -460,11 +531,12 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
   ): Promise<MemberRow | undefined> {
     const result = await client.query<MemberRow>(
       `select fm.id as member_id, fm.family_id, fm.user_id as account_id,
-              fm.role, fm.status, fm.version, fm.authorization_version,
+              p.display_name, fm.role, fm.status, fm.version, fm.authorization_version,
               coalesce((select array_agg(scope.child_profile_id order by scope.child_profile_id)
                 from family.member_child_scope scope
                 where scope.membership_id = fm.id), '{}')::uuid[] as child_profile_ids
        from family.family_member fm
+       left join iam.profile p on p.user_id = fm.user_id
        where fm.id = $1 and fm.family_id = $2 and fm.status in ('ACTIVE', 'REVOKED')
        ${lock ? "for update of fm" : ""}`,
       [memberId, familyId]
@@ -485,6 +557,23 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
        where id = $1 and family_id = $2
        ${lock ? "for update" : ""}`,
       [childProfileId, familyId]
+    );
+    return result.rows[0];
+  }
+
+  private async findSharedDeviceMode(
+    client: PoolClient,
+    familyId: string,
+    deviceId: string,
+    lock: boolean
+  ): Promise<SharedDeviceModeRow | undefined> {
+    const result = await client.query<SharedDeviceModeRow>(
+      `select id as mode_id, family_id, device_id, state, parent_mode_expires_at,
+              version, authorization_version
+       from iam.shared_device_mode
+       where family_id = $1 and device_id = $2
+       ${lock ? "for update" : ""}`,
+      [familyId, deviceId]
     );
     return result.rows[0];
   }
@@ -516,6 +605,7 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
        set status = 'EXPIRED', terminal_at = $2
        where id = $1 and status = 'PENDING'
        returning id as invite_id, family_id, token_digest, recipient_digest,
+                 recipient_hint,
                  requested_role, status as state, expires_at, version,
                  $3::uuid[] as child_profile_ids`,
       [row.invite_id, now, row.child_profile_ids]
@@ -887,6 +977,7 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
     readonly actor: AuthenticatedAdult;
     readonly familyId: string;
     readonly recipientDigest: string;
+    readonly recipientHint: string;
     readonly inviteProof: string;
     readonly requestedRole: Exclude<HouseholdRole, "ACCOUNT_OWNER">;
     readonly childProfileIds: readonly string[];
@@ -1003,10 +1094,11 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
         const inviteId = randomUUID();
         const inserted = await client.query<InviteRow>(
           `insert into family.household_invite (
-             id, family_id, token_digest, recipient_digest, requested_role,
+             id, family_id, token_digest, recipient_digest, recipient_hint, requested_role,
              expires_at, created_by_user_id, created_at
-           ) values ($1, $2, $3, $4, $5, $6, $7, $8)
+           ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9)
            returning id as invite_id, family_id, token_digest, recipient_digest,
+                     recipient_hint,
                      requested_role, status as state, expires_at, version,
                      '{}'::uuid[] as child_profile_ids`,
           [
@@ -1014,6 +1106,7 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
             input.familyId,
             this.digester.digest(input.inviteProof),
             input.recipientDigest,
+            input.recipientHint,
             input.requestedRole,
             input.expiresAt,
             input.actor.accountId,
@@ -1320,10 +1413,11 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
         if (member === undefined || invite === undefined) {
           throw identityError("FAMILY_INVITE_ALREADY_USED");
         }
-        const projection = toMemberProjection({
-          ...member,
-          child_profile_ids: row.child_profile_ids
-        });
+        const persistedMember = await this.findMember(client, memberId, row.family_id, false);
+        if (persistedMember === undefined) {
+          throw identityError("AUDIT_WRITE_FAILED");
+        }
+        const projection = toMemberProjection(persistedMember);
         await this.appendAudit(client, {
           actorId: input.actor.accountId,
           action: "IH_INVITE_ACCEPT",
@@ -1626,11 +1720,12 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
         }
         const result = await client.query<MemberRow>(
           `select fm.id as member_id, fm.family_id, fm.user_id as account_id,
-                  fm.role, fm.status, fm.version, fm.authorization_version,
+                  p.display_name, fm.role, fm.status, fm.version, fm.authorization_version,
                   coalesce((select array_agg(scope.child_profile_id order by scope.child_profile_id)
                     from family.member_child_scope scope
                     where scope.membership_id = fm.id), '{}')::uuid[] as child_profile_ids
            from family.family_member fm
+           left join iam.profile p on p.user_id = fm.user_id
            where fm.family_id = $1 and fm.status in ('ACTIVE', 'REVOKED')
              and ($2::boolean = false or fm.user_id = $3)
            order by fm.created_at, fm.id`,
@@ -1656,6 +1751,93 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
     }
     if (outcome.outcome === "STALE") {
       throw identityError("STALE_RESOURCE_VERSION", { current_version: outcome.currentVersion });
+    }
+    throw identityError(outcome.reason);
+  }
+
+  public async getFamilyDirectory(
+    input: Parameters<HouseholdRepository["getFamilyDirectory"]>[0]
+  ): Promise<FamilyDirectoryProjection> {
+    const outcome = await this.transaction<RepositoryOutcome<FamilyDirectoryProjection>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const family = await this.findFamilyForActor(
+          client,
+          input.actor.accountId,
+          input.familyId,
+          false
+        );
+        const decision =
+          family?.membership_status !== "ACTIVE"
+            ? { allowed: false, reason: "ACTIVE_MEMBERSHIP_REQUIRED" }
+            : input.authorize(family.role);
+        if (family?.membership_status !== "ACTIVE" || !decision.allowed) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_DIRECTORY_READ",
+            resourceId: input.familyId,
+            correlationId: input.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "DENY",
+            reason: decision.reason
+          });
+          return { outcome: "DENIED", reason: "FAMILY_ACCESS_DENIED" };
+        }
+        const members = await client.query<MemberRow>(
+          `select fm.id as member_id, fm.family_id, fm.user_id as account_id,
+                  p.display_name, fm.role, fm.status, fm.version,
+                  fm.authorization_version,
+                  coalesce((select array_agg(scope.child_profile_id order by scope.child_profile_id)
+                    from family.member_child_scope scope
+                    where scope.membership_id = fm.id), '{}')::uuid[] as child_profile_ids
+           from family.family_member fm
+           left join iam.profile p on p.user_id = fm.user_id
+           where fm.family_id = $1 and fm.status in ('ACTIVE', 'REVOKED')
+           order by fm.created_at, fm.id`,
+          [input.familyId]
+        );
+        const invitations = await client.query<InviteRow>(
+          `select i.id as invite_id, i.family_id, i.token_digest, i.recipient_digest,
+                  i.recipient_hint, i.requested_role, i.status as state, i.expires_at,
+                  i.version,
+                  coalesce((select array_agg(scope.child_profile_id order by scope.child_profile_id)
+                    from family.household_invite_child_scope scope
+                    where scope.invite_id = i.id), '{}')::uuid[] as child_profile_ids
+           from family.household_invite i
+           where i.family_id = $1 and i.status = 'PENDING' and i.expires_at > $2
+           order by i.created_at, i.id`,
+          [input.familyId, input.now]
+        );
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_DIRECTORY_READ",
+          resourceId: input.familyId,
+          correlationId: input.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          metadata: {
+            member_count: members.rows.length,
+            pending_invitation_count: invitations.rows.length
+          }
+        });
+        return {
+          outcome: "SUCCESS",
+          value: {
+            family_id: input.familyId,
+            members: members.rows.map(toMemberProjection),
+            pending_invitations: invitations.rows.map(toInviteProjection),
+            can_invite: true
+          }
+        };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", {
+        current_version: outcome.currentVersion
+      });
     }
     throw identityError(outcome.reason);
   }
@@ -2200,6 +2382,71 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
     throw identityError(outcome.reason);
   }
 
+  public async listChildProfiles(
+    input: Parameters<HouseholdRepository["listChildProfiles"]>[0]
+  ): Promise<readonly ChildProfileProjection[]> {
+    const outcome = await this.transaction<RepositoryOutcome<readonly ChildProfileProjection[]>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const family = await this.findFamilyForActor(
+          client,
+          input.actor.accountId,
+          input.familyId,
+          false
+        );
+        const decision =
+          family?.membership_status !== "ACTIVE"
+            ? { allowed: false, reason: "ACTIVE_MEMBERSHIP_REQUIRED" }
+            : input.authorize(family.role, false, true);
+        if (family?.membership_status !== "ACTIVE" || !decision.allowed) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_CHILD_LIST",
+            resourceId: input.familyId,
+            correlationId: input.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "DENY",
+            reason: decision.reason
+          });
+          return { outcome: "DENIED", reason: "FAMILY_ACCESS_DENIED" };
+        }
+        const result = await client.query<ChildProfileRow>(
+          `select cp.id as child_profile_id, cp.family_id, cp.nickname, cp.age_band,
+                cp.language_mode, cp.archived_at, cp.version
+         from family.child_profile cp
+         where cp.family_id = $1 and cp.archived_at is null
+           and (
+             $2::boolean = false
+             or exists (
+               select 1
+               from family.member_child_scope scope
+               where scope.membership_id = $3 and scope.child_profile_id = cp.id
+             )
+           )
+         order by cp.created_at, cp.id`,
+          [input.familyId, family.role === "CAREGIVER", family.membership_id]
+        );
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_CHILD_LIST",
+          resourceId: input.familyId,
+          correlationId: input.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          metadata: {
+            projection: family.role === "CAREGIVER" ? "EXPLICIT_SCOPE" : "HOUSEHOLD",
+            result_count: result.rows.length
+          }
+        });
+        return { outcome: "SUCCESS", value: result.rows.map(toChildProfileProjection) };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    throw identityError(outcome.outcome === "STALE" ? "STALE_RESOURCE_VERSION" : outcome.reason);
+  }
+
   public async updateChildProfile(input: {
     readonly actor: AuthenticatedAdult;
     readonly familyId: string;
@@ -2505,6 +2752,415 @@ export class PostgresHouseholdRepository implements HouseholdRepository {
     }
     throw identityError(outcome.reason);
   }
+
+  public async getSharedDeviceMode(
+    input: Parameters<HouseholdRepository["getSharedDeviceMode"]>[0]
+  ): Promise<SharedDeviceModeProjection> {
+    const outcome = await this.transaction<RepositoryOutcome<SharedDeviceModeProjection>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const family = await this.findFamilyForActor(
+          client,
+          input.actor.accountId,
+          input.familyId,
+          false
+        );
+        const decision =
+          family?.membership_status !== "ACTIVE"
+            ? { allowed: false, reason: "ACTIVE_MEMBERSHIP_REQUIRED" }
+            : input.authorize(family.role);
+        const mode = await this.findSharedDeviceMode(client, input.familyId, input.deviceId, false);
+        if (family?.membership_status !== "ACTIVE" || !decision.allowed || mode === undefined) {
+          await this.appendAudit(client, {
+            actorId: input.actor.accountId,
+            action: "IH_SHARED_DEVICE_READ",
+            resourceId: input.deviceId,
+            correlationId: input.correlationId,
+            outcome: "DENY",
+            authorizationDecision: "DENY",
+            reason: mode === undefined ? "RESOURCE_NOT_FOUND" : decision.reason
+          });
+          return {
+            outcome: "DENIED",
+            reason:
+              mode === undefined && family?.membership_status === "ACTIVE" && decision.allowed
+                ? "RESOURCE_NOT_FOUND"
+                : "FAMILY_ACCESS_DENIED"
+          };
+        }
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_SHARED_DEVICE_READ",
+          resourceId: input.deviceId,
+          correlationId: input.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          metadata: { family_id: input.familyId, state: mode.state }
+        });
+        return {
+          outcome: "SUCCESS",
+          value: toSharedDeviceModeProjection(mode, family.role, input.now)
+        };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    throw identityError(outcome.outcome === "STALE" ? "STALE_RESOURCE_VERSION" : outcome.reason);
+  }
+
+  public async enableSharedDeviceMode(
+    input: Parameters<HouseholdRepository["enableSharedDeviceMode"]>[0]
+  ): Promise<SharedDeviceModeProjection> {
+    const idempotencyInput = {
+      actorId: input.actor.accountId,
+      commandId: "IH_SHARED_DEVICE_ENABLE",
+      targetResource: targetResource("SHARED_DEVICE", input.deviceId),
+      command: input.command,
+      fingerprint: input.fingerprint,
+      now: input.now
+    };
+    const outcome = await this.transaction<RepositoryOutcome<SharedDeviceModeProjection>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const family = await this.findFamilyForActor(
+          client,
+          input.actor.accountId,
+          input.familyId,
+          true
+        );
+        const decision =
+          family?.membership_status !== "ACTIVE"
+            ? { allowed: false, reason: "ACTIVE_MEMBERSHIP_REQUIRED" }
+            : input.authorize(family.role);
+        if (family?.membership_status !== "ACTIVE" || !decision.allowed) {
+          return {
+            outcome: "DENIED",
+            reason:
+              decision.reason === "RECENT_AUTH_REQUIRED"
+                ? "AUTH_RECENT_LOGIN_REQUIRED"
+                : "FAMILY_ACCESS_DENIED"
+          };
+        }
+        const replay = await this.findIdempotency(client, idempotencyInput);
+        if (replay !== undefined) {
+          const existing = await this.findSharedDeviceMode(
+            client,
+            input.familyId,
+            input.deviceId,
+            false
+          );
+          if (existing === undefined) {
+            throw identityError("AUDIT_WRITE_FAILED");
+          }
+          return {
+            outcome: "SUCCESS",
+            value: toSharedDeviceModeProjection(existing, family.role, input.now)
+          };
+        }
+        const device = await client.query<{ id: string }>(
+          `select id
+           from iam.device_registration
+           where id = $1 and user_id = $2 and trust_state = 'TRUSTED'
+           for update`,
+          [input.deviceId, input.actor.accountId]
+        );
+        if (device.rows[0] === undefined) {
+          return { outcome: "DENIED", reason: "SHARED_DEVICE_MODE_POLICY_DENIED" };
+        }
+        const existing = await this.findSharedDeviceMode(
+          client,
+          input.familyId,
+          input.deviceId,
+          true
+        );
+        if (existing !== undefined) {
+          throw identityError("SHARED_DEVICE_STATE_CONFLICT", {
+            current_state: existing.state
+          });
+        }
+        const idempotencyId = await this.beginIdempotency(client, idempotencyInput);
+        const modeId = randomUUID();
+        const inserted = await client.query<SharedDeviceModeRow>(
+          `insert into iam.shared_device_mode (
+             id, family_id, device_id, state, configured_by_user_id,
+             authorization_version, created_at, updated_at
+           ) values ($1, $2, $3, 'ADULT_READY', $4, $5, $6, $6)
+           returning id as mode_id, family_id, device_id, state,
+                     parent_mode_expires_at, version, authorization_version`,
+          [
+            modeId,
+            input.familyId,
+            input.deviceId,
+            input.actor.accountId,
+            family.authorization_version,
+            input.now
+          ]
+        );
+        const mode = inserted.rows[0];
+        if (mode === undefined) {
+          throw identityError("AUDIT_WRITE_FAILED");
+        }
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: "IH_SHARED_DEVICE_ENABLE",
+          resourceId: input.deviceId,
+          correlationId: input.command.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          idempotencyReference: idempotencyId,
+          metadata: { family_id: input.familyId, from_state: null, to_state: mode.state }
+        });
+        await this.appendEvent(client, {
+          eventType: "SharedDeviceModeChanged",
+          aggregateId: aggregateId("SHARED_DEVICE", input.deviceId),
+          aggregateVersion: mode.version,
+          actorId: input.actor.accountId,
+          correlationId: input.command.correlationId,
+          payload: {
+            family_id: input.familyId,
+            device_id: input.deviceId,
+            from_state: null,
+            to_state: mode.state,
+            version: mode.version,
+            authorization_version: asNumber(mode.authorization_version)
+          }
+        });
+        await this.completeIdempotency(client, idempotencyId, 201, modeId, input.now);
+        return {
+          outcome: "SUCCESS",
+          value: toSharedDeviceModeProjection(mode, family.role, input.now)
+        };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", {
+        current_version: outcome.currentVersion
+      });
+    }
+    throw identityError(
+      outcome.reason === "AUTH_RECENT_LOGIN_REQUIRED"
+        ? "AUTH_RECENT_LOGIN_REQUIRED"
+        : "FAMILY_ACCESS_DENIED"
+    );
+  }
+
+  private async transitionSharedDeviceMode(
+    input: SharedDeviceTransitionInput,
+    commandId:
+      "IH_SHARED_DEVICE_ENTER_PARENT" | "IH_SHARED_DEVICE_EXIT_PARENT" | "IH_SHARED_DEVICE_DISABLE",
+    toState: "PARENT_MODE" | "ADULT_READY" | "DISABLED"
+  ): Promise<SharedDeviceModeProjection> {
+    const idempotencyInput = {
+      actorId: input.actor.accountId,
+      commandId,
+      targetResource: targetResource("SHARED_DEVICE", input.deviceId),
+      command: input.command,
+      fingerprint: input.fingerprint,
+      now: input.now
+    };
+    const outcome = await this.transaction<RepositoryOutcome<SharedDeviceModeProjection>>(
+      async (client) => {
+        await this.requireActiveActor(client, input.actor, input.now);
+        const family = await this.findFamilyForActor(
+          client,
+          input.actor.accountId,
+          input.familyId,
+          false
+        );
+        const decision =
+          family?.membership_status !== "ACTIVE"
+            ? { allowed: false, reason: "ACTIVE_MEMBERSHIP_REQUIRED" }
+            : input.authorize(family.role);
+        if (family?.membership_status !== "ACTIVE" || !decision.allowed) {
+          return {
+            outcome: "DENIED",
+            reason:
+              decision.reason === "RECENT_AUTH_REQUIRED"
+                ? "AUTH_RECENT_LOGIN_REQUIRED"
+                : "FAMILY_ACCESS_DENIED"
+          };
+        }
+        const replay = await this.findIdempotency(client, idempotencyInput);
+        if (replay !== undefined) {
+          const replayed = await this.findSharedDeviceMode(
+            client,
+            input.familyId,
+            input.deviceId,
+            false
+          );
+          if (replayed === undefined) {
+            throw identityError("AUDIT_WRITE_FAILED");
+          }
+          return {
+            outcome: "SUCCESS",
+            value: toSharedDeviceModeProjection(replayed, family.role, input.now)
+          };
+        }
+        const current = await this.findSharedDeviceMode(
+          client,
+          input.familyId,
+          input.deviceId,
+          true
+        );
+        if (current === undefined) {
+          throw identityError("RESOURCE_NOT_FOUND");
+        }
+        if (current.version !== input.expectedVersion) {
+          return { outcome: "STALE", currentVersion: current.version };
+        }
+        const parentExpired =
+          current.state === "PARENT_MODE" &&
+          current.parent_mode_expires_at !== null &&
+          current.parent_mode_expires_at.getTime() <= input.now.getTime();
+        const stateAllowed =
+          toState === "PARENT_MODE"
+            ? current.state === "ADULT_READY" || parentExpired
+            : toState === "ADULT_READY"
+              ? current.state === "PARENT_MODE"
+              : current.state !== "DISABLED" && current.state !== "REVOKED";
+        if (!stateAllowed) {
+          if (current.state === "DISABLED") {
+            throw identityError("SHARED_DEVICE_MODE_DISABLED");
+          }
+          throw identityError("SHARED_DEVICE_STATE_CONFLICT", {
+            current_state: current.state
+          });
+        }
+        if (commandId === "IH_SHARED_DEVICE_DISABLE") {
+          if (input.stepUpIntentId === undefined || input.actionDigest === undefined) {
+            throw identityError("AUTH_RECENT_LOGIN_REQUIRED");
+          }
+          const stepUpResult = await client.query<SharedDeviceStepUpRow>(
+            `select id, purpose, secret_digest, status, account_user_id, expires_at
+             from iam.auth_challenge where id = $1 for update`,
+            [input.stepUpIntentId]
+          );
+          const stepUp = stepUpResult.rows[0];
+          if (
+            stepUp?.purpose !== "STEP_UP" ||
+            stepUp.status !== "VERIFIED" ||
+            stepUp.account_user_id !== input.actor.accountId ||
+            stepUp.secret_digest !== input.actionDigest ||
+            stepUp.expires_at.getTime() <= input.now.getTime()
+          ) {
+            throw identityError("AUTH_RECENT_LOGIN_REQUIRED");
+          }
+          const consumed = await client.query(
+            `update iam.auth_challenge
+             set status = 'CONSUMED', consumed_at = $2, version = version + 1
+             where id = $1 and status = 'VERIFIED'`,
+            [input.stepUpIntentId, input.now]
+          );
+          if (consumed.rowCount !== 1) {
+            throw identityError("AUTH_RECENT_LOGIN_REQUIRED");
+          }
+        }
+        const idempotencyId = await this.beginIdempotency(client, idempotencyInput);
+        const parentModeExpiresAt =
+          toState === "PARENT_MODE" ? new Date(input.now.getTime() + 300 * 1000) : null;
+        const updated = await client.query<SharedDeviceModeRow>(
+          `update iam.shared_device_mode
+           set state = $3,
+               active_adult_user_id = $4,
+               parent_mode_expires_at = $5,
+               offline_authorization_digest = null,
+               offline_authorization_expires_at = null,
+               version = version + 1,
+               authorization_version = authorization_version + 1,
+               updated_at = $6
+           where family_id = $1 and device_id = $2 and version = $7
+           returning id as mode_id, family_id, device_id, state,
+                     parent_mode_expires_at, version, authorization_version`,
+          [
+            input.familyId,
+            input.deviceId,
+            toState,
+            toState === "PARENT_MODE" ? input.actor.accountId : null,
+            parentModeExpiresAt,
+            input.now,
+            current.version
+          ]
+        );
+        const mode = updated.rows[0];
+        if (mode === undefined) {
+          throw identityError("STALE_RESOURCE_VERSION");
+        }
+        await this.appendAudit(client, {
+          actorId: input.actor.accountId,
+          action: commandId,
+          resourceId: input.deviceId,
+          correlationId: input.command.correlationId,
+          outcome: "SUCCESS",
+          authorizationDecision: "ALLOW",
+          idempotencyReference: idempotencyId,
+          metadata: {
+            family_id: input.familyId,
+            from_state: current.state,
+            to_state: mode.state,
+            parent_inactivity_seconds: 300,
+            ...(input.stepUpIntentId === undefined
+              ? {}
+              : { step_up_intent_id: input.stepUpIntentId })
+          }
+        });
+        await this.appendEvent(client, {
+          eventType: "SharedDeviceModeChanged",
+          aggregateId: aggregateId("SHARED_DEVICE", input.deviceId),
+          aggregateVersion: mode.version,
+          actorId: input.actor.accountId,
+          correlationId: input.command.correlationId,
+          payload: {
+            family_id: input.familyId,
+            device_id: input.deviceId,
+            from_state: current.state,
+            to_state: mode.state,
+            version: mode.version,
+            authorization_version: asNumber(mode.authorization_version)
+          }
+        });
+        await this.completeIdempotency(client, idempotencyId, 200, mode.mode_id, input.now);
+        return {
+          outcome: "SUCCESS",
+          value: toSharedDeviceModeProjection(mode, family.role, input.now)
+        };
+      }
+    );
+    if (outcome.outcome === "SUCCESS") {
+      return outcome.value;
+    }
+    if (outcome.outcome === "STALE") {
+      throw identityError("STALE_RESOURCE_VERSION", {
+        current_version: outcome.currentVersion
+      });
+    }
+    throw identityError(
+      outcome.reason === "AUTH_RECENT_LOGIN_REQUIRED"
+        ? "AUTH_RECENT_LOGIN_REQUIRED"
+        : "FAMILY_ACCESS_DENIED"
+    );
+  }
+
+  public enterSharedDeviceParentMode(
+    input: Parameters<HouseholdRepository["enterSharedDeviceParentMode"]>[0]
+  ): Promise<SharedDeviceModeProjection> {
+    return this.transitionSharedDeviceMode(input, "IH_SHARED_DEVICE_ENTER_PARENT", "PARENT_MODE");
+  }
+
+  public exitSharedDeviceParentMode(
+    input: Parameters<HouseholdRepository["exitSharedDeviceParentMode"]>[0]
+  ): Promise<SharedDeviceModeProjection> {
+    return this.transitionSharedDeviceMode(input, "IH_SHARED_DEVICE_EXIT_PARENT", "ADULT_READY");
+  }
+
+  public disableSharedDeviceMode(
+    input: Parameters<HouseholdRepository["disableSharedDeviceMode"]>[0]
+  ): Promise<SharedDeviceModeProjection> {
+    return this.transitionSharedDeviceMode(input, "IH_SHARED_DEVICE_DISABLE", "DISABLED");
+  }
 }
 
 export class UnavailableHouseholdRepository implements HouseholdRepository {
@@ -2544,6 +3200,10 @@ export class UnavailableHouseholdRepository implements HouseholdRepository {
     return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
   }
 
+  public getFamilyDirectory(): Promise<FamilyDirectoryProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
   public updateFamilyMember(): Promise<FamilyMemberProjection> {
     return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
   }
@@ -2560,11 +3220,35 @@ export class UnavailableHouseholdRepository implements HouseholdRepository {
     return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
   }
 
+  public listChildProfiles(): Promise<readonly ChildProfileProjection[]> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
   public updateChildProfile(): Promise<ChildProfileProjection> {
     return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
   }
 
   public archiveChildProfile(): Promise<ChildProfileProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public getSharedDeviceMode(): Promise<SharedDeviceModeProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public enableSharedDeviceMode(): Promise<SharedDeviceModeProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public enterSharedDeviceParentMode(): Promise<SharedDeviceModeProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public exitSharedDeviceParentMode(): Promise<SharedDeviceModeProjection> {
+    return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
+  }
+
+  public disableSharedDeviceMode(): Promise<SharedDeviceModeProjection> {
     return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
   }
 }

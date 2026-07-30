@@ -4,9 +4,11 @@ import {
   Get,
   Headers,
   HttpCode,
+  Inject,
   Param,
   Patch,
   Post,
+  Query,
   Req,
   UseInterceptors
 } from "@nestjs/common";
@@ -81,6 +83,17 @@ const legacyCreateChildProfileSchema = z.strictObject({
 const archiveChildProfileSchema = z.strictObject({
   expected_version: z.number().int().min(1)
 });
+const enableSharedDeviceModeSchema = z.strictObject({ device_id: uuid });
+const sharedDeviceModeCommandSchema = z.strictObject({
+  device_id: uuid,
+  expected_version: z.number().int().min(1),
+  step_up_intent_id: uuid.optional()
+});
+const disableSharedDeviceModeSchema = z.strictObject({
+  device_id: uuid,
+  expected_version: z.number().int().min(1),
+  step_up_intent_id: uuid
+});
 
 const parseMinimalChildProfile = <Output>(schema: z.ZodType<Output>, body: unknown): Output => {
   const result = schema.safeParse(body);
@@ -116,8 +129,8 @@ const requestCorrelationId = (request: HouseholdRequest): string => {
 @UseInterceptors(HouseholdTelemetryInterceptor)
 export class HouseholdController {
   public constructor(
-    private readonly identity: IdentityService,
-    private readonly household: HouseholdService
+    @Inject(IdentityService) private readonly identity: IdentityService,
+    @Inject(HouseholdService) private readonly household: HouseholdService
   ) {}
 
   @Post()
@@ -195,6 +208,20 @@ export class HouseholdController {
     );
   }
 
+  @Get(":familyId/directory")
+  public async getFamilyDirectory(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("familyId") familyId: string,
+    @Req() request: HouseholdRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.household.getFamilyDirectory(
+      actor,
+      uuid.parse(familyId),
+      requestCorrelationId(request)
+    );
+  }
+
   @Patch(":familyId/members/:memberId")
   public async updateFamilyMember(
     @Headers("authorization") authorization: string | undefined,
@@ -245,6 +272,20 @@ export class HouseholdController {
       uuid.parse(familyId),
       parseMinimalChildProfile(createChildProfileSchema, body),
       commandMetadata(request)
+    );
+  }
+
+  @Get(":familyId/child-profiles")
+  public async listChildProfiles(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("familyId") familyId: string,
+    @Req() request: HouseholdRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.household.listChildProfiles(
+      actor,
+      uuid.parse(familyId),
+      requestCorrelationId(request)
     );
   }
 
@@ -300,14 +341,100 @@ export class HouseholdController {
       commandMetadata(request)
     );
   }
+
+  @Get(":familyId/shared-device-mode")
+  public async getSharedDeviceMode(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("familyId") familyId: string,
+    @Query("device_id") deviceId: string,
+    @Req() request: HouseholdRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.household.getSharedDeviceMode(
+      actor,
+      uuid.parse(familyId),
+      uuid.parse(deviceId),
+      requestCorrelationId(request)
+    );
+  }
+
+  @Post(":familyId/shared-device-mode/enable")
+  public async enableSharedDeviceMode(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("familyId") familyId: string,
+    @Body() body: unknown,
+    @Req() request: HouseholdRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    const parsed = enableSharedDeviceModeSchema.parse(body);
+    return this.household.enableSharedDeviceMode(
+      actor,
+      uuid.parse(familyId),
+      parsed.device_id,
+      commandMetadata(request)
+    );
+  }
+
+  @Post(":familyId/shared-device-mode/enter-parent-mode")
+  @HttpCode(200)
+  public async enterSharedDeviceParentMode(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("familyId") familyId: string,
+    @Body() body: unknown,
+    @Req() request: HouseholdRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    const parsed = sharedDeviceModeCommandSchema.parse(body);
+    return this.household.enterSharedDeviceParentMode(
+      actor,
+      uuid.parse(familyId),
+      { device_id: parsed.device_id, expected_version: parsed.expected_version },
+      commandMetadata(request)
+    );
+  }
+
+  @Post(":familyId/shared-device-mode/exit-parent-mode")
+  @HttpCode(200)
+  public async exitSharedDeviceParentMode(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("familyId") familyId: string,
+    @Body() body: unknown,
+    @Req() request: HouseholdRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    const parsed = sharedDeviceModeCommandSchema.parse(body);
+    return this.household.exitSharedDeviceParentMode(
+      actor,
+      uuid.parse(familyId),
+      { device_id: parsed.device_id, expected_version: parsed.expected_version },
+      commandMetadata(request)
+    );
+  }
+
+  @Post(":familyId/shared-device-mode/disable")
+  @HttpCode(200)
+  public async disableSharedDeviceMode(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("familyId") familyId: string,
+    @Body() body: unknown,
+    @Req() request: HouseholdRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.household.disableSharedDeviceMode(
+      actor,
+      uuid.parse(familyId),
+      disableSharedDeviceModeSchema.parse(body),
+      commandMetadata(request)
+    );
+  }
 }
 
 @Controller("v1/family-invites")
 @UseInterceptors(HouseholdTelemetryInterceptor)
 export class FamilyInviteController {
   public constructor(
-    private readonly identity: IdentityService,
-    private readonly household: HouseholdService
+    @Inject(IdentityService) private readonly identity: IdentityService,
+    @Inject(HouseholdService) private readonly household: HouseholdService
   ) {}
 
   @Get(":inviteId")
@@ -365,8 +492,8 @@ export class FamilyInviteController {
 @UseInterceptors(HouseholdTelemetryInterceptor)
 export class LegacyChildProfileController {
   public constructor(
-    private readonly identity: IdentityService,
-    private readonly household: HouseholdService
+    @Inject(IdentityService) private readonly identity: IdentityService,
+    @Inject(HouseholdService) private readonly household: HouseholdService
   ) {}
 
   @Post()

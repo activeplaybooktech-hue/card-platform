@@ -25,6 +25,12 @@ build/
 .env
 .env.*
 !.env.example
+config/staging/mobile.dart-defines.json
+config/staging/core-api.env
+apps/family_mobile/android/key.properties
+apps/family_mobile/android/keystores/
+apps/family_mobile/android/*.jks
+apps/family_mobile/android/*.keystore
 .supabase/
 supabase/.branches/
 supabase/.temp/

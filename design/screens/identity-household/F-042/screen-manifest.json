@@ -22,7 +22,10 @@
   "source": {
     "requirement_file": "docs/requirements/01_identity_household/screens/F-042.md",
     "prototype_source": "prototypes/identity-household/index.html?screen=F-042&state=<STATE_ID>&captureWidth=<WIDTH>",
-    "render_method": "STATIC_HTML_CHROME_HEADLESS"
+    "render_method": "STATIC_HTML_CHROME_HEADLESS",
+    "implementation_source": "apps/family_mobile/lib/features/identity/device_access_detail/",
+    "implementation_render_method": "FLUTTER_GOLDEN",
+    "implementation_render_pattern": "apps/family_mobile/test/goldens/pending/identity_household/F-042__<STATE_ID>__<VIEWPORT>__v1.png"
   },
   "token_version": "1.0.0",
   "brand_assets": [

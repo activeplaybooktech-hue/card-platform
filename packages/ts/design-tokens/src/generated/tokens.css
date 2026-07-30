@@ -27,6 +27,17 @@
   --ap-component-stateIconSize: 40;
   --ap-elevation-dialog: 12;
   --ap-elevation-surface: 0;
+  --ap-layout-compactHorizontalPadding: 20;
+  --ap-layout-compactVerticalPadding: 18;
+  --ap-layout-contentMaxWidth: 1120;
+  --ap-layout-expandedHorizontalPadding: 48;
+  --ap-layout-expandedVerticalPadding: 36;
+  --ap-layout-largeHorizontalPadding: 64;
+  --ap-layout-largeVerticalPadding: 40;
+  --ap-layout-mediumHorizontalPadding: 32;
+  --ap-layout-mediumVerticalPadding: 28;
+  --ap-layout-readableMaxWidth: 520;
+  --ap-layout-trustContentMaxWidth: 960;
   --ap-motion-cardPortalMs: 750ms;
   --ap-motion-componentMs: 280ms;
   --ap-motion-microMs: 200ms;

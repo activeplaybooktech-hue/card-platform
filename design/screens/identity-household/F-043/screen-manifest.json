@@ -23,8 +23,14 @@
   "source": {
     "requirement_file": "docs/requirements/01_identity_household/screens/F-043.md",
     "prototype_source": "prototypes/identity-household/index.html?screen=F-043&state=<STATE_ID>&captureWidth=<WIDTH>",
-    "render_method": "STATIC_HTML_CHROME_HEADLESS"
+    "render_method": "STATIC_HTML_CHROME_HEADLESS",
+    "implementation_source": "apps/family_mobile/lib/features/identity/authentication_methods/",
+    "implementation_render_method": "FLUTTER_GOLDEN",
+    "implementation_render_pattern": "apps/family_mobile/test/goldens/pending/identity_household/F-043__<STATE_ID>__<VIEWPORT>__v1.png"
   },
+  "implementation_task_refs": [
+    "TASK-IH-MOB-003"
+  ],
   "token_version": "1.0.0",
   "brand_assets": [
     "design/brand/active-playbook-mark.png"

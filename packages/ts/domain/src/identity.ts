@@ -12,7 +12,8 @@ export const stepUpPurposes = [
   "MEMBER_CHANGE",
   "CHILD_ARCHIVE",
   "DEVICE_REVOKE",
-  "SESSION_REVOKE"
+  "SESSION_REVOKE",
+  "SHARED_DEVICE_DISABLE"
 ] as const;
 export type StepUpPurpose = (typeof stepUpPurposes)[number];
 
@@ -52,6 +53,9 @@ export interface AuthSessionResult {
   readonly account_id: string;
   readonly session_id: string;
   readonly authorization_version: number;
+  /** Opaque Core API credential returned only when a new session is issued. */
+  readonly access_token?: string;
+  readonly expires_at?: string;
 }
 
 export interface StepUpIntentProjection {
@@ -95,6 +99,30 @@ export interface AdultSessionProjection {
   readonly version: number;
 }
 
+export interface SecurityAlertProjection {
+  readonly alert_id: string;
+  readonly alert_type: "NEW_DEVICE";
+  readonly channel: "IN_APP";
+  readonly device_id: string;
+  readonly device_platform: DevicePlatform;
+  readonly occurred_at: string;
+  readonly observed_at: string;
+  readonly seen_at: string | null;
+  readonly status: "UNREAD" | "ACKNOWLEDGED" | "RESOLVED" | "EXPIRED";
+  readonly access: "MANAGE" | "READ_ONLY";
+  readonly version: number;
+}
+
+export interface AccountPreferencesProjection {
+  readonly text_size: "STANDARD" | "LARGE";
+  readonly reduce_motion: boolean;
+  readonly captions: boolean;
+  readonly language: "VI" | "EN";
+  readonly data_saver: boolean;
+  readonly access: "MANAGE" | "READ_ONLY";
+  readonly version: number;
+}
+
 export interface AuthenticatedAdult {
   readonly accountId: string;
   readonly sessionId: string;
@@ -111,7 +139,9 @@ export interface IdentityDomainEvent<Payload extends Readonly<Record<string, unk
     | "AuthenticationFactorChanged"
     | "RecoveryChanged"
     | "DeviceTrustChanged"
-    | "SessionRevoked";
+    | "SessionRevoked"
+    | "SecurityAlertChanged"
+    | "AccountPreferencesChanged";
   readonly eventVersion: 1;
   readonly aggregateId: string;
   readonly aggregateVersion: number;

@@ -1,7 +1,7 @@
 {
   "$schema": "https://schemas.activeplaybook.local/design-tokens-v1.json",
   "name": "Active Playbook Calm Wonder",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "color": {
     "canvas": {
       "horizon": {
@@ -82,6 +82,41 @@
     },
     "expanded": {
       "value": 1200
+    }
+  },
+  "layout": {
+    "contentMaxWidth": {
+      "value": 1120
+    },
+    "trustContentMaxWidth": {
+      "value": 960
+    },
+    "readableMaxWidth": {
+      "value": 520
+    },
+    "compactHorizontalPadding": {
+      "value": 20
+    },
+    "mediumHorizontalPadding": {
+      "value": 32
+    },
+    "expandedHorizontalPadding": {
+      "value": 48
+    },
+    "largeHorizontalPadding": {
+      "value": 64
+    },
+    "compactVerticalPadding": {
+      "value": 18
+    },
+    "mediumVerticalPadding": {
+      "value": 28
+    },
+    "expandedVerticalPadding": {
+      "value": 36
+    },
+    "largeVerticalPadding": {
+      "value": 40
     }
   },
   "component": {

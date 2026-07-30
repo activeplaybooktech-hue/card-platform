@@ -2,6 +2,60 @@ import 'package:flutter/material.dart';
 
 import 'tokens.dart';
 
+enum ApWindowWidthClass { compact, medium, expanded, large }
+
+@immutable
+final class ApAdaptiveLayout {
+  const ApAdaptiveLayout._({
+    required this.widthClass,
+    required this.horizontalPadding,
+    required this.verticalPadding,
+  });
+
+  factory ApAdaptiveLayout.fromWidth(double width) {
+    if (width >= ApBreakpoints.expanded) {
+      return const ApAdaptiveLayout._(
+        widthClass: ApWindowWidthClass.large,
+        horizontalPadding: ApLayoutTokens.largeHorizontalPadding,
+        verticalPadding: ApLayoutTokens.largeVerticalPadding,
+      );
+    }
+    if (width >= ApBreakpoints.medium) {
+      return const ApAdaptiveLayout._(
+        widthClass: ApWindowWidthClass.expanded,
+        horizontalPadding: ApLayoutTokens.expandedHorizontalPadding,
+        verticalPadding: ApLayoutTokens.expandedVerticalPadding,
+      );
+    }
+    if (width >= ApBreakpoints.compact) {
+      return const ApAdaptiveLayout._(
+        widthClass: ApWindowWidthClass.medium,
+        horizontalPadding: ApLayoutTokens.mediumHorizontalPadding,
+        verticalPadding: ApLayoutTokens.mediumVerticalPadding,
+      );
+    }
+    return const ApAdaptiveLayout._(
+      widthClass: ApWindowWidthClass.compact,
+      horizontalPadding: ApLayoutTokens.compactHorizontalPadding,
+      verticalPadding: ApLayoutTokens.compactVerticalPadding,
+    );
+  }
+
+  final ApWindowWidthClass widthClass;
+  final double horizontalPadding;
+  final double verticalPadding;
+
+  double get contentMaxWidth => ApLayoutTokens.contentMaxWidth;
+  double get trustContentMaxWidth => ApLayoutTokens.trustContentMaxWidth;
+  double get readableMaxWidth => ApLayoutTokens.readableMaxWidth;
+
+  bool get isCompact => widthClass == ApWindowWidthClass.compact;
+  bool get isAtLeastMedium => !isCompact;
+  bool get isAtLeastExpanded =>
+      widthClass == ApWindowWidthClass.expanded ||
+      widthClass == ApWindowWidthClass.large;
+}
+
 final class ApPageScaffold extends StatelessWidget {
   const ApPageScaffold({
     required this.body,
@@ -33,15 +87,18 @@ final class ApResponsiveContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (BuildContext context, BoxConstraints constraints) {
-      final double maxWidth = constraints.maxWidth >= ApBreakpoints.expanded
-          ? ApBreakpoints.medium
-          : constraints.maxWidth;
+      final ApAdaptiveLayout layout = ApAdaptiveLayout.fromWidth(
+        constraints.maxWidth,
+      );
       return Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: maxWidth),
+          constraints: BoxConstraints(maxWidth: layout.contentMaxWidth),
           child: Padding(
-            padding: const EdgeInsets.all(ApSpacing.mobileMargin),
+            padding: EdgeInsets.symmetric(
+              horizontal: layout.horizontalPadding,
+              vertical: ApSpacing.mobileMargin,
+            ),
             child: child,
           ),
         ),

@@ -1,6 +1,7 @@
 import type {
   AdultAccountProjection,
   AdultSessionProjection,
+  AccountPreferencesProjection,
   AuthChallengeAcknowledgement,
   AuthSessionResult,
   AuthenticatedAdult,
@@ -9,6 +10,7 @@ import type {
   DeviceProjection,
   FamilySummary,
   IdentityPurpose,
+  SecurityAlertProjection,
   StepUpIntentProjection,
   StepUpPurpose,
   VersionedCommandResult
@@ -53,6 +55,7 @@ export interface ProviderChallengeVerification {
   readonly method: AuthenticationMethod;
   readonly subjectDigest: string;
   readonly proof: string;
+  readonly subject?: string;
 }
 
 export interface ProviderVerificationResult {
@@ -94,6 +97,10 @@ export interface StoredChallenge {
 }
 
 export interface IdentityRepository {
+  authenticateSessionToken(input: {
+    readonly tokenDigest: string;
+    readonly now: Date;
+  }): Promise<AuthenticatedAdult>;
   getAdult(actor: AuthenticatedAdult, correlationId: string): Promise<AdultAccountProjection>;
   listFamilies(actor: AuthenticatedAdult, correlationId: string): Promise<readonly FamilySummary[]>;
   listDevices(
@@ -126,6 +133,37 @@ export interface IdentityRepository {
     actor: AuthenticatedAdult,
     correlationId: string
   ): Promise<readonly AdultSessionProjection[]>;
+  getSecurityAlert(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly alertId: string;
+    readonly correlationId: string;
+    readonly now: Date;
+  }): Promise<SecurityAlertProjection>;
+  acknowledgeSecurityAlert(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly alertId: string;
+    readonly expectedVersion: number;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+  }): Promise<SecurityAlertProjection>;
+  getAccountPreferences(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly correlationId: string;
+    readonly now: Date;
+  }): Promise<AccountPreferencesProjection>;
+  saveAccountPreferences(input: {
+    readonly actor: AuthenticatedAdult;
+    readonly textSize: "STANDARD" | "LARGE";
+    readonly reduceMotion: boolean;
+    readonly captions: boolean;
+    readonly language: "VI" | "EN";
+    readonly dataSaver: boolean;
+    readonly expectedVersion: number;
+    readonly command: CommandMetadata;
+    readonly fingerprint: string;
+    readonly now: Date;
+  }): Promise<AccountPreferencesProjection>;
   revokeSession(input: {
     readonly actor: AuthenticatedAdult;
     readonly sessionId: string;

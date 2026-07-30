@@ -1,5 +1,4 @@
 {
-  "$schema": "../../../../.agents/skills/active-playbook-screen-design/screen-manifest.schema.json",
   "screen_id": "F-039",
   "screen_id_authority": "CANONICAL_APPROVED",
   "name": "Chi tiết thành viên, thay đổi quyền hoặc thu hồi",
@@ -654,7 +653,9 @@
     "ODG-013"
   ],
   "blockers": [
-    "Human visual review is pending; no visual regression baseline is approved."
+    "Human visual review is pending; no visual regression baseline is approved.",
+    "Canonical production route remains an Owner Decision.",
+    "Released member projection does not provide an adult display name."
   ],
   "status": "PENDING_HUMAN_REVIEW"
 }

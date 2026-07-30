@@ -25,7 +25,7 @@
 | Errors | `operations/Error_Catalogue.csv` | Versioned business error vocabulary |
 | States | `operations/State_Transition_Matrix.csv`, `contracts/state-transitions/**` | Unlisted transitions are denied |
 | Screens | `ux/Screen_Spec_Catalogue.csv`, `ux/Screen_Catalogue_Crosswalk.csv` | F-* and O-* are canonical per ODG-009 |
-| OpenAPI | `contracts/openapi/platform-api-1.1.yaml` | Current additive contract; 1.0 remains for compatibility |
+| OpenAPI | `contracts/openapi/platform-api-1.2.yaml` | Current additive Identity/Household contract; 1.1 and 1.0 remain immutable compatibility baselines |
 | JSON Schema | `contracts/schemas/**` | Draft 2020-12 schemas |
 | Events | `contracts/Event_Catalogue.csv`, `contracts/schemas/events/**` | Transactional outbox boundaries |
 | Data | `data/Data_Dictionary.md`, `data/State_Machines.md` | Released versions are append-only |
@@ -35,7 +35,7 @@
 | Architecture decisions | `docs/adr/**` | Only explicit statuses carry authority |
 | Design standard | `docs/design/ACTIVE_PLAYBOOK_CALM_WONDER_DESIGN_STANDARD.md` | Trust before wonder |
 | Screen delivery | `docs/design/SCREEN_DESIGN_DELIVERABLE_CONTRACT.md`, `docs/design/SCREEN_REQUIREMENT_TEMPLATE.md` | 15-state and human-approval gates |
-| Tokens | `design/tokens/active-playbook.tokens.json` | Canonical token version `1.0.0` |
+| Tokens | `design/tokens/active-playbook.tokens.json` | Canonical token version `1.1.0` |
 | Brand | `design/brand/README.md`, `design/brand/brand-assets.json` | Raster masters are provisional and light-background only |
 
 ## Known source gaps

@@ -1,0 +1,6 @@
+{
+  "AP_API_BASE_URL": "https://api-staging.example.invalid",
+  "AP_APP_VERSION": "0.0.0-staging",
+  "AP_BUILD_NUMBER": "1",
+  "AP_COMMIT": "0000000"
+}

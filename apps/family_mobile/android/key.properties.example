@@ -1,0 +1,6 @@
+# Copy to key.properties. The real file and keystore must never be committed.
+# storeFile is resolved relative to apps/family_mobile/android.
+storeFile=keystores/active-playbook-staging-upload.jks
+storePassword=replace-locally
+keyAlias=active-playbook-staging
+keyPassword=replace-locally

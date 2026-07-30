@@ -198,6 +198,27 @@ final class ApParentGate extends StatelessWidget {
   );
 }
 
+final class _ApStateWithContent extends StatelessWidget {
+  const _ApStateWithContent({required this.header, required this.content});
+
+  final Widget header;
+  final Widget content;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (BuildContext context, BoxConstraints constraints) {
+      final bool boundedHeight = constraints.hasBoundedHeight;
+      return Column(
+        mainAxisSize: boundedHeight ? MainAxisSize.max : MainAxisSize.min,
+        children: <Widget>[
+          header,
+          if (boundedHeight) Expanded(child: content) else content,
+        ],
+      );
+    },
+  );
+}
+
 final class ApStateView<T> extends StatelessWidget {
   const ApStateView({
     required this.state,
@@ -208,88 +229,132 @@ final class ApStateView<T> extends StatelessWidget {
     this.onRequestPermission,
     this.onSignIn,
     super.key,
-  });
+  }) : customBuilder = null;
+
+  const ApStateView.custom({
+    required this.state,
+    required this.customBuilder,
+    super.key,
+  }) : copy = null,
+       contentBuilder = null,
+       initialBuilder = null,
+       onRetry = null,
+       onRequestPermission = null,
+       onSignIn = null;
 
   final ApScreenState<T> state;
-  final ApStateCopy copy;
-  final Widget Function(BuildContext context, T value) contentBuilder;
+  final ApStateCopy? copy;
+  final Widget Function(BuildContext context, T value)? contentBuilder;
   final WidgetBuilder? initialBuilder;
   final VoidCallback? onRetry;
   final VoidCallback? onRequestPermission;
   final VoidCallback? onSignIn;
+  final Widget Function(BuildContext context, ApScreenState<T> state)?
+  customBuilder;
 
   @override
-  Widget build(BuildContext context) => switch (state) {
-    ApScreenInitial<T>() =>
-      initialBuilder?.call(context) ?? const SizedBox.shrink(),
-    ApScreenLoading<T>() => ApLoadingState(semanticLabel: copy.loading),
-    ApScreenContent<T>(:final value) => contentBuilder(context, value),
-    ApScreenEmpty<T>() => ApEmptyState(
-      title: copy.emptyTitle,
-      message: copy.emptyMessage,
-      semanticLabel: '${copy.emptyTitle}. ${copy.emptyMessage}',
-    ),
-    ApScreenOfflineWithCache<T>(:final value) => Column(
-      children: <Widget>[
-        ApOfflineBanner(
-          message: copy.offlineWithCache,
-          semanticLabel: copy.offlineWithCache,
-        ),
-        Expanded(child: contentBuilder(context, value)),
-      ],
-    ),
-    ApScreenOfflineWithoutCache<T>() => ApOfflineState(
-      title: copy.offlineWithoutCacheTitle,
-      message: copy.offlineWithoutCacheMessage,
-      semanticLabel:
-          '${copy.offlineWithoutCacheTitle}. '
-          '${copy.offlineWithoutCacheMessage}',
-      action: ApPrimaryButton(label: copy.retryAction, onPressed: onRetry),
-    ),
-    ApScreenRecoverableError<T>() => ApRecoverableErrorState(
-      title: copy.recoverableErrorTitle,
-      message: copy.recoverableErrorMessage,
-      semanticLabel:
-          '${copy.recoverableErrorTitle}. ${copy.recoverableErrorMessage}',
-      action: ApPrimaryButton(label: copy.retryAction, onPressed: onRetry),
-    ),
-    ApScreenBlockingError<T>() => ApBlockingErrorState(
-      title: copy.blockingErrorTitle,
-      message: copy.blockingErrorMessage,
-      semanticLabel: '${copy.blockingErrorTitle}. ${copy.blockingErrorMessage}',
-    ),
-    ApScreenPermissionRequired<T>() => ApPermissionState(
-      title: copy.permissionRequiredTitle,
-      message: copy.permissionRequiredMessage,
-      semanticLabel:
-          '${copy.permissionRequiredTitle}. ${copy.permissionRequiredMessage}',
-      action: ApPrimaryButton(
-        label: copy.permissionAction,
-        onPressed: onRequestPermission,
+  Widget build(BuildContext context) {
+    final Widget Function(BuildContext, ApScreenState<T>)? custom =
+        customBuilder;
+    if (custom != null) {
+      return custom(context, state);
+    }
+
+    final ApStateCopy resolvedCopy = copy!;
+    final Widget Function(BuildContext, T) resolvedContentBuilder =
+        contentBuilder!;
+    return switch (state) {
+      ApScreenInitial<T>() =>
+        initialBuilder?.call(context) ?? const SizedBox.shrink(),
+      ApScreenLoading<T>() => ApLoadingState(
+        semanticLabel: resolvedCopy.loading,
       ),
-    ),
-    ApScreenPermissionDenied<T>() => ApPermissionState(
-      title: copy.permissionDeniedTitle,
-      message: copy.permissionDeniedMessage,
-      semanticLabel:
-          '${copy.permissionDeniedTitle}. ${copy.permissionDeniedMessage}',
-    ),
-    ApScreenSessionExpired<T>() => ApSessionExpiredState(
-      title: copy.sessionExpiredTitle,
-      message: copy.sessionExpiredMessage,
-      semanticLabel:
-          '${copy.sessionExpiredTitle}. ${copy.sessionExpiredMessage}',
-      action: ApPrimaryButton(label: copy.signInAction, onPressed: onSignIn),
-    ),
-    ApScreenReadOnly<T>(:final value) => Column(
-      children: <Widget>[
-        ApReadOnlyState(
-          title: copy.readOnlyTitle,
-          message: copy.readOnlyMessage,
-          semanticLabel: '${copy.readOnlyTitle}. ${copy.readOnlyMessage}',
+      ApScreenContent<T>(:final value) => resolvedContentBuilder(
+        context,
+        value,
+      ),
+      ApScreenEmpty<T>() => ApEmptyState(
+        title: resolvedCopy.emptyTitle,
+        message: resolvedCopy.emptyMessage,
+        semanticLabel:
+            '${resolvedCopy.emptyTitle}. ${resolvedCopy.emptyMessage}',
+      ),
+      ApScreenOfflineWithCache<T>(:final value) => _ApStateWithContent(
+        header: ApOfflineBanner(
+          message: resolvedCopy.offlineWithCache,
+          semanticLabel: resolvedCopy.offlineWithCache,
         ),
-        if (value != null) Expanded(child: contentBuilder(context, value)),
-      ],
-    ),
-  };
+        content: resolvedContentBuilder(context, value),
+      ),
+      ApScreenOfflineWithoutCache<T>() => ApOfflineState(
+        title: resolvedCopy.offlineWithoutCacheTitle,
+        message: resolvedCopy.offlineWithoutCacheMessage,
+        semanticLabel:
+            '${resolvedCopy.offlineWithoutCacheTitle}. '
+            '${resolvedCopy.offlineWithoutCacheMessage}',
+        action: ApPrimaryButton(
+          label: resolvedCopy.retryAction,
+          onPressed: onRetry,
+        ),
+      ),
+      ApScreenRecoverableError<T>() => ApRecoverableErrorState(
+        title: resolvedCopy.recoverableErrorTitle,
+        message: resolvedCopy.recoverableErrorMessage,
+        semanticLabel:
+            '${resolvedCopy.recoverableErrorTitle}. '
+            '${resolvedCopy.recoverableErrorMessage}',
+        action: ApPrimaryButton(
+          label: resolvedCopy.retryAction,
+          onPressed: onRetry,
+        ),
+      ),
+      ApScreenBlockingError<T>() => ApBlockingErrorState(
+        title: resolvedCopy.blockingErrorTitle,
+        message: resolvedCopy.blockingErrorMessage,
+        semanticLabel:
+            '${resolvedCopy.blockingErrorTitle}. '
+            '${resolvedCopy.blockingErrorMessage}',
+      ),
+      ApScreenPermissionRequired<T>() => ApPermissionState(
+        title: resolvedCopy.permissionRequiredTitle,
+        message: resolvedCopy.permissionRequiredMessage,
+        semanticLabel:
+            '${resolvedCopy.permissionRequiredTitle}. '
+            '${resolvedCopy.permissionRequiredMessage}',
+        action: ApPrimaryButton(
+          label: resolvedCopy.permissionAction,
+          onPressed: onRequestPermission,
+        ),
+      ),
+      ApScreenPermissionDenied<T>() => ApPermissionState(
+        title: resolvedCopy.permissionDeniedTitle,
+        message: resolvedCopy.permissionDeniedMessage,
+        semanticLabel:
+            '${resolvedCopy.permissionDeniedTitle}. '
+            '${resolvedCopy.permissionDeniedMessage}',
+      ),
+      ApScreenSessionExpired<T>() => ApSessionExpiredState(
+        title: resolvedCopy.sessionExpiredTitle,
+        message: resolvedCopy.sessionExpiredMessage,
+        semanticLabel:
+            '${resolvedCopy.sessionExpiredTitle}. '
+            '${resolvedCopy.sessionExpiredMessage}',
+        action: ApPrimaryButton(
+          label: resolvedCopy.signInAction,
+          onPressed: onSignIn,
+        ),
+      ),
+      ApScreenReadOnly<T>(:final value) => _ApStateWithContent(
+        header: ApReadOnlyState(
+          title: resolvedCopy.readOnlyTitle,
+          message: resolvedCopy.readOnlyMessage,
+          semanticLabel:
+              '${resolvedCopy.readOnlyTitle}. ${resolvedCopy.readOnlyMessage}',
+        ),
+        content: value == null
+            ? const SizedBox.shrink()
+            : resolvedContentBuilder(context, value),
+      ),
+    };
+  }
 }

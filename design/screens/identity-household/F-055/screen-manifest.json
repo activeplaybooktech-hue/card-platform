@@ -3,7 +3,7 @@
   "screen_id_authority": "CANONICAL_APPROVED",
   "name": "Thiết bị dùng chung trong gia đình",
   "module": "MOD-IAM",
-  "actor": "R-OWNER;R-COADMIN",
+  "actor": "R-OWNER;R-COADMIN;R-CAREGIVER",
   "feature_ids": [
     "FAM-002",
     "FAM-003"
@@ -21,8 +21,8 @@
   "layer": "TRUST",
   "source": {
     "requirement_file": "docs/requirements/01_identity_household/screens/F-055.md",
-    "prototype_source": "NOT_STARTED — DEDICATED_SCREEN_RENDERER_REQUIRED",
-    "render_method": "IMPLEMENTATION_PENDING"
+    "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+    "render_method": "FLUTTER_GOLDEN"
   },
   "token_version": "1.0.0",
   "brand_assets": [
@@ -32,16 +32,23 @@
   "states": {
     "DEFAULT": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Contract state inventory is released; dedicated UI reachability and evidence remain pending.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
         "390x844",
         "360x800",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-055/F-055__DEFAULT__360x800__v1.png",
+        "design/screens/identity-household/F-055/F-055__DEFAULT__390x844__v1.png",
+        "design/screens/identity-household/F-055/F-055__DEFAULT__430x932__v1.png",
+        "design/screens/identity-household/F-055/F-055__DEFAULT__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
       ],
@@ -51,16 +58,23 @@
     },
     "LOADING": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Contract state inventory is released; dedicated UI reachability and evidence remain pending.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
         "390x844",
         "360x800",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-055/F-055__LOADING__360x800__v1.png",
+        "design/screens/identity-household/F-055/F-055__LOADING__390x844__v1.png",
+        "design/screens/identity-household/F-055/F-055__LOADING__430x932__v1.png",
+        "design/screens/identity-household/F-055/F-055__LOADING__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
       ],
@@ -70,16 +84,23 @@
     },
     "EMPTY": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Contract state inventory is released; dedicated UI reachability and evidence remain pending.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
         "390x844",
         "360x800",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-055/F-055__EMPTY__360x800__v1.png",
+        "design/screens/identity-household/F-055/F-055__EMPTY__390x844__v1.png",
+        "design/screens/identity-household/F-055/F-055__EMPTY__430x932__v1.png",
+        "design/screens/identity-household/F-055/F-055__EMPTY__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
       ],
@@ -89,16 +110,23 @@
     },
     "SUCCESS": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Contract state inventory is released; dedicated UI reachability and evidence remain pending.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
         "390x844",
         "360x800",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-055/F-055__SUCCESS__360x800__v1.png",
+        "design/screens/identity-household/F-055/F-055__SUCCESS__390x844__v1.png",
+        "design/screens/identity-household/F-055/F-055__SUCCESS__430x932__v1.png",
+        "design/screens/identity-household/F-055/F-055__SUCCESS__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
       ],
@@ -108,16 +136,23 @@
     },
     "ERROR_RECOVERABLE": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Contract state inventory is released; dedicated UI reachability and evidence remain pending.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
         "390x844",
         "360x800",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-055/F-055__ERROR_RECOVERABLE__360x800__v1.png",
+        "design/screens/identity-household/F-055/F-055__ERROR_RECOVERABLE__390x844__v1.png",
+        "design/screens/identity-household/F-055/F-055__ERROR_RECOVERABLE__430x932__v1.png",
+        "design/screens/identity-household/F-055/F-055__ERROR_RECOVERABLE__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
       ],
@@ -127,16 +162,23 @@
     },
     "ERROR_BLOCKING": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Contract state inventory is released; dedicated UI reachability and evidence remain pending.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
         "390x844",
         "360x800",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-055/F-055__ERROR_BLOCKING__360x800__v1.png",
+        "design/screens/identity-household/F-055/F-055__ERROR_BLOCKING__390x844__v1.png",
+        "design/screens/identity-household/F-055/F-055__ERROR_BLOCKING__430x932__v1.png",
+        "design/screens/identity-household/F-055/F-055__ERROR_BLOCKING__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
       ],
@@ -146,16 +188,23 @@
     },
     "OFFLINE": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Contract state inventory is released; dedicated UI reachability and evidence remain pending.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
         "390x844",
         "360x800",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-055/F-055__OFFLINE__360x800__v1.png",
+        "design/screens/identity-household/F-055/F-055__OFFLINE__390x844__v1.png",
+        "design/screens/identity-household/F-055/F-055__OFFLINE__430x932__v1.png",
+        "design/screens/identity-household/F-055/F-055__OFFLINE__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
       ],
@@ -165,16 +214,23 @@
     },
     "PERMISSION_REQUIRED": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Contract state inventory is released; dedicated UI reachability and evidence remain pending.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
         "390x844",
         "360x800",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-055/F-055__PERMISSION_REQUIRED__360x800__v1.png",
+        "design/screens/identity-household/F-055/F-055__PERMISSION_REQUIRED__390x844__v1.png",
+        "design/screens/identity-household/F-055/F-055__PERMISSION_REQUIRED__430x932__v1.png",
+        "design/screens/identity-household/F-055/F-055__PERMISSION_REQUIRED__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
       ],
@@ -184,16 +240,23 @@
     },
     "PERMISSION_DENIED": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Contract state inventory is released; dedicated UI reachability and evidence remain pending.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
         "390x844",
         "360x800",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-055/F-055__PERMISSION_DENIED__360x800__v1.png",
+        "design/screens/identity-household/F-055/F-055__PERMISSION_DENIED__390x844__v1.png",
+        "design/screens/identity-household/F-055/F-055__PERMISSION_DENIED__430x932__v1.png",
+        "design/screens/identity-household/F-055/F-055__PERMISSION_DENIED__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
       ],
@@ -203,16 +266,23 @@
     },
     "SESSION_EXPIRED": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Contract state inventory is released; dedicated UI reachability and evidence remain pending.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
         "390x844",
         "360x800",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-055/F-055__SESSION_EXPIRED__360x800__v1.png",
+        "design/screens/identity-household/F-055/F-055__SESSION_EXPIRED__390x844__v1.png",
+        "design/screens/identity-household/F-055/F-055__SESSION_EXPIRED__430x932__v1.png",
+        "design/screens/identity-household/F-055/F-055__SESSION_EXPIRED__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
       ],
@@ -222,16 +292,23 @@
     },
     "READ_ONLY": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Contract state inventory is released; dedicated UI reachability and evidence remain pending.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
         "390x844",
         "360x800",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-055/F-055__READ_ONLY__360x800__v1.png",
+        "design/screens/identity-household/F-055/F-055__READ_ONLY__390x844__v1.png",
+        "design/screens/identity-household/F-055/F-055__READ_ONLY__430x932__v1.png",
+        "design/screens/identity-household/F-055/F-055__READ_ONLY__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
       ],
@@ -241,16 +318,23 @@
     },
     "CONFIRMATION": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Contract state inventory is released; dedicated UI reachability and evidence remain pending.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
         "390x844",
         "360x800",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-055/F-055__CONFIRMATION__360x800__v1.png",
+        "design/screens/identity-household/F-055/F-055__CONFIRMATION__390x844__v1.png",
+        "design/screens/identity-household/F-055/F-055__CONFIRMATION__430x932__v1.png",
+        "design/screens/identity-household/F-055/F-055__CONFIRMATION__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
       ],
@@ -260,7 +344,7 @@
     },
     "DESTRUCTIVE_CONFIRMATION": {
       "applicability": "NOT APPLICABLE",
-      "reason": "No independent reachable semantics in the approved requirement.",
+      "reason": "Contract inventory has no independent destructive-confirmation semantics.",
       "delivery_status": "NOT_APPLICABLE",
       "viewports": [],
       "prototype_refs": [],
@@ -274,16 +358,23 @@
     },
     "REDUCED_MOTION": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Contract state inventory is released; dedicated UI reachability and evidence remain pending.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
         "390x844",
         "360x800",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-055/F-055__REDUCED_MOTION__360x800__v1.png",
+        "design/screens/identity-household/F-055/F-055__REDUCED_MOTION__390x844__v1.png",
+        "design/screens/identity-household/F-055/F-055__REDUCED_MOTION__430x932__v1.png",
+        "design/screens/identity-household/F-055/F-055__REDUCED_MOTION__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
       ],
@@ -293,16 +384,23 @@
     },
     "LARGE_TEXT": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Contract state inventory is released; dedicated UI reachability and evidence remain pending.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
         "390x844",
         "360x800",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-055/F-055__LARGE_TEXT__360x800__v1.png",
+        "design/screens/identity-household/F-055/F-055__LARGE_TEXT__390x844__v1.png",
+        "design/screens/identity-household/F-055/F-055__LARGE_TEXT__430x932__v1.png",
+        "design/screens/identity-household/F-055/F-055__LARGE_TEXT__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
       ],
@@ -330,132 +428,132 @@
       "business_rule_id": "BR-IAM-001;BR-IAM-003;BR-IAM-006",
       "screen_id": "F-055",
       "state_id": "DEFAULT",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+      "screenshot": "design/screens/identity-household/F-055/F-055__DEFAULT__360x800__v1.png;design/screens/identity-household/F-055/F-055__DEFAULT__390x844__v1.png;design/screens/identity-household/F-055/F-055__DEFAULT__430x932__v1.png;design/screens/identity-household/F-055/F-055__DEFAULT__1024x1366__v1.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-003",
-      "status": "NOT_STARTED"
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002;UC-FAM-003",
       "business_rule_id": "BR-IAM-001;BR-IAM-003;BR-IAM-006",
       "screen_id": "F-055",
       "state_id": "LOADING",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+      "screenshot": "design/screens/identity-household/F-055/F-055__LOADING__360x800__v1.png;design/screens/identity-household/F-055/F-055__LOADING__390x844__v1.png;design/screens/identity-household/F-055/F-055__LOADING__430x932__v1.png;design/screens/identity-household/F-055/F-055__LOADING__1024x1366__v1.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-003",
-      "status": "NOT_STARTED"
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002;UC-FAM-003",
       "business_rule_id": "BR-IAM-001;BR-IAM-003;BR-IAM-006",
       "screen_id": "F-055",
       "state_id": "EMPTY",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+      "screenshot": "design/screens/identity-household/F-055/F-055__EMPTY__360x800__v1.png;design/screens/identity-household/F-055/F-055__EMPTY__390x844__v1.png;design/screens/identity-household/F-055/F-055__EMPTY__430x932__v1.png;design/screens/identity-household/F-055/F-055__EMPTY__1024x1366__v1.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-003",
-      "status": "NOT_STARTED"
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002;UC-FAM-003",
       "business_rule_id": "BR-IAM-001;BR-IAM-003;BR-IAM-006",
       "screen_id": "F-055",
       "state_id": "SUCCESS",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+      "screenshot": "design/screens/identity-household/F-055/F-055__SUCCESS__360x800__v1.png;design/screens/identity-household/F-055/F-055__SUCCESS__390x844__v1.png;design/screens/identity-household/F-055/F-055__SUCCESS__430x932__v1.png;design/screens/identity-household/F-055/F-055__SUCCESS__1024x1366__v1.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-003",
-      "status": "NOT_STARTED"
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002;UC-FAM-003",
       "business_rule_id": "BR-IAM-001;BR-IAM-003;BR-IAM-006",
       "screen_id": "F-055",
       "state_id": "ERROR_RECOVERABLE",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+      "screenshot": "design/screens/identity-household/F-055/F-055__ERROR_RECOVERABLE__360x800__v1.png;design/screens/identity-household/F-055/F-055__ERROR_RECOVERABLE__390x844__v1.png;design/screens/identity-household/F-055/F-055__ERROR_RECOVERABLE__430x932__v1.png;design/screens/identity-household/F-055/F-055__ERROR_RECOVERABLE__1024x1366__v1.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-003",
-      "status": "NOT_STARTED"
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002;UC-FAM-003",
       "business_rule_id": "BR-IAM-001;BR-IAM-003;BR-IAM-006",
       "screen_id": "F-055",
       "state_id": "ERROR_BLOCKING",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+      "screenshot": "design/screens/identity-household/F-055/F-055__ERROR_BLOCKING__360x800__v1.png;design/screens/identity-household/F-055/F-055__ERROR_BLOCKING__390x844__v1.png;design/screens/identity-household/F-055/F-055__ERROR_BLOCKING__430x932__v1.png;design/screens/identity-household/F-055/F-055__ERROR_BLOCKING__1024x1366__v1.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-003",
-      "status": "NOT_STARTED"
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002;UC-FAM-003",
       "business_rule_id": "BR-IAM-001;BR-IAM-003;BR-IAM-006",
       "screen_id": "F-055",
       "state_id": "OFFLINE",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+      "screenshot": "design/screens/identity-household/F-055/F-055__OFFLINE__360x800__v1.png;design/screens/identity-household/F-055/F-055__OFFLINE__390x844__v1.png;design/screens/identity-household/F-055/F-055__OFFLINE__430x932__v1.png;design/screens/identity-household/F-055/F-055__OFFLINE__1024x1366__v1.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-003",
-      "status": "NOT_STARTED"
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002;UC-FAM-003",
       "business_rule_id": "BR-IAM-001;BR-IAM-003;BR-IAM-006",
       "screen_id": "F-055",
       "state_id": "PERMISSION_REQUIRED",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+      "screenshot": "design/screens/identity-household/F-055/F-055__PERMISSION_REQUIRED__360x800__v1.png;design/screens/identity-household/F-055/F-055__PERMISSION_REQUIRED__390x844__v1.png;design/screens/identity-household/F-055/F-055__PERMISSION_REQUIRED__430x932__v1.png;design/screens/identity-household/F-055/F-055__PERMISSION_REQUIRED__1024x1366__v1.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-003",
-      "status": "NOT_STARTED"
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002;UC-FAM-003",
       "business_rule_id": "BR-IAM-001;BR-IAM-003;BR-IAM-006",
       "screen_id": "F-055",
       "state_id": "PERMISSION_DENIED",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+      "screenshot": "design/screens/identity-household/F-055/F-055__PERMISSION_DENIED__360x800__v1.png;design/screens/identity-household/F-055/F-055__PERMISSION_DENIED__390x844__v1.png;design/screens/identity-household/F-055/F-055__PERMISSION_DENIED__430x932__v1.png;design/screens/identity-household/F-055/F-055__PERMISSION_DENIED__1024x1366__v1.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-003",
-      "status": "NOT_STARTED"
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002;UC-FAM-003",
       "business_rule_id": "BR-IAM-001;BR-IAM-003;BR-IAM-006",
       "screen_id": "F-055",
       "state_id": "SESSION_EXPIRED",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+      "screenshot": "design/screens/identity-household/F-055/F-055__SESSION_EXPIRED__360x800__v1.png;design/screens/identity-household/F-055/F-055__SESSION_EXPIRED__390x844__v1.png;design/screens/identity-household/F-055/F-055__SESSION_EXPIRED__430x932__v1.png;design/screens/identity-household/F-055/F-055__SESSION_EXPIRED__1024x1366__v1.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-003",
-      "status": "NOT_STARTED"
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002;UC-FAM-003",
       "business_rule_id": "BR-IAM-001;BR-IAM-003;BR-IAM-006",
       "screen_id": "F-055",
       "state_id": "READ_ONLY",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+      "screenshot": "design/screens/identity-household/F-055/F-055__READ_ONLY__360x800__v1.png;design/screens/identity-household/F-055/F-055__READ_ONLY__390x844__v1.png;design/screens/identity-household/F-055/F-055__READ_ONLY__430x932__v1.png;design/screens/identity-household/F-055/F-055__READ_ONLY__1024x1366__v1.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-003",
-      "status": "NOT_STARTED"
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002;UC-FAM-003",
       "business_rule_id": "BR-IAM-001;BR-IAM-003;BR-IAM-006",
       "screen_id": "F-055",
       "state_id": "CONFIRMATION",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+      "screenshot": "design/screens/identity-household/F-055/F-055__CONFIRMATION__360x800__v1.png;design/screens/identity-household/F-055/F-055__CONFIRMATION__390x844__v1.png;design/screens/identity-household/F-055/F-055__CONFIRMATION__430x932__v1.png;design/screens/identity-household/F-055/F-055__CONFIRMATION__1024x1366__v1.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-003",
-      "status": "NOT_STARTED"
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002;UC-FAM-003",
@@ -473,56 +571,68 @@
       "business_rule_id": "BR-IAM-001;BR-IAM-003;BR-IAM-006",
       "screen_id": "F-055",
       "state_id": "REDUCED_MOTION",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+      "screenshot": "design/screens/identity-household/F-055/F-055__REDUCED_MOTION__360x800__v1.png;design/screens/identity-household/F-055/F-055__REDUCED_MOTION__390x844__v1.png;design/screens/identity-household/F-055/F-055__REDUCED_MOTION__430x932__v1.png;design/screens/identity-household/F-055/F-055__REDUCED_MOTION__1024x1366__v1.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-003",
-      "status": "NOT_STARTED"
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002;UC-FAM-003",
       "business_rule_id": "BR-IAM-001;BR-IAM-003;BR-IAM-006",
       "screen_id": "F-055",
       "state_id": "LARGE_TEXT",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
+      "prototype_source": "apps/family_mobile/lib/features/identity/shared_device_mode/presentation/shared_device_mode_screen.dart",
+      "screenshot": "design/screens/identity-household/F-055/F-055__LARGE_TEXT__360x800__v1.png;design/screens/identity-household/F-055/F-055__LARGE_TEXT__390x844__v1.png;design/screens/identity-household/F-055/F-055__LARGE_TEXT__430x932__v1.png;design/screens/identity-household/F-055/F-055__LARGE_TEXT__1024x1366__v1.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-003",
-      "status": "NOT_STARTED"
+      "status": "READY_FOR_REVIEW"
     }
   ],
   "review_evidence": {
     "accessibility": {
       "applicability": "APPLICABLE",
-      "reason": "Required before visual review.",
-      "status": "NOT_STARTED",
+      "reason": "Automated semantics, responsive reflow, 200% text and touch behavior pass; human review remains required.",
+      "status": "PENDING",
       "reviewer": null,
       "reviewed_at": null,
-      "evidence": []
+      "evidence": [
+        "apps/family_mobile/test/features/identity/shared_device_mode/shared_device_mode_screen_test.dart",
+        "docs/reviews/IDENTITY_HOUSEHOLD_VISUAL_REVIEW.md"
+      ]
     },
     "trust": {
       "applicability": "APPLICABLE",
-      "reason": "Trust Layer review is required.",
-      "status": "NOT_STARTED",
+      "reason": "Trust copy and safe-exit behavior have automated evidence; human review remains required.",
+      "status": "PENDING",
       "reviewer": null,
       "reviewed_at": null,
-      "evidence": []
+      "evidence": [
+        "apps/family_mobile/test/features/identity/shared_device_mode/shared_device_mode_controller_test.dart",
+        "docs/reviews/IDENTITY_HOUSEHOLD_VISUAL_REVIEW.md"
+      ]
     },
     "child_safety": {
       "applicability": "APPLICABLE",
-      "reason": "Identity/Household child-data boundary applies.",
-      "status": "NOT_STARTED",
+      "reason": "The implementation contains no child credential or editable child data; human review remains required.",
+      "status": "PENDING",
       "reviewer": null,
       "reviewed_at": null,
-      "evidence": []
+      "evidence": [
+        "apps/family_mobile/test/features/identity/shared_device_mode/shared_device_mode_gateway_test.dart",
+        "docs/reviews/IDENTITY_HOUSEHOLD_VISUAL_REVIEW.md"
+      ]
     },
     "ethical_conversion": {
       "applicability": "APPLICABLE",
-      "reason": "Confirm no dark pattern or upsell.",
-      "status": "NOT_STARTED",
+      "reason": "No commerce, urgency, scarcity or hidden command is present; human review remains required.",
+      "status": "PENDING",
       "reviewer": null,
       "reviewed_at": null,
-      "evidence": []
+      "evidence": [
+        "apps/family_mobile/test/features/identity/shared_device_mode/shared_device_mode_screen_test.dart",
+        "docs/reviews/IDENTITY_HOUSEHOLD_VISUAL_REVIEW.md"
+      ]
     }
   },
   "human_visual_approval": {
@@ -534,17 +644,12 @@
     "approved_baseline_files": []
   },
   "owner_decisions": [
-    "OD-003",
-    "OD-016",
-    "ODG-007",
-    "ODG-009",
-    "ODG-013",
-    "ODG-015"
+    "OD-076",
+    "ODG-016"
   ],
   "blockers": [
-    "OD-016 still blocks offline grace behavior.",
-    "Dedicated renderer and PNG evidence are not started.",
+    "Trusted-device elevation, durable timeout reconciliation, device-revoke linkage and signed offline authorization remain deployment boundaries.",
     "Human visual reviewer is unassigned."
   ],
-  "status": "DRAFT"
+  "status": "PENDING_HUMAN_REVIEW"
 }

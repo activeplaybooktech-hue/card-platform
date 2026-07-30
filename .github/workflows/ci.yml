@@ -62,7 +62,8 @@ jobs:
       - run: node tools/scripts/flutter-workspace.mjs native-check
       - run: node tools/scripts/flutter-workspace.mjs build-smoke
       - run: node tools/scripts/flutter-workspace.mjs build-dev
-      - run: node tools/scripts/flutter-workspace.mjs build-staging
+      - run: node tools/scripts/flutter-workspace.mjs build-staging-smoke
+      - run: node tools/scripts/flutter-workspace.mjs build-web-staging-smoke
 
   ios-native:
     name: iOS no-codesign build smoke

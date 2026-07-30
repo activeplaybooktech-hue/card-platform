@@ -1,12 +1,15 @@
 # Identity & Household Visual Review
 
-## Review candidate — F-001 / 10 applicable states / 4 viewports / v4
+## Review candidate — F-001 / 10 applicable states / 4 viewports / v5
 
 - Evidence: 40 PNG tại `design/screens/identity-household/F-001/`.
 - Source: `prototypes/identity-household/index.html?screen=F-001&state=<STATE_ID>&captureWidth=<WIDTH>`
 - Visual level: production high-fidelity; không phải BA prototype/wireframe.
 - Stateful hero review: portal geometry thay đổi theo semantics—tách lớp khi loading, hội tụ khi success, đứt quỹ đạo khi offline, đóng/dim khi blocking hoặc session expired, phủ lớp chỉ xem khi read-only; không chỉ thay copy.
 - Motion review: motion chỉ truyền đạt trạng thái, capture được khóa animation để deterministic; `REDUCED_MOTION` dùng bố cục tĩnh và không mất thông tin.
+- Adaptive review: token `1.1.0`; viewport shell phủ đủ bốn mép, header dùng
+  adaptive rail, status/CTA giữ readable rail và cửa sổ ngắn reflow hai cột
+  bằng width + height constraint. Không còn fixed 720 px phone canvas.
 - Brand: canonical vertical lockup, không chỉnh sửa asset.
 - Trust review: không hiển thị metadata kỹ thuật, fake badge, urgency, upsell hoặc child auth.
 - Accessibility review: text không dùng màu làm tín hiệu duy nhất; CTA 54 px; hierarchy và contrast theo Trust Layer.
@@ -14,12 +17,13 @@
 - Coverage: `DEFAULT`, `LOADING`, `SUCCESS`, `ERROR_RECOVERABLE`, `ERROR_BLOCKING`, `OFFLINE`, `SESSION_EXPIRED`, `READ_ONLY`, `REDUCED_MOTION`, `LARGE_TEXT`; mỗi state có `360×800`, `390×844`, `430×932`, `1024×1366`.
 - Human visual approval: `PENDING`.
 
-## Review candidate — F-003 / Spatial Identity / 8 applicable states / 4 viewports / v4
+## Review candidate — F-003 / Spatial Identity / 8 applicable states / 4 viewports / v5
 
 - Evidence: 32 PNG tại `design/screens/identity-household/F-003/`.
 - Source: `prototypes/identity-household/index.html?screen=F-003&state=<STATE_ID>&variant=spatial&captureWidth=<WIDTH>`.
 - Visual level: production high-fidelity Trust Layer; không phải BA prototype/wireframe.
-- Direction decision: tiếp tục phương án Spatial Identity theo phản hồi của Product Owner; các phương án so sánh không phải evidence và đã được loại khỏi delivery set.
+- Direction decision: tiếp tục Spatial Identity; `OD-074` giữ F-001 và nút
+  “Tiếp tục”, sau đó dùng Passkey là CTA chính tại F-003 với email OTP dự phòng.
 - Content review: đã loại câu vận hành nội bộ về cấu trúc tài khoản/hồ sơ trẻ khỏi màn hình; chỉ giữ nội dung cần cho tác vụ đăng nhập.
 - Stateful hero review: thẻ định danh tách/hội tụ/giảm sắc độ hoặc đổi tín hiệu theo semantics của state; không chỉ đổi copy.
 - Account-enumeration review: SUCCESS không xác nhận email đã đăng ký hay chưa.
@@ -27,6 +31,10 @@
 - Accessibility review: CTA tối thiểu 54 px, thông báo không dựa riêng vào màu, LARGE_TEXT reflow không cắt nội dung, REDUCED_MOTION giữ nguyên meaning/action.
 - User-language review: 32 render vượt runtime gate; thông báo chống dò tìm tài khoản được viết bằng câu người dùng có thể hiểu trực tiếp.
 - Coverage: `DEFAULT`, `LOADING`, `SUCCESS`, `ERROR_RECOVERABLE`, `ERROR_BLOCKING`, `OFFLINE`, `REDUCED_MOTION`, `LARGE_TEXT`; mỗi state có `360×800`, `390×844`, `430×932`, `1024×1366`.
+- Responsive review: background phủ toàn viewport; content rail không tạo
+  phone canvas thứ hai; phone capture không còn tràn ngang.
+- Flutter implementation: `apps/family_mobile/lib/features/identity/adult_entry/`;
+  golden harness và candidate output đều ở nhánh `goldens/pending`.
 - Human visual approval: `PENDING`.
 
 ## Review candidate — F-006 / Safe Return Path / 10 applicable states / 4 viewports / v1
@@ -47,6 +55,12 @@
 
 - Evidence: 48 PNG tại `design/screens/identity-household/F-004/`.
 - Source: `prototypes/identity-household/index.html?screen=F-004&state=<STATE_ID>&captureWidth=<WIDTH>`.
+- Flutter implementation evidence: 48 PNG `__v1.png` tại
+  `apps/family_mobile/test/goldens/pending/identity_household/`, render trực
+  tiếp từ `PasskeyVerificationView`.
+- Adaptive implementation review: một nền toàn viewport ở phone/tablet, rail
+  không fix theo thiết bị; 320–1200 logical px, wide-short, LARGE_TEXT và
+  REDUCED_MOTION không overflow, hành động vẫn tiếp cận được bằng cuộn.
 - Visual level: production high-fidelity Trust Layer; không phải BA wireframe.
 - Interaction framing: đây là màn hình chuẩn bị trước credential sheet của hệ điều hành, không mô phỏng hoặc vẽ giả system prompt.
 - Information hierarchy: một CTA chính “Tiếp tục bằng khóa truy cập”, một lựa chọn “Dùng cách khác”, hai bước giải thích ngắn và đường quay lại/trợ giúp rõ.
@@ -107,17 +121,18 @@
 
 ## Review candidate — F-040 / Child Access Orbit / 13 applicable states / 4 viewports / v1
 
-- Evidence: 52 PNG render xác định bằng Playwright tại `design/screens/identity-household/F-040/`.
-- Source: `prototypes/identity-household/index.html?screen=F-040&state=<STATE_ID>&captureWidth=<WIDTH>` với fixture tổng hợp, không dùng dữ liệu production hoặc network.
+- Evidence: 52 PNG BA render xác định bằng Playwright tại `design/screens/identity-household/F-040/` và 52 Flutter implementation candidates tại `apps/family_mobile/test/goldens/pending/identity_household/F-040__*__v1.png`.
+- Source: BA `prototypes/identity-household/index.html?screen=F-040&state=<STATE_ID>&captureWidth=<WIDTH>`; Flutter `apps/family_mobile/lib/features/household/caregiver_child_access/`; cả hai dùng fixture tổng hợp, không dùng dữ liệu production.
 - Visual level: high-fidelity Trust Layer review candidate; hình học quỹ đạo chỉ diễn đạt phạm vi truy cập, không phải điểm số, huy hiệu hoặc bảo chứng quyền từ UI.
 - Information hierarchy: người được cấp quyền → giải thích tác động → ba lựa chọn hồ sơ trẻ → trạng thái tin cậy → một CTA lưu → đường quay lại an toàn.
-- Authorization boundary: UI không tự cấp quyền. Server phải deny-by-default, kiểm tra quyền quản trị Household và ghi thay đổi cùng audit/outbox trước khi trả success; `ODG-009`, `ODG-013` và khoảng trống `INVALID_SCOPE` vẫn là blocker.
+- Authorization boundary: UI không tự cấp quyền. Released membership PATCH adapter kiểm tra version/idempotency/correlation và chỉ báo success sau response commit hợp lệ. Production route vẫn fail closed vì OpenAPI 1.1 thiếu authorized collection projection chứa toàn bộ active child summaries có thể được chọn.
 - Privacy/child-safety: fixture chỉ dùng biệt danh tổng hợp, nhóm tuổi và ngôn ngữ; không có ngày sinh chính xác, ảnh, thông tin đăng nhập của trẻ, điểm số, xếp hạng, quảng cáo hoặc commerce.
 - State semantics: loading không lộ lựa chọn giả; recoverable giữ lựa chọn chưa gửi; blocking/denied/expired loại bỏ thao tác ghi; offline/read-only không giả vờ đã lưu; confirmation nêu rõ hồ sơ được thêm hoặc gỡ; success nói điều gì chưa đổi.
 - Brand/accessibility: canonical mark trên nền sáng; native checkbox có accessible name; target và CTA tối thiểu 44 px; focus-visible; LARGE_TEXT reflow theo cuộn dọc; REDUCED_MOTION dùng bố cục tĩnh. Contrast đã đo: ink/white `17.34:1`, navy/white `14.96:1`, soft/white `6.12:1`, dark-teal/white `4.99:1`, amber/cream `5.30:1`, error/rose `5.69:1`.
 - User-language review: 60 tổ hợp state/viewport vượt runtime gate; bề mặt và accessibility name không chứa mã trạng thái, role, API, payload, telemetry, Owner Decision hoặc thuật ngữ vận hành bị cấm.
 - Coverage: `DEFAULT`, `LOADING`, `EMPTY`, `SUCCESS`, `ERROR_RECOVERABLE`, `ERROR_BLOCKING`, `OFFLINE`, `PERMISSION_DENIED`, `SESSION_EXPIRED`, `READ_ONLY`, `CONFIRMATION`, `REDUCED_MOTION`, `LARGE_TEXT`; mỗi state có `360×800`, `390×844`, `430×932`, `1024×1366`.
 - Fail-closed review: `PERMISSION_REQUIRED` và `DESTRUCTIVE_CONFIRMATION` là `NOT APPLICABLE`; renderer không phát hành PNG hoặc review candidate giả cho hai state này.
+- Flutter pre-review: full-window background, content rail thích ứng, 320–1200 px reflow, 200% text, reduced motion và protected-state data hiding đã qua widget/golden test; review chi tiết tại `docs/reviews/F-040_SCREEN_REVIEW.md`.
 - Human visual approval: `PENDING`.
 
 ## First-direction review candidate — F-008 / Shared Home Blueprint / DEFAULT / 390×844 / v1
@@ -157,13 +172,18 @@
 - Review status: `DRAFT`
 - Human visual approval: `PENDING`
 - Human reviewer: `UNASSIGNED`
-- Render status: `F-001 40 PNG + F-003 32 PNG + F-004 48 PNG + F-005 32 PNG + F-006 40 PNG + F-007 44 PNG + F-008 1 PNG + F-039 56 PNG = 293 PNG / READY_FOR_REVIEW`
-- Remaining work: F-008 còn chín state áp dụng và ba viewport ngoài candidate; `13 screen NOT_STARTED`; generic metadata page không được tính là prototype.
-- Blocker: Owner Decisions liên quan auth/Screen ID, dedicated renderer cho các màn còn lại và human visual review.
+- Render status: `21 screens / 249 applicable states / 996 PNG / READY_FOR_REVIEW`.
+- Remaining work: human visual/accessibility/trust review; generic metadata page
+  không được tính là prototype.
+- Blocker: human reviewer và các production/deployment gate được ghi riêng theo
+  từng screen; không còn thiếu dedicated renderer trong module.
 
 ## Scope
 
-21 Identity & Household manifest canonical, 315 state rows: 249 applicable và 66 not applicable. Có 201 state đã render thành 801 PNG trên 18 màn; F-008 mới có first-direction candidate, còn F-053/F-054/F-055 có manifest nhưng chưa có renderer/PNG. Generic metadata không được dùng để lấp coverage.
+21 Identity & Household manifest canonical, 315 state rows: 249 applicable và
+66 not applicable. Toàn bộ 249 state đã render thành 996 PNG trên 21 màn.
+Tất cả vẫn là review candidate, chưa phải approved baseline. Generic metadata
+không được dùng để lấp coverage.
 
 ## Automated/document review
 
@@ -174,11 +194,11 @@
 - [x] No production data, fake review, badge, scarcity or urgency.
 - [x] Screen IDs dùng namespace canonical `F-*`; crosswalk `FA-*` chỉ là legacy alias. F-053/F-054/F-055 đã có manifest.
 - [x] Human status remains PENDING.
-- [x] 801 PNG được render từ prototype cho 201 state trên 18 màn; manifest liệt kê đúng số file thực tế.
-- [x] Requirement, manifest, gallery và traceability dùng canonical Screen ID; gallery inventory nêu rõ ba màn 0 PNG.
+- [x] 996 PNG được render từ dedicated source cho 249 state trên 21 màn; manifest liệt kê đúng số file thực tế.
+- [x] Requirement, manifest, gallery và traceability dùng canonical Screen ID; F-054/F-055 đã có dedicated Flutter renderer.
 - [ ] Contrast measured from rendered output.
 - [x] LARGE_TEXT/REDUCED_MOTION có render riêng cho mọi màn đã khai báo applicable và đã render, trừ coverage còn thiếu được manifest ghi rõ.
-- [x] User-facing language gate áp dụng cho 201 rendered state; visible text và accessibility text không chứa thuật ngữ code/vận hành bị cấm.
+- [x] User-facing language gate áp dụng cho 222 rendered state; visible text và accessibility text không chứa thuật ngữ code/vận hành bị cấm.
 - [x] Screen chưa có renderer riêng fail closed; generic metadata/wireframe không còn là review candidate.
 - [ ] Human reviewer assigned.
 - [ ] Human visual approval recorded.
@@ -216,6 +236,186 @@ Source-level checks cover semantic landmarks, labelled controls, live region, 44
 - Trust: một CTA chính, hậu quả và điều không đổi được nói rõ; không urgency, badge, claim hoặc upsell tự tạo.
 - Accessibility source checks: focus-visible, semantic controls, 44 px targets, LARGE_TEXT và REDUCED_MOTION có render riêng.
 - Child safety: không child credential, dữ liệu hồ sơ trẻ, commerce, score, ranking, autoplay hoặc nội dung tự phát.
-- Open governance affecting these four screens: OD-016 for F-042, OD-068/069 for F-044 and OD-043/070 for F-051. OD-001..003, OD-065, ODG-007/009/013 and UC-SEC-001 dependency are resolved for baseline 1.1.
+- Open governance affecting these four screens: OD-016 for F-042, a dedicated
+  family-alert taxonomy/channel decision plus contract for F-044, and
+  OD-043/070 for F-051. OD-068/069 concern observability backend/sampling and
+  do not authorize F-044 delivery behavior. OD-001..003, OD-065,
+  ODG-007/009/013 and UC-SEC-001 dependency are resolved for baseline 1.1.
 - Human visual approval: `PENDING`; reviewer `UNASSIGNED`; chưa tạo visual baseline.
 <!-- SECURITY_SETTINGS_F042_F051_END -->
+
+## Flutter implementation candidate — F-051 / TASK-IH-MOB-001
+
+- Status: `PENDING_HUMAN_REVIEW`; không phải approved baseline.
+- Source:
+  `apps/family_mobile/lib/features/identity/app_settings/presentation/app_settings_screen.dart`.
+- Controller:
+  `apps/family_mobile/lib/features/identity/app_settings/application/app_settings_controller.dart`.
+- Render harness:
+  `apps/family_mobile/test/features/identity/app_settings/app_settings_golden_test.dart`.
+- Evidence: 52 file `__v1.png` tại
+  `apps/family_mobile/test/goldens/pending/identity_household/`, gồm 13 state áp
+  dụng × `360×800`, `390×844`, `430×932`, `1024×1366`.
+- Automated checks: full-window background, 839/840 responsive boundary,
+  320–1200 px, short height, 200% text, reduced motion, permission isolation và
+  user-language gate đều pass.
+- Visual sampling: DEFAULT `390×844` và `1024×1366` không có fixed phone canvas
+  hoặc side gutters; tablet dùng hai cột, mobile reflow một cột và cuộn tự
+  nhiên.
+- Human keyboard/switch/screen-reader review và visual comparison với 52 BA
+  reference PNG vẫn `PENDING`; không tự thay BA reference hoặc approve
+  baseline.
+
+## Flutter implementation candidate — F-001 / TASK-IH-MOB-001 + TASK-MOBILE-UI-012
+
+- Status: `PENDING_HUMAN_REVIEW`.
+- Source: `apps/family_mobile/lib/features/identity/bootstrap/presentation/identity_bootstrap_screen.dart`.
+- State owner: `apps/family_mobile/lib/features/identity/bootstrap/application/identity_bootstrap_controller.dart`.
+- Render harness: `apps/family_mobile/test/features/identity/bootstrap/identity_bootstrap_golden_test.dart`.
+- Evidence hiện hành: 40 file `__v4.png` tại `apps/family_mobile/test/goldens/pending/identity_household/`, gồm 10 state áp dụng × `360×800`, `390×844`, `430×932`, `1024×1366`; các batch `__v1.png`..`__v3.png` chỉ được giữ làm evidence đã supersede.
+- Prototype v4 cũ được giữ tại
+  `design/screens/_superseded/identity-household/F-001/v4/`; thư mục candidate
+  hiện hành chỉ chứa 40 prototype v5 để manifest/filesystem khớp tuyệt đối.
+- Design-system evidence: dùng `ApAdaptiveLayout`, `ApWindowWidthClass`,
+  `ApTrustLaunchShell`, `ApTrustLaunchHeader`, `ApTrustLaunchCopy`,
+  `ApTrustStatusCard`, `ApTrustLaunchActions`, `ApTrustLaunchFootnote`,
+  `ApStateView<T>`, `ApLogo` và token `1.1.0`; portal stateful vẫn là component
+  nghiệp vụ F-001.
+- Motion evidence: state copy/status dùng `ApStateTransition`; portal dùng
+  `ApMotionTransform`; cả hai lấy `ApMotionTokens.component` (`280 ms`) và
+  ease-out, không loop/autoplay. Khi `MediaQuery.disableAnimations` bật, duration
+  về `0 ms`; widget test xác nhận offline/error vẫn giữ nguyên nội dung và hành
+  động.
+- Local runner evidence: `OD-072`/`ADR-013` cho phép cùng source F-001 chạy qua
+  Web development runner; build và live HTTP/Chrome smoke đã pass. Không tạo
+  screenshot/baseline mới từ runner này. Windows runner source được kiểm tra,
+  nhưng native build vẫn fail-closed vì chưa có Visual Studio C++ toolchain.
+- Adaptive evidence: `OD-073`/`ADR-014`; widget test xác nhận full-canvas
+  `1024×768`, trailing header alignment, header large-text reflow, breakpoint
+  `599/600`, `839/840`, `1199/1200`, short-height side-by-side và tablet dọc
+  stacked flow, không overflow.
+- Accessibility evidence: widget test kiểm tra large-text 2.0, action còn truy cập được trong scroll, semantic copy, từ vựng bị cấm và touch target tối thiểu 48 px ở text scale 1.0/1.3/2.0.
+- Trust evidence: một hành động chính, tối đa hai hành động phụ; offline/error nói rõ chưa có thay đổi; không urgency, upsell, badge hoặc child auth.
+- Render integrity: golden review nạp binary Be Vietnam Pro Variable đã ghim từ `ap_design_system`, fail closed nếu thiếu Material Icons path và không tải font runtime.
+- Visual inspection performed by Codex is advisory only: prototype v5 và
+  Flutter v4 ở `1024×1366` đều phủ background toàn viewport, header theo
+  adaptive rail và content/status/action giữ đúng hierarchy. Prototype
+  `1024×768` xác nhận reflow hai cột. Batch vẫn chờ human review.
+- Typography evidence: prototype v5 và Flutter v4 đều nạp đúng binary Be
+  Vietnam Pro Variable cục bộ; không tải runtime. Human reviewer vẫn phải đánh
+  giá typography và responsive composition trước baseline.
+- Reviewer: `UNASSIGNED`.
+- Approved baseline: chưa tạo.
+
+## Flutter implementation candidate — F-055 / TASK-IH-MOB-003
+
+- Status: `PENDING_HUMAN_REVIEW`.
+- Contract: `OD-076` resolves `ODG-016`; OpenAPI/data/event/error/permission/
+  state contract 1.2 and Core API routes are released.
+- Source: `apps/family_mobile/lib/features/identity/shared_device_mode/`.
+- Production boundary: strict runtime-configured Core API gateway, purpose-bound
+  `SHARED_DEVICE_DISABLE` recent-auth intent and context-guarded route.
+- Evidence: 56 `__v1.png` files in both
+  `apps/family_mobile/test/goldens/pending/identity_household/` and
+  `design/screens/identity-household/F-055/`, covering 14 applicable states ×
+  `360×800`, `390×844`, `430×932`, `1024×1366`.
+- Responsive evidence: widget checks cover 320–1024 px, breakpoint edges,
+  tablet, one full-window background, natural scroll and 200% text.
+- Trust/security evidence: confirmation is side-effect-free; retry preserves
+  command identity; offline commands are not queued; exiting Parent Mode locks
+  locally even if the server cannot be reached; copy exposes no internal IDs.
+- Remaining deployment gates: attestation/trusted-device elevation, durable
+  timeout reconciliation, atomic device-revoke linkage and signed bounded
+  offline authorization.
+- Human visual approval: `PENDING`; reviewer `UNASSIGNED`; approved baseline
+  chưa tạo.
+
+## Flutter implementation candidate — F-044 / TASK-IH-MOB-003
+
+- Status: `PENDING_HUMAN_REVIEW`.
+- Source: `apps/family_mobile/lib/features/identity/security_alert/`.
+- Production boundary: unavailable gateway and no production route because
+  family-alert projection, acknowledge permission/command, canonical
+  error/event and taxonomy/channel are not released.
+- Evidence: 52 file `__v1.png` tại
+  `apps/family_mobile/test/goldens/pending/identity_household/`, gồm 13 state áp
+  dụng × `360×800`, `390×844`, `430×932`, `1024×1366`.
+- Responsive evidence: widget checks cover 320–1200 px, breakpoint edges,
+  short height, tablet, full background, natural scroll and 200% text.
+- Trust/security evidence: confirmation states exactly that marking seen does
+  not change device access; denied/expired/blocking states hide protected data;
+  telemetry excludes identifiers and precise activity details.
+- Motion/typography evidence: transition uses shared motion tokens and stops
+  under reduced motion; `titleLarge` now resolves the registered Be Vietnam Pro
+  binary through `ap_design_system`.
+- BA PNGs in `design/screens/identity-household/F-044/` remain design
+  references and are not replaced by these implementation candidates.
+- Reviewer: `UNASSIGNED`.
+- Approved baseline: chưa tạo.
+
+## Flutter implementation candidate — F-010 / TASK-IH-MOB-002
+
+- Status: `PENDING_HUMAN_REVIEW`.
+- Source: `apps/family_mobile/lib/features/household/child_profile_creation/`.
+- Contract: released OpenAPI 1.1 nested ChildProfile create operation with
+  strict HTTP `201`, idempotency and correlation validation.
+- Evidence: 44 file `__v2.png` tại
+  `apps/family_mobile/test/goldens/pending/identity_household/`, gồm 11 state áp
+  dụng × `360×800`, `390×844`, `430×932`, `1024×1366`.
+- Responsive evidence: full-window background and centered 560 px tablet rail;
+  widget checks cover 320–1200 px, keyboard inset and 200% text without a fixed
+  phone canvas.
+- Trust/child-safety evidence: optional nickname plus required age band and
+  language only; denied/expired states hide the draft; success only follows a
+  validated commit; no child authentication or excess child field exists.
+- Copy/motion evidence: user-language gate passes; result states explain data
+  effect; reduced motion uses zero-duration transitions while retaining all
+  content.
+- Dedicated review: `docs/reviews/F-010_SCREEN_REVIEW.md`.
+- Production route: `[OWNER DECISION REQUIRED]`; no production navigation was
+  invented.
+- Reviewer: `UNASSIGNED`.
+- Approved baseline: chưa tạo.
+
+## Flutter implementation candidate — F-009 / TASK-IH-MOB-002
+
+- Status: `PENDING_HUMAN_REVIEW`.
+- Source: `apps/family_mobile/lib/features/household/invite_response/`.
+- Contract/security evidence: released preview/accept/decline operations;
+  invite proof is header-only; command retries reuse the exact
+  idempotency/correlation pair; strict response allowlists fail closed.
+- Evidence: 48 file `__v1.png` tại
+  `apps/family_mobile/test/goldens/pending/identity_household/`, gồm 12 state áp
+  dụng × `360×800`, `390×844`, `430×932`, `1024×1366`.
+- Responsive evidence: widget checks cover 320–1200 px, breakpoint edges,
+  full-window tablet background, natural scroll and 200% text.
+- Trust/copy evidence: terminal invitations are read-only; protected states
+  hide invite data; proof and identifiers do not appear in visible or semantic
+  copy. Production copy is neutral because the released projection has no
+  inviter/Household display name.
+- Production entry: proof-safe canonical composition remains pending; the
+  development route does not place proof in the URL.
+- Reviewer: `UNASSIGNED`.
+- Approved baseline: chưa tạo.
+
+## Flutter implementation candidate — F-039 / TASK-IH-MOB-002
+
+- Status: `PENDING_HUMAN_REVIEW`.
+- Source: `apps/family_mobile/lib/features/household/family_member_detail/`.
+- Contract/authorization evidence: released member read/update/revoke
+  operations; resource and authorization version guards; Owner/non-owner and
+  Co-admin/Caregiver UI limits fail closed while Core API remains authoritative.
+- Evidence: 56 file `__v1.png` tại
+  `apps/family_mobile/test/goldens/pending/identity_household/`, gồm 14 state áp
+  dụng × `360×800`, `390×844`, `430×932`, `1024×1366`.
+- Responsive evidence: widget checks cover 320–1200 px, breakpoint edges,
+  full-window tablet background, scroll reachability, 200% text and reduced
+  motion. Compact role rows retain a 48 px touch target.
+- Trust/copy evidence: role change and revoke have separate confirmations;
+  stale/audit/offline states say the old access is unchanged; protected states
+  hide member data. Production copy is neutral because the released projection
+  has no adult display name.
+- Production entry: canonical route remains pending; F-037 → F-039 → F-040 and
+  F-053 resume are development compositions only.
+- Reviewer: `UNASSIGNED`.
+- Approved baseline: chưa tạo.

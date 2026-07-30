@@ -1,10 +1,10 @@
-mapping_id,use_case_id,capability,openapi_1_1_mapping,backend_status,remaining_boundary,authority_status
-IH-API-001,UC-FAM-001,Đăng ký adult account,requestAdultAuthChallenge;verifyAdultAuthChallenge,IMPLEMENTED_BACKEND_ONLY,Production provider adapter/configuration,RELEASED_OPENAPI_1_1
+mapping_id,use_case_id,capability,released_contract_mapping,backend_status,remaining_boundary,authority_status
+IH-API-001,UC-FAM-001,Đăng ký adult account,requestAdultAuthChallenge;verifyAdultAuthChallenge,IMPLEMENTED_CORE_API_AND_MOBILE_ADAPTER,Supabase project and email delivery deployment configuration,RELEASED_OPENAPI_1_2_COMPATIBLE
 IH-API-002,UC-FAM-001,Đọc account hiện tại,getCurrentAdult;getCurrentPermissions;listCurrentAdultFamilies,IMPLEMENTED_BACKEND_ONLY,Mobile UI,RELEASED_OPENAPI_1_1
-IH-API-003,UC-FAM-001,Enroll hoặc xác thực passkey,requestAdultAuthChallenge;verifyAdultAuthChallenge;addAuthenticationFactor,IMPLEMENTED_BACKEND_ONLY,Production provider adapter/configuration,RELEASED_OPENAPI_1_1
-IH-API-004,UC-FAM-001,Email OTP fallback,requestAdultAuthChallenge;verifyAdultAuthChallenge,IMPLEMENTED_BACKEND_ONLY,Production delivery provider,RELEASED_OPENAPI_1_1
+IH-API-003,UC-FAM-001,Enroll hoặc xác thực passkey,requestAdultAuthChallenge;verifyAdultAuthChallenge;addAuthenticationFactor,PARTIAL_PROVIDER_BOUNDARY,Supabase Passkeys remain experimental and production-disabled,RELEASED_OPENAPI_1_2_PROVIDER_GATED
+IH-API-004,UC-FAM-001,Email OTP fallback,requestAdultAuthChallenge;verifyAdultAuthChallenge,IMPLEMENTED_CORE_API_AND_MOBILE_ADAPTER,Supabase email delivery deployment configuration and operational quota monitoring,RELEASED_OPENAPI_1_2_COMPATIBLE
 IH-API-005,UC-FAM-001;UC-FAM-003,Logout current hoặc all auth sessions,revokeCurrentSession;revokeAllCurrentAdultSessions,IMPLEMENTED_BACKEND_ONLY,Mobile UI,RELEASED_OPENAPI_1_1
-IH-API-006,UC-FAM-001,Account recovery,completeAccountRecovery,IMPLEMENTED_BACKEND_ONLY,Expanded support recovery workflow,RELEASED_OPENAPI_1_1
+IH-API-006,UC-FAM-001,Account recovery,verifyAdultAuthChallenge;completeAccountRecovery,IMPLEMENTED_CORE_API_AND_MOBILE_ADAPTER,Expanded support recovery workflow remains separate,RELEASED_OPENAPI_1_2_COMPATIBLE
 IH-API-007,UC-FAM-001,Recent-auth step-up intent,createStepUpIntent,IMPLEMENTED_BACKEND_ONLY,Mobile UI,RELEASED_OPENAPI_1_1
 IH-API-008,UC-FAM-001,Tạo yêu cầu xóa account,NOT_IN_IDENTITY_1_1_RUNTIME,NOT_IMPLEMENTED,Privacy DSR and entitlement disposition,DEFERRED_OWNER_DECISION
 IH-API-009,UC-FAM-002,Tạo Household,createFamily,IMPLEMENTED_BACKEND_ONLY,Mobile UI,RELEASED_OPENAPI_1_1
@@ -14,18 +14,19 @@ IH-API-012,UC-FAM-002,Tạo invitation,createFamilyInvite,IMPLEMENTED_BACKEND_ON
 IH-API-013,UC-FAM-002,Accept invitation,acceptFamilyInvite,IMPLEMENTED_BACKEND_ONLY,Mobile UI,RELEASED_OPENAPI_1_1
 IH-API-014,UC-FAM-002,Decline hoặc revoke invitation,declineFamilyInvite,PARTIAL_BACKEND_BOUNDARY,Public revoke operation requires versioned contract,PARTIAL_RELEASED_CONTRACT
 IH-API-015,UC-FAM-002,Đọc invitation,getFamilyInvite,IMPLEMENTED_BACKEND_ONLY,Mobile UI,RELEASED_OPENAPI_1_1
-IH-API-016,UC-FAM-002,Đọc và list member,listFamilyMembers,IMPLEMENTED_BACKEND_ONLY,Mobile UI,RELEASED_OPENAPI_1_1
+IH-API-016,UC-FAM-002,Đọc member invitation và display projection,listFamilyMembers;getFamilyDirectory,IMPLEMENTED_CORE_API_AND_MOBILE_ADAPTER,Production parent navigation bootstrap remains separate,RELEASED_OPENAPI_1_2
 IH-API-017,UC-FAM-002,Đổi role hoặc ChildProfile scope,updateFamilyMember,IMPLEMENTED_BACKEND_ONLY,Mobile UI,RELEASED_OPENAPI_1_1
 IH-API-018,UC-FAM-002,Thu hồi member,revokeFamilyMember,IMPLEMENTED_BACKEND_ONLY,Mobile UI,RELEASED_OPENAPI_1_1
 IH-API-019,UC-FAM-002,Member self-leave,NOT_IN_IDENTITY_1_1_RUNTIME,NOT_IMPLEMENTED,Self-leave and succession workflow,DEFERRED_OWNER_DECISION
-IH-API-020,UC-FAM-002,Tạo ChildProfile,createFamilyChildProfile;createChildProfile,IMPLEMENTED_BACKEND_ONLY,Legacy route is deprecated and retained for compatibility,RELEASED_OPENAPI_1_1
+IH-API-020,UC-FAM-002,Tạo và list ChildProfile,listFamilyChildProfiles;createFamilyChildProfile;createChildProfile,IMPLEMENTED_CORE_API_AND_MOBILE_ADAPTER,Legacy create route is deprecated and retained for compatibility,RELEASED_OPENAPI_1_2
 IH-API-021,UC-FAM-002,Đọc hoặc cập nhật ChildProfile,getFamilyChildProfile;updateFamilyChildProfile,IMPLEMENTED_BACKEND_ONLY,Mobile UI,RELEASED_OPENAPI_1_1
 IH-API-022,UC-FAM-002,Archive hoặc restore ChildProfile,archiveFamilyChildProfile,PARTIAL_BACKEND_BOUNDARY,Restore and retention require separate decision/task,PARTIAL_RELEASED_CONTRACT
 IH-API-023,UC-FAM-002,Quản lý member-to-ChildProfile scope,createFamilyInvite;updateFamilyMember,IMPLEMENTED_BACKEND_ONLY,Standalone scope operation not required by released contract,RELEASED_VIA_MEMBER_CONTRACT
 IH-API-024,UC-FAM-003,Đăng ký hoặc elevate device,registerCurrentAdultDevice,PARTIAL_BACKEND_BOUNDARY,Trust elevation provider operation,PARTIAL_RELEASED_CONTRACT
 IH-API-025,UC-FAM-003,Đọc list hoặc revoke device,listCurrentAdultDevices;revokeCurrentAdultDevice,IMPLEMENTED_BACKEND_ONLY,Rename and trust-elevation UI,RELEASED_OPENAPI_1_1
 IH-API-026,UC-FAM-003,Đọc list hoặc revoke auth session,listCurrentAdultSessions;revokeCurrentSession;revokeCurrentAdultSession;revokeAllCurrentAdultSessions,IMPLEMENTED_BACKEND_ONLY,Mobile UI,RELEASED_OPENAPI_1_1
-IH-API-027,UC-FAM-003,Shared Household Device Mode,NOT_IN_IDENTITY_1_1_RUNTIME,NOT_IMPLEMENTED,Enable disable adult switch timeout and offline behavior,DEFERRED_OWNER_DECISION
+IH-API-027,UC-FAM-003,Shared Household Device Mode,getFamilySharedDeviceMode;enableFamilySharedDeviceMode;enterFamilySharedDeviceParentMode;exitFamilySharedDeviceParentMode;disableFamilySharedDeviceMode,IMPLEMENTED_CORE_API_CONTRACT_DATA_EVENT_PERMISSION_MOBILE,Trusted-device elevation provider durable scheduled timeout reconciler signed offline issuer and human visual approval remain,RELEASED_OPENAPI_1_2
 IH-API-028,UC-FAM-003,Concurrent-use lease,NOT_IN_IDENTITY_1_1_RUNTIME,NOT_IMPLEMENTED,Lease quota timing and degraded behavior,DEFERRED_OWNER_DECISION
-IH-API-029,UC-FAM-003,Security notification,NOT_IN_IDENTITY_1_1_RUNTIME,NOT_IMPLEMENTED,Channel retry dead-letter and action policy,DEFERRED_OWNER_DECISION
-IH-API-030,UC-FAM-001;UC-FAM-002;UC-FAM-003,Versioned Identity Household contract package,platform-api-1.1.yaml,RELEASED_AND_IMPLEMENTED,UI and production operational deployment,RELEASED_BASELINE_1_1
+IH-API-029,UC-FAM-003,Cảnh báo bảo mật in-app,getCurrentAdultSecurityAlert;acknowledgeCurrentAdultSecurityAlert,IMPLEMENTED_CORE_API_AND_MOBILE_ADAPTER,Push email SMS delivery intentionally excluded from v1,RELEASED_OPENAPI_1_2
+IH-API-030,UC-FAM-001;UC-FAM-002;UC-FAM-003,Versioned Identity Household contract package,platform-api-1.2.yaml,RELEASED_AND_IMPLEMENTED,Production operational deployment human visual review and remaining provider gates,RELEASED_BASELINE_1_2
+IH-API-031,UC-FAM-001,Accessibility language captions and data saver preferences,getCurrentAdultPreferences;saveCurrentAdultPreferences,IMPLEMENTED_CORE_API_AND_MOBILE_ADAPTER,OS notification permission stays device-local and analytics remains excluded,RELEASED_OPENAPI_1_2

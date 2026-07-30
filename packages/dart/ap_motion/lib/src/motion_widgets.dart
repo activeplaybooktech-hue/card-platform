@@ -27,18 +27,57 @@ final class ApStateTransition extends StatelessWidget {
   const ApStateTransition({
     required this.duration,
     required this.child,
+    this.curve = Curves.easeOutCubic,
     super.key,
   });
 
   final Duration duration;
   final Widget child;
+  final Curve curve;
 
   @override
   Widget build(BuildContext context) {
     final bool reduced = MediaQuery.disableAnimationsOf(context);
     return AnimatedSwitcher(
       duration: reduced ? Duration.zero : duration,
+      switchInCurve: curve,
+      switchOutCurve: curve,
       child: child,
+    );
+  }
+}
+
+final class ApMotionTransform extends StatelessWidget {
+  const ApMotionTransform({
+    required this.offset,
+    required this.turns,
+    required this.duration,
+    required this.child,
+    this.curve = Curves.easeOutCubic,
+    super.key,
+  });
+
+  final Offset offset;
+  final double turns;
+  final Duration duration;
+  final Widget child;
+  final Curve curve;
+
+  @override
+  Widget build(BuildContext context) {
+    final Duration effectiveDuration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : duration;
+    return AnimatedSlide(
+      offset: offset,
+      duration: effectiveDuration,
+      curve: curve,
+      child: AnimatedRotation(
+        turns: turns,
+        duration: effectiveDuration,
+        curve: curve,
+        child: child,
+      ),
     );
   }
 }

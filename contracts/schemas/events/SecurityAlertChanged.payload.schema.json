@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.activeplaybook.local/events/SecurityAlertChanged.payload.schema.json",
+  "title": "SecurityAlertChangedPayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "alert_id",
+    "alert_type",
+    "channel",
+    "change_type",
+    "version"
+  ],
+  "properties": {
+    "alert_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "alert_type": {
+      "const": "NEW_DEVICE"
+    },
+    "channel": {
+      "const": "IN_APP"
+    },
+    "change_type": {
+      "type": "string",
+      "enum": [
+        "CREATED",
+        "ACKNOWLEDGED",
+        "RESOLVED",
+        "EXPIRED"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "x-event-id": "IH-EVT-027",
+  "x-producer": "MOD-IAM",
+  "x-privacy-classification": "PERSONAL;SECURITY_METADATA",
+  "x-partition-key": "alert_id",
+  "x-ordering-version": "version",
+  "x-idempotency-key": "event_id"
+}

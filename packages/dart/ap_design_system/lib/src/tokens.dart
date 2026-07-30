@@ -66,6 +66,29 @@ abstract final class ApBreakpoints {
   static const double expanded = ApTokens.breakpointExpanded;
 }
 
+abstract final class ApLayoutTokens {
+  static const double contentMaxWidth = ApTokens.layoutContentMaxWidth;
+  static const double trustContentMaxWidth =
+      ApTokens.layoutTrustContentMaxWidth;
+  static const double readableMaxWidth = ApTokens.layoutReadableMaxWidth;
+  static const double compactHorizontalPadding =
+      ApTokens.layoutCompactHorizontalPadding;
+  static const double mediumHorizontalPadding =
+      ApTokens.layoutMediumHorizontalPadding;
+  static const double expandedHorizontalPadding =
+      ApTokens.layoutExpandedHorizontalPadding;
+  static const double largeHorizontalPadding =
+      ApTokens.layoutLargeHorizontalPadding;
+  static const double compactVerticalPadding =
+      ApTokens.layoutCompactVerticalPadding;
+  static const double mediumVerticalPadding =
+      ApTokens.layoutMediumVerticalPadding;
+  static const double expandedVerticalPadding =
+      ApTokens.layoutExpandedVerticalPadding;
+  static const double largeVerticalPadding =
+      ApTokens.layoutLargeVerticalPadding;
+}
+
 abstract final class ApComponentTokens {
   static const double buttonMinHeight = ApTokens.componentButtonMinHeight;
   static const double progressSize = ApTokens.componentProgressSize;

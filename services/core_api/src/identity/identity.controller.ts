@@ -4,6 +4,7 @@ import {
   Get,
   Headers,
   HttpCode,
+  Inject,
   Param,
   Post,
   Req,
@@ -26,7 +27,10 @@ const challengeRequestSchema = z.strictObject({
   method: z.enum(["PASSKEY", "EMAIL_OTP"]),
   subject: z.string().min(3).max(320)
 });
-const challengeVerificationSchema = z.strictObject({ proof: z.string().min(1).max(4096) });
+const challengeVerificationSchema = z.strictObject({
+  proof: z.string().min(1).max(4096),
+  subject: z.string().min(3).max(320).optional()
+});
 const stepUpIntentSchema = z.strictObject({
   purpose: z.enum([
     "RECOVERY",
@@ -36,7 +40,8 @@ const stepUpIntentSchema = z.strictObject({
     "MEMBER_CHANGE",
     "CHILD_ARCHIVE",
     "DEVICE_REVOKE",
-    "SESSION_REVOKE"
+    "SESSION_REVOKE",
+    "SHARED_DEVICE_DISABLE"
   ]),
   return_intent: z.string().min(1).max(500)
 });
@@ -60,6 +65,17 @@ const registerDeviceSchema = z.strictObject({
   app_version: z.string().min(1).max(40),
   display_name: z.string().max(80).nullable().optional(),
   integrity_result_reference: uuid.nullable().optional()
+});
+const acknowledgeSecurityAlertSchema = z.strictObject({
+  expected_version: z.number().int().min(1)
+});
+const saveAccountPreferencesSchema = z.strictObject({
+  text_size: z.enum(["STANDARD", "LARGE"]),
+  reduce_motion: z.boolean(),
+  captions: z.boolean(),
+  language: z.enum(["VI", "EN"]),
+  data_saver: z.boolean(),
+  expected_version: z.number().int().min(1)
 });
 
 const commandMetadata = (request: IdentityRequest): CommandMetadata => {
@@ -88,7 +104,7 @@ const correlationId = (request: IdentityRequest): string => {
 @Controller("v1")
 @UseInterceptors(IdentityTelemetryInterceptor)
 export class IdentityController {
-  public constructor(private readonly identity: IdentityService) {}
+  public constructor(@Inject(IdentityService) private readonly identity: IdentityService) {}
 
   @Get("me")
   public async getCurrentAdult(
@@ -133,9 +149,13 @@ export class IdentityController {
     @Body() body: unknown,
     @Req() request: IdentityRequest
   ) {
+    const parsed = challengeVerificationSchema.parse(body);
     return this.identity.verifyChallenge(
       uuid.parse(challengeId),
-      challengeVerificationSchema.parse(body),
+      {
+        proof: parsed.proof,
+        ...(parsed.subject === undefined ? {} : { subject: parsed.subject })
+      },
       commandMetadata(request)
     );
   }
@@ -258,6 +278,57 @@ export class IdentityController {
   ) {
     const actor = await this.identity.authenticate(authorization);
     return this.identity.listCurrentAdultSessions(actor, correlationId(request));
+  }
+
+  @Get("me/security-alerts/:alertId")
+  public async getSecurityAlert(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("alertId") alertId: string,
+    @Req() request: IdentityRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.identity.getSecurityAlert(actor, uuid.parse(alertId), correlationId(request));
+  }
+
+  @Post("me/security-alerts/:alertId/acknowledge")
+  @HttpCode(200)
+  public async acknowledgeSecurityAlert(
+    @Headers("authorization") authorization: string | undefined,
+    @Param("alertId") alertId: string,
+    @Body() body: unknown,
+    @Req() request: IdentityRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.identity.acknowledgeSecurityAlert(
+      actor,
+      uuid.parse(alertId),
+      acknowledgeSecurityAlertSchema.parse(body),
+      commandMetadata(request)
+    );
+  }
+
+  @Get("me/preferences")
+  public async getAccountPreferences(
+    @Headers("authorization") authorization: string | undefined,
+    @Req() request: IdentityRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.identity.getAccountPreferences(actor, correlationId(request));
+  }
+
+  @Post("me/preferences")
+  @HttpCode(200)
+  public async saveAccountPreferences(
+    @Headers("authorization") authorization: string | undefined,
+    @Body() body: unknown,
+    @Req() request: IdentityRequest
+  ) {
+    const actor = await this.identity.authenticate(authorization);
+    return this.identity.saveAccountPreferences(
+      actor,
+      saveAccountPreferencesSchema.parse(body),
+      commandMetadata(request)
+    );
   }
 
   @Post("me/sessions/:sessionId/revoke")

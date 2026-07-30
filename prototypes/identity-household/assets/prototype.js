@@ -2,6 +2,7 @@
 const params=new URLSearchParams(location.search);const id=params.get('screen')||'F-001';const state=params.get('state')||'DEFAULT';const variant=params.get('variant')||'spatial';const captureWidth=Number.parseInt(params.get('captureWidth')||'',10);if(Number.isFinite(captureWidth)&&captureWidth>=320&&captureWidth<=1400){document.body.classList.add('capture');document.documentElement.style.setProperty('--capture-width',`${captureWidth}px`)}const item=window.IDENTITY_HOUSEHOLD_SCREENS[id];const app=document.querySelector('#app');
 function stateMessage(s){const map={SUCCESS:['Đã hoàn tất','Thay đổi đã được ghi nhận.','success'],ERROR_RECOVERABLE:['Chưa thể hoàn tất','Bạn có thể kiểm tra thông tin và thử lại.','error'],ERROR_BLOCKING:['Chưa thể tiếp tục','Không có thay đổi nào được thực hiện. Bạn có thể quay lại an toàn.','error'],OFFLINE:['Không có kết nối mạng','Các thay đổi chưa được gửi. Hãy kết nối lại để thử tiếp.',''],PERMISSION_REQUIRED:['Cần cho phép trên thiết bị','Bạn có thể xem lý do trước khi quyết định cho phép hoặc từ chối.',''],PERMISSION_DENIED:['Bạn chưa thể thực hiện thao tác này','Tài khoản của bạn chưa được phép thay đổi thông tin này.','error'],SESSION_EXPIRED:['Cần đăng nhập lại','Đăng nhập lại để tiếp tục. Thao tác trước đó chưa được ghi nhận.','error'],READ_ONLY:['Chỉ xem','Bạn có thể xem thông tin nhưng chưa thể thay đổi.',''],CONFIRMATION:['Kiểm tra trước khi tiếp tục','Xem lại người và thông tin bị ảnh hưởng trước khi xác nhận.',''],DESTRUCTIVE_CONFIRMATION:['Kiểm tra kỹ trước khi xác nhận','Hành động này có thể ngừng quyền truy cập của một người hoặc thiết bị.','error'],EMPTY:['Chưa có thông tin','Thông tin sẽ xuất hiện tại đây khi có nội dung phù hợp.','']};return map[s]||null}
 function renderF001(){
+  document.documentElement.dataset.visualReviewReady='true';
   const msg=stateMessage(state);
   const config={
     DEFAULT:{title:'Mọi thứ đã sẵn sàng',copy:'Ứng dụng đã kiểm tra xong trên thiết bị này. Bạn có thể tiếp tục khi sẵn sàng.',label:'Sẵn sàng trên thiết bị này',detail:'Chưa có thay đổi nào khi bạn chưa chọn tiếp tục',icon:'✓',heroIcon:'',cta:item.primary,secondary:item.secondary,tone:'success'},
@@ -24,62 +25,72 @@ function renderF001(){
       <span class="launch-kicker">ACTIVE PLAYBOOK</span>
       <span class="launch-step"><span class="launch-step-dot"></span> Khởi động an toàn</span>
     </header>
-    <section class="portal-stage" aria-label="Active Playbook đang khởi động">
-      <span class="spark spark-one" aria-hidden="true"></span>
-      <span class="spark spark-two" aria-hidden="true"></span>
-      <span class="spark spark-three" aria-hidden="true"></span>
-      <div class="portal-card portal-card-back" aria-hidden="true"></div>
-      <div class="portal-card portal-card-middle" aria-hidden="true"></div>
-      <div class="portal-card portal-card-front">
-        <img src="../../design/brand/active-playbook-lockup-vertical.png" alt="Active Playbook">
+    <div class="launch-layout">
+      <section class="portal-stage" aria-label="Active Playbook đang khởi động">
+        <span class="spark spark-one" aria-hidden="true"></span>
+        <span class="spark spark-two" aria-hidden="true"></span>
+        <span class="spark spark-three" aria-hidden="true"></span>
+        <div class="portal-card portal-card-back" aria-hidden="true"></div>
+        <div class="portal-card portal-card-middle" aria-hidden="true"></div>
+        <div class="portal-card portal-card-front">
+          <img src="../../design/brand/active-playbook-lockup-vertical.png" alt="Active Playbook">
+        </div>
+        <div class="portal-orbit" aria-hidden="true"></div>
+        ${view.heroIcon?`<span class="portal-state-symbol ${view.tone}" aria-hidden="true">${view.heroIcon}</span>`:''}
+      </section>
+      <div class="launch-details">
+        <section class="launch-copy">
+          <p class="launch-overline">CHẠM THẺ. MỞ THẾ GIỚI.</p>
+          <h1>${view.title}</h1>
+          <p>${view.copy}</p>
+        </section>
+        <section class="launch-status ${view.tone}" aria-live="polite">
+          <span class="status-icon ${view.tone==='loading'?'is-loading':''}" aria-hidden="true">${view.icon}</span>
+          <span><strong>${view.label}</strong><small>${view.detail}</small></span>
+        </section>
+        <div class="launch-actions">
+          <a class="button primary ${view.tone==='loading'?'is-busy':''}" href="#" ${view.tone==='loading'?'aria-disabled="true"':''}>${view.cta}</a>
+          <a class="launch-text-action" href="#">${view.secondary}</a>
+        </div>
+        <p class="launch-footnote">Bạn luôn có thể dừng tại đây và quay lại sau.</p>
       </div>
-      <div class="portal-orbit" aria-hidden="true"></div>
-      ${view.heroIcon?`<span class="portal-state-symbol ${view.tone}" aria-hidden="true">${view.heroIcon}</span>`:''}
-    </section>
-    <section class="launch-copy">
-      <p class="launch-overline">CHẠM THẺ. MỞ THẾ GIỚI.</p>
-      <h1>${view.title}</h1>
-      <p>${view.copy}</p>
-    </section>
-    <section class="launch-status ${view.tone}" aria-live="polite">
-      <span class="status-icon ${view.tone==='loading'?'is-loading':''}" aria-hidden="true">${view.icon}</span>
-      <span><strong>${view.label}</strong><small>${view.detail}</small></span>
-    </section>
-    <div class="launch-actions">
-      <a class="button primary ${view.tone==='loading'?'is-busy':''}" href="#" ${view.tone==='loading'?'aria-disabled="true"':''}>${view.cta}</a>
-      <a class="launch-text-action" href="#">${view.secondary}</a>
     </div>
-    <p class="launch-footnote">Bạn luôn có thể dừng tại đây và quay lại sau.</p>
   </article>`;
 }
 
 function renderF003(){
+  document.documentElement.dataset.visualReviewReady='true';
   const allowedVariants=new Set(['spatial','editorial','portal']);
   const selectedVariant=allowedVariants.has(variant)?variant:'spatial';
   const config={
-    DEFAULT:{title:'Chào mừng bạn',copy:'Đăng nhập hoặc tạo tài khoản để tiếp tục với không gian gia đình của bạn.',button:'Tiếp tục với email',note:'Bạn sẽ nhận hướng dẫn phù hợp ở bước tiếp theo.',tone:'default',key:'✓',form:true},
-    LOADING:{title:'Đang kiểm tra thông tin',copy:'Vui lòng chờ trong khi chúng tôi chuẩn bị bước tiếp theo.',button:'Đang tiếp tục…',note:'Không đóng ứng dụng trong lúc kiểm tra.',tone:'loading',key:'',form:true},
-    SUCCESS:{title:'Kiểm tra email của bạn',copy:'Nếu thông tin phù hợp, hướng dẫn tiếp theo đã được gửi đến email bạn cung cấp.',button:'Quay lại',note:'Vì sự an toàn của bạn, thông báo luôn giống nhau dù email đã được đăng ký hay chưa.',tone:'success',key:'✓',form:false},
-    ERROR_RECOVERABLE:{title:'Chưa thể tiếp tục',copy:'Kết nối vừa bị gián đoạn. Kiểm tra email và thử lại khi bạn sẵn sàng.',button:'Thử lại',note:'Chưa có yêu cầu nào được hoàn tất.',tone:'warning',key:'↻',form:true},
+    DEFAULT:{title:'Chào mừng bạn',copy:'Đăng nhập để tiếp tục với không gian gia đình của bạn.',button:'Tiếp tục bằng khóa truy cập',note:'Email giúp ứng dụng chuẩn bị đúng bước xác minh tiếp theo.',tone:'default',key:'✓',form:true},
+    LOADING:{title:'Đang chuẩn bị bước tiếp theo',copy:'Vui lòng chờ trong giây lát.',button:'Đang tiếp tục…',note:'Email giúp ứng dụng chuẩn bị đúng bước xác minh tiếp theo.',tone:'loading',key:'',form:true},
+    SUCCESS:{title:'Thiết bị đã sẵn sàng',copy:'Bạn có thể tiếp tục với hướng dẫn xác minh trên thiết bị.',button:'Quay lại',note:'Bước tiếp theo chỉ bắt đầu khi bạn chọn tiếp tục trên thiết bị.',tone:'success',key:'✓',form:false},
+    ERROR_RECOVERABLE:{title:'Chưa thể tiếp tục',copy:'Kết nối vừa bị gián đoạn. Email của bạn vẫn được giữ để thử lại.',button:'Thử lại',note:'Chưa có yêu cầu nào được hoàn tất.',tone:'warning',key:'↻',form:true,warning:'Chưa có yêu cầu nào được hoàn tất.'},
     ERROR_BLOCKING:{title:'Tạm thời chưa thể tiếp tục',copy:'Yêu cầu đang bị giới hạn. Hãy quay lại sau hoặc chọn trợ giúp.',button:'Quay lại',note:'Không có thay đổi nào được thực hiện.',tone:'error',key:'!',form:false},
-    OFFLINE:{title:'Không có kết nối mạng',copy:'Hãy kết nối mạng để gửi yêu cầu đăng nhập hoặc tạo tài khoản.',button:'Thử kết nối lại',note:'Chưa có yêu cầu nào được gửi.',tone:'warning',key:'↯',form:false},
-    REDUCED_MOTION:{title:'Chào mừng bạn',copy:'Đăng nhập hoặc tạo tài khoản để tiếp tục với không gian gia đình của bạn.',button:'Tiếp tục với email',note:'Bạn sẽ nhận hướng dẫn phù hợp ở bước tiếp theo.',tone:'reduced',key:'✓',form:true},
-    LARGE_TEXT:{title:'Chào mừng bạn',copy:'Đăng nhập hoặc tạo tài khoản để tiếp tục với không gian gia đình của bạn.',button:'Tiếp tục với email',note:'Bạn sẽ nhận hướng dẫn phù hợp ở bước tiếp theo.',tone:'large',key:'✓',form:true}
+    OFFLINE:{title:'Không có kết nối mạng',copy:'Hãy kết nối mạng để tiếp tục đăng nhập hoặc tạo tài khoản.',button:'Thử lại',note:'Chưa có yêu cầu nào được gửi.',tone:'warning',key:'↯',form:false},
+    REDUCED_MOTION:{title:'Chào mừng bạn',copy:'Đăng nhập để tiếp tục với không gian gia đình của bạn.',button:'Tiếp tục bằng khóa truy cập',note:'Email giúp ứng dụng chuẩn bị đúng bước xác minh tiếp theo.',tone:'reduced',key:'✓',form:true},
+    LARGE_TEXT:{title:'Chào mừng bạn',copy:'Đăng nhập để tiếp tục với không gian gia đình của bạn.',button:'Tiếp tục bằng khóa truy cập',note:'Email giúp ứng dụng chuẩn bị đúng bước xác minh tiếp theo.',tone:'large',key:'✓',form:true}
   };
   const view=config[state]||config.DEFAULT;
   const stateClass=`auth-state-${state.toLowerCase().replaceAll('_','-')}`;
+  const loading=view.tone==='loading';
   const formContent=view.form?`<form class="auth-form ${view.tone}" action="#" novalidate>
       <label for="adult-email">Email của bạn</label>
       <div class="auth-input-wrap">
         <span class="auth-input-icon" aria-hidden="true">@</span>
-        <input id="adult-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ten@example.com" ${view.tone==='loading'?'disabled':''}>
+        <input id="adult-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ten@example.com" ${loading?'disabled':''}>
       </div>
       <p class="auth-field-note">${view.note}</p>
-      <button class="auth-primary ${view.tone==='loading'?'is-busy':''}" type="button" ${view.tone==='loading'?'disabled':''}>${view.button} <span aria-hidden="true">${view.tone==='loading'?'':'→'}</span></button>
+      <a class="auth-mode-switch" href="#">Chưa có tài khoản? Tạo tài khoản</a>
+      <button class="auth-primary ${loading?'is-busy':''}" type="button" ${loading?'disabled':''}>${view.button}</button>
+      <p class="auth-passkey-note">Khóa truy cập giúp thiết bị xác minh bạn mà không cần mật khẩu.</p>
+      <button class="auth-secondary" type="button" ${loading?'disabled':''}>Dùng mã gửi qua email</button>
+      ${view.warning?`<p class="auth-inline-note">${view.warning}</p>`:''}
     </form>`:`<section class="auth-result ${view.tone}">
       <span class="auth-result-icon" aria-hidden="true">${view.key}</span>
       <p>${view.note}</p>
-      <button class="auth-primary" type="button">${view.button} <span aria-hidden="true">→</span></button>
+      <button class="auth-primary" type="button">${view.button}</button>
     </section>`;
   return `<article class="auth-screen variant-${selectedVariant} ${stateClass}">
     <div class="auth-glow auth-glow-top" aria-hidden="true"></div>
@@ -108,6 +119,7 @@ function renderF003(){
     </section>
     ${formContent}
     <a class="auth-help" href="#">Tôi cần trợ giúp</a>
+    <p class="auth-footnote">Bạn có thể dừng ở đây và quay lại sau.</p>
   </article>`;
 }
 function renderF004(){

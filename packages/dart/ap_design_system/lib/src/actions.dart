@@ -13,6 +13,8 @@ final class _ApButton extends StatelessWidget {
     this.onPressed,
     this.loading = false,
     this.loadingSemanticLabel,
+    this.trailingIcon,
+    this.minimumHeight = ApComponentTokens.buttonMinHeight,
   });
 
   final String label;
@@ -20,6 +22,8 @@ final class _ApButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool loading;
   final String? loadingSemanticLabel;
+  final IconData? trailingIcon;
+  final double minimumHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -30,10 +34,22 @@ final class _ApButton extends StatelessWidget {
               strokeWidth: ApComponentTokens.progressStroke,
             ),
           )
-        : Text(label);
+        : trailingIcon == null
+        ? Text(label)
+        : Row(
+            children: <Widget>[
+              SizedBox(
+                width:
+                    ApComponentTokens.progressSize + (ApSpacing.cardSmall / 2),
+              ),
+              Expanded(child: Text(label, textAlign: TextAlign.center)),
+              SizedBox(width: ApSpacing.cardSmall / 2),
+              Icon(trailingIcon, size: ApComponentTokens.progressSize),
+            ],
+          );
     final VoidCallback? action = loading ? null : onPressed;
     final Widget button = switch (kind) {
-      _ApButtonKind.primary => ElevatedButton(onPressed: action, child: child),
+      _ApButtonKind.primary => FilledButton(onPressed: action, child: child),
       _ApButtonKind.secondary => OutlinedButton(
         onPressed: action,
         child: child,
@@ -53,7 +69,12 @@ final class _ApButton extends StatelessWidget {
       liveRegion: loading,
       label: loading ? loadingSemanticLabel ?? label : label,
       enabled: action != null,
-      child: ExcludeSemantics(child: button),
+      child: ExcludeSemantics(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: minimumHeight),
+          child: button,
+        ),
+      ),
     );
   }
 }
@@ -64,13 +85,17 @@ final class ApPrimaryButton extends StatelessWidget {
     this.onPressed,
     this.loading = false,
     this.loadingSemanticLabel,
+    this.trailingIcon,
+    this.minimumHeight = ApComponentTokens.buttonMinHeight,
     super.key,
-  });
+  }) : assert(minimumHeight >= ApComponentTokens.buttonMinHeight);
 
   final String label;
   final VoidCallback? onPressed;
   final bool loading;
   final String? loadingSemanticLabel;
+  final IconData? trailingIcon;
+  final double minimumHeight;
 
   @override
   Widget build(BuildContext context) => _ApButton(
@@ -79,6 +104,8 @@ final class ApPrimaryButton extends StatelessWidget {
     onPressed: onPressed,
     loading: loading,
     loadingSemanticLabel: loadingSemanticLabel,
+    trailingIcon: trailingIcon,
+    minimumHeight: minimumHeight,
   );
 }
 

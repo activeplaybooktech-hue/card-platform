@@ -33,3 +33,59 @@ abstract interface class ParentGate {
     required ApCorrelationId correlationId,
   });
 }
+
+enum ApPasskeyIntent { authenticate, createCredential }
+
+/// Opaque proof returned by the platform credential surface.
+///
+/// The raw value is only handed to the Core API verification adapter. Its
+/// string representation is deliberately redacted so it cannot be logged by
+/// accident.
+final class ApPasskeyProof {
+  const ApPasskeyProof(this.value)
+    : assert(value.length > 0, 'A passkey proof cannot be empty.');
+
+  final String value;
+
+  @override
+  String toString() => '[REDACTED]';
+}
+
+sealed class ApPasskeyCeremonyResult {
+  const ApPasskeyCeremonyResult();
+}
+
+final class ApPasskeyCeremonyCompleted extends ApPasskeyCeremonyResult {
+  const ApPasskeyCeremonyCompleted(this.proof);
+
+  final ApPasskeyProof proof;
+}
+
+final class ApPasskeyCeremonyCancelled extends ApPasskeyCeremonyResult {
+  const ApPasskeyCeremonyCancelled();
+}
+
+final class ApPasskeyCeremonyNotSupported extends ApPasskeyCeremonyResult {
+  const ApPasskeyCeremonyNotSupported();
+}
+
+final class ApPasskeyCeremonyPermissionDenied extends ApPasskeyCeremonyResult {
+  const ApPasskeyCeremonyPermissionDenied();
+}
+
+final class ApPasskeyCeremonyFailed extends ApPasskeyCeremonyResult {
+  const ApPasskeyCeremonyFailed(this.failure);
+
+  final ApFailure failure;
+}
+
+/// Provider-neutral boundary for the operating-system credential surface.
+///
+/// Implementations may open the platform passkey sheet, but must never call an
+/// authentication provider or the Core API directly.
+abstract interface class PasskeyCredentialPort {
+  Future<ApPasskeyCeremonyResult> request({
+    required String challengeId,
+    required ApPasskeyIntent intent,
+  });
+}

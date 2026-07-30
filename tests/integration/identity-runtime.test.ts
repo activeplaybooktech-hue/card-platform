@@ -50,6 +50,16 @@ const validateEventPayload = async (
   ) as Record<string, unknown>;
   const ajv = new Ajv2020({ allErrors: true, strict: true });
   addFormats(ajv);
+  for (const keyword of [
+    "x-event-id",
+    "x-idempotency-key",
+    "x-ordering-version",
+    "x-partition-key",
+    "x-privacy-classification",
+    "x-producer"
+  ]) {
+    ajv.addKeyword({ keyword, schemaType: "string" });
+  }
   const validate = ajv.compile(schema);
   return validate(payload);
 };
@@ -375,6 +385,35 @@ describe("Identity PostgreSQL runtime", () => {
     expect(JSON.stringify(stored.rows[0])).not.toContain(installationReference);
     expect(JSON.stringify(stored.rows[0])).not.toContain(integrityReference);
 
+    const sharedDeviceFamilyId = randomUUID();
+    familyIds.push(sharedDeviceFamilyId);
+    await pool.query(
+      `with inserted_family as (
+         insert into family.family (id, display_name, owner_user_id)
+         values ($1, 'Synthetic shared device family', $2)
+         returning id
+       )
+       insert into family.family_member (
+         family_id, user_id, role, status, joined_at
+       )
+       select id, $2, 'ACCOUNT_OWNER', 'ACTIVE', $3 from inserted_family`,
+      [sharedDeviceFamilyId, deviceAdult.accountId, now]
+    );
+    await pool.query(
+      `insert into iam.shared_device_mode (
+         family_id, device_id, state, configured_by_user_id,
+         active_adult_user_id, parent_mode_expires_at,
+         version, authorization_version, created_at, updated_at
+       ) values ($1, $2, 'PARENT_MODE', $3, $3, $4, 3, 7, $5, $5)`,
+      [
+        sharedDeviceFamilyId,
+        registered.device_id,
+        deviceAdult.accountId,
+        new Date(now.getTime() + 300_000),
+        now
+      ]
+    );
+
     await expect(
       repository.revokeDevice({
         actor: outsider,
@@ -444,6 +483,25 @@ describe("Identity PostgreSQL runtime", () => {
         authorization_version: 2
       })
     ]);
+    const sharedMode = await pool.query<{
+      state: string;
+      active_adult_user_id: string | null;
+      parent_mode_expires_at: Date | null;
+      version: number;
+      authorization_version: string | number;
+    }>(
+      `select state, active_adult_user_id, parent_mode_expires_at,
+              version, authorization_version
+       from iam.shared_device_mode where device_id = $1`,
+      [registered.device_id]
+    );
+    expect(sharedMode.rows[0]).toMatchObject({
+      state: "REVOKED",
+      active_adult_user_id: null,
+      parent_mode_expires_at: null,
+      version: 4,
+      authorization_version: "8"
+    });
     await expect(
       repository.revokeDevice({
         ...revokeInput,
@@ -471,14 +529,15 @@ describe("Identity PostgreSQL runtime", () => {
     const events = await pool.query<{ event_type: string; payload: Record<string, unknown> }>(
       `select event_type, payload from audit.domain_event_outbox
        where payload->>'device_id' = $1
-         and event_type in ('DeviceTrustChanged', 'SessionRevoked')
+         and event_type in ('DeviceTrustChanged', 'SessionRevoked', 'SharedDeviceModeChanged')
        order by occurred_at, event_type`,
       [registered.device_id]
     );
     expect(events.rows.map((event) => event.event_type).sort()).toEqual([
       "DeviceTrustChanged",
       "DeviceTrustChanged",
-      "SessionRevoked"
+      "SessionRevoked",
+      "SharedDeviceModeChanged"
     ]);
     for (const event of events.rows) {
       expect(await validateEventPayload(event.event_type, event.payload)).toBe(true);
@@ -1284,6 +1343,7 @@ describe("Identity PostgreSQL runtime", () => {
       actor: householdCreator,
       familyId: createdHouseholdId,
       recipientDigest: invitedAdult.subjectDigest,
+      recipientHint: "i***@example.test",
       inviteProof: proof,
       requestedRole: "CAREGIVER" as const,
       childProfileIds: [inviteChildId],
@@ -1402,6 +1462,7 @@ describe("Identity PostgreSQL runtime", () => {
         actor: householdCreator,
         familyId: createdHouseholdId,
         recipientDigest: recipient.subjectDigest,
+        recipientHint: "a***@example.test",
         inviteProof: proof,
         requestedRole: "CAREGIVER",
         childProfileIds: [],
@@ -1600,6 +1661,7 @@ describe("Identity PostgreSQL runtime", () => {
       actor: householdCreator,
       familyId: createdHouseholdId,
       recipientDigest: raceInvitedAdult.subjectDigest,
+      recipientHint: "r***@example.test",
       inviteProof: proof,
       requestedRole: "CAREGIVER",
       childProfileIds: [],

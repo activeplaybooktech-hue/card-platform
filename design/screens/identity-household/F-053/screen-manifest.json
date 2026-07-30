@@ -20,10 +20,10 @@
   "layer": "TRUST",
   "source": {
     "requirement_file": "docs/requirements/01_identity_household/screens/F-053.md",
-    "prototype_source": "NOT_STARTED — DEDICATED_SCREEN_RENDERER_REQUIRED",
-    "render_method": "IMPLEMENTATION_PENDING"
+    "prototype_source": "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+    "render_method": "FLUTTER_GOLDEN"
   },
-  "token_version": "1.0.0",
+  "token_version": "1.1.0",
   "brand_assets": [
     "design/brand/active-playbook-mark.png"
   ],
@@ -31,40 +31,60 @@
   "states": {
     "DEFAULT": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Reachable purpose-bound state is implemented in the Flutter component and rendered from deterministic synthetic fixtures.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_golden_test.dart"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__DEFAULT__360x800__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__DEFAULT__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__DEFAULT__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__DEFAULT__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     },
     "LOADING": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Reachable purpose-bound state is implemented in the Flutter component and rendered from deterministic synthetic fixtures.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_golden_test.dart"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__LOADING__360x800__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__LOADING__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__LOADING__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__LOADING__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     },
     "EMPTY": {
@@ -75,143 +95,215 @@
       "prototype_refs": [],
       "render_files": [],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     },
     "SUCCESS": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Reachable purpose-bound state is implemented in the Flutter component and rendered from deterministic synthetic fixtures.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_golden_test.dart"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__SUCCESS__360x800__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__SUCCESS__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__SUCCESS__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__SUCCESS__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     },
     "ERROR_RECOVERABLE": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Reachable purpose-bound state is implemented in the Flutter component and rendered from deterministic synthetic fixtures.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_golden_test.dart"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_RECOVERABLE__360x800__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_RECOVERABLE__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_RECOVERABLE__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_RECOVERABLE__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     },
     "ERROR_BLOCKING": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Reachable purpose-bound state is implemented in the Flutter component and rendered from deterministic synthetic fixtures.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_golden_test.dart"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_BLOCKING__360x800__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_BLOCKING__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_BLOCKING__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_BLOCKING__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     },
     "OFFLINE": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Reachable purpose-bound state is implemented in the Flutter component and rendered from deterministic synthetic fixtures.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_golden_test.dart"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__OFFLINE__360x800__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__OFFLINE__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__OFFLINE__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__OFFLINE__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     },
     "PERMISSION_REQUIRED": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Reachable purpose-bound state is implemented in the Flutter component and rendered from deterministic synthetic fixtures.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_golden_test.dart"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_REQUIRED__360x800__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_REQUIRED__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_REQUIRED__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_REQUIRED__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     },
     "PERMISSION_DENIED": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Reachable purpose-bound state is implemented in the Flutter component and rendered from deterministic synthetic fixtures.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_golden_test.dart"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_DENIED__360x800__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_DENIED__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_DENIED__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_DENIED__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     },
     "SESSION_EXPIRED": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Reachable purpose-bound state is implemented in the Flutter component and rendered from deterministic synthetic fixtures.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_golden_test.dart"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__SESSION_EXPIRED__360x800__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__SESSION_EXPIRED__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__SESSION_EXPIRED__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__SESSION_EXPIRED__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     },
     "READ_ONLY": {
@@ -222,29 +314,41 @@
       "prototype_refs": [],
       "render_files": [],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     },
     "CONFIRMATION": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Reachable purpose-bound state is implemented in the Flutter component and rendered from deterministic synthetic fixtures.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_golden_test.dart"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__CONFIRMATION__360x800__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__CONFIRMATION__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__CONFIRMATION__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__CONFIRMATION__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     },
     "DESTRUCTIVE_CONFIRMATION": {
@@ -255,48 +359,70 @@
       "prototype_refs": [],
       "render_files": [],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     },
     "REDUCED_MOTION": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Reachable purpose-bound state is implemented in the Flutter component and rendered from deterministic synthetic fixtures.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_golden_test.dart"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__REDUCED_MOTION__360x800__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__REDUCED_MOTION__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__REDUCED_MOTION__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__REDUCED_MOTION__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     },
     "LARGE_TEXT": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Reachable purpose-bound state is implemented in the Flutter component and rendered from deterministic synthetic fixtures.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_golden_test.dart"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__LARGE_TEXT__360x800__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__LARGE_TEXT__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__LARGE_TEXT__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/F-053__LARGE_TEXT__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
+        "apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart"
       ],
       "codex_task_refs": [
-        "TASK-IH-MOB-001"
+        "TASK-IH-MOB-001",
+        "TASK-MOBILE-UI-012"
       ]
     }
   },
@@ -319,22 +445,22 @@
       "business_rule_id": "BR-IAM-003;BR-SEC-001",
       "screen_id": "F-053",
       "state_id": "DEFAULT",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
-      "status": "NOT_STARTED"
+      "prototype_source": "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/F-053__DEFAULT__360x800__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__DEFAULT__390x844__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__DEFAULT__430x932__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__DEFAULT__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-001;UC-SEC-001",
       "business_rule_id": "BR-IAM-003;BR-SEC-001",
       "screen_id": "F-053",
       "state_id": "LOADING",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
-      "status": "NOT_STARTED"
+      "prototype_source": "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/F-053__LOADING__360x800__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__LOADING__390x844__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__LOADING__430x932__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__LOADING__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-001;UC-SEC-001",
@@ -343,8 +469,8 @@
       "state_id": "EMPTY",
       "prototype_source": "[NOT APPLICABLE]",
       "screenshot": "[NOT APPLICABLE]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
       "status": "NOT_APPLICABLE"
     },
     {
@@ -352,77 +478,77 @@
       "business_rule_id": "BR-IAM-003;BR-SEC-001",
       "screen_id": "F-053",
       "state_id": "SUCCESS",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
-      "status": "NOT_STARTED"
+      "prototype_source": "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/F-053__SUCCESS__360x800__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__SUCCESS__390x844__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__SUCCESS__430x932__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__SUCCESS__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-001;UC-SEC-001",
       "business_rule_id": "BR-IAM-003;BR-SEC-001",
       "screen_id": "F-053",
       "state_id": "ERROR_RECOVERABLE",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
-      "status": "NOT_STARTED"
+      "prototype_source": "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_RECOVERABLE__360x800__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_RECOVERABLE__390x844__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_RECOVERABLE__430x932__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_RECOVERABLE__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-001;UC-SEC-001",
       "business_rule_id": "BR-IAM-003;BR-SEC-001",
       "screen_id": "F-053",
       "state_id": "ERROR_BLOCKING",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
-      "status": "NOT_STARTED"
+      "prototype_source": "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_BLOCKING__360x800__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_BLOCKING__390x844__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_BLOCKING__430x932__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__ERROR_BLOCKING__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-001;UC-SEC-001",
       "business_rule_id": "BR-IAM-003;BR-SEC-001",
       "screen_id": "F-053",
       "state_id": "OFFLINE",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
-      "status": "NOT_STARTED"
+      "prototype_source": "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/F-053__OFFLINE__360x800__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__OFFLINE__390x844__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__OFFLINE__430x932__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__OFFLINE__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-001;UC-SEC-001",
       "business_rule_id": "BR-IAM-003;BR-SEC-001",
       "screen_id": "F-053",
       "state_id": "PERMISSION_REQUIRED",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
-      "status": "NOT_STARTED"
+      "prototype_source": "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_REQUIRED__360x800__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_REQUIRED__390x844__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_REQUIRED__430x932__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_REQUIRED__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-001;UC-SEC-001",
       "business_rule_id": "BR-IAM-003;BR-SEC-001",
       "screen_id": "F-053",
       "state_id": "PERMISSION_DENIED",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
-      "status": "NOT_STARTED"
+      "prototype_source": "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_DENIED__360x800__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_DENIED__390x844__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_DENIED__430x932__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__PERMISSION_DENIED__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-001;UC-SEC-001",
       "business_rule_id": "BR-IAM-003;BR-SEC-001",
       "screen_id": "F-053",
       "state_id": "SESSION_EXPIRED",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
-      "status": "NOT_STARTED"
+      "prototype_source": "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/F-053__SESSION_EXPIRED__360x800__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__SESSION_EXPIRED__390x844__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__SESSION_EXPIRED__430x932__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__SESSION_EXPIRED__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-001;UC-SEC-001",
@@ -431,8 +557,8 @@
       "state_id": "READ_ONLY",
       "prototype_source": "[NOT APPLICABLE]",
       "screenshot": "[NOT APPLICABLE]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
       "status": "NOT_APPLICABLE"
     },
     {
@@ -440,11 +566,11 @@
       "business_rule_id": "BR-IAM-003;BR-SEC-001",
       "screen_id": "F-053",
       "state_id": "CONFIRMATION",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
-      "status": "NOT_STARTED"
+      "prototype_source": "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/F-053__CONFIRMATION__360x800__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__CONFIRMATION__390x844__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__CONFIRMATION__430x932__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__CONFIRMATION__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-001;UC-SEC-001",
@@ -453,8 +579,8 @@
       "state_id": "DESTRUCTIVE_CONFIRMATION",
       "prototype_source": "[NOT APPLICABLE]",
       "screenshot": "[NOT APPLICABLE]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
       "status": "NOT_APPLICABLE"
     },
     {
@@ -462,53 +588,53 @@
       "business_rule_id": "BR-IAM-003;BR-SEC-001",
       "screen_id": "F-053",
       "state_id": "REDUCED_MOTION",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
-      "status": "NOT_STARTED"
+      "prototype_source": "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/F-053__REDUCED_MOTION__360x800__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__REDUCED_MOTION__390x844__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__REDUCED_MOTION__430x932__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__REDUCED_MOTION__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
+      "status": "READY_FOR_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-001;UC-SEC-001",
       "business_rule_id": "BR-IAM-003;BR-SEC-001",
       "screen_id": "F-053",
       "state_id": "LARGE_TEXT",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
-      "codex_task": "TASK-IH-MOB-001",
-      "status": "NOT_STARTED"
+      "prototype_source": "apps/family_mobile/lib/features/identity/recent_authentication/presentation/recent_authentication_screen.dart",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/F-053__LARGE_TEXT__360x800__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__LARGE_TEXT__390x844__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__LARGE_TEXT__430x932__v1.png;apps/family_mobile/test/goldens/pending/identity_household/F-053__LARGE_TEXT__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature;apps/family_mobile/test/features/identity/recent_authentication/recent_authentication_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-001;TASK-MOBILE-UI-012",
+      "status": "READY_FOR_REVIEW"
     }
   ],
   "review_evidence": {
     "accessibility": {
       "applicability": "APPLICABLE",
-      "reason": "Required before visual review.",
-      "status": "NOT_STARTED",
+      "reason": "Automated semantics, touch-target, large-text and responsive checks pass; human review remains required.",
+      "status": "PENDING",
       "reviewer": null,
       "reviewed_at": null,
       "evidence": []
     },
     "trust": {
       "applicability": "APPLICABLE",
-      "reason": "Trust Layer review is required.",
-      "status": "NOT_STARTED",
+      "reason": "Purpose, unchanged-impact and explicit-continuation copy are implemented; human trust review remains required.",
+      "status": "PENDING",
       "reviewer": null,
       "reviewed_at": null,
       "evidence": []
     },
     "child_safety": {
       "applicability": "APPLICABLE",
-      "reason": "Identity/Household child-data boundary applies.",
-      "status": "NOT_STARTED",
+      "reason": "Adult-only route and no child credential/account boundary are implemented; human review remains required.",
+      "status": "PENDING",
       "reviewer": null,
       "reviewed_at": null,
       "evidence": []
     },
     "ethical_conversion": {
       "applicability": "APPLICABLE",
-      "reason": "Confirm no dark pattern or upsell.",
-      "status": "NOT_STARTED",
+      "reason": "No urgency, upsell, dark pattern or automatic pending action is implemented; human review remains required.",
+      "status": "PENDING",
       "reviewer": null,
       "reviewed_at": null,
       "evidence": []
@@ -530,8 +656,8 @@
     "ODG-013"
   ],
   "blockers": [
-    "Dedicated renderer and PNG evidence are not started.",
-    "Human visual reviewer is unassigned."
+    "Production Core API/platform adapter is not composed; production remains fail-closed.",
+    "Human visual reviewer has not promoted the pending PNG candidates to an approved baseline."
   ],
-  "status": "DRAFT"
+  "status": "PENDING_HUMAN_REVIEW"
 }

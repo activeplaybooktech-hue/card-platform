@@ -574,6 +574,33 @@
       "status": "READY_FOR_REVIEW"
     }
   ],
+  "implementation_candidate": {
+    "status": "PENDING_HUMAN_REVIEW",
+    "exposure": "DEVELOPMENT_ONLY",
+    "production_gateway": "FAIL_CLOSED",
+    "source": "apps/family_mobile/lib/features/identity/app_settings/presentation/app_settings_screen.dart",
+    "controller": "apps/family_mobile/lib/features/identity/app_settings/application/app_settings_controller.dart",
+    "renderer": "apps/family_mobile/test/features/identity/app_settings/app_settings_golden_test.dart",
+    "render_method": "FLUTTER_GOLDEN_TEST",
+    "candidate_root": "apps/family_mobile/test/goldens/pending/identity_household",
+    "candidate_pattern": "F-051__<STATE_ID>__<VIEWPORT>__v1.png",
+    "candidate_count": 52,
+    "viewports": [
+      "360x800",
+      "390x844",
+      "430x932",
+      "1024x1366"
+    ],
+    "applicable_state_count": 13,
+    "tests": [
+      "apps/family_mobile/test/features/identity/app_settings/app_settings_gateway_test.dart",
+      "apps/family_mobile/test/features/identity/app_settings/app_settings_controller_test.dart",
+      "apps/family_mobile/test/features/identity/app_settings/app_settings_screen_test.dart",
+      "apps/family_mobile/test/features/identity/app_settings/app_settings_route_test.dart",
+      "apps/family_mobile/test/features/identity/app_settings/app_settings_golden_test.dart"
+    ],
+    "baseline_replacement": false
+  },
   "review_evidence": {
     "accessibility": {
       "applicability": "APPLICABLE",
@@ -630,7 +657,8 @@
     "ODG-009"
   ],
   "blockers": [
-    "OD-043 and OD-070 still block analytics consent and synchronization details.",
+    "OD-043 and OD-070 block analytics consent and opt-in behavior; no analytics control or runtime event is implemented.",
+    "Device/account persistence and cross-device synchronization lack a released API, data, event, permission and error contract plus an explicit Owner Decision; production fails closed.",
     "Human visual review remains pending."
   ],
   "status": "PENDING_HUMAN_REVIEW"

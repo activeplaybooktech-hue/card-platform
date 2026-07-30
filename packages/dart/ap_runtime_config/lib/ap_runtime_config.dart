@@ -36,6 +36,7 @@ final class ApRuntimeConfig {
     required this.observabilityEnvironment,
     required this.allowMockProviders,
     required this.minimumVersionSource,
+    this.allowLoopbackHttp = false,
     this.publicKeys = const ApPublicKeyConfig(),
   });
 
@@ -47,6 +48,7 @@ final class ApRuntimeConfig {
   final String observabilityEnvironment;
   final bool allowMockProviders;
   final String minimumVersionSource;
+  final bool allowLoopbackHttp;
   final ApPublicKeyConfig publicKeys;
 }
 
@@ -65,9 +67,13 @@ abstract interface class ApRuntimeConfigLoader {
 }
 
 final class ApCompileTimeConfigLoader implements ApRuntimeConfigLoader {
-  const ApCompileTimeConfigLoader(this.flavor);
+  const ApCompileTimeConfigLoader(
+    this.flavor, {
+    this.allowLoopbackHttp = false,
+  });
 
   final ApFlavor flavor;
+  final bool allowLoopbackHttp;
 
   @override
   Future<ApRuntimeConfig> load() async {
@@ -103,8 +109,9 @@ final class ApCompileTimeConfigLoader implements ApRuntimeConfigLoader {
       ),
       featureFlagNamespace: 'active-playbook.${flavor.name}',
       observabilityEnvironment: flavor.name,
-      allowMockProviders: flavor != ApFlavor.prod,
+      allowMockProviders: flavor == ApFlavor.dev,
       minimumVersionSource: 'bundled-safe-default',
+      allowLoopbackHttp: allowLoopbackHttp,
     );
   }
 }
@@ -118,15 +125,23 @@ final class ApRuntimeConfigValidator {
   );
 
   void validate(ApRuntimeConfig config) {
-    if (!config.endpoint.apiBaseUrl.hasScheme ||
-        config.endpoint.apiBaseUrl.scheme != 'https') {
+    final Uri endpoint = config.endpoint.apiBaseUrl;
+    final bool isHttps = endpoint.hasScheme && endpoint.scheme == 'https';
+    final bool isAllowedLoopbackHttp =
+        config.environment == ApEnvironment.staging &&
+        config.allowLoopbackHttp &&
+        endpoint.scheme == 'http' &&
+        <String>{'localhost', '127.0.0.1', '::1'}.contains(endpoint.host);
+    if (!isHttps && !isAllowedLoopbackHttp) {
       throw const RuntimeConfigException(
-        ApConfigFailure('API base URL must use HTTPS.'),
+        ApConfigFailure(
+          'API base URL must use HTTPS, except for an explicit staging loopback.',
+        ),
       );
     }
-    if (config.environment == ApEnvironment.prod && config.allowMockProviders) {
+    if (config.environment != ApEnvironment.dev && config.allowMockProviders) {
       throw const RuntimeConfigException(
-        ApConfigFailure('Production cannot allow mock providers.'),
+        ApConfigFailure('Staging and production cannot allow mock providers.'),
       );
     }
   }

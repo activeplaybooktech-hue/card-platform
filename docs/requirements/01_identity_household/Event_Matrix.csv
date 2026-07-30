@@ -23,7 +23,7 @@ IH-EVT-021,ChildProfileArchived,UC-FAM-002,ChildProfileChanged.v1,MOD-IAM,Versio
 IH-EVT-022,ChildAccessScopeChanged,UC-FAM-002,MembershipChanged.v1,MOD-IAM,Membership child-scope version commit,IMPLEMENTED_BACKEND_ONLY,Production outbox delivery,RELEASED_EVENT_BOUNDARY_1_1
 IH-EVT-023,DeviceRegistered,UC-FAM-003,DeviceTrustChanged.v1,MOD-IAM,Minimal UNTRUSTED registration commit,IMPLEMENTED_BACKEND_ONLY,Trust elevation provider operation,RELEASED_EVENT_SCHEMA_1_1
 IH-EVT-024,DeviceRevoked,UC-FAM-003,DeviceTrustChanged.v1;SessionRevoked.v1,MOD-IAM,Device and linked session revocation commit,IMPLEMENTED_BACKEND_ONLY,Offline consumer deployment,RELEASED_EVENT_SCHEMA_1_1
-IH-EVT-025,SharedDeviceModeChanged,UC-FAM-003,NOT_IN_IDENTITY_1_1_EVENT_SET,MOD-IAM,Shared-device mode transition,NOT_IMPLEMENTED,Shared-device policy and state contract,DEFERRED_OWNER_DECISION
+IH-EVT-025,SharedDeviceModeChanged,UC-FAM-003,SharedDeviceModeChanged.v1,MOD-IAM,Shared-device mode transition,IMPLEMENTED_BACKEND_ONLY,"Production outbox delivery; durable timeout reconciler and device-revoke linkage",RELEASED_EVENT_SCHEMA_1_2
 IH-EVT-026,ConcurrentUseLeaseChanged,UC-FAM-003,NOT_IN_IDENTITY_1_1_EVENT_SET,MOD-SESSION,Lease transition,NOT_IMPLEMENTED,Lease policy state and runtime,DEFERRED_OWNER_DECISION
 IH-EVT-027,NewDeviceNotificationRequested,UC-FAM-003,NOT_IN_IDENTITY_1_1_EVENT_SET,Notification boundary,New-device signal commit,NOT_IMPLEMENTED,Channel retry dead-letter and action policy,DEFERRED_OWNER_DECISION
 IH-EVT-028,SecurityNotificationDeliveryChanged,UC-FAM-003,NOT_IN_IDENTITY_1_1_EVENT_SET,Notification boundary,Provider delivery transition,NOT_IMPLEMENTED,Notification provider and reconciliation,DEFERRED_OWNER_DECISION

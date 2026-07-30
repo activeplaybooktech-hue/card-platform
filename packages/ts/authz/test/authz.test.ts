@@ -233,4 +233,47 @@ describe("authorization foundation", () => {
       )
     ).toMatchObject({ allowed: false, reason: "RECENT_AUTH_REQUIRED" });
   });
+
+  it("allows every active adult role to enter and safely exit shared-device Parent Mode", () => {
+    const now = new Date("2026-07-29T00:05:00.000Z");
+    for (const role of ["ACCOUNT_OWNER", "FAMILY_ADMIN", "CAREGIVER"] as const) {
+      const actor = {
+        actorType: "HOUSEHOLD_MEMBER" as const,
+        membershipActive: true,
+        role,
+        authenticatedAt: new Date("2026-07-29T00:00:00.000Z")
+      };
+      expect(evaluateHouseholdCommand("IH_SHARED_DEVICE_ENTER_PARENT", actor, now)).toMatchObject({
+        allowed: true,
+        reason: "RECENT_AUTH_VALID"
+      });
+      expect(
+        evaluateHouseholdCommand(
+          "IH_SHARED_DEVICE_EXIT_PARENT",
+          {
+            actorType: actor.actorType,
+            membershipActive: actor.membershipActive,
+            role: actor.role
+          },
+          now
+        )
+      ).toMatchObject({ allowed: true, reason: "SAFE_EXIT_ALLOWED" });
+    }
+  });
+
+  it("keeps the shared-device Parent Mode entry boundary at five minutes", () => {
+    const actor = {
+      actorType: "HOUSEHOLD_MEMBER" as const,
+      membershipActive: true,
+      role: "CAREGIVER" as const,
+      authenticatedAt: new Date("2026-07-29T00:00:00.000Z")
+    };
+    expect(
+      evaluateHouseholdCommand(
+        "IH_SHARED_DEVICE_ENTER_PARENT",
+        actor,
+        new Date("2026-07-29T00:05:00.001Z")
+      )
+    ).toMatchObject({ allowed: false, reason: "RECENT_AUTH_REQUIRED" });
+  });
 });

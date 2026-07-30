@@ -96,4 +96,85 @@ void main() {
     expect(find.text('Hình tĩnh'), findsOneWidget);
     expect(find.text('Chuyển động'), findsNothing);
   });
+
+  testWidgets('motion transform interpolates to the requested position', (
+    WidgetTester tester,
+  ) async {
+    Offset offset = Offset.zero;
+    late StateSetter update;
+    const Key targetKey = ValueKey<String>('motion-target');
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: StatefulBuilder(
+            builder: (BuildContext context, StateSetter setState) {
+              update = setState;
+              return ApMotionTransform(
+                offset: offset,
+                turns: 0,
+                duration: const Duration(milliseconds: 200),
+                child: const SizedBox(key: targetKey, width: 40, height: 40),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+    final double start = tester.getTopLeft(find.byKey(targetKey)).dx;
+
+    update(() => offset = const Offset(0.5, 0));
+    await tester.pump();
+    expect(tester.getTopLeft(find.byKey(targetKey)).dx, start);
+
+    await tester.pump(const Duration(milliseconds: 100));
+    final double middle = tester.getTopLeft(find.byKey(targetKey)).dx;
+    expect(middle, greaterThan(start));
+    expect(middle, lessThan(start + 20));
+
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(find.byKey(targetKey)).dx,
+      closeTo(start + 20, 0.1),
+    );
+  });
+
+  testWidgets('motion transform resolves immediately for reduced motion', (
+    WidgetTester tester,
+  ) async {
+    Offset offset = Offset.zero;
+    late StateSetter update;
+    const Key targetKey = ValueKey<String>('reduced-motion-target');
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MediaQuery(
+          data: const MediaQueryData(disableAnimations: true),
+          child: Center(
+            child: StatefulBuilder(
+              builder: (BuildContext context, StateSetter setState) {
+                update = setState;
+                return ApMotionTransform(
+                  offset: offset,
+                  turns: 0.125,
+                  duration: const Duration(milliseconds: 200),
+                  child: const SizedBox(key: targetKey, width: 40, height: 40),
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    final double start = tester.getTopLeft(find.byKey(targetKey)).dx;
+
+    update(() => offset = const Offset(0.5, 0));
+    await tester.pump();
+
+    expect(
+      tester.getTopLeft(find.byKey(targetKey)).dx,
+      closeTo(start + 20, 0.1),
+    );
+    expect(tester.hasRunningAnimations, isFalse);
+  });
 }

@@ -4,8 +4,10 @@ import type {
   ChildProfileProjection,
   CreateFamilyResult,
   FamilyInviteProjection,
+  FamilyDirectoryProjection,
   FamilyMemberProjection,
-  FamilyProjection
+  FamilyProjection,
+  SharedDeviceModeProjection
 } from "@active-playbook/domain";
 import { describe, expect, it, vi } from "vitest";
 import { HmacIdentityDigester } from "../src/identity/identity.crypto.js";
@@ -66,6 +68,24 @@ const childProjection: ChildProfileProjection = {
   status: "ACTIVE",
   version: 1
 };
+const directoryProjection: FamilyDirectoryProjection = {
+  family_id: createResult.family_id,
+  members: [memberProjection],
+  pending_invitations: [inviteProjection],
+  can_invite: true
+};
+const sharedDeviceProjection: SharedDeviceModeProjection = {
+  mode_id: "75000000-0000-4000-8000-000000000021",
+  family_id: createResult.family_id,
+  device_id: "76000000-0000-4000-8000-000000000021",
+  state: "ADULT_READY",
+  parent_mode_expires_at: null,
+  offline_authorization: null,
+  parent_inactivity_seconds: 300,
+  access: "CONFIGURE",
+  version: 1,
+  authorization_version: 1
+};
 
 const createRepository = (): HouseholdRepository => ({
   createFamily: vi.fn(() => Promise.resolve(createResult)),
@@ -79,6 +99,7 @@ const createRepository = (): HouseholdRepository => ({
     Promise.resolve<FamilyInviteProjection>({ ...inviteProjection, state: "REVOKED" })
   ),
   listFamilyMembers: vi.fn(() => Promise.resolve([memberProjection])),
+  getFamilyDirectory: vi.fn(() => Promise.resolve(directoryProjection)),
   updateFamilyMember: vi.fn(() => Promise.resolve(memberProjection)),
   revokeFamilyMember: vi.fn(() =>
     Promise.resolve({
@@ -89,9 +110,30 @@ const createRepository = (): HouseholdRepository => ({
   ),
   createChildProfile: vi.fn(() => Promise.resolve(childProjection)),
   getChildProfile: vi.fn(() => Promise.resolve(childProjection)),
+  listChildProfiles: vi.fn(() => Promise.resolve([childProjection])),
   updateChildProfile: vi.fn(() => Promise.resolve({ ...childProjection, version: 2 })),
   archiveChildProfile: vi.fn(() =>
     Promise.resolve({ ...childProjection, status: "ARCHIVED" as const, version: 2 })
+  ),
+  getSharedDeviceMode: vi.fn(() => Promise.resolve(sharedDeviceProjection)),
+  enableSharedDeviceMode: vi.fn(() => Promise.resolve(sharedDeviceProjection)),
+  enterSharedDeviceParentMode: vi.fn(() =>
+    Promise.resolve<SharedDeviceModeProjection>({
+      ...sharedDeviceProjection,
+      state: "PARENT_MODE",
+      parent_mode_expires_at: "2026-07-22T10:05:00.000Z",
+      version: 2
+    })
+  ),
+  exitSharedDeviceParentMode: vi.fn(() =>
+    Promise.resolve({ ...sharedDeviceProjection, version: 3 })
+  ),
+  disableSharedDeviceMode: vi.fn(() =>
+    Promise.resolve<SharedDeviceModeProjection>({
+      ...sharedDeviceProjection,
+      state: "DISABLED",
+      version: 4
+    })
   )
 });
 
@@ -272,5 +314,28 @@ describe("HouseholdService", () => {
       allowed: false,
       reason: "RECENT_AUTH_REQUIRED"
     });
+  });
+
+  it("binds shared-device disable to an Owner step-up intent", async () => {
+    const repository = createRepository();
+    const service = new HouseholdService(repository, clock, digester);
+
+    await service.disableSharedDeviceMode(
+      actor,
+      projection.family_id,
+      {
+        device_id: sharedDeviceProjection.device_id,
+        expected_version: 3,
+        step_up_intent_id: "77000000-0000-4000-8000-000000000021"
+      },
+      command
+    );
+
+    expect(repository.disableSharedDeviceMode).toHaveBeenCalledWith(
+      expect.objectContaining({
+        stepUpIntentId: "77000000-0000-4000-8000-000000000021",
+        actionDigest: digester.digest("step-up:SHARED_DEVICE_DISABLE")
+      })
+    );
   });
 });

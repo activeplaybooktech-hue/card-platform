@@ -1,0 +1,2849 @@
+openapi: 3.1.1
+info:
+  title: Dynamic Phygital Knowledge Card Platform API
+  version: 1.2.0
+  description: Contract revision 1.2.0 additively completes the approved Identity/Household directory, ChildProfile collection, in-app security alert, account preference and Shared Household Device Mode boundaries. Platform API 1.1 remains available during rollout.
+servers:
+- url: https://api.example.vn
+  description: Production placeholder
+security:
+- bearerAuth: []
+tags:
+- name: Identity
+- name: Family
+- name: Security
+- name: Commerce
+- name: Entitlement
+- name: Runtime
+- name: Operator
+- name: Review
+- name: Factory
+- name: Physical
+- name: Twin
+- name: Release
+- name: Support
+- name: Privacy
+paths:
+  /v1/families:
+    post:
+      summary: Tạo gia đình
+      operationId: createFamily
+      tags:
+      - Family
+      responses:
+        '201':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  family_id:
+                    type: string
+                    format: uuid
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                display_name:
+                  type: string
+                  maxLength: 120
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/child-profiles:
+    post:
+      deprecated: true
+      description: Legacy create operation. New clients use /v1/families/{familyId}/child-profiles so language_mode is explicit.
+      summary: Tạo hồ sơ trẻ tối thiểu
+      operationId: createChildProfile
+      tags:
+      - Family
+      responses:
+        '201':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  child_profile_id:
+                    type: string
+                    format: uuid
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - family_id
+              - age_band
+              properties:
+                family_id:
+                  type: string
+                  format: uuid
+                nickname:
+                  type: string
+                  maxLength: 80
+                age_band: &id002
+                  type: string
+                  enum:
+                  - 0_5_MONTHS
+                  - 6_11_MONTHS
+                  - 12_17_MONTHS
+                  - 18_23_MONTHS
+                  - 24_35_MONTHS
+                  - 36_47_MONTHS
+                  - 48_59_MONTHS
+                language_mode: &id003
+                  type: string
+                  enum:
+                  - VI
+                  - BRIDGE_VI_EN
+                  - EN
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/catalog:
+    get:
+      summary: Xem danh mục đã phát hành
+      operationId: listCatalog
+      tags:
+      - Commerce
+      responses:
+        '200':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/orders:
+    post:
+      summary: Tạo đơn hàng
+      operationId: createOrder
+      tags:
+      - Commerce
+      responses:
+        '201':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  order_id: &id001
+                    type: string
+                    minLength: 3
+                    maxLength: 120
+                    pattern: ^[A-Z0-9][A-Z0-9._:-]+$
+                  payment_url:
+                    type: string
+                    format: uri
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - product_ids
+              - buyer_account_id
+              properties:
+                product_ids:
+                  type: array
+                  minItems: 1
+                  items: *id001
+                buyer_account_id:
+                  type: string
+                  format: uuid
+                shipping_address_id:
+                  type: string
+                  format: uuid
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/payments/payos/webhook:
+    post:
+      summary: Nhận webhook payOS có chữ ký
+      operationId: receivePayOSWebhook
+      tags:
+      - Commerce
+      responses:
+        '200':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accepted:
+                    type: boolean
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/packs/activate:
+    post:
+      summary: Kích hoạt pack bằng mã riêng
+      operationId: activatePack
+      tags:
+      - Entitlement
+      responses:
+        '201':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/entitlement'
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - activation_code
+              - account_id
+              properties:
+                activation_code:
+                  type: string
+                  minLength: 8
+                  maxLength: 128
+                account_id:
+                  type: string
+                  format: uuid
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/entitlements:
+    get:
+      summary: Liệt kê quyền đang có
+      operationId: listEntitlements
+      tags:
+      - Entitlement
+      responses:
+        '200':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/entitlement'
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/content-packs/{packId}/manifest:
+    get:
+      summary: Lấy manifest pack ngoại tuyến
+      operationId: getContentPackManifest
+      tags:
+      - Runtime
+      responses:
+        '200':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/content_pack_manifest'
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      parameters:
+      - name: packId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 3
+          maxLength: 160
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/card-combinations/resolve:
+    post:
+      summary: Phân giải tổ hợp thẻ
+      operationId: resolveCardCombination
+      tags:
+      - Runtime
+      responses:
+        '200':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - resolution_type
+                properties:
+                  resolution_type:
+                    type: string
+                    enum:
+                    - FACTUAL
+                    - CONTEXTUAL
+                    - IMAGINARY
+                    - UNRESOLVED
+                    - SAFETY_BLOCKED
+                  episode_id:
+                    anyOf:
+                    - *id001
+                    - type: 'null'
+                  caregiver_prompt_vi:
+                    type: string
+                  fallback_type:
+                    type: string
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - physical_card_ids
+              - age_band
+              - language_mode
+              properties:
+                physical_card_ids:
+                  type: array
+                  minItems: 1
+                  maxItems: 6
+                  items: *id001
+                age_band: *id002
+                language_mode: *id003
+                offline_release_id:
+                  anyOf:
+                  - *id001
+                  - type: 'null'
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/sessions:
+    post:
+      summary: Bắt đầu phiên chơi-học
+      operationId: createSession
+      tags:
+      - Runtime
+      responses:
+        '201':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  session_id: *id001
+                  state:
+                    type: string
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/session_plan'
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/sessions/{sessionId}/events:
+    post:
+      summary: Ghi sự kiện phiên tối thiểu
+      operationId: appendSessionEvent
+      tags:
+      - Runtime
+      responses:
+        '202':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accepted:
+                    type: boolean
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/session_event'
+      parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 3
+          maxLength: 160
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/topics:
+    post:
+      summary: Tạo topic nội bộ
+      operationId: createTopic
+      tags:
+      - Operator
+      responses:
+        '201':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/card-masters:
+    post:
+      summary: Tạo Card Master draft
+      operationId: createCardMaster
+      tags:
+      - Operator
+      responses:
+        '201':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/card_master'
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/card_master'
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/card-masters/{cardMasterId}/submit-review:
+    post:
+      summary: Gửi Card Master sang review
+      operationId: submitCardMasterReview
+      tags:
+      - Operator
+      responses:
+        '202':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - expected_version
+              properties:
+                expected_version:
+                  type: integer
+                  minimum: 1
+      parameters:
+      - name: cardMasterId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 3
+          maxLength: 160
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/reviews:
+    post:
+      summary: Ghi quyết định review có thẩm quyền
+      operationId: createReviewDecision
+      tags:
+      - Review
+      responses:
+        '201':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/review_decision'
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/review_decision'
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/visual-briefs/{visualBriefId}/generations:
+    post:
+      summary: Tạo job sinh ảnh
+      operationId: generateVisualCandidates
+      tags:
+      - Factory
+      responses:
+        '202':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/generation_job'
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - candidate_count
+              - provider_policy
+              - budget_limit_usd
+              properties:
+                candidate_count:
+                  type: integer
+                  minimum: 1
+                  maximum: 12
+                provider_policy:
+                  type: string
+                budget_limit_usd:
+                  type: number
+                  minimum: 0
+      parameters:
+      - name: visualBriefId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 3
+          maxLength: 160
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/dynamic-episodes/{episodeId}/generations:
+    post:
+      summary: Tạo job sinh/renderepisode
+      operationId: generateDynamicEpisode
+      tags:
+      - Factory
+      responses:
+        '202':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/generation_job'
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - motion_spec_id
+              - candidate_count
+              - budget_limit_usd
+              properties:
+                motion_spec_id: *id001
+                candidate_count:
+                  type: integer
+                  minimum: 1
+                  maximum: 12
+                budget_limit_usd:
+                  type: number
+                  minimum: 0
+                provider_policy:
+                  type: string
+      parameters:
+      - name: episodeId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 3
+          maxLength: 160
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/generation-jobs/{jobId}:
+    get:
+      summary: Xem trạng thái job
+      operationId: getGenerationJob
+      tags:
+      - Factory
+      responses:
+        '200':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/generation_job'
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 3
+          maxLength: 160
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/generation-jobs/{jobId}/cancel:
+    post:
+      summary: Hủy job khi còn cho phép
+      operationId: cancelGenerationJob
+      tags:
+      - Factory
+      responses:
+        '202':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/generation_job'
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 3
+          maxLength: 160
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/visual-masters/{visualMasterId}/derivatives:
+    post:
+      summary: Sinh derivative xác định
+      operationId: buildVisualDerivatives
+      tags:
+      - Factory
+      responses:
+        '202':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  job_id: *id001
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                targets:
+                  type: array
+                  items:
+                    type: string
+      parameters:
+      - name: visualMasterId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 3
+          maxLength: 160
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/physical-editions/{editionId}/proofs:
+    post:
+      summary: Sinh proof thẻ vật lý
+      operationId: buildPhysicalProof
+      tags:
+      - Physical
+      responses:
+        '202':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  job_id: *id001
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - template_id
+              properties:
+                template_id: *id001
+      parameters:
+      - name: editionId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 3
+          maxLength: 160
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/twin-manifests/{twinId}/validate:
+    post:
+      summary: Chạy Twin Validation
+      operationId: validateTwinManifest
+      tags:
+      - Twin
+      responses:
+        '202':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  report_asset_id: *id001
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                strict:
+                  type: boolean
+      parameters:
+      - name: twinId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 3
+          maxLength: 160
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/releases:
+    post:
+      summary: Tạo release draft
+      operationId: createRelease
+      tags:
+      - Release
+      responses:
+        '201':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/release_manifest'
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/release_manifest'
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/releases/{releaseId}/approve:
+    post:
+      summary: Phê duyệt release - human only
+      operationId: approveRelease
+      tags:
+      - Release
+      responses:
+        '200':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/release_manifest'
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - expected_version
+              properties:
+                expected_version:
+                  type: integer
+                  minimum: 1
+      parameters:
+      - name: releaseId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 3
+          maxLength: 160
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/releases/{releaseId}/publish:
+    post:
+      summary: Thực thi phát hành đã được duyệt
+      operationId: publishRelease
+      tags:
+      - Release
+      responses:
+        '202':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/release_manifest'
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - approval_id
+              properties:
+                approval_id: *id001
+      parameters:
+      - name: releaseId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 3
+          maxLength: 160
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/releases/{releaseId}/rollback:
+    post:
+      summary: Rollback release
+      operationId: rollbackRelease
+      tags:
+      - Release
+      responses:
+        '202':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  workflow_id: *id001
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - target_release_id
+              - reason
+              properties:
+                target_release_id: *id001
+                reason:
+                  type: string
+                  maxLength: 1000
+      parameters:
+      - name: releaseId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 3
+          maxLength: 160
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/support/tickets:
+    post:
+      summary: Tạo yêu cầu hỗ trợ
+      operationId: createSupportTicket
+      tags:
+      - Support
+      responses:
+        '201':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ticket_id: *id001
+                  status:
+                    type: string
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - category
+              - description
+              properties:
+                category:
+                  type: string
+                  enum:
+                  - TECHNICAL
+                  - CONTENT
+                  - PHYSICAL_DAMAGE
+                  - REPLACEMENT
+                  - REFUND
+                  - PRIVACY
+                  - SAFETY
+                description:
+                  type: string
+                  maxLength: 4000
+                subject_id:
+                  type: string
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/privacy/requests:
+    post:
+      summary: Tạo yêu cầu quyền dữ liệu
+      operationId: createPrivacyRequest
+      tags:
+      - Privacy
+      responses:
+        '201':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  request_id: *id001
+                  status:
+                    type: string
+        '400':
+          description: Yêu cầu không hợp lệ
+        '401':
+          description: Chưa xác thực
+        '403':
+          description: Không đủ quyền
+        '409':
+          description: Xung đột phiên bản hoặc idempotency
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - request_type
+              properties:
+                request_type:
+                  type: string
+                  enum:
+                  - ACCESS
+                  - RECTIFY
+                  - DELETE
+                  - RESTRICT
+                  - WITHDRAW_CONSENT
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      - $ref: '#/components/parameters/CorrelationId'
+  /v1/me:
+    get:
+      summary: Get the current adult account projection
+      operationId: getCurrentAdult
+      tags: [Identity]
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Current adult projection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdultMe'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/me/permissions:
+    get:
+      summary: Get effective Identity/Household command permissions
+      operationId: getCurrentPermissions
+      tags: [Identity, Security]
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Effective permission projection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PermissionProjection'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/me/families:
+    get:
+      summary: List Households visible to the current adult
+      operationId: listCurrentAdultFamilies
+      tags: [Family]
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Household summaries
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 5
+                items:
+                  $ref: '#/components/schemas/FamilySummary'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/auth/challenges:
+    post:
+      summary: Request a provider-neutral adult authentication challenge
+      operationId: requestAdultAuthChallenge
+      tags: [Identity]
+      security: []
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthChallengeRequest'
+      responses:
+        '202':
+          description: Uniform acknowledgement; never confirms account existence
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthChallengeAcknowledgement'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /v1/auth/challenges/{challengeId}/verify:
+    post:
+      summary: Verify a purpose-bound adult authentication challenge
+      operationId: verifyAdultAuthChallenge
+      tags: [Identity]
+      security: []
+      parameters:
+      - $ref: '#/components/parameters/ChallengeId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthChallengeVerification'
+      responses:
+        '200':
+          description: Challenge verified
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSessionResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '410':
+          $ref: '#/components/responses/Gone'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /v1/auth/step-up-intents:
+    post:
+      summary: Create a purpose-bound recent-auth intent
+      operationId: createStepUpIntent
+      tags: [Identity, Security]
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StepUpIntentRequest'
+      responses:
+        '201':
+          description: Step-up intent created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StepUpIntent'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/account-recovery/{recoveryId}/complete:
+    post:
+      summary: Complete verified account recovery
+      operationId: completeAccountRecovery
+      tags: [Identity]
+      security: []
+      parameters:
+      - $ref: '#/components/parameters/RecoveryId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [verification_reference, expected_version]
+              properties:
+                verification_reference:
+                  type: string
+                  format: uuid
+                expected_version:
+                  type: integer
+                  minimum: 1
+      responses:
+        '200':
+          description: Recovery completed and affected sessions rotated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSessionResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '410':
+          $ref: '#/components/responses/Gone'
+  /v1/me/authentication-factors:
+    post:
+      summary: Add an approved authentication factor
+      operationId: addAuthenticationFactor
+      tags: [Identity, Security]
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [factor_type, step_up_intent_id, expected_version]
+              properties:
+                factor_type:
+                  type: string
+                  enum: [PASSKEY, EMAIL_OTP]
+                step_up_intent_id:
+                  type: string
+                  format: uuid
+                expected_version:
+                  type: integer
+                  minimum: 1
+      responses:
+        '201':
+          description: Factor added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionedCommandResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/me/devices:
+    get:
+      summary: List minimal metadata for the current adult devices
+      operationId: listCurrentAdultDevices
+      tags: [Identity, Security]
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Device projections
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Device'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      summary: Register or trust the current installation
+      operationId: registerCurrentAdultDevice
+      tags: [Identity, Security]
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterDeviceRequest'
+      responses:
+        '201':
+          description: Device registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/me/devices/{deviceId}/revoke:
+    post:
+      summary: Revoke a device and its refresh/offline authorization paths
+      operationId: revokeCurrentAdultDevice
+      tags: [Identity, Security]
+      parameters:
+      - $ref: '#/components/parameters/DeviceId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RevokeRequest'
+      responses:
+        '200':
+          description: Device revoked or identical command replayed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionedCommandResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/me/sessions:
+    get:
+      summary: List sessions for the current adult
+      operationId: listCurrentAdultSessions
+      tags: [Identity, Security]
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Session projections
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdultSession'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/me/sessions/current/revoke:
+    post:
+      summary: End the current session
+      operationId: revokeCurrentSession
+      tags: [Identity]
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      responses:
+        '200':
+          description: Current session ended
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionedCommandResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/me/sessions/{sessionId}/revoke:
+    post:
+      summary: Revoke another session
+      operationId: revokeCurrentAdultSession
+      tags: [Identity, Security]
+      parameters:
+      - $ref: '#/components/parameters/SessionId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RevokeRequest'
+      responses:
+        '200':
+          description: Session revoked or identical command replayed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionedCommandResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/me/sessions/revoke-all:
+    post:
+      summary: Revoke all refresh paths for the current adult
+      operationId: revokeAllCurrentAdultSessions
+      tags: [Identity, Security]
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RevokeRequest'
+      responses:
+        '200':
+          description: Sessions revoked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionedCommandResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/families/{familyId}:
+    get:
+      summary: Get an authorized Household projection
+      operationId: getFamily
+      tags: [Family]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Household projection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Family'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    patch:
+      summary: Update optional Household display settings
+      operationId: updateFamily
+      tags: [Family]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFamilyRequest'
+      responses:
+        '200':
+          description: Household updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Family'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/families/{familyId}/invites:
+    post:
+      summary: Invite one adult with explicit role and child scope
+      operationId: createFamilyInvite
+      tags: [Family]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFamilyInviteRequest'
+      responses:
+        '201':
+          description: Invite created; no membership has been granted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FamilyInvite'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/family-invites/{inviteId}:
+    get:
+      summary: Get a purpose-bound invitation preview
+      operationId: getFamilyInvite
+      tags: [Family]
+      parameters:
+      - $ref: '#/components/parameters/InviteId'
+      - $ref: '#/components/parameters/InviteProof'
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Minimal invitation preview
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FamilyInvite'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '410':
+          $ref: '#/components/responses/Gone'
+  /v1/family-invites/{inviteId}/accept:
+    post:
+      summary: Accept a one-time family invitation
+      operationId: acceptFamilyInvite
+      tags: [Family]
+      parameters:
+      - $ref: '#/components/parameters/InviteId'
+      - $ref: '#/components/parameters/InviteProof'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      responses:
+        '200':
+          description: Membership created atomically with invitation consumption
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FamilyMember'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '410':
+          $ref: '#/components/responses/Gone'
+  /v1/family-invites/{inviteId}/decline:
+    post:
+      summary: Decline a one-time family invitation
+      operationId: declineFamilyInvite
+      tags: [Family]
+      parameters:
+      - $ref: '#/components/parameters/InviteId'
+      - $ref: '#/components/parameters/InviteProof'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      responses:
+        '200':
+          description: Invitation declined
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FamilyInvite'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '410':
+          $ref: '#/components/responses/Gone'
+  /v1/families/{familyId}/members:
+    get:
+      summary: List the permitted membership projection
+      operationId: listFamilyMembers
+      tags: [Family]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Family members
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FamilyMember'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /v1/families/{familyId}/members/{memberId}:
+    patch:
+      summary: Change a non-owner membership role or child scope
+      operationId: updateFamilyMember
+      tags: [Family]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/MemberId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFamilyMemberRequest'
+      responses:
+        '200':
+          description: Membership updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FamilyMember'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/families/{familyId}/members/{memberId}/revoke:
+    post:
+      summary: Revoke a non-owner membership
+      operationId: revokeFamilyMember
+      tags: [Family, Security]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/MemberId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RevokeRequest'
+      responses:
+        '200':
+          description: Membership and related authorization revoked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionedCommandResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/families/{familyId}/ownership-transfers:
+    post:
+      summary: Initiate an ownership transfer for target acceptance
+      operationId: initiateFamilyOwnershipTransfer
+      tags: [Family, Security]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OwnershipTransferRequest'
+      responses:
+        '201':
+          description: Pending transfer created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnershipTransfer'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/families/{familyId}/ownership-transfers/{transferId}/accept:
+    post:
+      summary: Accept and atomically commit an ownership transfer
+      operationId: acceptFamilyOwnershipTransfer
+      tags: [Family, Security]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/TransferId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      responses:
+        '200':
+          description: Ownership transferred
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnershipTransfer'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '410':
+          $ref: '#/components/responses/Gone'
+  /v1/families/{familyId}/child-profiles:
+    get:
+      summary: List minimal ChildProfiles visible to the current adult
+      operationId: listFamilyChildProfiles
+      tags: [Household]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Minimal active ChildProfile collection filtered by server-side scope
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ChildProfile'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      summary: Create a minimal dependent child profile
+      operationId: createFamilyChildProfile
+      tags: [Family]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateChildProfileRequest'
+      responses:
+        '201':
+          description: Child profile created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChildProfile'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+  /v1/families/{familyId}/child-profiles/{childProfileId}:
+    get:
+      summary: Get an authorized minimal child profile
+      operationId: getFamilyChildProfile
+      tags: [Family]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/ChildProfileId'
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Minimal child profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChildProfile'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    patch:
+      summary: Update allowlisted child profile fields
+      operationId: updateFamilyChildProfile
+      tags: [Family]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/ChildProfileId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateChildProfileRequest'
+      responses:
+        '200':
+          description: Child profile updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChildProfile'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+  /v1/families/{familyId}/child-profiles/{childProfileId}/archive:
+    post:
+      summary: Archive a child profile without deleting audit/history
+      operationId: archiveFamilyChildProfile
+      tags: [Family]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/ChildProfileId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expected_version]
+              properties:
+                expected_version:
+                  type: integer
+                  minimum: 1
+      responses:
+        '200':
+          description: Child profile archived
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChildProfile'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/families/{familyId}/directory:
+    get:
+      summary: List Household members and pending invitations for administration
+      operationId: getFamilyDirectory
+      tags: [Household]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Minimal member and pending-invitation projection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FamilyDirectory'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /v1/me/security-alerts/{alertId}:
+    get:
+      summary: Read one in-app new-device security alert
+      operationId: getCurrentAdultSecurityAlert
+      tags: [Identity, Security]
+      parameters:
+      - $ref: '#/components/parameters/AlertId'
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Security alert projection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecurityAlert'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/me/security-alerts/{alertId}/acknowledge:
+    post:
+      summary: Mark an in-app security alert as seen
+      operationId: acknowledgeCurrentAdultSecurityAlert
+      tags: [Identity, Security]
+      parameters:
+      - $ref: '#/components/parameters/AlertId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expected_version]
+              properties:
+                expected_version: {type: integer, minimum: 1}
+      responses:
+        '200':
+          description: Committed acknowledgement
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecurityAlert'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/me/preferences:
+    get:
+      summary: Read synchronized adult-account application preferences
+      operationId: getCurrentAdultPreferences
+      tags: [Identity]
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Account preferences
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountPreferences'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      summary: Save synchronized adult-account application preferences
+      operationId: saveCurrentAdultPreferences
+      tags: [Identity]
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveAccountPreferencesRequest'
+      responses:
+        '200':
+          description: Committed account preferences
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountPreferences'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/families/{familyId}/shared-device-mode:
+    get:
+      summary: Read Shared Household Device Mode for one registered device
+      operationId: getFamilySharedDeviceMode
+      tags: [Household, Security]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/DeviceIdQuery'
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Current shared-mode projection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SharedDeviceMode'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/families/{familyId}/shared-device-mode/enable:
+    post:
+      summary: Enable Shared Household Device Mode as the Household Owner
+      operationId: enableFamilySharedDeviceMode
+      tags: [Household, Security]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [device_id]
+              properties:
+                device_id: {type: string, format: uuid}
+      responses:
+        '201':
+          description: Shared mode enabled in adult-ready state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SharedDeviceMode'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/families/{familyId}/shared-device-mode/enter-parent-mode:
+    post:
+      summary: Enter Parent Mode as the independently authenticated current adult
+      operationId: enterFamilySharedDeviceParentMode
+      tags: [Household, Security]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SharedDeviceModeCommand'
+      responses:
+        '200':
+          description: Parent Mode entered until the server-provided expiry
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SharedDeviceMode'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/families/{familyId}/shared-device-mode/exit-parent-mode:
+    post:
+      summary: Lock Parent Mode and return to the shared surface
+      operationId: exitFamilySharedDeviceParentMode
+      tags: [Household, Security]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SharedDeviceModeCommand'
+      responses:
+        '200':
+          description: Parent Mode locked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SharedDeviceMode'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/families/{familyId}/shared-device-mode/disable:
+    post:
+      summary: Disable Shared Household Device Mode as the Household Owner
+      operationId: disableFamilySharedDeviceMode
+      tags: [Household, Security]
+      parameters:
+      - $ref: '#/components/parameters/FamilyId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+              - $ref: '#/components/schemas/SharedDeviceModeCommand'
+              - type: object
+                required: [step_up_intent_id]
+                properties:
+                  step_up_intent_id: {type: string, format: uuid}
+      responses:
+        '200':
+          description: Shared mode disabled
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SharedDeviceMode'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /v1/support/owner-recovery-cases:
+    post:
+      summary: Open a verified lost-owner recovery case; Support cannot execute transfer
+      operationId: createOwnerRecoveryCase
+      tags: [Support, Security]
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [family_id, evidence_references, reason]
+              properties:
+                family_id:
+                  type: string
+                  format: uuid
+                evidence_references:
+                  type: array
+                  minItems: 1
+                  maxItems: 10
+                  items:
+                    type: string
+                    format: uuid
+                reason:
+                  type: string
+                  minLength: 10
+                  maxLength: 1000
+      responses:
+        '201':
+          description: Case opened for dual approval
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionedCommandResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /v1/break-glass/grants:
+    post:
+      summary: Request a scoped time-bound break-glass grant
+      operationId: requestBreakGlassGrant
+      tags: [Security]
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CommandCorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BreakGlassGrantRequest'
+      responses:
+        '201':
+          description: Pending grant; inactive until independent approval
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BreakGlassGrant'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+components:
+  schemas:
+    card_master:
+      $ref: ../schemas/card-master.schema.json
+    visual_brief:
+      $ref: ../schemas/visual-brief.schema.json
+    motion_spec:
+      $ref: ../schemas/motion-spec.schema.json
+    dynamic_episode:
+      $ref: ../schemas/dynamic-episode.schema.json
+    physical_card:
+      $ref: ../schemas/physical-card.schema.json
+    twin_manifest:
+      $ref: ../schemas/twin-manifest.schema.json
+    session_plan:
+      $ref: ../schemas/session-plan.schema.json
+    session_event:
+      $ref: ../schemas/session-event.schema.json
+    content_pack_manifest:
+      $ref: ../schemas/content-pack-manifest.schema.json
+    generation_job:
+      $ref: ../schemas/generation-job.schema.json
+    release_manifest:
+      $ref: ../schemas/release-manifest.schema.json
+    entitlement:
+      $ref: ../schemas/entitlement.schema.json
+    review_decision:
+      $ref: ../schemas/review-decision.schema.json
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message, correlation_id]
+      properties:
+        code:
+          type: string
+          enum: [AUTH_ACCOUNT_CONFLICT, AUTH_INVALID_CREDENTIALS, AUTH_OTP_EXPIRED, AUTH_OTP_REPLAYED, AUTH_RECENT_LOGIN_REQUIRED, AUTH_RECOVERY_CONFLICT, AUDIT_WRITE_FAILED, CHILD_PROFILE_MINIMUM_DATA, DEVICE_ALREADY_REVOKED, DEVICE_LIMIT_REACHED, FAMILY_ACCESS_DENIED, FAMILY_CHILD_SCOPE_INVALID, FAMILY_INVITE_ALREADY_USED, FAMILY_INVITE_EXPIRED, FAMILY_INVITE_REVOKED, FAMILY_LAST_OWNER_REQUIRED, FAMILY_MEMBER_LIMIT, IDEMPOTENCY_KEY_REUSED, RATE_LIMITED, RESOURCE_NOT_FOUND, SECURITY_ALERT_ALREADY_ACKNOWLEDGED, SERVICE_PERMISSION_DENIED, SESSION_ALREADY_REVOKED, SESSION_REVOKED, SHARED_DEVICE_MODE_DISABLED, SHARED_DEVICE_MODE_POLICY_DENIED, SHARED_DEVICE_NO_ELIGIBLE_ADULT, SHARED_DEVICE_STATE_CONFLICT, STALE_RESOURCE_VERSION]
+        message:
+          type: string
+          maxLength: 300
+        correlation_id:
+          type: string
+          format: uuid
+        retry_after_seconds:
+          type: integer
+          minimum: 1
+        current_version:
+          type: integer
+          minimum: 1
+    AdultMe:
+      type: object
+      additionalProperties: false
+      required: [account_id, status, authorization_version, version]
+      properties:
+        account_id: {type: string, format: uuid}
+        display_name: {type: [string, 'null'], maxLength: 120}
+        locale: {type: string, maxLength: 16}
+        status: {type: string, enum: [ACTIVE, SUSPENDED, CLOSED]}
+        authorization_version: {type: integer, minimum: 1}
+        version: {type: integer, minimum: 1}
+    PermissionProjection:
+      type: object
+      additionalProperties: false
+      required: [policy_version, permissions]
+      properties:
+        policy_version: {type: string, const: IH-SEC-1.0.0}
+        permissions:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [command_id, decision]
+            properties:
+              command_id: {type: string, maxLength: 100}
+              decision: {type: string, enum: [ALLOW, LIMITED, DENY]}
+              guard: {type: string, maxLength: 300}
+    FamilySummary:
+      type: object
+      additionalProperties: false
+      required: [family_id, role, version, authorization_version]
+      properties:
+        family_id: {type: string, format: uuid}
+        display_name: {type: [string, 'null'], maxLength: 120}
+        role: {type: string, enum: [ACCOUNT_OWNER, FAMILY_ADMIN, CAREGIVER]}
+        version: {type: integer, minimum: 1}
+        authorization_version: {type: integer, minimum: 1}
+    Family:
+      type: object
+      additionalProperties: false
+      required: [family_id, role, owner_account_id, version, authorization_version]
+      properties:
+        family_id: {type: string, format: uuid}
+        display_name: {type: [string, 'null'], maxLength: 120}
+        role: {type: string, enum: [ACCOUNT_OWNER, FAMILY_ADMIN, CAREGIVER]}
+        owner_account_id: {type: string, format: uuid}
+        version: {type: integer, minimum: 1}
+        authorization_version: {type: integer, minimum: 1}
+    UpdateFamilyRequest:
+      type: object
+      additionalProperties: false
+      required: [expected_version]
+      properties:
+        display_name: {type: [string, 'null'], maxLength: 120}
+        expected_version: {type: integer, minimum: 1}
+    AuthChallengeRequest:
+      type: object
+      additionalProperties: false
+      required: [purpose, method, subject]
+      properties:
+        purpose: {type: string, enum: [REGISTER, LOGIN, RECOVERY, STEP_UP]}
+        method: {type: string, enum: [PASSKEY, EMAIL_OTP]}
+        subject: {type: string, minLength: 3, maxLength: 320}
+    AuthChallengeAcknowledgement:
+      type: object
+      additionalProperties: false
+      required: [challenge_id, expires_at, accepted]
+      properties:
+        challenge_id: {type: string, format: uuid}
+        expires_at: {type: string, format: date-time}
+        accepted: {type: boolean, const: true}
+    AuthChallengeVerification:
+      type: object
+      additionalProperties: false
+      required: [proof]
+      properties:
+        proof: {type: string, minLength: 1, maxLength: 4096, writeOnly: true}
+        subject:
+          type: string
+          minLength: 3
+          maxLength: 320
+          description: Required by email OTP providers and matched to the requested challenge.
+    AuthSessionResult:
+      type: object
+      additionalProperties: false
+      required: [account_id, session_id, authorization_version]
+      properties:
+        account_id: {type: string, format: uuid}
+        session_id: {type: string, format: uuid}
+        authorization_version: {type: integer, minimum: 1}
+        access_token:
+          type: string
+          minLength: 32
+          maxLength: 256
+          writeOnly: true
+          description: Opaque Core API credential returned only when a new session is issued.
+        expires_at: {type: string, format: date-time}
+    StepUpIntentRequest:
+      type: object
+      additionalProperties: false
+      required: [purpose, return_intent]
+      properties:
+        purpose: {type: string, enum: [RECOVERY, FACTOR_CHANGE, OWNER_TRANSFER, REVOKE_ALL, MEMBER_CHANGE, CHILD_ARCHIVE, DEVICE_REVOKE, SESSION_REVOKE, SHARED_DEVICE_DISABLE]}
+        return_intent: {type: string, minLength: 1, maxLength: 500}
+    StepUpIntent:
+      type: object
+      additionalProperties: false
+      required: [step_up_intent_id, purpose, expires_at, methods]
+      properties:
+        step_up_intent_id: {type: string, format: uuid}
+        purpose: {type: string}
+        expires_at: {type: string, format: date-time}
+        methods:
+          type: array
+          items: {type: string, enum: [PASSKEY, EMAIL_OTP]}
+    Device:
+      type: object
+      additionalProperties: false
+      required: [device_id, platform, trust_state, version, authorization_version]
+      properties:
+        device_id: {type: string, format: uuid}
+        display_name: {type: [string, 'null'], maxLength: 80}
+        platform: {type: string, enum: [IOS, ANDROID, WEB]}
+        app_version: {type: string, maxLength: 40}
+        trust_state: {type: string, enum: [UNTRUSTED, TRUST_PENDING, TRUSTED, REVOKED]}
+        last_seen_at: {type: [string, 'null'], format: date-time}
+        version: {type: integer, minimum: 1}
+        authorization_version: {type: integer, minimum: 1}
+    RegisterDeviceRequest:
+      type: object
+      additionalProperties: false
+      required: [installation_reference, platform, app_version]
+      properties:
+        installation_reference: {type: string, minLength: 16, maxLength: 256, writeOnly: true}
+        platform: {type: string, enum: [IOS, ANDROID, WEB]}
+        app_version: {type: string, minLength: 1, maxLength: 40}
+        display_name: {type: [string, 'null'], maxLength: 80}
+        integrity_result_reference: {type: [string, 'null'], format: uuid}
+    AdultSession:
+      type: object
+      additionalProperties: false
+      required: [session_id, state, issued_at, expires_at, authorization_version, version]
+      properties:
+        session_id: {type: string, format: uuid}
+        device_id: {type: [string, 'null'], format: uuid}
+        state: {type: string, enum: [ACTIVE, REVOKED, EXPIRED]}
+        issued_at: {type: string, format: date-time}
+        last_seen_at: {type: [string, 'null'], format: date-time}
+        expires_at: {type: string, format: date-time}
+        authorization_version: {type: integer, minimum: 1}
+        version: {type: integer, minimum: 1}
+    RevokeRequest:
+      type: object
+      additionalProperties: false
+      required: [expected_authorization_version, reason_code]
+      properties:
+        expected_authorization_version: {type: integer, minimum: 1}
+        reason_code: {type: string, minLength: 1, maxLength: 80}
+        step_up_intent_id: {type: string, format: uuid}
+    VersionedCommandResult:
+      type: object
+      additionalProperties: false
+      required: [resource_id, version, authorization_version]
+      properties:
+        resource_id: {type: string, format: uuid}
+        version: {type: integer, minimum: 1}
+        authorization_version: {type: integer, minimum: 1}
+    CreateFamilyInviteRequest:
+      type: object
+      additionalProperties: false
+      required: [recipient, requested_role, child_profile_ids, expires_in_hours]
+      properties:
+        recipient: {type: string, minLength: 3, maxLength: 320, writeOnly: true}
+        requested_role: {type: string, enum: [FAMILY_ADMIN, CAREGIVER]}
+        child_profile_ids:
+          type: array
+          uniqueItems: true
+          items: {type: string, format: uuid}
+        expires_in_hours: {type: integer, minimum: 1, maximum: 168}
+        step_up_intent_id: {type: string, format: uuid}
+    FamilyInvite:
+      type: object
+      additionalProperties: false
+      required: [invite_id, family_id, requested_role, state, expires_at, version]
+      properties:
+        invite_id: {type: string, format: uuid}
+        family_id: {type: string, format: uuid}
+        masked_recipient: {type: [string, 'null'], minLength: 3, maxLength: 96}
+        requested_role: {type: string, enum: [FAMILY_ADMIN, CAREGIVER]}
+        child_profile_ids:
+          type: array
+          uniqueItems: true
+          items: {type: string, format: uuid}
+        state: {type: string, enum: [PENDING, ACCEPTED, DECLINED, REVOKED, EXPIRED]}
+        expires_at: {type: string, format: date-time}
+        version: {type: integer, minimum: 1}
+    FamilyMember:
+      type: object
+      additionalProperties: false
+      required: [member_id, family_id, account_id, role, status, version, authorization_version]
+      properties:
+        member_id: {type: string, format: uuid}
+        family_id: {type: string, format: uuid}
+        account_id: {type: string, format: uuid}
+        display_name: {type: [string, 'null'], maxLength: 120}
+        role: {type: string, enum: [ACCOUNT_OWNER, FAMILY_ADMIN, CAREGIVER]}
+        status: {type: string, enum: [ACTIVE, REVOKED]}
+        child_profile_ids:
+          type: array
+          uniqueItems: true
+          items: {type: string, format: uuid}
+        version: {type: integer, minimum: 1}
+        authorization_version: {type: integer, minimum: 1}
+    UpdateFamilyMemberRequest:
+      type: object
+      additionalProperties: false
+      required: [expected_version, role, child_profile_ids]
+      properties:
+        expected_version: {type: integer, minimum: 1}
+        role: {type: string, enum: [FAMILY_ADMIN, CAREGIVER]}
+        child_profile_ids:
+          type: array
+          uniqueItems: true
+          items: {type: string, format: uuid}
+        step_up_intent_id: {type: string, format: uuid}
+    OwnershipTransferRequest:
+      type: object
+      additionalProperties: false
+      required: [target_account_id, expected_family_version, step_up_intent_id]
+      properties:
+        target_account_id: {type: string, format: uuid}
+        expected_family_version: {type: integer, minimum: 1}
+        step_up_intent_id: {type: string, format: uuid}
+    OwnershipTransfer:
+      type: object
+      additionalProperties: false
+      required: [transfer_id, family_id, source_account_id, target_account_id, state, expires_at, version]
+      properties:
+        transfer_id: {type: string, format: uuid}
+        family_id: {type: string, format: uuid}
+        source_account_id: {type: string, format: uuid}
+        target_account_id: {type: string, format: uuid}
+        state: {type: string, enum: [PENDING, ACCEPTED, CANCELLED, EXPIRED]}
+        expires_at: {type: string, format: date-time}
+        version: {type: integer, minimum: 1}
+    CreateChildProfileRequest:
+      type: object
+      additionalProperties: false
+      required: [age_band, language_mode]
+      properties:
+        nickname: {type: [string, 'null'], maxLength: 80}
+        age_band: {type: string, enum: [0_5_MONTHS, 6_11_MONTHS, 12_17_MONTHS, 18_23_MONTHS, 24_35_MONTHS, 36_47_MONTHS, 48_59_MONTHS]}
+        language_mode: {type: string, enum: [VI, BRIDGE_VI_EN, EN]}
+    UpdateChildProfileRequest:
+      type: object
+      additionalProperties: false
+      required: [age_band, language_mode, expected_version]
+      properties:
+        nickname: {type: [string, 'null'], maxLength: 80}
+        age_band: {type: string, enum: [0_5_MONTHS, 6_11_MONTHS, 12_17_MONTHS, 18_23_MONTHS, 24_35_MONTHS, 36_47_MONTHS, 48_59_MONTHS]}
+        language_mode: {type: string, enum: [VI, BRIDGE_VI_EN, EN]}
+        expected_version: {type: integer, minimum: 1}
+    ChildProfile:
+      type: object
+      additionalProperties: false
+      required: [child_profile_id, family_id, age_band, language_mode, status, version]
+      properties:
+        child_profile_id: {type: string, format: uuid}
+        family_id: {type: string, format: uuid}
+        nickname: {type: [string, 'null'], maxLength: 80}
+        age_band: {type: string, enum: [0_5_MONTHS, 6_11_MONTHS, 12_17_MONTHS, 18_23_MONTHS, 24_35_MONTHS, 36_47_MONTHS, 48_59_MONTHS]}
+        language_mode: {type: string, enum: [VI, BRIDGE_VI_EN, EN]}
+        status: {type: string, enum: [ACTIVE, ARCHIVED]}
+        version: {type: integer, minimum: 1}
+    FamilyDirectory:
+      type: object
+      additionalProperties: false
+      required: [family_id, members, pending_invitations, can_invite]
+      properties:
+        family_id: {type: string, format: uuid}
+        members:
+          type: array
+          items:
+            $ref: '#/components/schemas/FamilyMember'
+        pending_invitations:
+          type: array
+          items:
+            $ref: '#/components/schemas/FamilyInvite'
+        can_invite: {type: boolean}
+    SecurityAlert:
+      type: object
+      additionalProperties: false
+      required: [alert_id, alert_type, channel, device_id, device_platform, occurred_at, observed_at, status, access, version]
+      properties:
+        alert_id: {type: string, format: uuid}
+        alert_type: {type: string, const: NEW_DEVICE}
+        channel: {type: string, const: IN_APP}
+        device_id: {type: string, format: uuid}
+        device_platform: {type: string, enum: [IOS, ANDROID, WEB]}
+        occurred_at: {type: string, format: date-time}
+        observed_at: {type: string, format: date-time}
+        seen_at: {type: [string, 'null'], format: date-time}
+        status: {type: string, enum: [UNREAD, ACKNOWLEDGED, RESOLVED, EXPIRED]}
+        access: {type: string, enum: [MANAGE, READ_ONLY]}
+        version: {type: integer, minimum: 1}
+    AccountPreferences:
+      type: object
+      additionalProperties: false
+      required: [text_size, reduce_motion, captions, language, data_saver, access, version]
+      properties:
+        text_size: {type: string, enum: [STANDARD, LARGE]}
+        reduce_motion: {type: boolean}
+        captions: {type: boolean}
+        language: {type: string, enum: [VI, EN]}
+        data_saver: {type: boolean}
+        access: {type: string, enum: [MANAGE, READ_ONLY]}
+        version: {type: integer, minimum: 1}
+    SaveAccountPreferencesRequest:
+      type: object
+      additionalProperties: false
+      required: [text_size, reduce_motion, captions, language, data_saver, expected_version]
+      properties:
+        text_size: {type: string, enum: [STANDARD, LARGE]}
+        reduce_motion: {type: boolean}
+        captions: {type: boolean}
+        language: {type: string, enum: [VI, EN]}
+        data_saver: {type: boolean}
+        expected_version: {type: integer, minimum: 1}
+    SharedDeviceModeCommand:
+      type: object
+      additionalProperties: false
+      required: [device_id, expected_version]
+      properties:
+        device_id: {type: string, format: uuid}
+        expected_version: {type: integer, minimum: 1}
+        step_up_intent_id: {type: string, format: uuid}
+    SharedDeviceMode:
+      type: object
+      additionalProperties: false
+      required: [mode_id, family_id, device_id, state, parent_inactivity_seconds, access, version, authorization_version]
+      properties:
+        mode_id: {type: string, format: uuid}
+        family_id: {type: string, format: uuid}
+        device_id: {type: string, format: uuid}
+        state: {type: string, enum: [ADULT_READY, PARENT_MODE, DISABLED, REVOKED]}
+        parent_mode_expires_at: {type: [string, 'null'], format: date-time}
+        offline_authorization:
+          oneOf:
+          - type: 'null'
+          - type: object
+            additionalProperties: false
+            required: [token, expires_at]
+            properties:
+              token: {type: string, minLength: 32, maxLength: 2048, writeOnly: true}
+              expires_at: {type: string, format: date-time}
+        parent_inactivity_seconds: {type: integer, const: 300}
+        access: {type: string, enum: [CONFIGURE, USE, READ_ONLY]}
+        version: {type: integer, minimum: 1}
+        authorization_version: {type: integer, minimum: 1}
+    BreakGlassGrantRequest:
+      type: object
+      additionalProperties: false
+      required: [ticket_id, reason, command_id, resource_type, resource_id, requested_minutes]
+      properties:
+        ticket_id: {type: string, format: uuid}
+        reason: {type: string, minLength: 10, maxLength: 1000}
+        command_id: {type: string, minLength: 3, maxLength: 100}
+        resource_type: {type: string, minLength: 3, maxLength: 100}
+        resource_id: {type: string, minLength: 3, maxLength: 160}
+        requested_minutes: {type: integer, minimum: 1, maximum: 30}
+    BreakGlassGrant:
+      type: object
+      additionalProperties: false
+      required: [grant_id, state, requester_id, expires_at, scope]
+      properties:
+        grant_id: {type: string, format: uuid}
+        state: {type: string, enum: [PENDING_APPROVAL, ACTIVE, EXPIRED, REVOKED]}
+        requester_id: {type: string, format: uuid}
+        approver_id: {type: [string, 'null'], format: uuid}
+        expires_at: {type: string, format: date-time}
+        scope:
+          type: object
+          additionalProperties: false
+          required: [command_id, resource_type, resource_id]
+          properties:
+            command_id: {type: string}
+            resource_type: {type: string}
+            resource_id: {type: string}
+  responses:
+    Unauthorized:
+      description: Authentication is missing invalid expired or revoked
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Forbidden:
+      description: Authenticated actor is not authorized for the resource command
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Conflict:
+      description: Idempotency resource version state or quota conflict
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    NotFound:
+      description: The resource is unavailable in the caller's authorized scope
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Gone:
+      description: Purpose-bound resource is expired revoked or terminal
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    RateLimited:
+      description: Rate policy denied the request
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Unprocessable:
+      description: Request violates the minimal data allowlist
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 128
+    CommandCorrelationId:
+      name: X-Correlation-ID
+      in: header
+      required: true
+      schema: {type: string, format: uuid}
+    FamilyId:
+      name: familyId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    ChallengeId:
+      name: challengeId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    RecoveryId:
+      name: recoveryId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    DeviceId:
+      name: deviceId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    DeviceIdQuery:
+      name: device_id
+      in: query
+      required: true
+      schema: {type: string, format: uuid}
+    SessionId:
+      name: sessionId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    InviteId:
+      name: inviteId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    InviteProof:
+      name: X-Invite-Proof
+      in: header
+      required: true
+      schema: {type: string, minLength: 32, maxLength: 512}
+    MemberId:
+      name: memberId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    TransferId:
+      name: transferId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    ChildProfileId:
+      name: childProfileId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    AlertId:
+      name: alertId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: false
+      schema:
+        type: string
+        format: uuid

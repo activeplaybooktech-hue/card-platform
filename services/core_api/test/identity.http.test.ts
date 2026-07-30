@@ -9,6 +9,7 @@ const accountId = "20000000-0000-4000-8000-000000000010";
 const sessionId = "30000000-0000-4000-8000-000000000010";
 const challengeId = "10000000-0000-4000-8000-000000000010";
 const deviceId = "70000000-0000-4000-8000-000000000010";
+const alertId = "71000000-0000-4000-8000-000000000010";
 const actor = {
   accountId,
   sessionId,
@@ -82,6 +83,58 @@ describe("Identity HTTP contract seam", () => {
     ),
     revokeCurrentAdultSession: vi.fn(() =>
       Promise.resolve({ resource_id: sessionId, version: 2, authorization_version: 2 })
+    ),
+    getSecurityAlert: vi.fn(() =>
+      Promise.resolve({
+        alert_id: alertId,
+        alert_type: "NEW_DEVICE",
+        channel: "IN_APP",
+        device_id: deviceId,
+        device_platform: "ANDROID",
+        occurred_at: "2026-07-22T09:59:00.000Z",
+        observed_at: "2026-07-22T10:00:00.000Z",
+        seen_at: null,
+        status: "UNREAD",
+        access: "MANAGE",
+        version: 1
+      })
+    ),
+    acknowledgeSecurityAlert: vi.fn(() =>
+      Promise.resolve({
+        alert_id: alertId,
+        alert_type: "NEW_DEVICE",
+        channel: "IN_APP",
+        device_id: deviceId,
+        device_platform: "ANDROID",
+        occurred_at: "2026-07-22T09:59:00.000Z",
+        observed_at: "2026-07-22T10:00:00.000Z",
+        seen_at: "2026-07-22T10:01:00.000Z",
+        status: "ACKNOWLEDGED",
+        access: "MANAGE",
+        version: 2
+      })
+    ),
+    getAccountPreferences: vi.fn(() =>
+      Promise.resolve({
+        text_size: "STANDARD",
+        reduce_motion: false,
+        captions: true,
+        language: "VI",
+        data_saver: true,
+        access: "MANAGE",
+        version: 1
+      })
+    ),
+    saveAccountPreferences: vi.fn(() =>
+      Promise.resolve({
+        text_size: "LARGE",
+        reduce_motion: true,
+        captions: true,
+        language: "EN",
+        data_saver: true,
+        access: "MANAGE",
+        version: 2
+      })
     ),
     requestChallenge: vi.fn(() =>
       Promise.resolve({
@@ -190,6 +243,72 @@ describe("Identity HTTP contract seam", () => {
     } else {
       expect(identity.listCurrentAdultFamilies).toHaveBeenCalledWith(actor, correlationId);
     }
+  });
+
+  it("routes the in-app NEW_DEVICE alert read and acknowledge contract", async () => {
+    const read = await application.inject({
+      method: "GET",
+      url: `/v1/me/security-alerts/${alertId}`,
+      headers: { authorization: "Bearer synthetic-token", "x-correlation-id": correlationId }
+    });
+    const acknowledged = await application.inject({
+      method: "POST",
+      url: `/v1/me/security-alerts/${alertId}/acknowledge`,
+      headers: {
+        authorization: "Bearer synthetic-token",
+        "idempotency-key": "security-alert-http-key-0001",
+        "x-correlation-id": correlationId
+      },
+      payload: { expected_version: 1 }
+    });
+
+    expect(read.statusCode).toBe(200);
+    expect(read.json()).toMatchObject({ alert_type: "NEW_DEVICE", channel: "IN_APP" });
+    expect(acknowledged.statusCode).toBe(200);
+    expect(acknowledged.json()).toMatchObject({ status: "ACKNOWLEDGED", version: 2 });
+    expect(identity.getSecurityAlert).toHaveBeenCalledWith(actor, alertId, correlationId);
+    expect(identity.acknowledgeSecurityAlert).toHaveBeenCalledWith(
+      actor,
+      alertId,
+      { expected_version: 1 },
+      { idempotencyKey: "security-alert-http-key-0001", correlationId }
+    );
+  });
+
+  it("routes account-synced accessibility and data-saver preferences", async () => {
+    const read = await application.inject({
+      method: "GET",
+      url: "/v1/me/preferences",
+      headers: { authorization: "Bearer synthetic-token", "x-correlation-id": correlationId }
+    });
+    const payload = {
+      text_size: "LARGE",
+      reduce_motion: true,
+      captions: true,
+      language: "EN",
+      data_saver: true,
+      expected_version: 1
+    };
+    const saved = await application.inject({
+      method: "POST",
+      url: "/v1/me/preferences",
+      headers: {
+        authorization: "Bearer synthetic-token",
+        "idempotency-key": "preferences-http-key-0001",
+        "x-correlation-id": correlationId
+      },
+      payload
+    });
+
+    expect(read.statusCode).toBe(200);
+    expect(read.json()).toMatchObject({ text_size: "STANDARD", version: 1 });
+    expect(saved.statusCode).toBe(200);
+    expect(saved.json()).toMatchObject({ text_size: "LARGE", version: 2 });
+    expect(identity.getAccountPreferences).toHaveBeenCalledWith(actor, correlationId);
+    expect(identity.saveAccountPreferences).toHaveBeenCalledWith(actor, payload, {
+      idempotencyKey: "preferences-http-key-0001",
+      correlationId
+    });
   });
 
   it.each([

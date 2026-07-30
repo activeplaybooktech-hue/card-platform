@@ -1,10 +1,14 @@
 # First Household Vertical Slice — Implementation Status
 
-- Status: `IMPLEMENTED_BACKEND_ONLY`
+- Status: `IMPLEMENTED_BACKEND_F008_F009_F039_MOBILE_PENDING_HUMAN_REVIEW`
 - Baseline: `IDENTITY-HOUSEHOLD-1.1`
 - Task: `TASK-IH-BE-002..004`
 - Contract subset: `API-IH-HOUSEHOLD-001..003`, `API-IH-INVITE-001..004`, `API-IH-MEMBER-001..003`, `API-IH-CHILD-001..004`, `DB-IH-002`, `RLS-IH-002`, `EVT-IH-HOUSEHOLD-001`, `EVT-IH-INVITE-001`, `EVT-IH-MEMBERSHIP-001`, `EVT-IH-CHILD-001`
-- UI: not changed; no screenshot, manifest or visual-baseline claim is created.
+- UI: the backend tasks in this record did not change UI. F-008, F-009 and
+  F-039 are now implemented separately under
+  `TASK-IH-MOB-002;TASK-MOBILE-UI-012` with production Core API adapters and
+  40/48/56 Flutter candidates respectively under `goldens/pending`; no
+  visual-baseline approval is claimed.
 
 ## Implemented boundary
 
@@ -66,10 +70,59 @@
 - Gitleaks reports no leak, pnpm audit reports no known vulnerability, and Terraform format/validation pass.
 - Strict UTF-8/mojibake and final diff checks are recorded after the final changed-file audit.
 
+## F-010 mobile implementation addendum
+
+- `TASK-IH-MOB-002` implements the F-010 ChildProfile create vertical slice in
+  `apps/family_mobile/lib/features/household/child_profile_creation/`.
+- The adapter uses released OpenAPI 1.1
+  `POST /v1/families/{familyId}/child-profiles`, sends required
+  idempotency/correlation metadata and accepts success only after a strict HTTP
+  `201` response.
+- The form exposes only optional nickname, required age band and required
+  language mode; no child principal, exact birth date, photo, voice, biometric
+  or free-text field is introduced.
+- Controller and adapter tests cover review-before-create, duplicate locking,
+  exact-intent retry, stale completion, response validation, failure mapping and
+  telemetry redaction.
+- Widget tests cover the 11 applicable states, 320–1200 logical-pixel reflow,
+  keyboard insets, 200% text, reduced motion, protected-state data hiding and
+  the user-language gate.
+- Forty-four deterministic Flutter PNG v2 candidates are stored under
+  `apps/family_mobile/test/goldens/pending/identity_household/`.
+- Only a development route with synthetic data is registered. The production
+  entry/return route requires an Owner Decision; human visual approval remains
+  `PENDING`.
+
+## F-009 and F-039 mobile implementation addendum
+
+- F-009 implements strict invitation preview/accept/decline adapters. The
+  one-time proof is header-only, every POST has idempotency/correlation
+  metadata, uncertain retry is exact and terminal invitations are read-only.
+- F-039 composes strict member projection, role/scope update and revoke
+  adapters. Client-side visibility follows the Owner/Co-admin limits but never
+  replaces backend authorization, recent-auth, version guards or last-Owner
+  protection.
+- F-037 development navigation now enters F-009/F-039 without putting invite
+  proof in a URL; F-039 enters F-040 and resumes through F-053 when required.
+- The released invitation/member projections omit human-readable display
+  names. Production uses neutral copy; all named values remain synthetic.
+- Adapter/controller/widget suites cover negative states, retries, protected
+  copy, 320–1200 logical-pixel reflow, tablet full-background, 200% text and
+  reduced motion.
+- F-009 has 48 and F-039 has 56 Flutter candidate PNGs. Both remain
+  `PENDING_HUMAN_REVIEW`; canonical production entry composition is not
+  invented.
+
 ## Remaining task boundaries
 
 - OpenAPI 1.1 does not publish `IH_INVITE_REVOKE`; repository/domain support and race evidence exist, but no public route is exposed until a versioned contract and compatibility note are approved.
 - Invitation delivery/resend/channel behavior remains `[OWNER DECISION REQUIRED] ODG-020`; BE-003 stores only the one-time proof digest and does not invent a provider workflow.
 - Device/session inventory and device revocation/offline paths: `TASK-IH-BE-005` / `TASK-IH-API-003`.
 - Outbox publisher/consumer deployment and production provider/runtime controls remain separate operational tasks.
-- Mobile/operator UI, deterministic renders and human visual approval remain untouched.
+- Remaining blocked Household mobile behavior, operator UI and human visual
+  approval remain separate. F-008/F-009/F-039 implementation evidence is
+  recorded in `IMPLEMENTATION_STATUS.md` and `TRACEABILITY_UPDATE.md`. F-008's
+  production route and Parent-shell success continuation are composed under
+  `OD-075`; F-009/F-039 retain their documented production-entry gates. A real
+  request still fails closed until the production Identity session supplies
+  its opaque bearer credential.

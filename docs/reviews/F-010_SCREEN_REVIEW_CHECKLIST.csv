@@ -1,0 +1,21 @@
+category,check_id,result,evidence,notes
+functional,UI-F010-001,PASS,docs/requirements/01_identity_household/screens/F-010.md,UC-FAM-002 and BR-IAM-002/007/008 mapped
+functional,UI-F010-002,PASS,apps/family_mobile/test/features/household/child_profile_creation/core_api_child_profile_creation_gateway_test.dart,Released nested POST contract headers minimum payload and strict response validation covered
+functional,UI-F010-003,PASS,apps/family_mobile/test/features/household/child_profile_creation/child_profile_creation_controller_test.dart,Review is side-effect free and retry duplicate and stale completion behavior fail closed
+states,UI-F010-004,PASS,design/screens/identity-household/F-010/screen-manifest.json,Exactly 15 required states with 11 applicable
+states,UI-F010-005,PASS,apps/family_mobile/test/features/household/child_profile_creation/child_profile_creation_golden_test.dart,44 Flutter candidates cover every applicable state and four viewports
+states,UI-F010-006,NOT_APPLICABLE,docs/requirements/01_identity_household/screens/F-010.md,No collection empty state or operating-system permission
+states,UI-F010-007,NOT_APPLICABLE,docs/requirements/01_identity_household/screens/F-010.md,No read-only or destructive create state
+responsive,UI-F010-008,PASS,apps/family_mobile/test/features/household/child_profile_creation/child_profile_creation_screen_test.dart,Full-window background keyboard insets and 320-1200 logical-pixel reflow covered
+responsive,UI-F010-009,PASS,apps/family_mobile/test/goldens/pending/identity_household/F-010__DEFAULT__1024x1366__v2.png,Tablet uses one full-viewport background and a constrained content rail
+accessibility,UI-F010-010,PASS,apps/family_mobile/test/features/household/child_profile_creation/child_profile_creation_screen_test.dart,Touch targets 200-percent text reduced motion and scroll reachability covered
+accessibility,UI-F010-011,PENDING,docs/reviews/F-010_SCREEN_REVIEW.md,Human screen-reader switch-control and keyboard review pending
+copy,UI-F010-012,PASS,apps/family_mobile/test/features/household/child_profile_creation/child_profile_creation_screen_test.dart,Visible and semantics copy excludes internal implementation vocabulary
+trust,UI-F010-013,PASS,apps/family_mobile/test/features/household/child_profile_creation/child_profile_creation_screen_test.dart,Denied and expired states hide locally entered child data
+trust,UI-F010-014,PASS,apps/family_mobile/test/features/household/child_profile_creation/child_profile_creation_controller_test.dart,Success only follows validated commit and telemetry excludes protected data
+child,UI-F010-015,PASS,docs/reviews/F-010_SCREEN_REVIEW.md,Minimum dependent profile only and no child authentication
+ethics,UI-F010-016,PASS,docs/reviews/F-010_SCREEN_REVIEW.md,No upsell urgency scarcity autoplay ranking or fake trust claim
+evidence,UI-F010-017,PASS,apps/family_mobile/test/goldens/pending/identity_household/,44 deterministic Flutter PNG candidates exist and compare cleanly
+manifest,UI-F010-018,PASS,design/screens/identity-household/F-010/screen-manifest.json,Schema authority states and pending approval are preserved
+review,UI-F010-019,PENDING,design/screens/identity-household/F-010/screen-manifest.json,Human visual approval not yet supplied
+review,UI-F010-020,PASS,docs/reviews/F-010_SCREEN_REVIEW.md,Codex did not approve or promote a visual baseline

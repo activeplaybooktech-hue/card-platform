@@ -5,10 +5,12 @@ import type {
   ChildLanguageMode,
   ChildProfileProjection,
   CreateFamilyResult,
+  FamilyDirectoryProjection,
   FamilyInviteProjection,
   FamilyMemberProjection,
   FamilyProjection,
   HouseholdRole,
+  SharedDeviceModeProjection,
   VersionedCommandResult
 } from "@active-playbook/domain";
 import { normalizeIdentitySubject } from "@active-playbook/domain";
@@ -23,6 +25,19 @@ import {
   type IdentityDigester
 } from "../identity/identity.ports.js";
 import { HOUSEHOLD_REPOSITORY, type HouseholdRepository } from "./household.ports.js";
+
+const maskInviteRecipient = (normalizedRecipient: string): string => {
+  const separator = normalizedRecipient.indexOf("@");
+  if (separator > 0) {
+    const local = normalizedRecipient.slice(0, separator);
+    const domain = normalizedRecipient.slice(separator + 1);
+    return `${local.slice(0, Math.min(3, local.length))}***@${domain}`;
+  }
+  if (normalizedRecipient.length <= 4) {
+    return `${normalizedRecipient.slice(0, 1)}***`;
+  }
+  return `${normalizedRecipient.slice(0, 2)}***${normalizedRecipient.slice(-2)}`;
+};
 
 @Injectable()
 export class HouseholdService {
@@ -117,10 +132,12 @@ export class HouseholdService {
     command: CommandMetadata
   ): Promise<FamilyInviteProjection> {
     const now = this.clock.now();
+    const normalizedRecipient = normalizeIdentitySubject(body.recipient);
     return this.repository.createFamilyInvite({
       actor,
       familyId,
-      recipientDigest: this.digester.digest(normalizeIdentitySubject(body.recipient)),
+      recipientDigest: this.digester.digest(normalizedRecipient),
+      recipientHint: maskInviteRecipient(normalizedRecipient),
       inviteProof: randomBytes(32).toString("base64url"),
       requestedRole: body.requested_role,
       childProfileIds: body.child_profile_ids,
@@ -229,6 +246,26 @@ export class HouseholdService {
       authorize: (role: HouseholdRole) =>
         evaluateHouseholdCommand(
           "IH_MEMBER_LIST",
+          { actorType: "HOUSEHOLD_MEMBER", membershipActive: true, role },
+          now
+        )
+    });
+  }
+
+  public getFamilyDirectory(
+    actor: AuthenticatedAdult,
+    familyId: string,
+    correlationId: string
+  ): Promise<FamilyDirectoryProjection> {
+    const now = this.clock.now();
+    return this.repository.getFamilyDirectory({
+      actor,
+      familyId,
+      correlationId,
+      now,
+      authorize: (role: HouseholdRole) =>
+        evaluateHouseholdCommand(
+          "IH_DIRECTORY_READ",
           { actorType: "HOUSEHOLD_MEMBER", membershipActive: true, role },
           now
         )
@@ -367,6 +404,32 @@ export class HouseholdService {
     });
   }
 
+  public listChildProfiles(
+    actor: AuthenticatedAdult,
+    familyId: string,
+    correlationId: string
+  ): Promise<readonly ChildProfileProjection[]> {
+    const now = this.clock.now();
+    return this.repository.listChildProfiles({
+      actor,
+      familyId,
+      correlationId,
+      now,
+      authorize: (role: HouseholdRole, childScopeGranted: boolean, childProfileActive: boolean) =>
+        evaluateHouseholdCommand(
+          "IH_CHILD_LIST",
+          {
+            actorType: "HOUSEHOLD_MEMBER",
+            membershipActive: true,
+            role,
+            childScopeGranted,
+            childProfileActive
+          },
+          now
+        )
+    });
+  }
+
   public updateChildProfile(
     actor: AuthenticatedAdult,
     familyId: string,
@@ -428,5 +491,147 @@ export class HouseholdService {
           now
         )
     });
+  }
+
+  public getSharedDeviceMode(
+    actor: AuthenticatedAdult,
+    familyId: string,
+    deviceId: string,
+    correlationId: string
+  ): Promise<SharedDeviceModeProjection> {
+    const now = this.clock.now();
+    return this.repository.getSharedDeviceMode({
+      actor,
+      familyId,
+      deviceId,
+      correlationId,
+      now,
+      authorize: (role: HouseholdRole) =>
+        evaluateHouseholdCommand(
+          "IH_SHARED_DEVICE_READ",
+          { actorType: "HOUSEHOLD_MEMBER", membershipActive: true, role },
+          now
+        )
+    });
+  }
+
+  public enableSharedDeviceMode(
+    actor: AuthenticatedAdult,
+    familyId: string,
+    deviceId: string,
+    command: CommandMetadata
+  ): Promise<SharedDeviceModeProjection> {
+    const now = this.clock.now();
+    return this.repository.enableSharedDeviceMode({
+      actor,
+      familyId,
+      deviceId,
+      command,
+      fingerprint: this.digester.fingerprint({ familyId, deviceId }),
+      now,
+      authorize: (role: HouseholdRole) =>
+        evaluateHouseholdCommand(
+          "IH_SHARED_DEVICE_ENABLE",
+          {
+            actorType: "HOUSEHOLD_MEMBER",
+            membershipActive: true,
+            role,
+            authenticatedAt: actor.authenticatedAt
+          },
+          now
+        )
+    });
+  }
+
+  private sharedDeviceTransition(
+    commandId:
+      "IH_SHARED_DEVICE_ENTER_PARENT" | "IH_SHARED_DEVICE_EXIT_PARENT" | "IH_SHARED_DEVICE_DISABLE",
+    actor: AuthenticatedAdult,
+    familyId: string,
+    body: {
+      readonly device_id: string;
+      readonly expected_version: number;
+      readonly step_up_intent_id?: string;
+    },
+    command: CommandMetadata
+  ): Promise<SharedDeviceModeProjection> {
+    const now = this.clock.now();
+    const input = {
+      actor,
+      familyId,
+      deviceId: body.device_id,
+      expectedVersion: body.expected_version,
+      command,
+      fingerprint: this.digester.fingerprint({ familyId, ...body }),
+      now,
+      authorize: (role: HouseholdRole) =>
+        evaluateHouseholdCommand(
+          commandId,
+          {
+            actorType: "HOUSEHOLD_MEMBER" as const,
+            membershipActive: true,
+            role,
+            authenticatedAt: actor.authenticatedAt
+          },
+          now
+        )
+    };
+    if (commandId === "IH_SHARED_DEVICE_ENTER_PARENT") {
+      return this.repository.enterSharedDeviceParentMode(input);
+    }
+    if (commandId === "IH_SHARED_DEVICE_EXIT_PARENT") {
+      return this.repository.exitSharedDeviceParentMode(input);
+    }
+    if (body.step_up_intent_id === undefined) {
+      throw identityError("AUTH_RECENT_LOGIN_REQUIRED");
+    }
+    return this.repository.disableSharedDeviceMode({
+      ...input,
+      stepUpIntentId: body.step_up_intent_id,
+      actionDigest: this.digester.digest("step-up:SHARED_DEVICE_DISABLE")
+    });
+  }
+
+  public enterSharedDeviceParentMode(
+    actor: AuthenticatedAdult,
+    familyId: string,
+    body: { readonly device_id: string; readonly expected_version: number },
+    command: CommandMetadata
+  ): Promise<SharedDeviceModeProjection> {
+    return this.sharedDeviceTransition(
+      "IH_SHARED_DEVICE_ENTER_PARENT",
+      actor,
+      familyId,
+      body,
+      command
+    );
+  }
+
+  public exitSharedDeviceParentMode(
+    actor: AuthenticatedAdult,
+    familyId: string,
+    body: { readonly device_id: string; readonly expected_version: number },
+    command: CommandMetadata
+  ): Promise<SharedDeviceModeProjection> {
+    return this.sharedDeviceTransition(
+      "IH_SHARED_DEVICE_EXIT_PARENT",
+      actor,
+      familyId,
+      body,
+      command
+    );
+  }
+
+  public disableSharedDeviceMode(
+    actor: AuthenticatedAdult,
+    familyId: string,
+    body: {
+      readonly device_id: string;
+      readonly expected_version: number;
+      readonly step_up_intent_id: string;
+    },
+    command: CommandMetadata
+  ): Promise<SharedDeviceModeProjection> {
+    return this.sharedDeviceTransition("IH_SHARED_DEVICE_DISABLE", actor, familyId, body, command);
   }
 }

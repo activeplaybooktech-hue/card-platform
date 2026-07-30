@@ -1,14 +1,28 @@
 # Mobile Font Asset Required
 
-Status: `BLOCKED_ASSET_SUPPLY`
+Status: `RESOLVED_OWNER_AUTHORIZED_2026_07_24`
 
-The canonical family is `Be Vietnam Pro Variable`, but the repository contains no approved mobile TTF/OTF binary. Flutter therefore keeps `fontFamily` unset and uses the platform system font, as approved for the CODEX-000 foundation.
+The canonical family is `Be Vietnam Pro Variable`. The owner authorized the
+official non-italic variable TTF for mobile integration on `2026-07-24`.
 
-Do not download a font at runtime or add an unreviewed binary.
+Resolved asset:
 
-To replace the fallback, the owner must provide or authorize acquisition from an official source and approve one of:
+- File: `packages/dart/ap_design_system/assets/fonts/BeVietnamPro[wght].ttf`
+- Publisher: The Be Vietnam Pro Project Authors / BetterGUI
+- Upstream: `https://github.com/bettergui/BeVietnamPro`
+- Pinned commit: `804e62d81abbbcdcce5686069c69b41b8c245192`
+- License: SIL Open Font License 1.1
+- SHA-256:
+  `2E7F074803B2252224A55EBC3112D19E2E844B5EDEE4DCF1E91E254F78E69F4C`
+- Variable axis: `wght`, `100`–`900`, default `400`
+- Verified Vietnamese coverage: all 146 code points in the repository coverage
+  check are present.
 
-1. A variable TTF whose Android/iOS shaping, Vietnamese glyph coverage, and Flutter weight mapping have been verified.
-2. Static TTF files for weights 400, 500, 600, and 700.
+The binary is compiled into the mobile application through
+`ap_design_system`; no runtime download, CDN request or provider call is
+allowed. Replacement or modification requires a new immutable file, source
+pin, checksum and review record.
 
-Before integration, record the source URL, publisher, license file, exact filenames, SHA-256 checksums, repository-use boundary, and human typography review.
+Owner authorization closes asset supply and license-source gates. Human
+typography/visual approval remains `PENDING_HUMAN_REVIEW` and is not implied by
+binary authorization.

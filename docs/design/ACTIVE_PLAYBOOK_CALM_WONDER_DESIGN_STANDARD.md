@@ -69,8 +69,12 @@ Quy tắc:
 ## 4. Typography
 
 - UI family chính: **Be Vietnam Pro Variable**.
-- Không commit hoặc phân phối lại font file trong repository.
-- Dùng package/CDN/system configuration có giấy phép phù hợp với sản phẩm.
+- Không commit hoặc phân phối lại font file **chưa được Owner duyệt**.
+- Font binary được duyệt chỉ được vendored dưới dạng build asset bất biến khi
+  có nguồn chính thức được ghim, license đi kèm, SHA-256, dependency/cost
+  register và phạm vi sử dụng repository rõ ràng.
+- Không tải font lúc runtime. Dùng package, build asset hoặc system
+  configuration có giấy phép phù hợp với sản phẩm.
 - Body: 16–18 px.
 - Label: 14–16 px.
 - Không dùng quá bốn font weight trên một màn hình.
@@ -104,6 +108,24 @@ Microcopy phải được viết từ góc nhìn của người dùng, không ph
 - Touch target mặc định: tối thiểu 44×44; mục tiêu nội bộ là 48×48 khi có thể.
 
 Tạo và tái sử dụng **AP Opening Shape** cho scan frame, hero, Learning Stage và Card Portal. Không áp dụng shape này cho mọi card nhỏ.
+
+### 5.1. Adaptive window layout
+
+- Thiết kế theo cửa sổ khả dụng, không theo tên thiết bị hoặc orientation:
+  compact `<600`, medium `600–839`, expanded `840–1199`, large `>=1200`
+  logical pixel.
+- Background, gradient và ambient decoration thuộc viewport shell và phải phủ
+  toàn bộ safe viewport. Max-width chỉ áp dụng cho content rail, vùng đọc, form,
+  status và CTA; không tạo “màn điện thoại” có màu riêng đặt giữa tablet.
+- Outer padding chuẩn lần lượt là `20`, `32`, `48`, `64` theo bốn lớp trên.
+  Content rail tối đa `1120`, Trust content rail tối đa `960`, readable/action
+  rail tối đa `520`.
+- Header dùng cùng adaptive rail với nội dung và phải wrap/reflow khi thiếu chỗ
+  hoặc text scale tăng. Không chốt nhãn vào tọa độ viewport.
+- Cửa sổ thấp có thể đổi từ stacked sang side-by-side theo width + height
+  constraint; giữ nguyên reading/focus/semantic order và có scroll fallback.
+- Visual review phải gồm cạnh breakpoint, tablet dọc, cửa sổ rộng nhưng thấp,
+  large text và bốn mép/corner để chặn overflow, seam, gutter hoặc pillarbox.
 
 ## 6. Hình ảnh
 

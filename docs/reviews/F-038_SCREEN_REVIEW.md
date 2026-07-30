@@ -131,4 +131,7 @@ Human approval record remains empty until a named reviewer supplies real evidenc
 
 - Static design/evidence: `READY_FOR_HUMAN_REVIEW`.
 - Human visual approval: `PENDING`.
-- Flutter implementation/golden baseline: ngoài phạm vi và bị chặn đến khi contract/visual gates hoàn tất.
+- Flutter implementation: `IMPLEMENTED_AUTOMATED_REVIEW_READY`; source ở `apps/family_mobile/lib/features/household/family_invitation/`.
+- Flutter automated evidence: adapter/controller/widget tests kiểm tra exact Core API command, idempotent retry, redacted telemetry, 11 applicable states, 320–1200 logical pixels, tablet full-window background và text scale 200%; 44 candidate PNG nằm trong `apps/family_mobile/test/goldens/pending/identity_household/`.
+- Flutter golden baseline: chưa tạo/phê duyệt; vẫn chờ human visual approval.
+- Production route: fail closed; development-only route dùng deterministic synthetic fixture. F-037 entry/projection và delivery provider/channel vẫn là decision boundary.

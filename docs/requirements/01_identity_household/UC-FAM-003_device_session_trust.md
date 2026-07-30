@@ -184,7 +184,10 @@ Các Screen Requirement canonical: `F-041`, `F-042`, `F-044`, `F-055` trong `scr
 
 - Plane/layer: `PARENT / TRUST`.
 - F-041/F-042/F-044 evidence hiện hữu tiếp tục `PENDING_HUMAN_REVIEW`.
-- F-055 và offline-grace behavior giữ blocker thật theo `OD-016`; không tạo renderer/screenshot giả.
+- F-055 đã chốt hành vi theo `OD-076` / `ODG-016` và phát hành contract 1.2.
+  Dedicated Flutter UI, trusted-device elevation provider, durable timeout
+  reconciler, device-revoke linkage và signed offline-artifact issuer vẫn là
+  deployment boundary. Không tạo renderer/screenshot giả.
 - Không thay đổi UI, prototype, manifest hoặc visual baseline trong backend documentation close-out.
 - Human visual approval tiếp tục `PENDING`.
 

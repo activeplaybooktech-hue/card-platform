@@ -115,7 +115,7 @@ Khi hai nguồn mâu thuẫn hoặc hành vi chưa được chốt, FRS dùng `[
 | `IH-18` | Đăng ký device | `UC-FAM-003` | Minimal `UNTRUSTED` registration đã triển khai; trust elevation là provider seam riêng |
 | `IH-19` | Xem/thu hồi device | `UC-FAM-003` | Self-scope/recent-auth/version guard đã triển khai |
 | `IH-20` | Xem/thu hồi auth session | `UC-FAM-003` | Self-scope revoke và stale-session denial đã triển khai; không nhầm với Play Session |
-| `IH-21` | Shared Household Device Mode | `UC-FAM-003` | `[OWNER DECISION REQUIRED] ODG-016`; adult gate bắt buộc, action/timeout còn mở |
+| `IH-21` | Shared Household Device Mode | `UC-FAM-003` | `OD-076 / ODG-016 RESOLVED`; Owner bật/tắt, adult active dùng account riêng, recent-auth 5 phút, tự khóa 300 giây, không queue offline |
 | `IH-22` | Concurrent-use policy | `UC-FAM-003` | Ngưỡng/lease semantics còn `OD-003`; `ODG-017` |
 | `IH-23` | New-device notification | `UC-FAM-003` | Channel/timing/retry/dead-letter/escalation còn `ODG-018` |
 | `IH-24` | Account lock/risk recovery | `UC-FAM-001`; boundary `UC-FAM-003` | Risk response chi tiết thuộc `UC-SEC-002` |
@@ -151,7 +151,7 @@ Compatibility 1.1 đã giải quyết hai conflict cũ:
 | IAM/account lifecycle | `ODG-013` | `APPROVED_FOR_1.1` | Canonical actors/service identities và implemented logout/revocation boundary |
 | Household/ChildProfile lifecycle | `ODG-014`; `ODG-015` | `APPROVED_FOR_1.1_BOUNDARY` | Implemented invite/member/archive; self-leave/restore/retention không nằm trong completion claim |
 | Invitation delivery | `ODG-020` | `OPEN / OUT_OF_SLICE` | Không tự tạo resend/channel/provider behavior |
-| Device/session policy | `ODG-016`; `ODG-017`; `ODG-018` | `GAP / UNASSIGNED` | Shared mode, lease và notification không có default production |
+| Device/session policy | `ODG-016`; `ODG-017`; `ODG-018` | `PARTIAL_RESOLVED` | Shared mode đã chốt theo OD-076; lease và notification ngoài lát cắt vẫn theo decision gate riêng |
 | Contract authority | `ODG-019` | `RESOLVED_FOR_RELEASED_1.1` | Released OpenAPI/error/event/state/data artifacts là normative |
 | Actor/permission vocabulary | `ODG-021` | `RESOLVED_FOR_IH-SEC-1.0.0` | `LIMITED` chỉ có hiệu lực tại target guard explicit; unknown mapping deny-by-default |
 

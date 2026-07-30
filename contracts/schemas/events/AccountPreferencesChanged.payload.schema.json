@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.activeplaybook.local/events/AccountPreferencesChanged.payload.schema.json",
+  "title": "AccountPreferencesChangedPayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "account_id",
+    "changed_fields",
+    "version"
+  ],
+  "properties": {
+    "account_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "changed_fields": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "TEXT_SIZE",
+          "REDUCE_MOTION",
+          "CAPTIONS",
+          "LANGUAGE",
+          "DATA_SAVER"
+        ]
+      }
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "x-event-id": "IH-EVT-030",
+  "x-producer": "MOD-IAM",
+  "x-privacy-classification": "PERSONAL",
+  "x-partition-key": "account_id",
+  "x-ordering-version": "version",
+  "x-idempotency-key": "event_id"
+}

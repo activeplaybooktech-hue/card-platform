@@ -17,7 +17,7 @@ Authority boundary: Codex may verify technical evidence but may not invent produ
 | Native mobile identifiers | Exact Android application ID, iOS bundle ID, display name and organization identifier are owner-directed | `com.activeplaybook.family`; `Active Playbook`; implementation continuation on 2026-07-17 | `CLOSED_OWNER_DIRECTION` |
 | Android native package | Approved identifier exists, Android runner is generated, and debug APK build passes | `pnpm mobile:build:android-debug`; `aapt`; `apksigner`; APK SHA-256 recorded in `CODEX-000_REPORT.md` | `CLOSED_TECHNICAL` |
 | iOS native package | Approved identifier exists and package build passes on macOS/Xcode | Windows runner/config check passes; GitHub Actions run `29638774076`, job `88065594062`, built iOS debug with `--no-codesign` successfully on `macos-15` at commit `494af540709b2907538c47d2c43c597ce93536d4` | `CLOSED_REMOTE_MACOS_CI` |
-| Mobile typography | Owner approves system fallback for CODEX-000 or provides a legally reviewed mobile font source | Owner direction on 2026-07-18; Flutter uses an explicit platform system-font fallback (`ApTypography.family = null`); no TTF/OTF is bundled | `CLOSED_OWNER_DIRECTION` |
+| Mobile typography | Owner approves system fallback for CODEX-000 or provides a legally reviewed mobile font source | Historical fallback approved on 2026-07-18; superseded for the active mobile baseline on 2026-07-24 by the pinned OFL-1.1 Be Vietnam Pro variable TTF | `CLOSED_OWNER_DIRECTION_SUPERSEDED_BY_ASSET` |
 | Public Web shell authority | Owner either classifies the shell as non-canonical technical evidence or supplies a canonical Screen/Use Case/Business Rule mapping | Owner direction on 2026-07-18; the provisional shell remains technical/non-canonical and its CODEX-000 Feature/Use Case/Business Rule mappings are `NOT_APPLICABLE_FOR_CODEX_000` | `CLOSED_OWNER_DIRECTION` |
 | Human visual review | Required only before creating or replacing a visual-regression baseline | Owner direction states CODEX-000 uses the 36 renders as technical evidence only; manifests record `NOT_REQUESTED` and no approved baseline files | `NOT_APPLICABLE_FOR_CODEX_000` |
 | Docker Desktop license | Organization confirms eligibility for Docker Personal or records a paid entitlement | Eligibility depends on organization size, revenue, government status and use | `OWNER_LEGAL_INPUT_REQUIRED` |
@@ -65,7 +65,11 @@ Native release signing, store registration and production credentials are not au
 
 ## Closed technical authority decisions
 
-- Mobile typography: CODEX-000 keeps `Be Vietnam Pro Variable` as the canonical design-token value while Flutter deliberately leaves `fontFamily` unset and uses the platform system font. No unreviewed mobile font binary is bundled.
+- Mobile typography: CODEX-000 originally kept `Be Vietnam Pro Variable` as
+  the canonical token while using the platform fallback. Owner authorization
+  on `2026-07-24` supersedes that runtime choice for the active mobile baseline;
+  Flutter now uses the pinned official variable TTF recorded in
+  `design/fonts/FONT_LICENSES.md`. No unreviewed binary is bundled.
 - Public Web shell: `SCREEN-PUBLIC-WEB-SHELL` remains a provisional technical evidence identifier. It is not added to the canonical product screen catalogue, and all Feature/Use Case/Business Rule mappings are `NOT_APPLICABLE_FOR_CODEX_000`. A future product requirement must supply its own approved canonical mapping.
 
 ## Remaining Owner response template

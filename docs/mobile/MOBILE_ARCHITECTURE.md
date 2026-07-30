@@ -18,3 +18,16 @@ Package ownership is capability-based:
 - `family_mobile`: localization, Riverpod composition, routes, and feature UI.
 
 Production business features require separate approved tasks and contracts.
+
+## Local development platform matrix
+
+| Platform | Entrypoint | Purpose | Status |
+|---|---|---|---|
+| Android | `main_dev.dart`, `main_staging.dart`, `main_prod.dart` with native flavors | Primary Family App development/release baseline | IMPLEMENTED |
+| iOS | Standard runner with approved bundle identifier | Native structure and macOS no-codesign verification | IMPLEMENTED |
+| Web | `main_dev.dart` | Local responsive review and test without a phone | IMPLEMENTED_DEV_ONLY |
+| Windows | `main_dev.dart` | Local desktop review and test | RUNNER_IMPLEMENTED / BUILD_TOOLCHAIN_BLOCKED |
+
+Windows/Web reuse the same application boundary and do not create another
+bootstrap, state store, router or product contract. Production Windows/Web
+release, hosting, signing and platform-specific providers are outside ADR-013.

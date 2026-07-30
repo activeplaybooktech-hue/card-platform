@@ -19,6 +19,22 @@ const application = await NestFactory.create<NestFastifyApplication>(
   { bufferLogs: true }
 );
 application.enableShutdownHooks();
+const allowedWebOrigins = environment.AP_WEB_ALLOWED_ORIGINS;
+if (allowedWebOrigins.length > 0) {
+  application.enableCors({
+    origin: allowedWebOrigins,
+    credentials: false,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: [
+      "accept",
+      "authorization",
+      "content-type",
+      "idempotency-key",
+      "x-correlation-id"
+    ],
+    maxAge: 600
+  });
+}
 
 await application.listen(environment.PORT, environment.HOST);
 logger.info({ event: "api.started", host: environment.HOST, port: environment.PORT });

@@ -11,3 +11,5 @@ export 'src/platform_policies.dart';
 export 'src/states.dart';
 export 'src/theme.dart';
 export 'src/tokens.dart';
+export 'src/trust_identity.dart';
+export 'src/trust_launch.dart';

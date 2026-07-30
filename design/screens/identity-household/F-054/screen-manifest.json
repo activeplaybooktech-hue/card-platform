@@ -19,8 +19,11 @@
   "layer": "TRUST",
   "source": {
     "requirement_file": "docs/requirements/01_identity_household/screens/F-054.md",
-    "prototype_source": "NOT_STARTED — DEDICATED_SCREEN_RENDERER_REQUIRED",
-    "render_method": "IMPLEMENTATION_PENDING"
+    "prototype_source": "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart",
+    "render_method": "FLUTTER_GOLDEN",
+    "implementation_source": "apps/family_mobile/lib/features/household/child_profile_management/",
+    "implementation_render_method": "FLUTTER_GOLDEN",
+    "implementation_render_pattern": "apps/family_mobile/test/goldens/pending/identity_household/F-054__<STATE_ID>__<VIEWPORT>__v1.png"
   },
   "token_version": "1.0.0",
   "brand_assets": [
@@ -30,18 +33,26 @@
   "states": {
     "DEFAULT": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Active projection uses the released minimal-field form; update stays disabled until the draft is valid and changed.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-054/F-054__DEFAULT__360x800__v1.png",
+        "design/screens/identity-household/F-054/F-054__DEFAULT__390x844__v1.png",
+        "design/screens/identity-household/F-054/F-054__DEFAULT__430x932__v1.png",
+        "design/screens/identity-household/F-054/F-054__DEFAULT__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart"
       ],
       "codex_task_refs": [
         "TASK-IH-MOB-002"
@@ -49,18 +60,26 @@
     },
     "LOADING": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Initial read and unresolved commands lock fields/actions and announce progress.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-054/F-054__LOADING__360x800__v1.png",
+        "design/screens/identity-household/F-054/F-054__LOADING__390x844__v1.png",
+        "design/screens/identity-household/F-054/F-054__LOADING__430x932__v1.png",
+        "design/screens/identity-household/F-054/F-054__LOADING__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart"
       ],
       "codex_task_refs": [
         "TASK-IH-MOB-002"
@@ -82,18 +101,26 @@
     },
     "SUCCESS": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "A validated command response explains the committed effect; evidence prioritizes archive success.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-054/F-054__SUCCESS__360x800__v1.png",
+        "design/screens/identity-household/F-054/F-054__SUCCESS__390x844__v1.png",
+        "design/screens/identity-household/F-054/F-054__SUCCESS__430x932__v1.png",
+        "design/screens/identity-household/F-054/F-054__SUCCESS__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart"
       ],
       "codex_task_refs": [
         "TASK-IH-MOB-002"
@@ -101,18 +128,26 @@
     },
     "ERROR_RECOVERABLE": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Validation, stale version and unknown outcomes have an explicit safe recovery.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-054/F-054__ERROR_RECOVERABLE__360x800__v1.png",
+        "design/screens/identity-household/F-054/F-054__ERROR_RECOVERABLE__390x844__v1.png",
+        "design/screens/identity-household/F-054/F-054__ERROR_RECOVERABLE__430x932__v1.png",
+        "design/screens/identity-household/F-054/F-054__ERROR_RECOVERABLE__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart"
       ],
       "codex_task_refs": [
         "TASK-IH-MOB-002"
@@ -120,18 +155,26 @@
     },
     "ERROR_BLOCKING": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Audit, unavailable or malformed projections fail closed without claiming a change.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-054/F-054__ERROR_BLOCKING__360x800__v1.png",
+        "design/screens/identity-household/F-054/F-054__ERROR_BLOCKING__390x844__v1.png",
+        "design/screens/identity-household/F-054/F-054__ERROR_BLOCKING__430x932__v1.png",
+        "design/screens/identity-household/F-054/F-054__ERROR_BLOCKING__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart"
       ],
       "codex_task_refs": [
         "TASK-IH-MOB-002"
@@ -139,18 +182,26 @@
     },
     "OFFLINE": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "A cached projection may remain visible but sensitive mutations are not queued offline.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-054/F-054__OFFLINE__360x800__v1.png",
+        "design/screens/identity-household/F-054/F-054__OFFLINE__390x844__v1.png",
+        "design/screens/identity-household/F-054/F-054__OFFLINE__430x932__v1.png",
+        "design/screens/identity-household/F-054/F-054__OFFLINE__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart"
       ],
       "codex_task_refs": [
         "TASK-IH-MOB-002"
@@ -172,18 +223,26 @@
     },
     "PERMISSION_DENIED": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Authorization denial hides the projection and provides a non-enumerating exit.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-054/F-054__PERMISSION_DENIED__360x800__v1.png",
+        "design/screens/identity-household/F-054/F-054__PERMISSION_DENIED__390x844__v1.png",
+        "design/screens/identity-household/F-054/F-054__PERMISSION_DENIED__430x932__v1.png",
+        "design/screens/identity-household/F-054/F-054__PERMISSION_DENIED__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart"
       ],
       "codex_task_refs": [
         "TASK-IH-MOB-002"
@@ -191,18 +250,26 @@
     },
     "SESSION_EXPIRED": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Expired sign-in and recent-auth-required variants route to the correct adult verification step.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-054/F-054__SESSION_EXPIRED__360x800__v1.png",
+        "design/screens/identity-household/F-054/F-054__SESSION_EXPIRED__390x844__v1.png",
+        "design/screens/identity-household/F-054/F-054__SESSION_EXPIRED__430x932__v1.png",
+        "design/screens/identity-household/F-054/F-054__SESSION_EXPIRED__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart"
       ],
       "codex_task_refs": [
         "TASK-IH-MOB-002"
@@ -210,18 +277,26 @@
     },
     "READ_ONLY": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Archived projection is view-only and exposes no restore, permanent-delete or edit action.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-054/F-054__READ_ONLY__360x800__v1.png",
+        "design/screens/identity-household/F-054/F-054__READ_ONLY__390x844__v1.png",
+        "design/screens/identity-household/F-054/F-054__READ_ONLY__430x932__v1.png",
+        "design/screens/identity-household/F-054/F-054__READ_ONLY__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart"
       ],
       "codex_task_refs": [
         "TASK-IH-MOB-002"
@@ -229,18 +304,26 @@
     },
     "CONFIRMATION": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Update preview is side-effect free until the explicit save action.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-054/F-054__CONFIRMATION__360x800__v1.png",
+        "design/screens/identity-household/F-054/F-054__CONFIRMATION__390x844__v1.png",
+        "design/screens/identity-household/F-054/F-054__CONFIRMATION__430x932__v1.png",
+        "design/screens/identity-household/F-054/F-054__CONFIRMATION__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart"
       ],
       "codex_task_refs": [
         "TASK-IH-MOB-002"
@@ -248,18 +331,26 @@
     },
     "DESTRUCTIVE_CONFIRMATION": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Archive impact, caregiver access and retained audit history precede the destructive command.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-054/F-054__DESTRUCTIVE_CONFIRMATION__360x800__v1.png",
+        "design/screens/identity-household/F-054/F-054__DESTRUCTIVE_CONFIRMATION__390x844__v1.png",
+        "design/screens/identity-household/F-054/F-054__DESTRUCTIVE_CONFIRMATION__430x932__v1.png",
+        "design/screens/identity-household/F-054/F-054__DESTRUCTIVE_CONFIRMATION__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart"
       ],
       "codex_task_refs": [
         "TASK-IH-MOB-002"
@@ -267,18 +358,26 @@
     },
     "REDUCED_MOTION": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Default content and actions remain while transition duration is removed.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-054/F-054__REDUCED_MOTION__360x800__v1.png",
+        "design/screens/identity-household/F-054/F-054__REDUCED_MOTION__390x844__v1.png",
+        "design/screens/identity-household/F-054/F-054__REDUCED_MOTION__430x932__v1.png",
+        "design/screens/identity-household/F-054/F-054__REDUCED_MOTION__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart"
       ],
       "codex_task_refs": [
         "TASK-IH-MOB-002"
@@ -286,18 +385,26 @@
     },
     "LARGE_TEXT": {
       "applicability": "APPLICABLE",
-      "reason": "Reachable state is specified; dedicated renderer and deterministic evidence are not started.",
-      "delivery_status": "NOT_STARTED",
+      "reason": "Two-hundred-percent text reflows and remains scroll/action reachable.",
+      "delivery_status": "REVIEW_PENDING",
       "viewports": [
-        "390x844",
         "360x800",
+        "390x844",
         "430x932",
         "1024x1366"
       ],
-      "prototype_refs": [],
-      "render_files": [],
+      "prototype_refs": [
+        "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart"
+      ],
+      "render_files": [
+        "design/screens/identity-household/F-054/F-054__LARGE_TEXT__360x800__v1.png",
+        "design/screens/identity-household/F-054/F-054__LARGE_TEXT__390x844__v1.png",
+        "design/screens/identity-household/F-054/F-054__LARGE_TEXT__430x932__v1.png",
+        "design/screens/identity-household/F-054/F-054__LARGE_TEXT__1024x1366__v1.png"
+      ],
       "acceptance_test_refs": [
-        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature"
+        "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+        "apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart"
       ],
       "codex_task_refs": [
         "TASK-IH-MOB-002"
@@ -323,30 +430,30 @@
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "DEFAULT",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "prototype_source": "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart",
+      "screenshot": "design/screens/identity-household/F-054/F-054__DEFAULT__360x800__v1.png;design/screens/identity-household/F-054/F-054__DEFAULT__390x844__v1.png;design/screens/identity-household/F-054/F-054__DEFAULT__430x932__v1.png;design/screens/identity-household/F-054/F-054__DEFAULT__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart",
       "codex_task": "TASK-IH-MOB-002",
-      "status": "NOT_STARTED"
+      "status": "PENDING_HUMAN_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002",
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "LOADING",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "prototype_source": "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart",
+      "screenshot": "design/screens/identity-household/F-054/F-054__LOADING__360x800__v1.png;design/screens/identity-household/F-054/F-054__LOADING__390x844__v1.png;design/screens/identity-household/F-054/F-054__LOADING__430x932__v1.png;design/screens/identity-household/F-054/F-054__LOADING__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart",
       "codex_task": "TASK-IH-MOB-002",
-      "status": "NOT_STARTED"
+      "status": "PENDING_HUMAN_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002",
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "EMPTY",
-      "prototype_source": "[NOT APPLICABLE]",
-      "screenshot": "[NOT APPLICABLE]",
+      "prototype_source": "NOT_APPLICABLE",
+      "screenshot": "NOT_APPLICABLE",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-002",
       "status": "NOT_APPLICABLE"
@@ -356,52 +463,52 @@
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "SUCCESS",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "prototype_source": "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart",
+      "screenshot": "design/screens/identity-household/F-054/F-054__SUCCESS__360x800__v1.png;design/screens/identity-household/F-054/F-054__SUCCESS__390x844__v1.png;design/screens/identity-household/F-054/F-054__SUCCESS__430x932__v1.png;design/screens/identity-household/F-054/F-054__SUCCESS__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart",
       "codex_task": "TASK-IH-MOB-002",
-      "status": "NOT_STARTED"
+      "status": "PENDING_HUMAN_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002",
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "ERROR_RECOVERABLE",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "prototype_source": "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart",
+      "screenshot": "design/screens/identity-household/F-054/F-054__ERROR_RECOVERABLE__360x800__v1.png;design/screens/identity-household/F-054/F-054__ERROR_RECOVERABLE__390x844__v1.png;design/screens/identity-household/F-054/F-054__ERROR_RECOVERABLE__430x932__v1.png;design/screens/identity-household/F-054/F-054__ERROR_RECOVERABLE__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart",
       "codex_task": "TASK-IH-MOB-002",
-      "status": "NOT_STARTED"
+      "status": "PENDING_HUMAN_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002",
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "ERROR_BLOCKING",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "prototype_source": "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart",
+      "screenshot": "design/screens/identity-household/F-054/F-054__ERROR_BLOCKING__360x800__v1.png;design/screens/identity-household/F-054/F-054__ERROR_BLOCKING__390x844__v1.png;design/screens/identity-household/F-054/F-054__ERROR_BLOCKING__430x932__v1.png;design/screens/identity-household/F-054/F-054__ERROR_BLOCKING__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart",
       "codex_task": "TASK-IH-MOB-002",
-      "status": "NOT_STARTED"
+      "status": "PENDING_HUMAN_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002",
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "OFFLINE",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "prototype_source": "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart",
+      "screenshot": "design/screens/identity-household/F-054/F-054__OFFLINE__360x800__v1.png;design/screens/identity-household/F-054/F-054__OFFLINE__390x844__v1.png;design/screens/identity-household/F-054/F-054__OFFLINE__430x932__v1.png;design/screens/identity-household/F-054/F-054__OFFLINE__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart",
       "codex_task": "TASK-IH-MOB-002",
-      "status": "NOT_STARTED"
+      "status": "PENDING_HUMAN_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002",
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "PERMISSION_REQUIRED",
-      "prototype_source": "[NOT APPLICABLE]",
-      "screenshot": "[NOT APPLICABLE]",
+      "prototype_source": "NOT_APPLICABLE",
+      "screenshot": "NOT_APPLICABLE",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
       "codex_task": "TASK-IH-MOB-002",
       "status": "NOT_APPLICABLE"
@@ -411,111 +518,123 @@
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "PERMISSION_DENIED",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "prototype_source": "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart",
+      "screenshot": "design/screens/identity-household/F-054/F-054__PERMISSION_DENIED__360x800__v1.png;design/screens/identity-household/F-054/F-054__PERMISSION_DENIED__390x844__v1.png;design/screens/identity-household/F-054/F-054__PERMISSION_DENIED__430x932__v1.png;design/screens/identity-household/F-054/F-054__PERMISSION_DENIED__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart",
       "codex_task": "TASK-IH-MOB-002",
-      "status": "NOT_STARTED"
+      "status": "PENDING_HUMAN_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002",
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "SESSION_EXPIRED",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "prototype_source": "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart",
+      "screenshot": "design/screens/identity-household/F-054/F-054__SESSION_EXPIRED__360x800__v1.png;design/screens/identity-household/F-054/F-054__SESSION_EXPIRED__390x844__v1.png;design/screens/identity-household/F-054/F-054__SESSION_EXPIRED__430x932__v1.png;design/screens/identity-household/F-054/F-054__SESSION_EXPIRED__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart",
       "codex_task": "TASK-IH-MOB-002",
-      "status": "NOT_STARTED"
+      "status": "PENDING_HUMAN_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002",
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "READ_ONLY",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "prototype_source": "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart",
+      "screenshot": "design/screens/identity-household/F-054/F-054__READ_ONLY__360x800__v1.png;design/screens/identity-household/F-054/F-054__READ_ONLY__390x844__v1.png;design/screens/identity-household/F-054/F-054__READ_ONLY__430x932__v1.png;design/screens/identity-household/F-054/F-054__READ_ONLY__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart",
       "codex_task": "TASK-IH-MOB-002",
-      "status": "NOT_STARTED"
+      "status": "PENDING_HUMAN_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002",
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "CONFIRMATION",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "prototype_source": "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart",
+      "screenshot": "design/screens/identity-household/F-054/F-054__CONFIRMATION__360x800__v1.png;design/screens/identity-household/F-054/F-054__CONFIRMATION__390x844__v1.png;design/screens/identity-household/F-054/F-054__CONFIRMATION__430x932__v1.png;design/screens/identity-household/F-054/F-054__CONFIRMATION__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart",
       "codex_task": "TASK-IH-MOB-002",
-      "status": "NOT_STARTED"
+      "status": "PENDING_HUMAN_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002",
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "DESTRUCTIVE_CONFIRMATION",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "prototype_source": "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart",
+      "screenshot": "design/screens/identity-household/F-054/F-054__DESTRUCTIVE_CONFIRMATION__360x800__v1.png;design/screens/identity-household/F-054/F-054__DESTRUCTIVE_CONFIRMATION__390x844__v1.png;design/screens/identity-household/F-054/F-054__DESTRUCTIVE_CONFIRMATION__430x932__v1.png;design/screens/identity-household/F-054/F-054__DESTRUCTIVE_CONFIRMATION__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart",
       "codex_task": "TASK-IH-MOB-002",
-      "status": "NOT_STARTED"
+      "status": "PENDING_HUMAN_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002",
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "REDUCED_MOTION",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "prototype_source": "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart",
+      "screenshot": "design/screens/identity-household/F-054/F-054__REDUCED_MOTION__360x800__v1.png;design/screens/identity-household/F-054/F-054__REDUCED_MOTION__390x844__v1.png;design/screens/identity-household/F-054/F-054__REDUCED_MOTION__430x932__v1.png;design/screens/identity-household/F-054/F-054__REDUCED_MOTION__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart",
       "codex_task": "TASK-IH-MOB-002",
-      "status": "NOT_STARTED"
+      "status": "PENDING_HUMAN_REVIEW"
     },
     {
       "use_case_id": "UC-FAM-002",
       "business_rule_id": "BR-IAM-002;BR-IAM-007;BR-IAM-008",
       "screen_id": "F-054",
       "state_id": "LARGE_TEXT",
-      "prototype_source": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "screenshot": "[NOT STARTED: DEDICATED RENDERER REQUIRED]",
-      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature",
+      "prototype_source": "apps/family_mobile/lib/features/household/child_profile_management/presentation/child_profile_management_screen.dart",
+      "screenshot": "design/screens/identity-household/F-054/F-054__LARGE_TEXT__360x800__v1.png;design/screens/identity-household/F-054/F-054__LARGE_TEXT__390x844__v1.png;design/screens/identity-household/F-054/F-054__LARGE_TEXT__430x932__v1.png;design/screens/identity-household/F-054/F-054__LARGE_TEXT__1024x1366__v1.png",
+      "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-002_household_care_circle.feature;apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart",
       "codex_task": "TASK-IH-MOB-002",
-      "status": "NOT_STARTED"
+      "status": "PENDING_HUMAN_REVIEW"
     }
   ],
   "review_evidence": {
     "accessibility": {
       "applicability": "APPLICABLE",
-      "reason": "Required before visual review.",
-      "status": "NOT_STARTED",
+      "reason": "Automated semantics, 200% text, reduced-motion, keyboard and responsive checks passed; human assistive-technology review remains required.",
+      "status": "PENDING",
       "reviewer": null,
       "reviewed_at": null,
-      "evidence": []
+      "evidence": [
+        "docs/reviews/F-054_SCREEN_REVIEW.md",
+        "docs/reviews/F-054_SCREEN_REVIEW_CHECKLIST.csv"
+      ]
     },
     "trust": {
       "applicability": "APPLICABLE",
-      "reason": "Trust Layer review is required.",
-      "status": "NOT_STARTED",
+      "reason": "Archive versus delete, caregiver access and fail-closed outcomes are documented; human Trust review remains required.",
+      "status": "PENDING",
       "reviewer": null,
       "reviewed_at": null,
-      "evidence": []
+      "evidence": [
+        "docs/reviews/F-054_SCREEN_REVIEW.md",
+        "docs/reviews/F-054_SCREEN_REVIEW_CHECKLIST.csv"
+      ]
     },
     "child_safety": {
       "applicability": "APPLICABLE",
-      "reason": "Identity/Household child-data boundary applies.",
-      "status": "NOT_STARTED",
+      "reason": "Minimal-data and no-child-auth invariants are implemented and tested; human child-safety review remains required.",
+      "status": "PENDING",
       "reviewer": null,
       "reviewed_at": null,
-      "evidence": []
+      "evidence": [
+        "docs/reviews/F-054_SCREEN_REVIEW.md",
+        "docs/reviews/F-054_SCREEN_REVIEW_CHECKLIST.csv"
+      ]
     },
     "ethical_conversion": {
       "applicability": "APPLICABLE",
-      "reason": "Confirm no dark pattern or upsell.",
-      "status": "NOT_STARTED",
+      "reason": "No upsell, urgency, scarcity, false reversibility or dark pattern is implemented; human review remains required.",
+      "status": "PENDING",
       "reviewer": null,
       "reviewed_at": null,
-      "evidence": []
+      "evidence": [
+        "docs/reviews/F-054_SCREEN_REVIEW.md",
+        "docs/reviews/F-054_SCREEN_REVIEW_CHECKLIST.csv"
+      ]
     }
   },
   "human_visual_approval": {
@@ -533,9 +652,9 @@
     "ODG-013"
   ],
   "blockers": [
-    "OD-036 and OD-041 still block restore and retention behavior.",
-    "Dedicated renderer and PNG evidence are not started.",
-    "Human visual reviewer is unassigned."
+    "OD-036 and OD-041 still block restore and final retention behavior; no such behavior is implemented.",
+    "Canonical production entry and return route require an Owner Decision.",
+    "Human visual reviewer is unassigned; no approved visual baseline exists."
   ],
-  "status": "DRAFT"
+  "status": "PENDING_HUMAN_REVIEW"
 }

@@ -2,7 +2,7 @@
 export const activePlaybookTokens = {
   "$schema": "https://schemas.activeplaybook.local/design-tokens-v1.json",
   "name": "Active Playbook Calm Wonder",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "color": {
     "canvas": {
       "horizon": {
@@ -83,6 +83,41 @@ export const activePlaybookTokens = {
     },
     "expanded": {
       "value": 1200
+    }
+  },
+  "layout": {
+    "contentMaxWidth": {
+      "value": 1120
+    },
+    "trustContentMaxWidth": {
+      "value": 960
+    },
+    "readableMaxWidth": {
+      "value": 520
+    },
+    "compactHorizontalPadding": {
+      "value": 20
+    },
+    "mediumHorizontalPadding": {
+      "value": 32
+    },
+    "expandedHorizontalPadding": {
+      "value": 48
+    },
+    "largeHorizontalPadding": {
+      "value": 64
+    },
+    "compactVerticalPadding": {
+      "value": 18
+    },
+    "mediumVerticalPadding": {
+      "value": 28
+    },
+    "expandedVerticalPadding": {
+      "value": 36
+    },
+    "largeVerticalPadding": {
+      "value": 40
     }
   },
   "component": {
@@ -295,6 +330,50 @@ export const tokenEntries = [
   {
     "path": "elevation.surface",
     "value": 0
+  },
+  {
+    "path": "layout.compactHorizontalPadding",
+    "value": 20
+  },
+  {
+    "path": "layout.compactVerticalPadding",
+    "value": 18
+  },
+  {
+    "path": "layout.contentMaxWidth",
+    "value": 1120
+  },
+  {
+    "path": "layout.expandedHorizontalPadding",
+    "value": 48
+  },
+  {
+    "path": "layout.expandedVerticalPadding",
+    "value": 36
+  },
+  {
+    "path": "layout.largeHorizontalPadding",
+    "value": 64
+  },
+  {
+    "path": "layout.largeVerticalPadding",
+    "value": 40
+  },
+  {
+    "path": "layout.mediumHorizontalPadding",
+    "value": 32
+  },
+  {
+    "path": "layout.mediumVerticalPadding",
+    "value": 28
+  },
+  {
+    "path": "layout.readableMaxWidth",
+    "value": 520
+  },
+  {
+    "path": "layout.trustContentMaxWidth",
+    "value": 960
   },
   {
     "path": "motion.cardPortalMs",

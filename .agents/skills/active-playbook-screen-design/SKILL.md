@@ -54,11 +54,33 @@ Mâu thuẫn giữa `F-*`, `FA-*` và `SCREEN-*` phải giữ trạng thái `PRO
 14. Gửi visual cho human reviewer. Codex/AI Agent không được tự approve.
 15. Chỉ tạo visual regression/golden baseline sau khi có human approval được ghi nhận.
 
+### Responsive/adaptive gate bắt buộc
+
+- Requirement phải mô tả hành vi theo **kích thước cửa sổ khả dụng**, không theo
+  tên thiết bị, hệ điều hành hoặc portrait/landscape. Dùng các lớp compact
+  `<600`, medium `600–839`, expanded `840–1199`, large `>=1200` logical pixel.
+- Tách `viewport shell` khỏi `content rail`: background/gradient/safe-area phủ
+  toàn viewport; max-width chỉ giới hạn nội dung cần đọc, form, status hoặc CTA.
+  Cấm đặt toàn bộ page surface vào một phone canvas cố định giữa tablet.
+- Header, hero và action area phải dùng grid/flex/constraint, padding token và
+  reflow; không dùng tọa độ tuyệt đối theo một viewport. Decorative art có thể
+  có kích thước hữu hạn nhưng không được quyết định vị trí của nội dung chính.
+- Màn hình ngắn/resizable phải cuộn hoặc đổi composition theo width + height
+  khả dụng, giữ nguyên DOM/semantic/focus order. Không dùng orientation query
+  làm điều kiện hành vi.
+- Trước render phải kiểm tra ít nhất các cạnh breakpoint `599/600`, `839/840`,
+  một tablet dọc `1024×1366`, một cửa sổ ngắn, LARGE_TEXT và REDUCED_MOTION.
+  Screenshot review phải xem cả bốn mép/corner để phát hiện seam, gutter hoặc
+  pillarbox ngoài ý muốn.
+- Nếu prototype và implementation cùng sao chép một lỗi responsive, sửa
+  runnable prototype/Requirement trước, tạo candidate version mới và giữ batch
+  cũ để truy vết. Không gọi ảnh cũ là source hợp lệ chỉ vì implementation khớp.
+
 ### UTF-8 gate bắt buộc
 
 - Đọc và ghi mọi Requirement, JSON manifest, CSV traceability, HTML/CSS/JS prototype và review evidence bằng UTF-8 tường minh; file mới dùng UTF-8 không BOM và LF.
 - Trên Windows PowerShell, không dùng encoding mặc định để đọc rồi ghi lại nội dung tiếng Việt. Nếu dùng cmdlet nội dung/CSV, phải chọn cơ chế UTF-8 xác định và kiểm tra byte đầu ra.
-- Trước render và trước bàn giao, parse file bằng runtime UTF-8 strict, kiểm tra một mẫu tiếng Việt có dấu và quét mojibake (`áº`, `á»`, `vĂ`, `Ä‘`, `Æ°`, `â€“`, `â†’`, `�`). Có mojibake hoặc replacement character thì dừng render/approval và sửa source trước.
+- Trước render và trước bàn giao, parse file bằng runtime UTF-8 strict, kiểm tra một mẫu tiếng Việt có dấu và quét các chuỗi mojibake đã định nghĩa trong script kiểm tra (bao gồm replacement character `U+FFFD`). Có mojibake hoặc replacement character thì dừng render/approval và sửa source trước.
 
 ### User-facing language gate bắt buộc
 

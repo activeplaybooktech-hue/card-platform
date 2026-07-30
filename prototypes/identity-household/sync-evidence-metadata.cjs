@@ -112,6 +112,36 @@ function manifestEntries() {
 
 const entries = manifestEntries();
 const byScreen = new Map(entries.map((entry) => [entry.manifest.screen_id, entry]));
+const renderedFileCount = entries.reduce(
+  (total, entry) =>
+    total +
+    Object.values(entry.manifest.states).reduce(
+      (screenTotal, state) => screenTotal + (state.render_files?.length || 0),
+      0,
+    ),
+  0,
+);
+const renderedStateCount = entries.reduce(
+  (total, entry) =>
+    total +
+    Object.values(entry.manifest.states).filter(
+      (state) => (state.render_files?.length || 0) > 0,
+    ).length,
+  0,
+);
+const rendererPendingScreens = entries
+  .filter((entry) =>
+    Object.values(entry.manifest.states).some(
+      (state) =>
+        normalizedApplicability(state.applicability) === 'APPLICABLE' &&
+        (state.render_files?.length || 0) === 0,
+    ),
+  )
+  .map((entry) => entry.manifest.screen_id);
+const visualCoverageSummary =
+  `${renderedFileCount} PNG across ${renderedStateCount} rendered states; ` +
+  `${rendererPendingScreens.join('/')} renderer pending; ` +
+  'human visual approval PENDING';
 
 for (const entry of entries) {
   const { manifest, manifestPath } = entry;
@@ -282,7 +312,7 @@ const initialTraceUpdates = {
     bao_phu_trang_thai_visual: '135 state rows inventoried across 9 canonical screens; rendered evidence recorded in Screen Visual Traceability',
     trang_thai_visual: 'EVIDENCE_INVENTORIED_HUMAN_REVIEW_PENDING',
     nguoi_review_visual: 'PENDING_HUMAN_REVIEW',
-    khoang_trong_visual: 'F-008 remaining states/viewports, F-054 renderer/PNG and human visual approval pending',
+    khoang_trong_visual: 'F-054 has 52 Flutter candidates; canonical production route, OD-036/041 expansion and human visual approval remain pending',
   },
   'TR-022': {
     tac_nhan_chinh: 'R-SECURITY;R-PLATFORM',
@@ -365,7 +395,7 @@ for (const record of coverage.records) {
   if (!update) continue;
   [record.trang_thai_bao_phu, record.ma_gap, record.ghi_chu] = update;
   record.trang_thai_visual = 'EVIDENCE_INVENTORIED_HUMAN_REVIEW_PENDING';
-  record.khoang_trong_visual = '801 PNG across 201 rendered states; F-053/F-054/F-055 renderer pending; human visual approval PENDING';
+  record.khoang_trong_visual = visualCoverageSummary;
 }
 for (const record of coverage.records) {
   record.ma_gap = String(record.ma_gap || '').replace('[OWNER DECISION REQUIRED] ODG-007', 'ODG-007 DEFERRED');
@@ -376,7 +406,7 @@ for (const record of coverage.records) {
   record.bao_phu_trang_thai_visual = 'EVALUATED_15_STATES';
   record.tep_trace_visual = 'docs/traceability/Screen_Visual_Traceability.csv';
   record.trang_thai_visual = 'EVIDENCE_INVENTORIED_HUMAN_REVIEW_PENDING';
-  record.khoang_trong_visual = '801 PNG across 201 rendered states; F-053/F-054/F-055 renderer pending; human visual approval PENDING';
+  record.khoang_trong_visual = visualCoverageSummary;
 }
 for (const record of coverage.records) {
   if (!String(record.ma_man_hinh_visual || '').split(';').includes('F-050')) continue;

@@ -21,7 +21,7 @@
     "prototype_source": "prototypes/identity-household/index.html",
     "render_method": "STATIC_HTML_CHROME_HEADLESS"
   },
-  "token_version": "1.0.0",
+  "token_version": "1.1.0",
   "brand_assets": [
     "design/brand/active-playbook-lockup-vertical.png"
   ],
@@ -41,10 +41,10 @@
         "prototypes/identity-household/index.html?screen=F-001&state=DEFAULT"
       ],
       "render_files": [
-        "design/screens/identity-household/F-001/F-001__DEFAULT__390x844__v4.png",
-        "design/screens/identity-household/F-001/F-001__DEFAULT__360x800__v4.png",
-        "design/screens/identity-household/F-001/F-001__DEFAULT__430x932__v4.png",
-        "design/screens/identity-household/F-001/F-001__DEFAULT__1024x1366__v4.png"
+        "design/screens/identity-household/F-001/F-001__DEFAULT__390x844__v5.png",
+        "design/screens/identity-household/F-001/F-001__DEFAULT__360x800__v5.png",
+        "design/screens/identity-household/F-001/F-001__DEFAULT__430x932__v5.png",
+        "design/screens/identity-household/F-001/F-001__DEFAULT__1024x1366__v5.png"
       ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
@@ -67,10 +67,10 @@
         "prototypes/identity-household/index.html?screen=F-001&state=LOADING"
       ],
       "render_files": [
-        "design/screens/identity-household/F-001/F-001__LOADING__390x844__v4.png",
-        "design/screens/identity-household/F-001/F-001__LOADING__360x800__v4.png",
-        "design/screens/identity-household/F-001/F-001__LOADING__430x932__v4.png",
-        "design/screens/identity-household/F-001/F-001__LOADING__1024x1366__v4.png"
+        "design/screens/identity-household/F-001/F-001__LOADING__390x844__v5.png",
+        "design/screens/identity-household/F-001/F-001__LOADING__360x800__v5.png",
+        "design/screens/identity-household/F-001/F-001__LOADING__430x932__v5.png",
+        "design/screens/identity-household/F-001/F-001__LOADING__1024x1366__v5.png"
       ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
@@ -107,10 +107,10 @@
         "prototypes/identity-household/index.html?screen=F-001&state=SUCCESS"
       ],
       "render_files": [
-        "design/screens/identity-household/F-001/F-001__SUCCESS__390x844__v4.png",
-        "design/screens/identity-household/F-001/F-001__SUCCESS__360x800__v4.png",
-        "design/screens/identity-household/F-001/F-001__SUCCESS__430x932__v4.png",
-        "design/screens/identity-household/F-001/F-001__SUCCESS__1024x1366__v4.png"
+        "design/screens/identity-household/F-001/F-001__SUCCESS__390x844__v5.png",
+        "design/screens/identity-household/F-001/F-001__SUCCESS__360x800__v5.png",
+        "design/screens/identity-household/F-001/F-001__SUCCESS__430x932__v5.png",
+        "design/screens/identity-household/F-001/F-001__SUCCESS__1024x1366__v5.png"
       ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
@@ -133,10 +133,10 @@
         "prototypes/identity-household/index.html?screen=F-001&state=ERROR_RECOVERABLE"
       ],
       "render_files": [
-        "design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__390x844__v4.png",
-        "design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__360x800__v4.png",
-        "design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__430x932__v4.png",
-        "design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__1024x1366__v4.png"
+        "design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__390x844__v5.png",
+        "design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__360x800__v5.png",
+        "design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__430x932__v5.png",
+        "design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__1024x1366__v5.png"
       ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
@@ -159,10 +159,10 @@
         "prototypes/identity-household/index.html?screen=F-001&state=ERROR_BLOCKING"
       ],
       "render_files": [
-        "design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__390x844__v4.png",
-        "design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__360x800__v4.png",
-        "design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__430x932__v4.png",
-        "design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__1024x1366__v4.png"
+        "design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__390x844__v5.png",
+        "design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__360x800__v5.png",
+        "design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__430x932__v5.png",
+        "design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__1024x1366__v5.png"
       ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
@@ -185,10 +185,10 @@
         "prototypes/identity-household/index.html?screen=F-001&state=OFFLINE"
       ],
       "render_files": [
-        "design/screens/identity-household/F-001/F-001__OFFLINE__390x844__v4.png",
-        "design/screens/identity-household/F-001/F-001__OFFLINE__360x800__v4.png",
-        "design/screens/identity-household/F-001/F-001__OFFLINE__430x932__v4.png",
-        "design/screens/identity-household/F-001/F-001__OFFLINE__1024x1366__v4.png"
+        "design/screens/identity-household/F-001/F-001__OFFLINE__390x844__v5.png",
+        "design/screens/identity-household/F-001/F-001__OFFLINE__360x800__v5.png",
+        "design/screens/identity-household/F-001/F-001__OFFLINE__430x932__v5.png",
+        "design/screens/identity-household/F-001/F-001__OFFLINE__1024x1366__v5.png"
       ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
@@ -239,10 +239,10 @@
         "prototypes/identity-household/index.html?screen=F-001&state=SESSION_EXPIRED"
       ],
       "render_files": [
-        "design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__390x844__v4.png",
-        "design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__360x800__v4.png",
-        "design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__430x932__v4.png",
-        "design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__1024x1366__v4.png"
+        "design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__390x844__v5.png",
+        "design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__360x800__v5.png",
+        "design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__430x932__v5.png",
+        "design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__1024x1366__v5.png"
       ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
@@ -265,10 +265,10 @@
         "prototypes/identity-household/index.html?screen=F-001&state=READ_ONLY"
       ],
       "render_files": [
-        "design/screens/identity-household/F-001/F-001__READ_ONLY__390x844__v4.png",
-        "design/screens/identity-household/F-001/F-001__READ_ONLY__360x800__v4.png",
-        "design/screens/identity-household/F-001/F-001__READ_ONLY__430x932__v4.png",
-        "design/screens/identity-household/F-001/F-001__READ_ONLY__1024x1366__v4.png"
+        "design/screens/identity-household/F-001/F-001__READ_ONLY__390x844__v5.png",
+        "design/screens/identity-household/F-001/F-001__READ_ONLY__360x800__v5.png",
+        "design/screens/identity-household/F-001/F-001__READ_ONLY__430x932__v5.png",
+        "design/screens/identity-household/F-001/F-001__READ_ONLY__1024x1366__v5.png"
       ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
@@ -319,10 +319,10 @@
         "prototypes/identity-household/index.html?screen=F-001&state=REDUCED_MOTION"
       ],
       "render_files": [
-        "design/screens/identity-household/F-001/F-001__REDUCED_MOTION__390x844__v4.png",
-        "design/screens/identity-household/F-001/F-001__REDUCED_MOTION__360x800__v4.png",
-        "design/screens/identity-household/F-001/F-001__REDUCED_MOTION__430x932__v4.png",
-        "design/screens/identity-household/F-001/F-001__REDUCED_MOTION__1024x1366__v4.png"
+        "design/screens/identity-household/F-001/F-001__REDUCED_MOTION__390x844__v5.png",
+        "design/screens/identity-household/F-001/F-001__REDUCED_MOTION__360x800__v5.png",
+        "design/screens/identity-household/F-001/F-001__REDUCED_MOTION__430x932__v5.png",
+        "design/screens/identity-household/F-001/F-001__REDUCED_MOTION__1024x1366__v5.png"
       ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
@@ -345,10 +345,10 @@
         "prototypes/identity-household/index.html?screen=F-001&state=LARGE_TEXT"
       ],
       "render_files": [
-        "design/screens/identity-household/F-001/F-001__LARGE_TEXT__390x844__v4.png",
-        "design/screens/identity-household/F-001/F-001__LARGE_TEXT__360x800__v4.png",
-        "design/screens/identity-household/F-001/F-001__LARGE_TEXT__430x932__v4.png",
-        "design/screens/identity-household/F-001/F-001__LARGE_TEXT__1024x1366__v4.png"
+        "design/screens/identity-household/F-001/F-001__LARGE_TEXT__390x844__v5.png",
+        "design/screens/identity-household/F-001/F-001__LARGE_TEXT__360x800__v5.png",
+        "design/screens/identity-household/F-001/F-001__LARGE_TEXT__430x932__v5.png",
+        "design/screens/identity-household/F-001/F-001__LARGE_TEXT__1024x1366__v5.png"
       ],
       "acceptance_test_refs": [
         "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature"
@@ -366,7 +366,7 @@
     "autonomy": "Có thể quay lại, hủy hoặc dừng an toàn.",
     "competence": "State, hậu quả và recovery dùng text rõ.",
     "relatedness": "Ngôn ngữ Việt bình tĩnh, không đổ lỗi.",
-    "delight_moment": "Không cần wow trên Trust Layer.",
+    "delight_moment": "Phản hồi trạng thái nhẹ theo token; không có wow, loop hoặc chuyển động chặn thao tác.",
     "ethical_conversion": "Không upsell, urgency hoặc dark pattern.",
     "child_safety": "Không child auth; dữ liệu tối thiểu; không commerce hướng tới trẻ.",
     "exit_feeling": "Biết điều đã hoặc chưa xảy ra và bước tiếp theo."
@@ -378,7 +378,7 @@
       "screen_id": "F-001",
       "state_id": "DEFAULT",
       "prototype_source": "prototypes/identity-household/index.html?screen=F-001&state=DEFAULT",
-      "screenshot": "design/screens/identity-household/F-001/F-001__DEFAULT__390x844__v4.png;design/screens/identity-household/F-001/F-001__DEFAULT__360x800__v4.png;design/screens/identity-household/F-001/F-001__DEFAULT__430x932__v4.png;design/screens/identity-household/F-001/F-001__DEFAULT__1024x1366__v4.png",
+      "screenshot": "design/screens/identity-household/F-001/F-001__DEFAULT__390x844__v5.png;design/screens/identity-household/F-001/F-001__DEFAULT__360x800__v5.png;design/screens/identity-household/F-001/F-001__DEFAULT__430x932__v5.png;design/screens/identity-household/F-001/F-001__DEFAULT__1024x1366__v5.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
       "codex_task": "TASK-IH-MOB-001",
       "status": "READY_FOR_REVIEW"
@@ -389,7 +389,7 @@
       "screen_id": "F-001",
       "state_id": "LOADING",
       "prototype_source": "prototypes/identity-household/index.html?screen=F-001&state=LOADING",
-      "screenshot": "design/screens/identity-household/F-001/F-001__LOADING__390x844__v4.png;design/screens/identity-household/F-001/F-001__LOADING__360x800__v4.png;design/screens/identity-household/F-001/F-001__LOADING__430x932__v4.png;design/screens/identity-household/F-001/F-001__LOADING__1024x1366__v4.png",
+      "screenshot": "design/screens/identity-household/F-001/F-001__LOADING__390x844__v5.png;design/screens/identity-household/F-001/F-001__LOADING__360x800__v5.png;design/screens/identity-household/F-001/F-001__LOADING__430x932__v5.png;design/screens/identity-household/F-001/F-001__LOADING__1024x1366__v5.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
       "codex_task": "TASK-IH-MOB-001",
       "status": "READY_FOR_REVIEW"
@@ -411,7 +411,7 @@
       "screen_id": "F-001",
       "state_id": "SUCCESS",
       "prototype_source": "prototypes/identity-household/index.html?screen=F-001&state=SUCCESS",
-      "screenshot": "design/screens/identity-household/F-001/F-001__SUCCESS__390x844__v4.png;design/screens/identity-household/F-001/F-001__SUCCESS__360x800__v4.png;design/screens/identity-household/F-001/F-001__SUCCESS__430x932__v4.png;design/screens/identity-household/F-001/F-001__SUCCESS__1024x1366__v4.png",
+      "screenshot": "design/screens/identity-household/F-001/F-001__SUCCESS__390x844__v5.png;design/screens/identity-household/F-001/F-001__SUCCESS__360x800__v5.png;design/screens/identity-household/F-001/F-001__SUCCESS__430x932__v5.png;design/screens/identity-household/F-001/F-001__SUCCESS__1024x1366__v5.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
       "codex_task": "TASK-IH-MOB-001",
       "status": "READY_FOR_REVIEW"
@@ -422,7 +422,7 @@
       "screen_id": "F-001",
       "state_id": "ERROR_RECOVERABLE",
       "prototype_source": "prototypes/identity-household/index.html?screen=F-001&state=ERROR_RECOVERABLE",
-      "screenshot": "design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__390x844__v4.png;design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__360x800__v4.png;design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__430x932__v4.png;design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__1024x1366__v4.png",
+      "screenshot": "design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__390x844__v5.png;design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__360x800__v5.png;design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__430x932__v5.png;design/screens/identity-household/F-001/F-001__ERROR_RECOVERABLE__1024x1366__v5.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
       "codex_task": "TASK-IH-MOB-001",
       "status": "READY_FOR_REVIEW"
@@ -433,7 +433,7 @@
       "screen_id": "F-001",
       "state_id": "ERROR_BLOCKING",
       "prototype_source": "prototypes/identity-household/index.html?screen=F-001&state=ERROR_BLOCKING",
-      "screenshot": "design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__390x844__v4.png;design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__360x800__v4.png;design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__430x932__v4.png;design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__1024x1366__v4.png",
+      "screenshot": "design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__390x844__v5.png;design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__360x800__v5.png;design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__430x932__v5.png;design/screens/identity-household/F-001/F-001__ERROR_BLOCKING__1024x1366__v5.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
       "codex_task": "TASK-IH-MOB-001",
       "status": "READY_FOR_REVIEW"
@@ -444,7 +444,7 @@
       "screen_id": "F-001",
       "state_id": "OFFLINE",
       "prototype_source": "prototypes/identity-household/index.html?screen=F-001&state=OFFLINE",
-      "screenshot": "design/screens/identity-household/F-001/F-001__OFFLINE__390x844__v4.png;design/screens/identity-household/F-001/F-001__OFFLINE__360x800__v4.png;design/screens/identity-household/F-001/F-001__OFFLINE__430x932__v4.png;design/screens/identity-household/F-001/F-001__OFFLINE__1024x1366__v4.png",
+      "screenshot": "design/screens/identity-household/F-001/F-001__OFFLINE__390x844__v5.png;design/screens/identity-household/F-001/F-001__OFFLINE__360x800__v5.png;design/screens/identity-household/F-001/F-001__OFFLINE__430x932__v5.png;design/screens/identity-household/F-001/F-001__OFFLINE__1024x1366__v5.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
       "codex_task": "TASK-IH-MOB-001",
       "status": "READY_FOR_REVIEW"
@@ -477,7 +477,7 @@
       "screen_id": "F-001",
       "state_id": "SESSION_EXPIRED",
       "prototype_source": "prototypes/identity-household/index.html?screen=F-001&state=SESSION_EXPIRED",
-      "screenshot": "design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__390x844__v4.png;design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__360x800__v4.png;design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__430x932__v4.png;design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__1024x1366__v4.png",
+      "screenshot": "design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__390x844__v5.png;design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__360x800__v5.png;design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__430x932__v5.png;design/screens/identity-household/F-001/F-001__SESSION_EXPIRED__1024x1366__v5.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
       "codex_task": "TASK-IH-MOB-001",
       "status": "READY_FOR_REVIEW"
@@ -488,7 +488,7 @@
       "screen_id": "F-001",
       "state_id": "READ_ONLY",
       "prototype_source": "prototypes/identity-household/index.html?screen=F-001&state=READ_ONLY",
-      "screenshot": "design/screens/identity-household/F-001/F-001__READ_ONLY__390x844__v4.png;design/screens/identity-household/F-001/F-001__READ_ONLY__360x800__v4.png;design/screens/identity-household/F-001/F-001__READ_ONLY__430x932__v4.png;design/screens/identity-household/F-001/F-001__READ_ONLY__1024x1366__v4.png",
+      "screenshot": "design/screens/identity-household/F-001/F-001__READ_ONLY__390x844__v5.png;design/screens/identity-household/F-001/F-001__READ_ONLY__360x800__v5.png;design/screens/identity-household/F-001/F-001__READ_ONLY__430x932__v5.png;design/screens/identity-household/F-001/F-001__READ_ONLY__1024x1366__v5.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
       "codex_task": "TASK-IH-MOB-001",
       "status": "READY_FOR_REVIEW"
@@ -521,7 +521,7 @@
       "screen_id": "F-001",
       "state_id": "REDUCED_MOTION",
       "prototype_source": "prototypes/identity-household/index.html?screen=F-001&state=REDUCED_MOTION",
-      "screenshot": "design/screens/identity-household/F-001/F-001__REDUCED_MOTION__390x844__v4.png;design/screens/identity-household/F-001/F-001__REDUCED_MOTION__360x800__v4.png;design/screens/identity-household/F-001/F-001__REDUCED_MOTION__430x932__v4.png;design/screens/identity-household/F-001/F-001__REDUCED_MOTION__1024x1366__v4.png",
+      "screenshot": "design/screens/identity-household/F-001/F-001__REDUCED_MOTION__390x844__v5.png;design/screens/identity-household/F-001/F-001__REDUCED_MOTION__360x800__v5.png;design/screens/identity-household/F-001/F-001__REDUCED_MOTION__430x932__v5.png;design/screens/identity-household/F-001/F-001__REDUCED_MOTION__1024x1366__v5.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
       "codex_task": "TASK-IH-MOB-001",
       "status": "READY_FOR_REVIEW"
@@ -532,7 +532,7 @@
       "screen_id": "F-001",
       "state_id": "LARGE_TEXT",
       "prototype_source": "prototypes/identity-household/index.html?screen=F-001&state=LARGE_TEXT",
-      "screenshot": "design/screens/identity-household/F-001/F-001__LARGE_TEXT__390x844__v4.png;design/screens/identity-household/F-001/F-001__LARGE_TEXT__360x800__v4.png;design/screens/identity-household/F-001/F-001__LARGE_TEXT__430x932__v4.png;design/screens/identity-household/F-001/F-001__LARGE_TEXT__1024x1366__v4.png",
+      "screenshot": "design/screens/identity-household/F-001/F-001__LARGE_TEXT__390x844__v5.png;design/screens/identity-household/F-001/F-001__LARGE_TEXT__360x800__v5.png;design/screens/identity-household/F-001/F-001__LARGE_TEXT__430x932__v5.png;design/screens/identity-household/F-001/F-001__LARGE_TEXT__1024x1366__v5.png",
       "acceptance_test": "tests/acceptance/01_identity_household/UC-FAM-001_adult_account_lifecycle.feature",
       "codex_task": "TASK-IH-MOB-001",
       "status": "READY_FOR_REVIEW"
@@ -582,7 +582,8 @@
   },
   "owner_decisions": [
     "OD-001..OD-003",
-    "ODG-009"
+    "ODG-009",
+    "OD-073"
   ],
   "blockers": [
     "Human visual review remains pending."

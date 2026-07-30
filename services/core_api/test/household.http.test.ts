@@ -42,6 +42,19 @@ const childProfile = {
   status: "ACTIVE" as const,
   version: 1
 };
+const sharedDeviceId = "76000000-0000-4000-8000-000000000022";
+const sharedMode = {
+  mode_id: "75000000-0000-4000-8000-000000000022",
+  family_id: familyId,
+  device_id: sharedDeviceId,
+  state: "ADULT_READY" as const,
+  parent_mode_expires_at: null,
+  offline_authorization: null,
+  parent_inactivity_seconds: 300,
+  access: "CONFIGURE" as const,
+  version: 1,
+  authorization_version: 1
+};
 
 describe("Household HTTP contract seam", () => {
   let application: NestFastifyApplication;
@@ -66,13 +79,36 @@ describe("Household HTTP contract seam", () => {
     ),
     declineFamilyInvite: vi.fn(() => Promise.resolve({ ...invite, state: "DECLINED" })),
     listFamilyMembers: vi.fn(() => Promise.resolve([])),
+    getFamilyDirectory: vi.fn(() =>
+      Promise.resolve({
+        family_id: familyId,
+        members: [],
+        pending_invitations: [{ ...invite, masked_recipient: "i***@example.test" }],
+        can_invite: true
+      })
+    ),
     updateFamilyMember: vi.fn(),
     revokeFamilyMember: vi.fn(),
     createChildProfile: vi.fn(() => Promise.resolve(childProfile)),
+    listChildProfiles: vi.fn(() => Promise.resolve([childProfile])),
     getChildProfile: vi.fn(() => Promise.resolve(childProfile)),
     updateChildProfile: vi.fn(() => Promise.resolve({ ...childProfile, version: 2 })),
     archiveChildProfile: vi.fn(() =>
       Promise.resolve({ ...childProfile, status: "ARCHIVED" as const, version: 2 })
+    ),
+    getSharedDeviceMode: vi.fn(() => Promise.resolve(sharedMode)),
+    enableSharedDeviceMode: vi.fn(() => Promise.resolve(sharedMode)),
+    enterSharedDeviceParentMode: vi.fn(() =>
+      Promise.resolve({
+        ...sharedMode,
+        state: "PARENT_MODE" as const,
+        parent_mode_expires_at: "2026-07-22T10:05:00.000Z",
+        version: 2
+      })
+    ),
+    exitSharedDeviceParentMode: vi.fn(() => Promise.resolve({ ...sharedMode, version: 3 })),
+    disableSharedDeviceMode: vi.fn(() =>
+      Promise.resolve({ ...sharedMode, state: "DISABLED" as const, version: 4 })
     )
   };
 
@@ -235,6 +271,111 @@ describe("Household HTTP contract seam", () => {
       familyId,
       childProfileId,
       correlationId
+    );
+  });
+
+  it("exposes the authorized member, invitation and ChildProfile collections", async () => {
+    const directory = await application.inject({
+      method: "GET",
+      url: `/v1/families/${familyId}/directory`,
+      headers: { authorization: "Bearer synthetic-token", "x-correlation-id": correlationId }
+    });
+    const children = await application.inject({
+      method: "GET",
+      url: `/v1/families/${familyId}/child-profiles`,
+      headers: { authorization: "Bearer synthetic-token", "x-correlation-id": correlationId }
+    });
+
+    expect(directory.statusCode).toBe(200);
+    expect(directory.json()).toMatchObject({
+      family_id: familyId,
+      pending_invitations: [{ masked_recipient: "i***@example.test" }]
+    });
+    expect(children.statusCode).toBe(200);
+    expect(children.json()).toEqual([childProfile]);
+    expect(household.getFamilyDirectory).toHaveBeenCalledWith(actor, familyId, correlationId);
+    expect(household.listChildProfiles).toHaveBeenCalledWith(actor, familyId, correlationId);
+  });
+
+  it("dispatches the complete shared-device route family with command metadata", async () => {
+    const headers = {
+      authorization: "Bearer synthetic-token",
+      "idempotency-key": "shared-device-http-key-0001",
+      "x-correlation-id": correlationId
+    };
+    const read = await application.inject({
+      method: "GET",
+      url: `/v1/families/${familyId}/shared-device-mode?device_id=${sharedDeviceId}`,
+      headers: { authorization: headers.authorization, "x-correlation-id": correlationId }
+    });
+    const enabled = await application.inject({
+      method: "POST",
+      url: `/v1/families/${familyId}/shared-device-mode/enable`,
+      headers,
+      payload: { device_id: sharedDeviceId }
+    });
+    const entered = await application.inject({
+      method: "POST",
+      url: `/v1/families/${familyId}/shared-device-mode/enter-parent-mode`,
+      headers,
+      payload: { device_id: sharedDeviceId, expected_version: 1 }
+    });
+    const exited = await application.inject({
+      method: "POST",
+      url: `/v1/families/${familyId}/shared-device-mode/exit-parent-mode`,
+      headers,
+      payload: { device_id: sharedDeviceId, expected_version: 2 }
+    });
+    const stepUpIntentId = "77000000-0000-4000-8000-000000000022";
+    const disabled = await application.inject({
+      method: "POST",
+      url: `/v1/families/${familyId}/shared-device-mode/disable`,
+      headers,
+      payload: {
+        device_id: sharedDeviceId,
+        expected_version: 3,
+        step_up_intent_id: stepUpIntentId
+      }
+    });
+
+    expect([
+      read.statusCode,
+      enabled.statusCode,
+      entered.statusCode,
+      exited.statusCode,
+      disabled.statusCode
+    ]).toEqual([200, 201, 200, 200, 200]);
+    expect(household.getSharedDeviceMode).toHaveBeenCalledWith(
+      actor,
+      familyId,
+      sharedDeviceId,
+      correlationId
+    );
+    expect(household.enableSharedDeviceMode).toHaveBeenCalledWith(actor, familyId, sharedDeviceId, {
+      idempotencyKey: headers["idempotency-key"],
+      correlationId
+    });
+    expect(household.enterSharedDeviceParentMode).toHaveBeenCalledWith(
+      actor,
+      familyId,
+      { device_id: sharedDeviceId, expected_version: 1 },
+      { idempotencyKey: headers["idempotency-key"], correlationId }
+    );
+    expect(household.exitSharedDeviceParentMode).toHaveBeenCalledWith(
+      actor,
+      familyId,
+      { device_id: sharedDeviceId, expected_version: 2 },
+      { idempotencyKey: headers["idempotency-key"], correlationId }
+    );
+    expect(household.disableSharedDeviceMode).toHaveBeenCalledWith(
+      actor,
+      familyId,
+      {
+        device_id: sharedDeviceId,
+        expected_version: 3,
+        step_up_intent_id: stepUpIntentId
+      },
+      { idempotencyKey: headers["idempotency-key"], correlationId }
     );
   });
 

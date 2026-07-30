@@ -17,4 +17,8 @@ dev_dependencies:
     sdk: flutter
 
 flutter:
+  fonts:
+    - family: Be Vietnam Pro Variable
+      fonts:
+        - asset: assets/fonts/BeVietnamPro[wght].ttf
   uses-material-design: true

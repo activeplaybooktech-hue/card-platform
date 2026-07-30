@@ -94,6 +94,24 @@ Feature: Household care circle
       | voice              |
       | free_text          |
 
+  @screen_F-010 @state_DEFAULT @state_CONFIRMATION
+  Scenario: F010 reviews only minimum child profile data before create
+    Given an authenticated owner or co-admin opens F-010 for one active household
+    When the adult chooses an age band and language and reviews the form
+    Then nickname remains optional
+    And no create command is sent before explicit confirmation
+    And the request contains no exact birth date, credential, photo, voice, biometric, or free text
+    And the screen states that the child receives no separate sign-in account
+
+  @screen_F-010 @state_SUCCESS
+  Scenario: F010 reports success only after the dependent profile commits
+    Given an authorized F-010 create intent has stable idempotency and correlation identifiers
+    When the nested Core API create operation returns a valid committed HTTP 201 result
+    Then exactly one dependent child profile is reported as created
+    And no child authentication principal is created or linked
+    And an identical retry reuses the same create intent
+    And raw child values are absent from telemetry and audit metadata
+
   Scenario: Member limit copy does not invent commerce behaviour
     Given OD-004 remains open
     When FAMILY_MEMBER_LIMIT is shown

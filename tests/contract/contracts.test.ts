@@ -33,7 +33,7 @@ const recursivelyFindJson = async (directory: string): Promise<string[]> => {
 };
 
 describe("canonical contracts", () => {
-  it.each(["1.0", "1.1"])("validates OpenAPI %s", async (version) => {
+  it.each(["1.0", "1.1", "1.2"])("validates OpenAPI %s", async (version) => {
     const source = resolve(repositoryRoot, `contracts/openapi/platform-api-${version}.yaml`);
     const document = (await SwaggerParser.validate(source)) as unknown as {
       readonly openapi: string;
@@ -48,7 +48,7 @@ describe("canonical contracts", () => {
     const paths = (await recursivelyFindJson(resolve(repositoryRoot, "contracts/schemas"))).filter(
       (path) => path.endsWith(".schema.json")
     );
-    expect(paths).toHaveLength(64);
+    expect(paths).toHaveLength(67);
 
     for (const path of paths) {
       const schema = JSON.parse(await readFile(path, "utf8")) as Record<string, unknown>;
@@ -75,7 +75,7 @@ describe("canonical contracts", () => {
     );
     const eventNames = rows.slice(1).map((row) => row.split(",")[eventNameIndex]);
 
-    expect(eventNames).toHaveLength(19);
+    expect(eventNames).toHaveLength(22);
     expect(eventNames.every((name) => name !== undefined && schemaNames.has(name))).toBe(true);
   });
 

@@ -1,0 +1,11 @@
+{
+  "name": "Active Playbook",
+  "short_name": "Active Playbook",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F4F7FB",
+  "theme_color": "#01235E",
+  "description": "Active Playbook dành cho gia đình.",
+  "orientation": "any",
+  "prefer_related_applications": false
+}

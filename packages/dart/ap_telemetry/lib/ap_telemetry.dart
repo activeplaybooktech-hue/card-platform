@@ -62,6 +62,13 @@ abstract interface class BreadcrumbRecorder {
   void record(String operation, Map<String, Object?> metadata);
 }
 
+final class NoOpBreadcrumbRecorder implements BreadcrumbRecorder {
+  const NoOpBreadcrumbRecorder();
+
+  @override
+  void record(String operation, Map<String, Object?> metadata) {}
+}
+
 abstract interface class CrashReporter {
   Future<void> report(Object error, StackTrace stackTrace);
 }

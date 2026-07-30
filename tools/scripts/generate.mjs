@@ -159,7 +159,12 @@ const generateTokens = () => {
 };
 
 if (!tokensOnly) {
-  await Promise.all([generateOpenApi("1.0"), generateOpenApi("1.1"), generateSchemas()]);
+  await Promise.all([
+    generateOpenApi("1.0"),
+    generateOpenApi("1.1"),
+    generateOpenApi("1.2"),
+    generateSchemas()
+  ]);
 }
 generateTokens();
 

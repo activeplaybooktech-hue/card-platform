@@ -18,3 +18,6 @@ MembershipChanged,MOD-IAM,MOD-AUDIT|MOD-ENT|MOD-PACK,schemas/events/MembershipCh
 ChildProfileChanged,MOD-IAM,MOD-AUDIT|MOD-SESSION,schemas/events/ChildProfileChanged.payload.schema.json,Outbox->Queue,Per child profile,event_id
 DeviceTrustChanged,MOD-IAM,MOD-AUDIT|MOD-PACK,schemas/events/DeviceTrustChanged.payload.schema.json,Outbox->Queue,Per device,event_id
 SessionRevoked,MOD-IAM,MOD-AUDIT|MOD-PACK,schemas/events/SessionRevoked.payload.schema.json,Outbox->Queue,Per session,event_id
+SharedDeviceModeChanged,MOD-IAM,MOD-AUDIT|MOD-SESSION,schemas/events/SharedDeviceModeChanged.payload.schema.json,Outbox->Queue,Per device,event_id
+SecurityAlertChanged,MOD-IAM,MOD-AUDIT,schemas/events/SecurityAlertChanged.payload.schema.json,Outbox->Queue,Per alert,event_id
+AccountPreferencesChanged,MOD-IAM,MOD-AUDIT,schemas/events/AccountPreferencesChanged.payload.schema.json,Outbox->Queue,Per account,event_id

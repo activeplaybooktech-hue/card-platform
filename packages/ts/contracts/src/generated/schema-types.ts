@@ -109,6 +109,13 @@ source: ("PURCHASE" | "PACK_ACTIVATION" | "SUBSCRIPTION" | "GIFT" | "SCHOOL_ASSI
 source_reference?: string
 }
 
+// Source: contracts/schemas/events/AccountPreferencesChanged.payload.schema.json
+export interface AccountPreferencesChangedPayload {
+account_id: string
+changed_fields: ("TEXT_SIZE" | "REDUCE_MOTION" | "CAPTIONS" | "LANGUAGE" | "DATA_SAVER")[]
+version: number
+}
+
 // Source: contracts/schemas/events/AuthenticationFactorChanged.payload.schema.json
 export interface AuthenticationFactorChanged {
 account_id: string
@@ -690,6 +697,15 @@ severity: ("LOW" | "MEDIUM" | "HIGH" | "CRITICAL")
 reported_by: string
 }
 
+// Source: contracts/schemas/events/SecurityAlertChanged.payload.schema.json
+export interface SecurityAlertChangedPayload {
+alert_id: string
+alert_type: "NEW_DEVICE"
+channel: "IN_APP"
+change_type: ("CREATED" | "ACKNOWLEDGED" | "RESOLVED" | "EXPIRED")
+version: number
+}
+
 // Source: contracts/schemas/events/SessionRevoked.payload.schema.json
 export interface SessionRevoked {
 account_id: string
@@ -697,6 +713,16 @@ session_id: string
 device_id?: string
 authorization_version: number
 reason_code: ("CURRENT_LOGOUT" | "DEVICE_REVOKED" | "REVOKE_ALL" | "MEMBERSHIP_REVOKED" | "RECOVERY_ROTATION" | "SECURITY_ACTION")
+}
+
+// Source: contracts/schemas/events/SharedDeviceModeChanged.payload.schema.json
+export interface SharedDeviceModeChangedPayload {
+family_id: string
+device_id: string
+from_state: (null | "ADULT_READY" | "PARENT_MODE" | "DISABLED" | "REVOKED")
+to_state: ("ADULT_READY" | "PARENT_MODE" | "DISABLED" | "REVOKED")
+version: number
+authorization_version: number
 }
 
 // Source: contracts/schemas/events/TwinParityPassed.payload.schema.json

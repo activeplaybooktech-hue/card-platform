@@ -31,6 +31,7 @@ export interface FamilyInviteProjection {
   readonly state: FamilyInviteState;
   readonly expires_at: string;
   readonly version: number;
+  readonly masked_recipient?: string | null;
 }
 
 export interface FamilyMemberProjection {
@@ -42,6 +43,14 @@ export interface FamilyMemberProjection {
   readonly child_profile_ids: readonly string[];
   readonly version: number;
   readonly authorization_version: number;
+  readonly display_name?: string | null;
+}
+
+export interface FamilyDirectoryProjection {
+  readonly family_id: string;
+  readonly members: readonly FamilyMemberProjection[];
+  readonly pending_invitations: readonly FamilyInviteProjection[];
+  readonly can_invite: boolean;
 }
 
 export const childAgeBands = [
@@ -68,10 +77,38 @@ export interface ChildProfileProjection {
   readonly version: number;
 }
 
+export const sharedDeviceModeStates = [
+  "ADULT_READY",
+  "PARENT_MODE",
+  "DISABLED",
+  "REVOKED"
+] as const;
+export type SharedDeviceModeState = (typeof sharedDeviceModeStates)[number];
+
+export interface SharedDeviceModeProjection {
+  readonly mode_id: string;
+  readonly family_id: string;
+  readonly device_id: string;
+  readonly state: SharedDeviceModeState;
+  readonly parent_mode_expires_at: string | null;
+  readonly offline_authorization: Readonly<{
+    readonly token: string;
+    readonly expires_at: string;
+  }> | null;
+  readonly parent_inactivity_seconds: 300;
+  readonly access: "CONFIGURE" | "USE" | "READ_ONLY";
+  readonly version: number;
+  readonly authorization_version: number;
+}
+
 export interface HouseholdDomainEvent<Payload extends Readonly<Record<string, unknown>>> {
   readonly eventId: string;
   readonly eventType:
-    "HouseholdChanged" | "HouseholdInviteChanged" | "MembershipChanged" | "ChildProfileChanged";
+    | "HouseholdChanged"
+    | "HouseholdInviteChanged"
+    | "MembershipChanged"
+    | "ChildProfileChanged"
+    | "SharedDeviceModeChanged";
   readonly eventVersion: 1;
   readonly aggregateId: string;
   readonly aggregateVersion: number;

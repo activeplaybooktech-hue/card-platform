@@ -1,4 +1,5 @@
 import type {
+  AccountPreferencesProjection,
   AdultAccountProjection,
   AdultSessionProjection,
   AuthChallengeAcknowledgement,
@@ -10,6 +11,7 @@ import type {
   DeviceTrustState,
   FamilySummary,
   IdentityPurpose,
+  SecurityAlertProjection,
   StepUpIntentProjection,
   VersionedCommandResult
 } from "@active-playbook/domain";
@@ -99,6 +101,28 @@ interface FamilySummaryRow {
   readonly authorization_version: string | number;
 }
 
+interface SecurityAlertRow {
+  readonly id: string;
+  readonly alert_type: "NEW_DEVICE";
+  readonly channel: "IN_APP";
+  readonly device_id: string;
+  readonly device_platform: DevicePlatform;
+  readonly occurred_at: Date;
+  readonly observed_at: Date;
+  readonly seen_at: Date | null;
+  readonly status: SecurityAlertProjection["status"];
+  readonly version: number;
+}
+
+interface AccountPreferenceRow {
+  readonly text_size: AccountPreferencesProjection["text_size"];
+  readonly reduce_motion: boolean;
+  readonly captions: boolean;
+  readonly language: AccountPreferencesProjection["language"];
+  readonly data_saver: boolean;
+  readonly version: number;
+}
+
 const asNumber = (value: string | number): number => Number(value);
 
 const requireConsistentRow = <Row>(row: Row | undefined): Row => {
@@ -143,6 +167,32 @@ const toSessionProjection = (row: AdultSessionRow, now: Date): AdultSessionProje
   last_seen_at: row.last_seen_at?.toISOString() ?? null,
   expires_at: row.expires_at.toISOString(),
   authorization_version: asNumber(row.authorization_version),
+  version: row.version
+});
+
+const toSecurityAlertProjection = (row: SecurityAlertRow): SecurityAlertProjection => ({
+  alert_id: row.id,
+  alert_type: row.alert_type,
+  channel: row.channel,
+  device_id: row.device_id,
+  device_platform: row.device_platform,
+  occurred_at: row.occurred_at.toISOString(),
+  observed_at: row.observed_at.toISOString(),
+  seen_at: row.seen_at?.toISOString() ?? null,
+  status: row.status,
+  access: "MANAGE",
+  version: row.version
+});
+
+const toAccountPreferencesProjection = (
+  row: AccountPreferenceRow
+): AccountPreferencesProjection => ({
+  text_size: row.text_size,
+  reduce_motion: row.reduce_motion,
+  captions: row.captions,
+  language: row.language,
+  data_saver: row.data_saver,
+  access: "MANAGE",
   version: row.version
 });
 
@@ -375,7 +425,10 @@ export class PostgresIdentityRepository implements IdentityRepository {
         | "AuthenticationFactorChanged"
         | "RecoveryChanged"
         | "DeviceTrustChanged"
-        | "SessionRevoked";
+        | "SessionRevoked"
+        | "SecurityAlertChanged"
+        | "AccountPreferencesChanged"
+        | "SharedDeviceModeChanged";
       readonly aggregateId: string;
       readonly aggregateVersion: number;
       readonly actorId: string;
@@ -450,6 +503,49 @@ export class PostgresIdentityRepository implements IdentityRepository {
         expires_at: row.expires_at
       }
     };
+  }
+
+  public async authenticateSessionToken(
+    input: Parameters<IdentityRepository["authenticateSessionToken"]>[0]
+  ): Promise<AuthenticatedAdult> {
+    return this.transaction(async (client) => {
+      const result = await client.query<{
+        user_id: string;
+        session_id: string;
+        issued_at: Date;
+        expires_at: Date;
+        state: SessionRow["state"];
+        subject_digest: string | null;
+        profile_status: ProfileRow["status"];
+        profile_authorization_version: string | number;
+        session_authorization_version: string | number;
+      }>(
+        `select s.user_id, s.id as session_id, s.issued_at, s.expires_at, s.state,
+                s.subject_digest, p.status as profile_status,
+                p.authorization_version as profile_authorization_version,
+                s.authorization_version as session_authorization_version
+         from iam.adult_session s
+         join iam.profile p on p.user_id = s.user_id
+         where s.session_reference_digest = $1`,
+        [input.tokenDigest]
+      );
+      const row = result.rows[0];
+      if (
+        row?.profile_status !== "ACTIVE" ||
+        row.state !== "ACTIVE" ||
+        row.expires_at.getTime() <= input.now.getTime() ||
+        asNumber(row.profile_authorization_version) !== asNumber(row.session_authorization_version)
+      ) {
+        throw identityError("AUTH_INVALID_CREDENTIALS");
+      }
+      return {
+        accountId: row.user_id,
+        sessionId: row.session_id,
+        authenticatedAt: row.issued_at,
+        authorizationVersion: asNumber(row.profile_authorization_version),
+        ...(row.subject_digest === null ? {} : { subjectDigest: row.subject_digest })
+      };
+    });
   }
 
   public async getAdult(
@@ -632,6 +728,31 @@ export class PostgresIdentityRepository implements IdentityRepository {
             authorization_version: asNumber(device.authorization_version)
           }
         });
+        const alert = requireConsistentRow(
+          (
+            await client.query<{ id: string; version: number }>(
+              `insert into iam.security_alert (
+                 user_id, alert_type, channel, device_id, occurred_at, observed_at
+               ) values ($1, 'NEW_DEVICE', 'IN_APP', $2, $3, $3)
+               returning id, version`,
+              [profile.user_id, device.id, input.now]
+            )
+          ).rows[0]
+        );
+        await this.appendEvent(client, {
+          eventType: "SecurityAlertChanged",
+          aggregateId: aggregateId("SECURITY_ALERT", alert.id),
+          aggregateVersion: alert.version,
+          actorId: profile.user_id,
+          correlationId: input.command.correlationId,
+          payload: {
+            alert_id: alert.id,
+            alert_type: "NEW_DEVICE",
+            channel: "IN_APP",
+            change_type: "CREATED",
+            version: alert.version
+          }
+        });
       }
       await this.completeIdempotency(client, idempotency.id, 201, device.id, input.now);
       return toDeviceProjection(device);
@@ -656,6 +777,250 @@ export class PostgresIdentityRepository implements IdentityRepository {
         [actor.accountId]
       );
       return result.rows.map((row) => toSessionProjection(row, now));
+    });
+  }
+
+  public async getSecurityAlert(
+    input: Parameters<IdentityRepository["getSecurityAlert"]>[0]
+  ): Promise<SecurityAlertProjection> {
+    return this.transaction(async (client) => {
+      await this.requireActiveActor(client, input.actor, input.now);
+      const result = await client.query<SecurityAlertRow>(
+        `select a.id, a.alert_type, a.channel, a.device_id, d.platform as device_platform,
+                a.occurred_at, a.observed_at, a.seen_at, a.status, a.version
+         from iam.security_alert a
+         join iam.device_registration d on d.id = a.device_id
+         where a.id = $1 and a.user_id = $2`,
+        [input.alertId, input.actor.accountId]
+      );
+      const row = result.rows[0];
+      if (row === undefined) {
+        throw identityError("RESOURCE_NOT_FOUND");
+      }
+      await this.appendAudit(client, {
+        actorType: "USER",
+        actorId: input.actor.accountId,
+        action: "IH_SECURITY_ALERT_READ",
+        resourceType: "security_alert",
+        resourceId: row.id,
+        correlationId: input.correlationId
+      });
+      return toSecurityAlertProjection(row);
+    });
+  }
+
+  public async acknowledgeSecurityAlert(
+    input: Parameters<IdentityRepository["acknowledgeSecurityAlert"]>[0]
+  ): Promise<SecurityAlertProjection> {
+    return this.transaction(async (client) => {
+      const idempotency = await this.beginIdempotency(client, {
+        actorId: input.actor.accountId,
+        commandId: "IH_SECURITY_ALERT_ACKNOWLEDGE",
+        targetResource: input.alertId,
+        command: input.command,
+        fingerprint: input.fingerprint,
+        now: input.now
+      });
+      await this.requireActiveActor(client, input.actor, input.now);
+      if (idempotency.replayed) {
+        const replay = await client.query<SecurityAlertRow>(
+          `select a.id, a.alert_type, a.channel, a.device_id, d.platform as device_platform,
+                  a.occurred_at, a.observed_at, a.seen_at, a.status, a.version
+           from iam.security_alert a
+           join iam.device_registration d on d.id = a.device_id
+           where a.id = $1 and a.user_id = $2`,
+          [idempotency.responseReference, input.actor.accountId]
+        );
+        return toSecurityAlertProjection(requireConsistentRow(replay.rows[0]));
+      }
+
+      const current = await client.query<SecurityAlertRow>(
+        `select a.id, a.alert_type, a.channel, a.device_id, d.platform as device_platform,
+                a.occurred_at, a.observed_at, a.seen_at, a.status, a.version
+         from iam.security_alert a
+         join iam.device_registration d on d.id = a.device_id
+         where a.id = $1 and a.user_id = $2
+         for update of a`,
+        [input.alertId, input.actor.accountId]
+      );
+      const alert = current.rows[0];
+      if (alert === undefined) {
+        throw identityError("RESOURCE_NOT_FOUND");
+      }
+      if (alert.version !== input.expectedVersion) {
+        throw identityError("STALE_RESOURCE_VERSION");
+      }
+      if (alert.status !== "UNREAD") {
+        throw identityError("SECURITY_ALERT_ALREADY_ACKNOWLEDGED");
+      }
+      const updated = requireConsistentRow(
+        (
+          await client.query<SecurityAlertRow>(
+            `update iam.security_alert a
+             set status = 'ACKNOWLEDGED', seen_at = $2, version = version + 1
+             from iam.device_registration d
+             where a.id = $1 and d.id = a.device_id
+             returning a.id, a.alert_type, a.channel, a.device_id,
+                       d.platform as device_platform, a.occurred_at, a.observed_at,
+                       a.seen_at, a.status, a.version`,
+            [alert.id, input.now]
+          )
+        ).rows[0]
+      );
+      await this.appendAudit(client, {
+        actorType: "USER",
+        actorId: input.actor.accountId,
+        action: "IH_SECURITY_ALERT_ACKNOWLEDGE",
+        resourceType: "security_alert",
+        resourceId: updated.id,
+        correlationId: input.command.correlationId,
+        idempotencyReference: idempotency.id
+      });
+      await this.appendEvent(client, {
+        eventType: "SecurityAlertChanged",
+        aggregateId: aggregateId("SECURITY_ALERT", updated.id),
+        aggregateVersion: updated.version,
+        actorId: input.actor.accountId,
+        correlationId: input.command.correlationId,
+        payload: {
+          alert_id: updated.id,
+          alert_type: updated.alert_type,
+          channel: updated.channel,
+          change_type: "ACKNOWLEDGED",
+          version: updated.version
+        }
+      });
+      await this.completeIdempotency(client, idempotency.id, 200, updated.id, input.now);
+      return toSecurityAlertProjection(updated);
+    });
+  }
+
+  public async getAccountPreferences(
+    input: Parameters<IdentityRepository["getAccountPreferences"]>[0]
+  ): Promise<AccountPreferencesProjection> {
+    return this.transaction(async (client) => {
+      await this.requireActiveActor(client, input.actor, input.now);
+      await client.query(
+        `insert into iam.account_preference (user_id)
+         values ($1)
+         on conflict (user_id) do nothing`,
+        [input.actor.accountId]
+      );
+      const row = requireConsistentRow(
+        (
+          await client.query<AccountPreferenceRow>(
+            `select text_size, reduce_motion, captions, language, data_saver, version
+             from iam.account_preference
+             where user_id = $1`,
+            [input.actor.accountId]
+          )
+        ).rows[0]
+      );
+      await this.appendAudit(client, {
+        actorType: "USER",
+        actorId: input.actor.accountId,
+        action: "IH_ACCOUNT_PREFERENCES_READ",
+        resourceType: "account_preference",
+        resourceId: input.actor.accountId,
+        correlationId: input.correlationId
+      });
+      return toAccountPreferencesProjection(row);
+    });
+  }
+
+  public async saveAccountPreferences(
+    input: Parameters<IdentityRepository["saveAccountPreferences"]>[0]
+  ): Promise<AccountPreferencesProjection> {
+    return this.transaction(async (client) => {
+      const idempotency = await this.beginIdempotency(client, {
+        actorId: input.actor.accountId,
+        commandId: "IH_ACCOUNT_PREFERENCES_SAVE",
+        targetResource: input.actor.accountId,
+        command: input.command,
+        fingerprint: input.fingerprint,
+        now: input.now
+      });
+      await this.requireActiveActor(client, input.actor, input.now);
+      await client.query(
+        `insert into iam.account_preference (user_id)
+         values ($1)
+         on conflict (user_id) do nothing`,
+        [input.actor.accountId]
+      );
+      if (idempotency.replayed) {
+        const replay = await client.query<AccountPreferenceRow>(
+          `select text_size, reduce_motion, captions, language, data_saver, version
+           from iam.account_preference where user_id = $1`,
+          [input.actor.accountId]
+        );
+        return toAccountPreferencesProjection(requireConsistentRow(replay.rows[0]));
+      }
+      const before = requireConsistentRow(
+        (
+          await client.query<AccountPreferenceRow>(
+            `select text_size, reduce_motion, captions, language, data_saver, version
+             from iam.account_preference
+             where user_id = $1
+             for update`,
+            [input.actor.accountId]
+          )
+        ).rows[0]
+      );
+      if (before.version !== input.expectedVersion) {
+        throw identityError("STALE_RESOURCE_VERSION");
+      }
+      const changedFields = [
+        ...(before.text_size === input.textSize ? [] : ["TEXT_SIZE"]),
+        ...(before.reduce_motion === input.reduceMotion ? [] : ["REDUCE_MOTION"]),
+        ...(before.captions === input.captions ? [] : ["CAPTIONS"]),
+        ...(before.language === input.language ? [] : ["LANGUAGE"]),
+        ...(before.data_saver === input.dataSaver ? [] : ["DATA_SAVER"])
+      ];
+      const updated = requireConsistentRow(
+        (
+          await client.query<AccountPreferenceRow>(
+            `update iam.account_preference
+             set text_size = $2, reduce_motion = $3, captions = $4,
+                 language = $5, data_saver = $6, version = version + 1,
+                 updated_at = $7
+             where user_id = $1
+             returning text_size, reduce_motion, captions, language, data_saver, version`,
+            [
+              input.actor.accountId,
+              input.textSize,
+              input.reduceMotion,
+              input.captions,
+              input.language,
+              input.dataSaver,
+              input.now
+            ]
+          )
+        ).rows[0]
+      );
+      await this.appendAudit(client, {
+        actorType: "USER",
+        actorId: input.actor.accountId,
+        action: "IH_ACCOUNT_PREFERENCES_SAVE",
+        resourceType: "account_preference",
+        resourceId: input.actor.accountId,
+        correlationId: input.command.correlationId,
+        idempotencyReference: idempotency.id,
+        metadata: { changed_fields: changedFields }
+      });
+      await this.appendEvent(client, {
+        eventType: "AccountPreferencesChanged",
+        aggregateId: aggregateId("ACCOUNT_PREFERENCES", input.actor.accountId),
+        aggregateVersion: updated.version,
+        actorId: input.actor.accountId,
+        correlationId: input.command.correlationId,
+        payload: {
+          account_id: input.actor.accountId,
+          changed_fields: changedFields,
+          version: updated.version
+        }
+      });
+      await this.completeIdempotency(client, idempotency.id, 200, input.actor.accountId, input.now);
+      return toAccountPreferencesProjection(updated);
     });
   }
 
@@ -779,6 +1144,9 @@ export class PostgresIdentityRepository implements IdentityRepository {
       if (idempotency === undefined) {
         return undefined;
       }
+      const replayToken = `ap_${this.digester.digest(
+        `session:${input.challenge.id}:${input.command.idempotencyKey}`
+      )}`;
       const session = await client.query<SessionRow>(
         `select id, user_id, state, version, authorization_version, expires_at
          from iam.adult_session where id = $1`,
@@ -789,7 +1157,13 @@ export class PostgresIdentityRepository implements IdentityRepository {
         return {
           account_id: replayedSession.user_id,
           session_id: replayedSession.id,
-          authorization_version: asNumber(replayedSession.authorization_version)
+          authorization_version: asNumber(replayedSession.authorization_version),
+          ...(input.challenge.purpose === "STEP_UP"
+            ? {}
+            : {
+                access_token: replayToken,
+                expires_at: replayedSession.expires_at.toISOString()
+              })
         };
       }
       const recovery = await client.query<ChallengeRow>(
@@ -881,6 +1255,9 @@ export class PostgresIdentityRepository implements IdentityRepository {
         now: input.now
       });
       if (idempotency.replayed && idempotency.responseReference !== null) {
+        const replayToken = `ap_${this.digester.digest(
+          `session:${input.challenge.id}:${input.command.idempotencyKey}`
+        )}`;
         const session = await client.query<SessionRow>(
           `select id, user_id, state, version, authorization_version, expires_at
            from iam.adult_session where id = $1`,
@@ -891,7 +1268,13 @@ export class PostgresIdentityRepository implements IdentityRepository {
           return {
             account_id: replayedSession.user_id,
             session_id: replayedSession.id,
-            authorization_version: asNumber(replayedSession.authorization_version)
+            authorization_version: asNumber(replayedSession.authorization_version),
+            ...(input.challenge.purpose === "STEP_UP"
+              ? {}
+              : {
+                  access_token: replayToken,
+                  expires_at: replayedSession.expires_at.toISOString()
+                })
           };
         }
         const recovery = await client.query<ChallengeRow>(
@@ -1040,18 +1423,22 @@ export class PostgresIdentityRepository implements IdentityRepository {
       }
 
       const sessionId = randomUUID();
+      const accessToken = `ap_${this.digester.digest(
+        `session:${challenge.id}:${input.command.idempotencyKey}`
+      )}`;
       await client.query(
         `insert into iam.adult_session (
            id, user_id, session_reference_digest, issued_at, expires_at,
-           authorization_version
-         ) values ($1, $2, $3, $4, $5, $6)`,
+           authorization_version, subject_digest
+         ) values ($1, $2, $3, $4, $5, $6, $7)`,
         [
           sessionId,
           profile.user_id,
-          this.digester.digest(sessionId),
+          this.digester.digest(accessToken),
           input.authenticatedAt,
           input.sessionExpiresAt,
-          profile.authorization_version
+          profile.authorization_version,
+          challenge.subject_digest
         ]
       );
       await client.query(
@@ -1106,7 +1493,9 @@ export class PostgresIdentityRepository implements IdentityRepository {
       return {
         account_id: profile.user_id,
         session_id: sessionId,
-        authorization_version: asNumber(profile.authorization_version)
+        authorization_version: asNumber(profile.authorization_version),
+        access_token: accessToken,
+        expires_at: input.sessionExpiresAt.toISOString()
       };
     });
   }
@@ -1321,6 +1710,9 @@ export class PostgresIdentityRepository implements IdentityRepository {
         now: input.now
       });
       if (idempotency.replayed && idempotency.responseReference !== null) {
+        const replayToken = `ap_${this.digester.digest(
+          `recovery-session:${input.recoveryId}:${input.command.idempotencyKey}`
+        )}`;
         const replay = await client.query<SessionRow>(
           `select id, user_id, state, version, authorization_version, expires_at
            from iam.adult_session where id = $1`,
@@ -1330,7 +1722,9 @@ export class PostgresIdentityRepository implements IdentityRepository {
         return {
           account_id: row.user_id,
           session_id: row.id,
-          authorization_version: asNumber(row.authorization_version)
+          authorization_version: asNumber(row.authorization_version),
+          access_token: replayToken,
+          expires_at: row.expires_at.toISOString()
         };
       }
       if (input.verificationReference !== input.recoveryId) {
@@ -1378,18 +1772,22 @@ export class PostgresIdentityRepository implements IdentityRepository {
         [profile.user_id, nextVersion, nextAuthorizationVersion, input.now]
       );
       const sessionId = randomUUID();
+      const accessToken = `ap_${this.digester.digest(
+        `recovery-session:${challenge.id}:${input.command.idempotencyKey}`
+      )}`;
       await client.query(
         `insert into iam.adult_session (
            id, user_id, session_reference_digest, issued_at, expires_at,
-           authorization_version
-         ) values ($1, $2, $3, $4, $5, $6)`,
+           authorization_version, subject_digest
+         ) values ($1, $2, $3, $4, $5, $6, $7)`,
         [
           sessionId,
           profile.user_id,
-          this.digester.digest(sessionId),
+          this.digester.digest(accessToken),
           input.now,
           input.sessionExpiresAt,
-          nextAuthorizationVersion
+          nextAuthorizationVersion,
+          challenge.subject_digest
         ]
       );
       await client.query(
@@ -1458,7 +1856,9 @@ export class PostgresIdentityRepository implements IdentityRepository {
       return {
         account_id: profile.user_id,
         session_id: sessionId,
-        authorization_version: nextAuthorizationVersion
+        authorization_version: nextAuthorizationVersion,
+        access_token: accessToken,
+        expires_at: input.sessionExpiresAt.toISOString()
       };
     });
   }
@@ -1542,6 +1942,37 @@ export class PostgresIdentityRepository implements IdentityRepository {
          returning id, device_id, version, authorization_version`,
         [device.id, input.now, profile.user_id]
       );
+      const revokedSharedModes = await client.query<{
+        mode_id: string;
+        family_id: string;
+        device_id: string;
+        from_state: "ADULT_READY" | "PARENT_MODE" | "DISABLED";
+        state: "REVOKED";
+        version: number;
+        authorization_version: string | number;
+      }>(
+        `with current_mode as (
+           select id, state
+           from iam.shared_device_mode
+           where device_id = $1 and state <> 'REVOKED'
+           for update
+         )
+         update iam.shared_device_mode as mode
+         set state = 'REVOKED',
+             active_adult_user_id = null,
+             parent_mode_expires_at = null,
+             offline_authorization_digest = null,
+             offline_authorization_expires_at = null,
+             version = mode.version + 1,
+             authorization_version = mode.authorization_version + 1,
+             updated_at = $2
+         from current_mode
+         where mode.id = current_mode.id
+         returning mode.id as mode_id, mode.family_id, mode.device_id,
+                   current_mode.state as from_state, mode.state,
+                   mode.version, mode.authorization_version`,
+        [device.id, input.now]
+      );
       await this.appendAudit(client, {
         actorType: "USER",
         actorId: profile.user_id,
@@ -1557,7 +1988,8 @@ export class PostgresIdentityRepository implements IdentityRepository {
           reason_code: input.reasonCode,
           before_version: device.version,
           after_version: nextVersion,
-          revoked_session_count: revokedSessions.rowCount
+          revoked_session_count: revokedSessions.rowCount,
+          revoked_shared_device_mode_count: revokedSharedModes.rowCount
         }
       });
       await this.appendEvent(client, {
@@ -1588,6 +2020,23 @@ export class PostgresIdentityRepository implements IdentityRepository {
             ...(session.device_id === null ? {} : { device_id: session.device_id }),
             authorization_version: asNumber(session.authorization_version),
             reason_code: "DEVICE_REVOKED"
+          }
+        });
+      }
+      for (const mode of revokedSharedModes.rows) {
+        await this.appendEvent(client, {
+          eventType: "SharedDeviceModeChanged",
+          aggregateId: aggregateId("SHARED_DEVICE", mode.device_id),
+          aggregateVersion: mode.version,
+          actorId: profile.user_id,
+          correlationId: input.command.correlationId,
+          payload: {
+            family_id: mode.family_id,
+            device_id: mode.device_id,
+            from_state: mode.from_state,
+            to_state: mode.state,
+            version: mode.version,
+            authorization_version: asNumber(mode.authorization_version)
           }
         });
       }
@@ -1871,6 +2320,10 @@ export class UnavailableIdentityRepository implements IdentityRepository {
     return Promise.reject(identityError("SERVICE_PERMISSION_DENIED"));
   }
 
+  public authenticateSessionToken(): Promise<AuthenticatedAdult> {
+    return Promise.reject(identityError("AUTH_INVALID_CREDENTIALS"));
+  }
+
   public getAdult(): Promise<AdultAccountProjection> {
     return this.unavailable();
   }
@@ -1892,6 +2345,22 @@ export class UnavailableIdentityRepository implements IdentityRepository {
   }
 
   public listSessions(): Promise<readonly AdultSessionProjection[]> {
+    return this.unavailable();
+  }
+
+  public getSecurityAlert(): Promise<SecurityAlertProjection> {
+    return this.unavailable();
+  }
+
+  public acknowledgeSecurityAlert(): Promise<SecurityAlertProjection> {
+    return this.unavailable();
+  }
+
+  public getAccountPreferences(): Promise<AccountPreferencesProjection> {
+    return this.unavailable();
+  }
+
+  public saveAccountPreferences(): Promise<AccountPreferencesProjection> {
     return this.unavailable();
   }
 

@@ -47,7 +47,11 @@ export type IdentityCommandId =
   | "IH_DEVICE_REGISTER"
   | "IH_DEVICE_REVOKE"
   | "IH_SESSION_LIST"
-  | "IH_SESSION_REVOKE";
+  | "IH_SESSION_REVOKE"
+  | "IH_SECURITY_ALERT_READ"
+  | "IH_SECURITY_ALERT_ACKNOWLEDGE"
+  | "IH_ACCOUNT_PREFERENCES_READ"
+  | "IH_ACCOUNT_PREFERENCES_SAVE";
 
 export const firstIdentitySliceCommands = [
   "IH_AUTH_CHALLENGE_REQUEST",
@@ -64,7 +68,11 @@ export const deviceSessionSliceCommands = [
   "IH_DEVICE_REGISTER",
   "IH_DEVICE_REVOKE",
   "IH_SESSION_LIST",
-  "IH_SESSION_REVOKE"
+  "IH_SESSION_REVOKE",
+  "IH_SECURITY_ALERT_READ",
+  "IH_SECURITY_ALERT_ACKNOWLEDGE",
+  "IH_ACCOUNT_PREFERENCES_READ",
+  "IH_ACCOUNT_PREFERENCES_SAVE"
 ] as const satisfies readonly IdentityCommandId[];
 
 export interface IdentityActorContext {
@@ -91,7 +99,11 @@ const authenticatedCommands = new Set<IdentityCommandId>([
   "IH_DEVICE_REGISTER",
   "IH_DEVICE_REVOKE",
   "IH_SESSION_LIST",
-  "IH_SESSION_REVOKE"
+  "IH_SESSION_REVOKE",
+  "IH_SECURITY_ALERT_READ",
+  "IH_SECURITY_ALERT_ACKNOWLEDGE",
+  "IH_ACCOUNT_PREFERENCES_READ",
+  "IH_ACCOUNT_PREFERENCES_SAVE"
 ]);
 
 const fiveMinuteRecentAuthCommands = new Set<IdentityCommandId>([
@@ -151,8 +163,15 @@ export type HouseholdCommandId =
   | "IH_MEMBER_REVOKE"
   | "IH_CHILD_CREATE"
   | "IH_CHILD_READ"
+  | "IH_CHILD_LIST"
   | "IH_CHILD_UPDATE"
-  | "IH_CHILD_ARCHIVE";
+  | "IH_CHILD_ARCHIVE"
+  | "IH_DIRECTORY_READ"
+  | "IH_SHARED_DEVICE_READ"
+  | "IH_SHARED_DEVICE_ENABLE"
+  | "IH_SHARED_DEVICE_ENTER_PARENT"
+  | "IH_SHARED_DEVICE_EXIT_PARENT"
+  | "IH_SHARED_DEVICE_DISABLE";
 
 export type HouseholdRole = "ACCOUNT_OWNER" | "FAMILY_ADMIN" | "CAREGIVER";
 
@@ -196,8 +215,19 @@ export const evaluateHouseholdCommand = (
     return denyByDefault("ACTIVE_MEMBERSHIP_REQUIRED");
   }
 
-  if (commandId === "IH_HOUSEHOLD_READ" || commandId === "IH_MEMBER_LIST") {
+  if (
+    commandId === "IH_HOUSEHOLD_READ" ||
+    commandId === "IH_MEMBER_LIST" ||
+    commandId === "IH_CHILD_LIST" ||
+    commandId === "IH_SHARED_DEVICE_READ"
+  ) {
     return { allowed: true, reason: "POLICY_ALLOWED" };
+  }
+
+  if (commandId === "IH_DIRECTORY_READ") {
+    return actor.role === "ACCOUNT_OWNER" || actor.role === "FAMILY_ADMIN"
+      ? { allowed: true, reason: "POLICY_ALLOWED" }
+      : denyByDefault("ROLE_NOT_ALLOWED");
   }
 
   if (commandId === "IH_CHILD_READ") {
@@ -207,6 +237,20 @@ export const evaluateHouseholdCommand = (
     return actor.childScopeGranted === true && actor.childProfileActive === true
       ? { allowed: true, reason: "EXPLICIT_CHILD_SCOPE" }
       : denyByDefault("EXPLICIT_CHILD_SCOPE_REQUIRED");
+  }
+
+  if (commandId === "IH_SHARED_DEVICE_EXIT_PARENT") {
+    return { allowed: true, reason: "SAFE_EXIT_ALLOWED" };
+  }
+
+  if (commandId === "IH_SHARED_DEVICE_ENTER_PARENT") {
+    if (actor.authenticatedAt === undefined) {
+      return denyByDefault("RECENT_AUTH_REQUIRED");
+    }
+    const ageMilliseconds = now.getTime() - actor.authenticatedAt.getTime();
+    return ageMilliseconds >= 0 && ageMilliseconds <= 300_000
+      ? { allowed: true, reason: "RECENT_AUTH_VALID" }
+      : denyByDefault("RECENT_AUTH_REQUIRED");
   }
 
   if (actor.role !== "ACCOUNT_OWNER" && actor.role !== "FAMILY_ADMIN") {
@@ -244,11 +288,23 @@ export const evaluateHouseholdCommand = (
     return { allowed: true, reason: "POLICY_ALLOWED" };
   }
 
+  if (commandId === "IH_SHARED_DEVICE_ENABLE" || commandId === "IH_SHARED_DEVICE_DISABLE") {
+    if (actor.role !== "ACCOUNT_OWNER") {
+      return denyByDefault("OWNER_REQUIRED");
+    }
+    if (commandId === "IH_SHARED_DEVICE_ENABLE") {
+      return { allowed: true, reason: "POLICY_ALLOWED" };
+    }
+  }
+
   if (actor.authenticatedAt === undefined) {
     return denyByDefault("RECENT_AUTH_REQUIRED");
   }
   const ageMilliseconds = now.getTime() - actor.authenticatedAt.getTime();
-  const maximumAge = commandId === "IH_MEMBER_REVOKE" ? 300_000 : 900_000;
+  const maximumAge =
+    commandId === "IH_MEMBER_REVOKE" || commandId === "IH_SHARED_DEVICE_DISABLE"
+      ? 300_000
+      : 900_000;
   if (ageMilliseconds < 0 || ageMilliseconds > maximumAge) {
     return denyByDefault("RECENT_AUTH_REQUIRED");
   }

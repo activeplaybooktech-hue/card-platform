@@ -3,12 +3,16 @@ import { spawn } from "node:child_process";
 const commandMap = {
   api: ["pnpm", ["dev:api"]],
   operator: ["pnpm", ["dev:operator"]],
-  public: ["pnpm", ["dev:public"]]
+  public: ["pnpm", ["dev:public"]],
+  "api-local-real": ["pnpm", ["dev:api"]],
+  "mobile-web-local-real": ["pnpm", ["mobile:run:web:local-real"]]
 };
 
 const names = process.argv.slice(2);
 if (names.length === 0 || names.some((name) => !(name in commandMap))) {
-  throw new Error("Usage: node tools/scripts/run-many.mjs api operator public");
+  throw new Error(
+    "Usage: node tools/scripts/run-many.mjs api operator public api-local-real mobile-web-local-real"
+  );
 }
 
 const children = names.map((name) => {

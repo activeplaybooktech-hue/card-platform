@@ -3,6 +3,7 @@ import 'package:ap_foundation/ap_foundation.dart';
 import 'package:ap_motion/ap_motion.dart';
 import 'package:family_mobile/app/navigation/family_router.dart';
 import 'package:family_mobile/app/play/foundation_play_controller.dart';
+import 'package:family_mobile/features/identity/recent_authentication/domain/recent_authentication.dart';
 import 'package:family_mobile/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -89,7 +90,9 @@ final class FoundationHome extends StatelessWidget {
 }
 
 final class ParentFoundationScreen extends StatelessWidget {
-  const ParentFoundationScreen({super.key});
+  const ParentFoundationScreen({this.showDevelopmentAccess = false, super.key});
+
+  final bool showDevelopmentAccess;
 
   @override
   Widget build(BuildContext context) {
@@ -100,9 +103,102 @@ final class ParentFoundationScreen extends StatelessWidget {
         semanticLabel: copy.backAction,
         onPressed: () => context.goNamed(ApRouteNames.home),
       ),
-      body: ApTrustNotice(
-        message: copy.parentNotice,
-        semanticLabel: copy.trustNoticeLabel,
+      body: SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            ApTrustNotice(
+              message: copy.parentNotice,
+              semanticLabel: copy.trustNoticeLabel,
+            ),
+            if (showDevelopmentAccess) ...<Widget>[
+              const SizedBox(height: ApSpacing.groupSmall),
+              ApPrimaryButton(
+                label: copy.recentAuthDevelopmentAction,
+                onPressed: () => context.goNamed(
+                  ApRouteNames.recentAuthentication,
+                  extra: const RecentAuthenticationRouteContext(
+                    request: RecentAuthenticationRequest(
+                      purpose: RecentAuthenticationPurpose.sessionRevoke,
+                      returnIntent: 'parent/security/sessions',
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: ApSpacing.ctaGap),
+              ApSecondaryButton(
+                label: copy.dataTransparencyDevelopmentAction,
+                onPressed: () => context.goNamed(ApRouteNames.dataTransparency),
+              ),
+              const SizedBox(height: ApSpacing.ctaGap),
+              ApSecondaryButton(
+                label: copy.householdCreationDevelopmentAction,
+                onPressed: () =>
+                    context.goNamed(ApRouteNames.householdCreation),
+              ),
+              const SizedBox(height: ApSpacing.ctaGap),
+              ApSecondaryButton(
+                label: copy.familyMembersDevelopmentAction,
+                onPressed: () =>
+                    context.goNamed(ApRouteNames.familyMembersDevelopment),
+              ),
+              const SizedBox(height: ApSpacing.ctaGap),
+              ApSecondaryButton(
+                label: copy.caregiverChildAccessDevelopmentAction,
+                onPressed: () => context.goNamed(
+                  ApRouteNames.caregiverChildAccessDevelopment,
+                ),
+              ),
+              const SizedBox(height: ApSpacing.ctaGap),
+              ApSecondaryButton(
+                label: copy.childProfileCreationDevelopmentAction,
+                onPressed: () => context.goNamed(
+                  ApRouteNames.childProfileCreationDevelopment,
+                ),
+              ),
+              const SizedBox(height: ApSpacing.ctaGap),
+              ApSecondaryButton(
+                label: copy.childProfileManagementDevelopmentAction,
+                onPressed: () => context.goNamed(
+                  ApRouteNames.childProfileManagementDevelopment,
+                ),
+              ),
+              const SizedBox(height: ApSpacing.ctaGap),
+              ApSecondaryButton(
+                label: copy.deviceListDevelopmentAction,
+                onPressed: () =>
+                    context.goNamed(ApRouteNames.deviceListDevelopment),
+              ),
+              const SizedBox(height: ApSpacing.ctaGap),
+              ApSecondaryButton(
+                label: copy.authenticationMethodsDevelopmentAction,
+                onPressed: () => context.goNamed(
+                  ApRouteNames.authenticationMethodsDevelopment,
+                ),
+              ),
+              const SizedBox(height: ApSpacing.ctaGap),
+              ApSecondaryButton(
+                label: copy.securityAlertDevelopmentAction,
+                onPressed: () =>
+                    context.goNamed(ApRouteNames.securityAlertDevelopment),
+              ),
+              const SizedBox(height: ApSpacing.ctaGap),
+              ApSecondaryButton(
+                label: copy.appSettingsDevelopmentAction,
+                onPressed: () =>
+                    context.goNamed(ApRouteNames.appSettingsDevelopment),
+              ),
+              const SizedBox(height: ApSpacing.ctaGap),
+              ApSecondaryButton(
+                label: copy.sharedDeviceModeDevelopmentAction,
+                onPressed: () =>
+                    context.goNamed(ApRouteNames.sharedDeviceModeDevelopment),
+              ),
+              const SizedBox(height: ApSpacing.mobileMargin),
+            ],
+          ],
+        ),
       ),
     );
   }

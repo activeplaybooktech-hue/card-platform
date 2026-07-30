@@ -38,6 +38,34 @@ Use `active-playbook-screen-design` as well when a screen or meaningful UI state
 11. Add unit/widget/semantics/localization/reduced-motion tests and deterministic golden candidates for applicable viewports and text scales.
 12. Keep golden and visual approval `PENDING_HUMAN_REVIEW`; never create or replace an approved baseline autonomously.
 
+## Adaptive layout gate
+
+- Classify layout from the current app window or parent constraints, never from
+  a device model, platform name, portrait/landscape label or assumed full-screen
+  size. Use `MediaQuery.sizeOf` for the app window and `LayoutBuilder` for a
+  component's available space.
+- Use the canonical window-width boundaries: compact `<600`, medium `600–839`,
+  expanded `840–1199` and large `>=1200` logical pixels. A window can cross a
+  boundary at runtime; the widget tree must reflow without restart.
+- `SafeArea` owns display intrusions. The full viewport owns the screen
+  background, gradient and ambient decoration. A max-width may constrain a
+  readable content rail, form, status or action group, but must never create a
+  fixed phone-colored canvas or unintended side gutters on tablet/web/desktop.
+- Derive header alignment and outer padding from `ApAdaptiveLayout` and layout
+  tokens. Do not position header labels, hero art, badges or CTA groups with
+  viewport-specific magic coordinates.
+- Compact-height windows may change composition, such as stacked to side by
+  side, using available width and height constraints. Do not branch on
+  orientation. Preserve reading order, semantics, focus order and one clear
+  primary action.
+- Every changed screen must be checked at `320`, `360`, `390`, `430`, `599`,
+  `600`, `839`, `840`, `1024` and `1200` widths as applicable; include at least
+  one short-height/resizable window, `1024×1366`, text scales `1.0/1.3/2.0`,
+  keyboard/focus where relevant and Reduce Motion.
+- Add an edge/corner assertion or screenshot review proving the intended shell
+  background reaches the whole viewport. Horizontal overflow, clipped copy,
+  fixed headers and accidental pillarboxing block visual evidence.
+
 ## Ownership
 
 - `ap_networking`: Dio, connectivity hint, cancellation, timeout, retry and error mapping.

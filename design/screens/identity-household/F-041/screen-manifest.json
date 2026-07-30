@@ -25,7 +25,10 @@
   "source": {
     "requirement_file": "docs/requirements/01_identity_household/screens/F-041.md",
     "prototype_source": "prototypes/identity-household/index.html?screen=F-041&state=<STATE_ID>&captureWidth=<WIDTH>",
-    "render_method": "STATIC_HTML_CHROME_HEADLESS"
+    "render_method": "STATIC_HTML_CHROME_HEADLESS",
+    "implementation_source": "apps/family_mobile/lib/features/identity/device_list/",
+    "implementation_render_method": "FLUTTER_GOLDEN",
+    "implementation_render_pattern": "apps/family_mobile/test/goldens/pending/identity_household/F-041__<STATE_ID>__<VIEWPORT>__v1.png"
   },
   "token_version": "1.0.0",
   "brand_assets": [
@@ -668,6 +671,7 @@
     "ODG-015"
   ],
   "blockers": [
+    "Released OpenAPI 1.1 DeviceResponse has no coarse-region or current-device-marker field; the Flutter implementation omits location and accepts the current marker only from authenticated installation context pending a versioned contract decision.",
     "Human visual reviewer is unassigned; rendered PNG files are not an approved baseline."
   ],
   "status": "PENDING_HUMAN_REVIEW"

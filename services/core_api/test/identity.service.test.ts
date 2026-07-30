@@ -1,15 +1,18 @@
 /* eslint-disable @typescript-eslint/unbound-method -- Vitest assertions intentionally inspect injected method mocks. */
 import type {
   AdultSessionProjection,
+  AccountPreferencesProjection,
   AuthChallengeAcknowledgement,
   AuthSessionResult,
   AuthenticatedAdult,
   DeviceProjection,
+  SecurityAlertProjection,
   StepUpIntentProjection,
   VersionedCommandResult
 } from "@active-playbook/domain";
 import { describe, expect, it, vi } from "vitest";
 import { HmacIdentityDigester } from "../src/identity/identity.crypto.js";
+import { identityError } from "../src/identity/identity.errors.js";
 import type {
   IdentityClock,
   IdentityProviderRegistry,
@@ -64,6 +67,14 @@ const listedSession: AdultSessionProjection = {
 };
 
 const createRepository = (): IdentityRepository => ({
+  authenticateSessionToken: vi.fn(() =>
+    Promise.resolve({
+      accountId: sessionResult.account_id,
+      sessionId: sessionResult.session_id,
+      authenticatedAt: now,
+      authorizationVersion: 1
+    })
+  ),
   getAdult: vi.fn(() =>
     Promise.resolve({
       account_id: sessionResult.account_id,
@@ -79,6 +90,60 @@ const createRepository = (): IdentityRepository => ({
   registerDevice: vi.fn(() => Promise.resolve(deviceResult)),
   revokeDevice: vi.fn(() => Promise.resolve(versionedResult)),
   listSessions: vi.fn(() => Promise.resolve([listedSession])),
+  getSecurityAlert: vi.fn(() =>
+    Promise.resolve<SecurityAlertProjection>({
+      alert_id: "71000000-0000-4000-8000-000000000001",
+      alert_type: "NEW_DEVICE",
+      channel: "IN_APP",
+      device_id: deviceResult.device_id,
+      device_platform: "ANDROID",
+      occurred_at: now.toISOString(),
+      observed_at: now.toISOString(),
+      seen_at: null,
+      status: "UNREAD",
+      access: "MANAGE",
+      version: 1
+    })
+  ),
+  acknowledgeSecurityAlert: vi.fn(
+    (input: Parameters<IdentityRepository["acknowledgeSecurityAlert"]>[0]) =>
+      Promise.resolve<SecurityAlertProjection>({
+        alert_id: input.alertId,
+        alert_type: "NEW_DEVICE",
+        channel: "IN_APP",
+        device_id: deviceResult.device_id,
+        device_platform: "ANDROID",
+        occurred_at: now.toISOString(),
+        observed_at: now.toISOString(),
+        seen_at: now.toISOString(),
+        status: "ACKNOWLEDGED",
+        access: "MANAGE",
+        version: 2
+      })
+  ),
+  getAccountPreferences: vi.fn(() =>
+    Promise.resolve<AccountPreferencesProjection>({
+      text_size: "STANDARD",
+      reduce_motion: false,
+      captions: true,
+      language: "VI",
+      data_saver: true,
+      access: "MANAGE",
+      version: 1
+    })
+  ),
+  saveAccountPreferences: vi.fn(
+    (input: Parameters<IdentityRepository["saveAccountPreferences"]>[0]) =>
+      Promise.resolve<AccountPreferencesProjection>({
+        text_size: input.textSize,
+        reduce_motion: input.reduceMotion,
+        captions: input.captions,
+        language: input.language,
+        data_saver: input.dataSaver,
+        access: "MANAGE",
+        version: 2
+      })
+  ),
   revokeSession: vi.fn(() => Promise.resolve(versionedResult)),
   replayChallengeRequest: vi.fn(() => Promise.resolve(undefined)),
   storeChallenge: vi.fn(() => Promise.resolve(acknowledgement)),
@@ -130,6 +195,20 @@ const metadata = {
 };
 
 describe("IdentityService", () => {
+  it("accepts only a Core API opaque session token on business routes", async () => {
+    const repository = createRepository();
+    const provider = createProvider();
+    vi.mocked(repository.authenticateSessionToken).mockRejectedValue(
+      identityError("AUTH_INVALID_CREDENTIALS")
+    );
+    const service = new IdentityService(repository, provider, clock, digester);
+
+    await expect(service.authenticate("Bearer provider-jwt")).rejects.toMatchObject({
+      code: "AUTH_INVALID_CREDENTIALS"
+    });
+    expect(provider.verifyBearerToken).not.toHaveBeenCalled();
+  });
+
   it("normalizes and digests the subject before persistence", async () => {
     const repository = createRepository();
     const provider = createProvider();

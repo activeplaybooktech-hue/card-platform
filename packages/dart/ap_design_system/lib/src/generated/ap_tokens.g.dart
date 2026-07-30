@@ -27,6 +27,17 @@ abstract final class ApTokens {
   static const double componentStateIconSize = 40.0;
   static const double elevationDialog = 12.0;
   static const double elevationSurface = 0.0;
+  static const double layoutCompactHorizontalPadding = 20.0;
+  static const double layoutCompactVerticalPadding = 18.0;
+  static const double layoutContentMaxWidth = 1120.0;
+  static const double layoutExpandedHorizontalPadding = 48.0;
+  static const double layoutExpandedVerticalPadding = 36.0;
+  static const double layoutLargeHorizontalPadding = 64.0;
+  static const double layoutLargeVerticalPadding = 40.0;
+  static const double layoutMediumHorizontalPadding = 32.0;
+  static const double layoutMediumVerticalPadding = 28.0;
+  static const double layoutReadableMaxWidth = 520.0;
+  static const double layoutTrustContentMaxWidth = 960.0;
   static const double motionCardPortalMs = 750.0;
   static const double motionComponentMs = 280.0;
   static const double motionMicroMs = 200.0;

@@ -68,4 +68,47 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+
+  testWidgets('cached and read-only content work inside a scroll view', (
+    WidgetTester tester,
+  ) async {
+    for (final ApScreenState<String> state in <ApScreenState<String>>[
+      const ApScreenOfflineWithCache<String>('Đã lưu'),
+      const ApScreenReadOnly<String>('Chỉ xem'),
+    ]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SingleChildScrollView(
+            child: ApStateView<String>(
+              state: state,
+              copy: _copy,
+              contentBuilder: (BuildContext context, String value) =>
+                  Text(value),
+            ),
+          ),
+        ),
+      );
+
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('custom renderer preserves the resolved common state', (
+    WidgetTester tester,
+  ) async {
+    const ApScreenState<String> state = ApScreenSessionExpired<String>();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ApStateView<String>.custom(
+          state: state,
+          customBuilder:
+              (BuildContext context, ApScreenState<String> resolvedState) =>
+                  Text(resolvedState.runtimeType.toString()),
+        ),
+      ),
+    );
+
+    expect(find.text('ApScreenSessionExpired<String>'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

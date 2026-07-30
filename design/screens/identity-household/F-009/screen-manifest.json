@@ -611,7 +611,9 @@
   ],
   "blockers": [
     "Human visual reviewer is unassigned.",
-    "Accessibility, trust, child-safety, ethical-conversion and user-facing copy reviews remain pending."
+    "Accessibility, trust, child-safety, ethical-conversion and user-facing copy reviews remain pending.",
+    "Canonical production invite-entry composition must keep proof outside the URL.",
+    "Released invite projection does not provide inviter or Household display names."
   ],
   "status": "PENDING_HUMAN_REVIEW"
 }

@@ -1,7 +1,8 @@
 # Dependency Register
 
-Review date: `2026-07-17`
-Approval source: Owner approval of the CODEX-000 plan in this task.
+Review date: `2026-07-29`
+Approval source: Owner approval of the CODEX-000 plan plus task-specific
+decisions recorded in `operations/Owner_Decision_Register.csv`.
 Policy: exact direct dependency versions; transitive versions are locked by `pnpm-lock.yaml` and Dart Pub Workspace resolution.
 
 | Package/tool | Purpose | Scope | Exact version | License | Repository | Release activity | Alternatives | Security/runtime concern | Impact | Exit strategy | Status |
@@ -45,8 +46,10 @@ Policy: exact direct dependency versions; transitive versions are locked by `pnp
 | rive | Future interactive renderer | Mobile | `0.14.9` | MIT | rive-app/rive-flutter | 2026-06 | Deterministic 2D | Runtime/binary evaluation required | Not installed | MotionRouter | SPIKE_REQUIRED |
 | golden_toolkit | Golden helper | Mobile test | `0.15.0` | MIT | eBay/flutter_glove_box | Inactive/incompatible | Flutter native golden | Dart SDK `<3.0.0` | None | Native matchesGoldenFile | REJECTED |
 | sqlite3_flutter_libs | Native SQLite bundle | Mobile | `0.6.0+eol` | MIT | simolus3/sqlite3.dart | EOL | Modern sqlite3 hooks | EOL | None | Re-evaluate with Drift task | REJECTED |
-| @fontsource/be-vietnam-pro | Web typography | Web | `5.2.8` | OFL-1.1 | fontsource/font-files | Active | CDN/system font | Font payload/license notice | Web asset only; mobile explicitly uses platform system font | System fallback | APPROVED |
+| @fontsource/be-vietnam-pro | Web typography | Web | `5.2.8` | OFL-1.1 | fontsource/font-files | Active | CDN/system font | Font payload/license notice | Web asset only | Platform adapter | APPROVED |
+| Be Vietnam Pro variable TTF | Canonical mobile typography | Mobile build asset | upstream commit `804e62d81abbbcdcce5686069c69b41b8c245192`; SHA-256 `2E7F074803B2252224A55EBC3112D19E2E844B5EDEE4DCF1E91E254F78E69F4C` | OFL-1.1 | bettergui/BeVietnamPro | Pinned official source | Platform fallback | App size `185196` bytes; replacement requires checksum/license review | Mobile runtime asset; no request/MAU/seat cost | Remove pubspec font declaration and restore reviewed fallback | APPROVED_OWNER_AUTHORIZED |
 | Supabase CLI | Local Postgres stack | Local dev | `2.109.1` | MIT | supabase/cli | 2026-07 | PostgreSQL containers | Docker required | Dev only | SQL-first migrations | APPROVED_INSTALLED |
+| Supabase Auth `/auth/v1` HTTP boundary | Adult email OTP and recovery provider | Core API provider adapter | No client SDK; deployment must pin its Supabase Auth image/service release | Apache-2.0 for `supabase/auth`; hosted service terms apply separately | supabase/auth and Supabase hosted Auth | Reviewed 2026-07-29 | Self-hosted Supabase Auth or another `IdentityProviderRegistry` adapter | Hosted MAU/email quota; email deliverability; passkeys experimental | Server-side adapter only; no direct mobile provider call | Set `AP_IDENTITY_PROVIDER_MODE=DISABLED`; local sessions remain fail-closed | APPROVED_EMAIL_OTP_RECOVERY_CONFIGURATION_REQUIRED |
 | Temporal CLI | Local Temporal server | Local dev | `1.8.0` | MIT | temporalio/cli | 2026-07 | Docker Temporal | Local dev persistence only | Dev only | SDK tests/fake workflow | APPROVED_INSTALLED |
 | Docker Desktop | Local containers | Local dev | `4.82.0` | Docker subscription terms | docker/desktop | 2026-07 | Podman compatible stack | Organization license; daemon privilege | Dev only | Container-compatible alternative | INSTALLED_PROVISIONAL_LEGAL_REVIEW |
 | Terraform | IaC validation | Infrastructure | `1.15.8` | BUSL-1.1 | hashicorp/terraform | 2026-07 | OpenTofu | License review; no provider selected | Dev/CI only | HCL/OpenTofu compatibility | INSTALLED_PROVISIONAL_LEGAL_REVIEW |
@@ -95,8 +98,413 @@ were intentionally not created.
 
 The repository has no approved `LICENSE`. Root `package.json` therefore uses `UNLICENSED`. Adding an open-source or commercial license remains an Owner/legal decision and is not inferred by CODEX-000.
 
+## TASK-IH-MOB-001 / F-001 dependency disposition
+
+Review date: `2026-07-24`. Classification: `FREE_OPEN_SOURCE`. No new direct
+package, SDK, service, account, trial or paid API was added.
+
+| Reused dependency | Version/source | License | Cost class | F-001 use | Status |
+|---|---|---|---|---|---|
+| Flutter / Dart | Existing pinned workspace SDK | BSD-3-Clause | `FREE_OPEN_SOURCE` | Runtime, localization, widget and golden tests | REUSED_APPROVED |
+| `flutter_riverpod` | Existing `3.3.2` | MIT | `FREE_OPEN_SOURCE` | Bootstrap controller/provider injection | REUSED_APPROVED |
+| `go_router` | Existing `17.3.0` | BSD-3-Clause | `FREE_OPEN_SOURCE` | Named bootstrap and safe-exit routes | REUSED_APPROVED |
+| `ap_foundation`; `ap_design_system`; `ap_motion`; `ap_testing` | Repository internal / `UNLICENSED` | Internal | `FREE_OPEN_SOURCE` tooling boundary; repository remains `UNLICENSED` | Exhaustive state model, canonical components/tokens, native state/transform motion with zero-duration accessibility fallback, deterministic fixtures/render harness | REUSED_INTERNAL |
+
+The golden review uses the owner-authorized Be Vietnam Pro Variable binary
+pinned with license, source commit and SHA-256 in `design/fonts/`, plus the
+Material Icons file already shipped in the installed Flutter SDK. No font or
+motion asset is downloaded at runtime. F-001 uses native Flutter implicit
+animation through the existing internal `ap_motion` package; it adds no Rive,
+Lottie, video, editor or export dependency.
+
+## TASK-IH-MOB-001 / F-003 dependency disposition
+
+Review date: `2026-07-27`. Classification: `FREE_OPEN_SOURCE`. F-003 reuses
+Flutter, Riverpod, GoRouter and the internal `ap_foundation`,
+`ap_design_system`, `ap_motion` and `ap_testing` packages already registered
+above. The Spatial Identity hero is native Flutter geometry; the feature adds
+no SDK, provider client, hosted service, Rive/Lottie asset, account, trial or
+paid API. Development fixtures are deterministic and local-only; production
+fails closed until the Core API adapter is composed.
+
+## TASK-IH-MOB-001 / F-004 dependency disposition
+
+Review date: `2026-07-27`. Classification: `FREE_OPEN_SOURCE`. F-004 reuses
+the pinned Flutter/Dart SDK, Riverpod, GoRouter and internal `ap_auth`,
+`ap_foundation`, `ap_design_system`, `ap_motion`, `ap_telemetry` and
+`ap_testing` packages. `PasskeyCredentialPort` is a provider-neutral platform
+seam; no WebAuthn/passkey vendor SDK, direct provider client, hosted service,
+account, trial, paid API, Rive/Lottie asset or runtime download was added.
+
+## TASK-IH-MOB-001 / F-005 dependency disposition
+
+Review date: `2026-07-27`. Classification: `FREE_OPEN_SOURCE`. F-005 reuses
+the pinned Flutter/Dart SDK, Riverpod, GoRouter and internal `ap_foundation`,
+`ap_design_system`, `ap_motion`, `ap_telemetry` and `ap_testing` packages.
+The email-code proof is isolated behind a provider-neutral Core API seam; no
+email delivery/auth vendor SDK, direct provider client, hosted service,
+account, trial, paid API, Rive/Lottie asset or runtime download was added.
+
+The device-passage hero is native Flutter geometry. Golden evidence uses the
+already registered Be Vietnam Pro and Material Icons binaries. Synthetic
+credential and verification gateways are deterministic, local-only and never
+retain proof values. Production uses unavailable adapters and therefore fails
+closed until a separately reviewed platform integration is approved.
+
+## TASK-IH-MOB-001 / F-006 dependency disposition
+
+Review date: `2026-07-27`. Classification: `FREE_OPEN_SOURCE`. F-006 reuses
+the pinned Flutter/Dart SDK, Riverpod, GoRouter and internal `ap_foundation`,
+`ap_design_system`, `ap_motion`, `ap_telemetry` and `ap_testing` packages.
+The Safe Return Path hero is native Flutter geometry. Recovery challenge and
+completion are isolated behind existing provider-neutral Core API seams; no
+auth vendor SDK, direct provider client, hosted service, account, trial, paid
+API, Rive/Lottie asset or runtime download was added.
+
+Golden evidence uses the registered Be Vietnam Pro and Material Icons
+binaries. Synthetic challenge/completion gateways are deterministic,
+local-only and do not retain subject, proof or opaque recovery references.
+Production uses unavailable adapters and fails closed until a separately
+reviewed Core API integration is approved.
+
+## TASK-IH-MOB-001 / F-053 dependency disposition
+
+Review date: `2026-07-27`. Classification: `FREE_OPEN_SOURCE`. F-053 reuses
+the pinned Flutter/Dart SDK, Riverpod, GoRouter and the existing internal
+`ap_auth`, `ap_foundation`, `ap_design_system`, `ap_motion`, `ap_telemetry`
+and `ap_testing` packages. It introduces no package, provider SDK, hosted
+service, service account, trial, paid API, Rive/Lottie asset or runtime
+download.
+
+Purpose-bound step-up creation, Passkey verification and the email-code
+alternative reuse existing provider-neutral seams. Deterministic fixtures are
+local-only; production uses unavailable adapters and fails closed. Golden
+evidence uses only the registered Be Vietnam Pro and Material Icons binaries.
+
+## TASK-IH-MOB-002 / F-007 dependency disposition
+
+Review date: `2026-07-27`. Classification: `FREE_OPEN_SOURCE`. F-007 reuses
+the pinned Flutter/Dart SDK, Riverpod, GoRouter and the existing internal
+`ap_foundation`, `ap_design_system`, `ap_motion` and `ap_testing` packages. It
+introduces no package, provider SDK, hosted service, account, trial, paid API,
+Rive/Lottie asset or runtime download.
+
+The Transparent Data Map is code-native Flutter geometry. The local controller
+has no consent write gateway or telemetry port; production routing and detailed
+choices fail closed while `OD-043` remains open. Golden evidence uses only the
+registered Be Vietnam Pro and Material Icons binaries.
+
+## TASK-IH-MOB-002 / F-008 dependency disposition
+
+Review date: `2026-07-28`. Classification: `FREE_OPEN_SOURCE`. F-008 reuses
+the pinned Flutter/Dart SDK, Riverpod, GoRouter and the existing internal
+`ap_foundation`, `ap_design_system`, `ap_motion`, `ap_networking`,
+`ap_runtime_config`, `ap_telemetry` and `ap_testing` packages. The concrete
+transport uses SDK `dart:io` on supported mobile/desktop targets and a
+fail-closed conditional stub elsewhere. It introduces no third-party package,
+provider SDK, hosted service, account, trial, paid API, Rive/Lottie asset or
+runtime download.
+
+The Shared Home Blueprint is code-native Flutter geometry. Household creation
+uses the provider-neutral authenticated Core API gateway in production;
+development retains deterministic synthetic data. Bearer credentials remain an
+opaque Identity-session input and are never read from public runtime
+configuration. Golden evidence uses only the registered Be Vietnam Pro and
+Material Icons binaries.
+
+## Local VS Code mobile workflow
+
+Review date: `2026-07-24`. Classification: `FREE_OPEN_SOURCE`. The repository
+change adds launch/task configuration. The current Windows development
+workstation also received the two reviewed official VS Code extensions; no
+service account or application runtime dependency was added.
+
+| Reused dependency | Version/source | License | Cost class | Workflow use | Status |
+|---|---|---|---|---|---|
+| Flutter / Dart | Existing pinned workspace SDK `3.44.6` / `3.12.2` | BSD-3-Clause | `FREE_OPEN_SOURCE` | Android dev launch, analyzer and test runner | REUSED_APPROVED |
+| Node.js / pnpm | Existing pinned workspace tooling `22.16.0` / `10.33.0` | MIT | `FREE_OPEN_SOURCE` | Cross-platform VS Code tasks call canonical root scripts | REUSED_APPROVED |
+| Dart Code / Flutter VS Code extensions | Official `Dart-Code.dart-code@3.138.0` / `Dart-Code.flutter@3.138.0` | MIT | `FREE_OPEN_SOURCE` | Dart debug adapter, device selection, hot reload and Flutter DevTools integration | APPROVED_INSTALLED_LOCAL_DEV |
+
+The extensions are installed only in the current user's VS Code profile and
+are not vendored or auto-installed by the repository. They collect documented
+basic analytics when VS Code telemetry is enabled and honor VS Code telemetry
+opt-out settings. `.vscode/launch.json` remains inert on another workstation
+until that editor provides the reviewed Dart debug adapter.
+
+## TASK-MOBILE-PLATFORM-011 / Windows and Web development runners
+
+Review date: `2026-07-25`. Owner decision: `OD-072`. No new Dart package,
+provider SDK, hosted service, account or paid API was added.
+
+| Dependency/tool | Version/source | License/terms | Cost class | Runner use | Status |
+|---|---|---|---|---|---|
+| Flutter Web compiler and runner template | Existing pinned Flutter `3.44.6` | BSD-3-Clause | `FREE_OPEN_SOURCE` | Build and serve the existing `main_dev.dart` application in a browser | REUSED_APPROVED |
+| Chrome | Existing local `150.0.7871.182` | Google Chrome Terms | `FREE_WITH_LIMITS` | Local interactive Web debug target; no app-specific account or hosted service | REUSED_INSTALLED_LOCAL_DEV |
+| Flutter Windows embedding and runner template | Existing pinned Flutter `3.44.6` | BSD-3-Clause | `FREE_OPEN_SOURCE` | Checked-in native runner source for the existing app | IMPLEMENTED_SOURCE |
+| Visual Studio `Desktop development with C++` | Not installed | Microsoft product terms depend on edition/organization/use | `SPIKE_REQUIRED` | Required to compile the Windows runner | BLOCKED_NOT_INSTALLED |
+
+The Web bootstrap resolves CanvasKit from the exact files already
+served/bundled by the pinned Flutter SDK (`canvaskit/`). It adds no CDN,
+external runtime host, dependency version, account or service.
+
+Generated Flutter placeholder icons were removed because they are not approved
+brand masters. No icon-generation, conversion, editor or export dependency was
+added. Windows/Web production signing, hosting and distribution remain outside
+this approval.
+
 ## Install audit notes
 
 - `pnpm install` blocked the transitive `protobufjs@7.6.5` lifecycle script because it is not in `onlyBuiltDependencies`. Published Temporal artifacts compile and test without granting that script; approval remains denied unless a later runtime failure demonstrates a reviewed need.
 - `tsconfck@3.1.6` is a deprecated transitive dependency of the approved Storybook Next adapter. It is not imported by application code; removal depends on the upstream adapter update.
-- The Fontsource web package exposes the CSS family `Be Vietnam Pro`, while the canonical token is `Be Vietnam Pro Variable`. The documented web adapter alias avoids token mutation. Flutter deliberately uses the platform system font for CODEX-000 and bundles no mobile TTF/OTF asset; a future brand-font task requires a separately reviewed source.
+- The Fontsource web package exposes the CSS family `Be Vietnam Pro`, while the
+  canonical token is `Be Vietnam Pro Variable`; the web adapter alias avoids
+  token mutation. The historical CODEX-000 platform fallback is superseded for
+  the active mobile baseline by the owner-authorized, pinned variable TTF in
+  `ap_design_system`. The Flutter bundle performs no runtime font fetch.
+
+## TASK-MOBILE-UI-012 / adaptive window layout
+
+Review date: `2026-07-25`. Owner decision: `OD-073`. Classification:
+`FREE_OPEN_SOURCE`.
+
+No package, SDK, service, account, trial or paid API was added. The change
+reuses Flutter `MediaQuery`, `LayoutBuilder`, `SafeArea`, existing design-token
+generation, Chrome Headless and the installed Flutter golden renderer.
+Prototype and Flutter both load the already approved local Be Vietnam Pro
+binary; there is no runtime font or network fetch. New implementation evidence
+is local only: 40 prototype v5 PNG and 40 Flutter v4 PNG candidates.
+
+## TASK-IH-MOB-002 / F-038 dependency disposition
+
+Review date: `2026-07-29`. Classification: `FREE_OPEN_SOURCE`.
+
+F-038 adds no package, SDK, cloud service, account, trial, paid API, Rive/Lottie
+asset or runtime download. It reuses the pinned Flutter/Dart SDK, Riverpod,
+GoRouter and internal `ap_foundation`, `ap_design_system`, `ap_motion`,
+`ap_networking`, `ap_runtime_config` and `ap_telemetry` packages. Production
+traffic is limited to the existing first-party Core API contract; development
+uses deterministic synthetic data. Delivery provider/channel selection remains
+unimplemented and requires a separate license, privacy and cost review.
+
+## TASK-IH-MOB-002 / F-037 dependency disposition
+
+Review date: `2026-07-28`. Classification: `FREE_OPEN_SOURCE`.
+
+F-037 adds no package, SDK, cloud service, account, trial, paid API, hosted
+storage, Rive/Lottie asset or runtime download. It reuses the pinned
+Flutter/Dart SDK, Riverpod, GoRouter and internal `ap_foundation`,
+`ap_design_system`, `ap_motion`, `ap_networking`, `ap_runtime_config`,
+`ap_telemetry` and `ap_testing` packages. The production adapter targets only
+the existing first-party Core API member operation; development uses
+deterministic synthetic data. Golden evidence uses the registered local Be
+Vietnam Pro and Material Icons binaries.
+
+## TASK-IH-MOB-002 / F-040 dependency disposition
+
+Review date: `2026-07-28`. Classification: `FREE_OPEN_SOURCE`.
+
+F-040 adds no package, SDK, cloud service, account, trial, paid API, hosted
+storage, Rive/Lottie asset or runtime download. It reuses the pinned
+Flutter/Dart SDK, Riverpod, GoRouter and internal `ap_foundation`,
+`ap_design_system`, `ap_motion`, `ap_networking`, `ap_runtime_config`,
+`ap_telemetry` and `ap_testing` packages. The production write adapter targets
+only the released first-party Core API membership PATCH operation; the missing
+read projection fails closed. Development uses deterministic synthetic data.
+Golden evidence uses the registered local Be Vietnam Pro and Material Icons
+binaries.
+
+## TASK-IH-MOB-002 / F-010 dependency disposition
+
+Review date: `2026-07-28`. Classification: `FREE_OPEN_SOURCE`.
+
+F-010 adds no package, SDK, cloud service, account, trial, paid API, hosted
+storage, Rive/Lottie asset or runtime download. It reuses the pinned
+Flutter/Dart SDK, Riverpod, GoRouter and internal `ap_foundation`,
+`ap_design_system`, `ap_motion`, `ap_networking`, `ap_runtime_config`,
+`ap_telemetry` and `ap_testing` packages. The production adapter targets only
+the released first-party Core API child-profile create operation; no direct
+PostgREST or provider call is present. Development uses deterministic synthetic
+data. Golden evidence uses the registered local Be Vietnam Pro and Material
+Icons binaries.
+
+## TASK-IH-MOB-002 / F-054 dependency disposition
+
+Review date: `2026-07-28`. Classification: `FREE_OPEN_SOURCE`.
+
+F-054 adds no package, SDK, cloud service, account, trial, paid API, hosted
+storage, Rive/Lottie asset or runtime download. It reuses the pinned
+Flutter/Dart SDK, Riverpod, GoRouter and internal `ap_foundation`,
+`ap_design_system`, `ap_motion`, `ap_networking`, `ap_runtime_config`,
+`ap_telemetry` and `ap_testing` packages. The production adapter targets only
+the released first-party Core API ChildProfile GET, PATCH and archive
+operations; no direct PostgREST or provider call exists. F-010 and F-054 now
+share the same minimal-field domain/form boundary. Development uses
+deterministic synthetic data and golden evidence uses registered local Be
+Vietnam Pro and Material Icons binaries.
+
+## TASK-IH-MOB-003 / F-041 dependency disposition
+
+Review date: `2026-07-28`. Classification: `FREE_OPEN_SOURCE`.
+
+F-041 adds no package, SDK, cloud service, account, trial, paid API, hosted
+storage, Rive/Lottie asset or runtime download. It reuses the pinned
+Flutter/Dart SDK, Riverpod, GoRouter and internal `ap_foundation`,
+`ap_design_system`, `ap_motion`, `ap_networking`, `ap_runtime_config`,
+`ap_telemetry` and `ap_testing` packages. The production adapter targets only
+the released first-party Core API device-list operation. Motion is native
+Flutter geometry with a reduced-motion stop; development uses deterministic
+synthetic data. Golden evidence uses registered local Be Vietnam Pro and
+Material Icons binaries.
+
+## TASK-IH-MOB-003 / F-042 dependency disposition
+
+Review date: `2026-07-28`. Classification: `FREE_OPEN_SOURCE`.
+
+F-042 adds no package, SDK, cloud service, account, trial, paid API, hosted
+storage, Rive/Lottie asset or runtime download. It reuses the pinned
+Flutter/Dart SDK, Riverpod, GoRouter and internal `ap_foundation`,
+`ap_design_system`, `ap_motion`, `ap_networking`, `ap_runtime_config`,
+`ap_telemetry` and `ap_testing` packages. The production adapter targets only
+the released first-party Core API device/session list and revoke operations.
+Motion is one bounded native Flutter transition with a static reduced-motion
+variant. Development data and 52 golden candidates are local and synthetic.
+
+## TASK-IH-MOB-003 / F-043 dependency disposition
+
+Review date: `2026-07-28`. Classification: `FREE_OPEN_SOURCE`.
+
+F-043 adds no package, SDK, cloud service, account, trial, paid API, hosted
+storage, Rive/Lottie asset or runtime download. It reuses the pinned
+Flutter/Dart SDK, Riverpod, GoRouter and internal `ap_foundation`,
+`ap_design_system`, `ap_motion`, `ap_networking`, `ap_runtime_config`,
+`ap_telemetry` and `ap_testing` packages. The production adapter targets only
+released first-party account, permission and add-authentication-factor Core API
+operations; no platform credential provider, direct PostgREST or external
+provider call is added. Development data and 60 golden candidates are local
+and synthetic; Be Vietnam Pro and Material Icons use registered local binaries.
+
+## TASK-IH-MOB-003 / F-044 dependency disposition
+
+Review date: `2026-07-28`. Classification: `FREE_OPEN_SOURCE`.
+
+F-044 adds no package, SDK, notification provider, cloud account, trial, paid
+API, hosted storage, Rive/Lottie asset or runtime download. It reuses the
+pinned Flutter/Dart SDK and internal networking/runtime packages. Production
+uses the released first-party Core API read/acknowledge adapter and route.
+V1 is deliberately `IN_APP / NEW_DEVICE`; no push, email, SMS, background
+delivery or OS notification dependency is selected. Development data and 52
+golden candidates remain local and synthetic.
+
+## TASK-IH-MOB-003 / F-055 contract disposition
+
+Review date: `2026-07-29`. Classification: `FREE_OPEN_SOURCE`.
+
+F-055 1.2 adds only first-party Core API, PostgreSQL/RLS, JSON Schema event and
+existing TypeScript contract code; no package, SDK, platform authenticator,
+cloud account, trial, paid API or runtime asset is added. `ODG-016`,
+`IH-API-027`, permission and state contracts are resolved. Dedicated Flutter
+UI/render evidence reuses the installed Flutter SDK, internal packages,
+Be Vietnam Pro and Material Icons; no new dependency was installed.
+Trusted-device elevation plus a durable scheduled timeout reconciler remain
+deployment boundaries. A future offline
+authorization signer or device-attestation provider remains `SPIKE_REQUIRED`;
+the current projection returns no offline artifact and fails closed.
+
+## TASK-IH-MOB-001 / F-051 dependency disposition
+
+Review date: `2026-07-29`. Classification: `FREE_OPEN_SOURCE`.
+
+F-051 adds no package, SDK, notification provider, analytics provider, cloud
+account, trial, paid API, hosted storage, Rive/Lottie asset or runtime
+download. It reuses the pinned Flutter/Dart SDK and internal Core API adapter.
+Text size, reduce motion, captions, language and data saver now use the
+account-synced 1.2 preference contract. OS notification permission stays
+device-local behind an unavailable platform port; analytics is excluded.
+Future platform-permission or analytics SDK selection remains `SPIKE_REQUIRED`.
+
+## Identity provider production boundary
+
+Review date: `2026-07-29`.
+
+- Core API uses the existing Node `fetch` runtime to call Supabase Auth
+  `/auth/v1/otp`, `/auth/v1/verify` and `/auth/v1/user`; no Supabase SDK was
+  installed in Flutter or Core API.
+- Classification is `FREE_OPEN_SOURCE` for self-hosted `supabase/auth`
+  (Apache-2.0) and `FREE_WITH_LIMITS` when using Supabase hosted Auth.
+- Email OTP and recovery are approved through the provider registry. Passkeys
+  remain `SPIKE_REQUIRED` and fail closed because the Supabase feature is
+  experimental.
+- Production deployment must provide a pinned provider release, project URL,
+  publishable key, SMTP/delivery configuration, quota alerts and rollback.
+  This task created no account, trial, paid project or billable request.
+
+## TASK-IH-MOB-002 / F-009 and F-039 dependency disposition
+
+Review date: `2026-07-28`. Classification: `FREE_OPEN_SOURCE`.
+
+F-009 and F-039 add no package, SDK, cloud service, provider account, trial,
+paid API, hosted storage, Rive/Lottie asset or runtime download. They reuse the
+pinned Flutter/Dart SDK, Riverpod, GoRouter and internal `ap_foundation`,
+`ap_design_system`, `ap_motion`, `ap_networking`, `ap_runtime_config`,
+`ap_telemetry` and `ap_testing` packages.
+
+Production adapters call only released first-party Core API invitation and
+membership operations. Development data is local and synthetic. The 48 F-009
+and 56 F-039 candidate PNGs use registered local Be Vietnam Pro and Material
+Icons binaries. No direct PostgREST, invite-delivery provider, analytics SDK,
+notification service or runtime font/image download is introduced.
+
+## 2026-07-29 transitive security patch disposition
+
+Classification: `FREE_OPEN_SOURCE`.
+
+- `find-my-way` is pinned from 9.6.0 to 9.7.0 through the existing pnpm
+  override boundary (MIT, no runtime fee) to remediate
+  `GHSA-c96f-x56v-gq3h`.
+- `brace-expansion` is pinned to 5.0.8 across the workspace through the
+  existing pnpm override boundary (MIT, no runtime fee) to remediate
+  `GHSA-mh99-v99m-4gvg`.
+- No package family, SDK, provider, account, trial, build script or cloud
+  service was added. Rollback is removal of the two exact overrides followed
+  by lockfile regeneration, subject to security approval.
+
+## Family App staging and real-device gate
+
+Review date: `2026-07-29`.
+
+- Repository preflight, JSON/env parsing, Flutter
+  `--dart-define-from-file`, Java `Properties`, Android Gradle signing and
+  Node's built-in test runner add no third-party dependency:
+  `FREE_OPEN_SOURCE`.
+- Local-real Chrome networking uses `package:web` `1.1.1` (BSD-3-Clause,
+  Dart-maintained browser bindings) and `@fastify/cors` `11.2.0` (MIT,
+  already pinned transitively by `@nestjs/platform-fastify`):
+  `FREE_OPEN_SOURCE`. `package:web` becomes a direct `ap_networking`
+  dependency; no hosted service, runtime fee or account is added.
+- Hosted Supabase staging remains `FREE_WITH_LIMITS`; no project, plan, trial,
+  billing method or remote request was created by the repository change.
+- Core API hosting, custom SMTP and external outbox delivery remain
+  `SPIKE_REQUIRED` until the Owner selects the provider, region, quota and
+  retention policy.
+- Google Play distribution and Apple Developer distribution are
+  `PAID_REQUIRED` where their current account agreements require payment.
+  No account or agreement is created or accepted by Codex.
+- Passkey platform integration and Play Integrity are `SPIKE_REQUIRED` until
+  RP domain, app association, provider version, quota and fallback contracts
+  are approved.
+- Android upload signing uses the installed JDK `keytool`; the key and
+  passwords are Owner-controlled and excluded from Git.
+
+No runtime SDK or direct provider call was added to the mobile client.
+
+## TASK-IH-MOB-PARENT-HOME
+
+Review date: `2026-07-29`. Classification: `FREE_OPEN_SOURCE`.
+
+The Parent Home implementation adds no package, SDK, hosted service, provider
+account, trial or runtime download. It reuses the pinned Flutter/Dart SDK,
+Riverpod, GoRouter and the internal `ap_foundation`, `ap_design_system`,
+`ap_motion`, `ap_networking`, `ap_runtime_config`, `ap_telemetry` and
+`ap_testing` packages. Be Vietnam Pro and Material Icons are loaded only from
+the existing local binaries. Production data is read only through the
+first-party Core API; no direct PostgREST or provider call is introduced.

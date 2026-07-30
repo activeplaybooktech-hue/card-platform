@@ -1,0 +1,22 @@
+category,check_id,result,evidence,notes
+functional,UI-F054-001,PASS,docs/requirements/01_identity_household/screens/F-054.md,Released read update and archive boundary is explicit
+functional,UI-F054-002,PASS,apps/family_mobile/test/features/household/child_profile_management/core_api_child_profile_management_gateway_test.dart,Strict GET PATCH archive routes headers bodies and response validation covered
+functional,UI-F054-003,PASS,apps/family_mobile/test/features/household/child_profile_management/child_profile_management_controller_test.dart,Confirmation optimistic version retry stale reload duplicate lock and privacy telemetry covered
+states,UI-F054-004,PASS,design/screens/identity-household/F-054/screen-manifest.json,Exactly 15 required states with 13 applicable
+states,UI-F054-005,PASS,apps/family_mobile/test/features/household/child_profile_management/child_profile_management_golden_test.dart,52 candidates cover all applicable states and four viewports
+states,UI-F054-006,NOT_APPLICABLE,docs/requirements/01_identity_household/screens/F-054.md,No collection empty state or operating-system permission state
+responsive,UI-F054-007,PASS,apps/family_mobile/test/features/household/child_profile_management/child_profile_management_screen_test.dart,Full-window background keyboard and 320-1200 px reflow covered
+responsive,UI-F054-008,PASS,design/screens/identity-household/F-054/F-054__DEFAULT__1024x1366__v1.png,Tablet uses one background and constrained rail
+accessibility,UI-F054-009,PASS,apps/family_mobile/test/features/household/child_profile_management/child_profile_management_screen_test.dart,200-percent text reduced motion live regions and scroll reachability covered
+accessibility,UI-F054-010,PENDING,docs/reviews/F-054_SCREEN_REVIEW.md,Human screen-reader switch-control keyboard and contrast review pending
+copy,UI-F054-011,PASS,apps/family_mobile/test/features/household/child_profile_management/child_profile_management_screen_test.dart,Visible and semantics copy excludes internal vocabulary
+trust,UI-F054-012,PASS,design/screens/identity-household/F-054/F-054__DESTRUCTIVE_CONFIRMATION__390x844__v1.png,Archive impact and cancel path precede the destructive command
+trust,UI-F054-013,PASS,design/screens/identity-household/F-054/F-054__READ_ONLY__390x844__v1.png,Archived projection exposes no edit restore or delete control
+trust,UI-F054-014,PASS,apps/family_mobile/test/features/household/child_profile_management/child_profile_management_controller_test.dart,Stale and unknown outcomes fail safely and telemetry excludes protected data
+child,UI-F054-015,PASS,apps/family_mobile/lib/features/household/presentation/child_profile_minimal_fields.dart,Shared minimum dependent profile form prevents data expansion
+ethics,UI-F054-016,PASS,docs/reviews/F-054_SCREEN_REVIEW.md,No upsell urgency scarcity autoplay ranking or false reversibility claim
+decision,UI-F054-017,PASS,docs/requirements/01_identity_household/screens/F-054.md,OD-036 and OD-041 remain open and restore retention stay unimplemented
+evidence,UI-F054-018,PASS,design/screens/identity-household/F-054/,52 deterministic Flutter PNG candidates exist
+manifest,UI-F054-019,PASS,design/screens/identity-household/F-054/screen-manifest.json,Authority state and pending human approval are preserved
+review,UI-F054-020,PENDING,design/screens/identity-household/F-054/screen-manifest.json,Human visual approval not supplied
+review,UI-F054-021,PASS,docs/reviews/F-054_SCREEN_REVIEW.md,Codex did not approve or promote a visual baseline

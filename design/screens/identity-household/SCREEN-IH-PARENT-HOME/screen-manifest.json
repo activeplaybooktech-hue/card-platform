@@ -1,0 +1,627 @@
+{
+  "screen_id": "SCREEN-IH-PARENT-HOME",
+  "screen_id_authority": "PROVISIONAL_PENDING_ODG_009",
+  "name": "Không gian gia đình",
+  "module": "MOD-IAM",
+  "actor": "R-OWNER;R-COADMIN;R-CAREGIVER",
+  "feature_ids": [
+    "IH-07",
+    "IH-15",
+    "IH-16",
+    "IH-19",
+    "IH-20"
+  ],
+  "use_case_ids": [
+    "UC-FAM-001",
+    "UC-FAM-002",
+    "UC-FAM-003"
+  ],
+  "business_rule_ids": [
+    "BR-IAM-001",
+    "BR-IAM-002",
+    "BR-IAM-004",
+    "BR-IAM-007",
+    "BR-IAM-008",
+    "BR-SEC-001",
+    "BR-OBS-002"
+  ],
+  "plane": "PARENT",
+  "layer": "TRUST",
+  "source": {
+    "requirement_file": "docs/requirements/01_identity_household/screens/SCREEN-IH-PARENT-HOME.md",
+    "prototype_source": "apps/family_mobile/lib/features/household/parent_home/presentation/parent_home_screen.dart",
+    "render_method": "FLUTTER_GOLDEN"
+  },
+  "token_version": "1.0.0",
+  "brand_assets": [
+    "design/brand/active-playbook-lockup-horizontal.png"
+  ],
+  "logo_variant": "HORIZONTAL_LOCKUP",
+  "states": {
+    "DEFAULT": {
+      "applicability": "APPLICABLE",
+      "reason": "Authorized adult, Household, directory and ChildProfile projections are stable.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "430x932",
+        "1024x1366",
+        "1440x900"
+      ],
+      "prototype_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#DEFAULT"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__DEFAULT__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__DEFAULT__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__DEFAULT__1024x1366__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__DEFAULT__1440x900__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    },
+    "LOADING": {
+      "applicability": "APPLICABLE",
+      "reason": "The composed Core API projection is asynchronous and protected data must not appear before validation.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "430x932",
+        "1024x1366",
+        "1440x900"
+      ],
+      "prototype_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#LOADING"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__LOADING__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__LOADING__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__LOADING__1024x1366__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__LOADING__1440x900__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    },
+    "EMPTY": {
+      "applicability": "APPLICABLE",
+      "reason": "An authenticated adult can have no Household or a Household with no active ChildProfile.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "430x932",
+        "1024x1366",
+        "1440x900"
+      ],
+      "prototype_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#EMPTY"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__EMPTY__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__EMPTY__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__EMPTY__1024x1366__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__EMPTY__1440x900__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    },
+    "SUCCESS": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Parent Home is a read and navigation surface and has no command commit.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    },
+    "ERROR_RECOVERABLE": {
+      "applicability": "APPLICABLE",
+      "reason": "Timeout or temporary Core API unavailability can be retried without a write side effect.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "430x932",
+        "1024x1366",
+        "1440x900"
+      ],
+      "prototype_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#ERROR_RECOVERABLE"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__ERROR_RECOVERABLE__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__ERROR_RECOVERABLE__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__ERROR_RECOVERABLE__1024x1366__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__ERROR_RECOVERABLE__1440x900__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    },
+    "ERROR_BLOCKING": {
+      "applicability": "APPLICABLE",
+      "reason": "Malformed projection or unresolved active Household selection must fail closed and hide data.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "430x932",
+        "1024x1366",
+        "1440x900"
+      ],
+      "prototype_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#ERROR_BLOCKING"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__ERROR_BLOCKING__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__ERROR_BLOCKING__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__ERROR_BLOCKING__1024x1366__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__ERROR_BLOCKING__1440x900__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/core_api_parent_home_gateway_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    },
+    "OFFLINE": {
+      "applicability": "APPLICABLE",
+      "reason": "The app can have a last-known read projection, but no write-capable route may be implied as current.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "430x932",
+        "1024x1366",
+        "1440x900"
+      ],
+      "prototype_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#OFFLINE"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__OFFLINE__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__OFFLINE__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__OFFLINE__1024x1366__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__OFFLINE__1440x900__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_controller_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    },
+    "PERMISSION_REQUIRED": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Parent Home requests no operating-system camera, microphone, location or notification permission.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    },
+    "PERMISSION_DENIED": {
+      "applicability": "APPLICABLE",
+      "reason": "Backend authorization can deny the adult or requested Household resource.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "430x932",
+        "1024x1366",
+        "1440x900"
+      ],
+      "prototype_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#PERMISSION_DENIED"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__PERMISSION_DENIED__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__PERMISSION_DENIED__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__PERMISSION_DENIED__1024x1366__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__PERMISSION_DENIED__1440x900__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    },
+    "SESSION_EXPIRED": {
+      "applicability": "APPLICABLE",
+      "reason": "Adult authentication can expire while Parent Home is open.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "430x932",
+        "1024x1366",
+        "1440x900"
+      ],
+      "prototype_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#SESSION_EXPIRED"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__SESSION_EXPIRED__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__SESSION_EXPIRED__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__SESSION_EXPIRED__1024x1366__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__SESSION_EXPIRED__1440x900__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    },
+    "READ_ONLY": {
+      "applicability": "APPLICABLE",
+      "reason": "Caregiver or last-known data can permit limited read navigation while write-capable entries remain unavailable.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "430x932",
+        "1024x1366",
+        "1440x900"
+      ],
+      "prototype_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#READ_ONLY"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__READ_ONLY__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__READ_ONLY__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__READ_ONLY__1024x1366__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__READ_ONLY__1440x900__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    },
+    "CONFIRMATION": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Parent Home has no command requiring confirmation.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    },
+    "DESTRUCTIVE_CONFIRMATION": {
+      "applicability": "NOT APPLICABLE",
+      "reason": "Parent Home exposes no destructive action.",
+      "delivery_status": "NOT_APPLICABLE",
+      "viewports": [],
+      "prototype_refs": [],
+      "render_files": [],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    },
+    "REDUCED_MOTION": {
+      "applicability": "APPLICABLE",
+      "reason": "Reduced Motion must preserve content and actions while suppressing non-essential state transition motion.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "430x932",
+        "1024x1366",
+        "1440x900"
+      ],
+      "prototype_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#REDUCED_MOTION"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__REDUCED_MOTION__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__REDUCED_MOTION__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__REDUCED_MOTION__1024x1366__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__REDUCED_MOTION__1440x900__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    },
+    "LARGE_TEXT": {
+      "applicability": "APPLICABLE",
+      "reason": "The screen must reflow at 200 percent text without clipping or losing navigation.",
+      "delivery_status": "REVIEW_PENDING",
+      "viewports": [
+        "390x844",
+        "430x932",
+        "1024x1366",
+        "1440x900"
+      ],
+      "prototype_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#LARGE_TEXT"
+      ],
+      "render_files": [
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__LARGE_TEXT__390x844__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__LARGE_TEXT__430x932__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__LARGE_TEXT__1024x1366__v1.png",
+        "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__LARGE_TEXT__1440x900__v1.png"
+      ],
+      "acceptance_test_refs": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart"
+      ],
+      "codex_task_refs": [
+        "TASK-IH-MOB-PARENT-HOME"
+      ]
+    }
+  },
+  "emotional_trust_design": {
+    "desired_emotional_state": "Calm, oriented and confident that family, child profile and security areas are clearly separated.",
+    "primary_perceived_risk": "Showing another Household, implying that a child has an account, or implying a management action has already completed.",
+    "trust_evidence": "Core API projections, protected-state data hiding, explicit offline limits, separate member and pending invitation counts, and plain-language child account separation.",
+    "cognitive_load_budget": "Two content regions, one primary child-profile action and three management entries; no feed or promotion.",
+    "autonomy": "The adult can stop, open Help or choose a management group; the screen never auto-navigates or autoplays.",
+    "competence": "Short descriptions explain the destination of each action before activation.",
+    "relatedness": "Copy uses family, people who care together and child profile rather than operational vocabulary.",
+    "delight_moment": "A restrained avatar orbit and ambient gradient add warmth without competing with Trust Layer tasks.",
+    "ethical_conversion": "No commerce, paywall, urgency, scarcity, analytics opt-in or dark pattern is present.",
+    "child_safety": "No child credential, exact date of birth, image, voice, advertising, score, ranking, diagnosis, autoplay or infinite feed is present.",
+    "exit_feeling": "The adult understands where they are going and that leaving Parent Home caused no data change."
+  },
+  "traceability": [
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-007",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "DEFAULT",
+      "prototype_source": "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#DEFAULT",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__DEFAULT__390x844__v1.png",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-SEC-001",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "LOADING",
+      "prototype_source": "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#LOADING",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__LOADING__390x844__v1.png",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "EMPTY",
+      "prototype_source": "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#EMPTY",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__EMPTY__390x844__v1.png",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "SUCCESS",
+      "prototype_source": "NOT_APPLICABLE",
+      "screenshot": "NOT_APPLICABLE",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-SEC-001",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "ERROR_RECOVERABLE",
+      "prototype_source": "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#ERROR_RECOVERABLE",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__ERROR_RECOVERABLE__390x844__v1.png",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/parent_home_controller_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-SEC-001",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "ERROR_BLOCKING",
+      "prototype_source": "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#ERROR_BLOCKING",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__ERROR_BLOCKING__390x844__v1.png",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/core_api_parent_home_gateway_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-OBS-002",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "OFFLINE",
+      "prototype_source": "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#OFFLINE",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__OFFLINE__390x844__v1.png",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/parent_home_controller_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-003",
+      "business_rule_id": "BR-SEC-001",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "PERMISSION_REQUIRED",
+      "prototype_source": "NOT_APPLICABLE",
+      "screenshot": "NOT_APPLICABLE",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-SEC-001",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "PERMISSION_DENIED",
+      "prototype_source": "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#PERMISSION_DENIED",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__PERMISSION_DENIED__390x844__v1.png",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-001",
+      "business_rule_id": "BR-IAM-001",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "SESSION_EXPIRED",
+      "prototype_source": "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#SESSION_EXPIRED",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__SESSION_EXPIRED__390x844__v1.png",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "READ_ONLY",
+      "prototype_source": "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#READ_ONLY",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__READ_ONLY__390x844__v1.png",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "CONFIRMATION",
+      "prototype_source": "NOT_APPLICABLE",
+      "screenshot": "NOT_APPLICABLE",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-004",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "DESTRUCTIVE_CONFIRMATION",
+      "prototype_source": "NOT_APPLICABLE",
+      "screenshot": "NOT_APPLICABLE",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-008",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "REDUCED_MOTION",
+      "prototype_source": "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#REDUCED_MOTION",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__REDUCED_MOTION__390x844__v1.png",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "READY_FOR_REVIEW"
+    },
+    {
+      "use_case_id": "UC-FAM-002",
+      "business_rule_id": "BR-IAM-007",
+      "screen_id": "SCREEN-IH-PARENT-HOME",
+      "state_id": "LARGE_TEXT",
+      "prototype_source": "apps/family_mobile/test/features/household/parent_home/parent_home_golden_test.dart#LARGE_TEXT",
+      "screenshot": "apps/family_mobile/test/goldens/pending/identity_household/SCREEN-IH-PARENT-HOME__LARGE_TEXT__390x844__v1.png",
+      "acceptance_test": "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart",
+      "codex_task": "TASK-IH-MOB-PARENT-HOME",
+      "status": "READY_FOR_REVIEW"
+    }
+  ],
+  "review_evidence": {
+    "accessibility": {
+      "applicability": "APPLICABLE",
+      "reason": "Automated responsive, large-text, reduced-motion and copy checks passed; manual assistive-technology review remains required.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "apps/family_mobile/test/features/household/parent_home/parent_home_screen_test.dart"
+      ]
+    },
+    "trust": {
+      "applicability": "APPLICABLE",
+      "reason": "Trust Layer projection, protected-state privacy and no-side-effect navigation need final human parity review.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/SCREEN-IH-PARENT-HOME_REVIEW.md"
+      ]
+    },
+    "child_safety": {
+      "applicability": "APPLICABLE",
+      "reason": "The screen shows minimal dependent profile data and must not imply child authentication.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/SCREEN-IH-PARENT-HOME_REVIEW.md"
+      ]
+    },
+    "ethical_conversion": {
+      "applicability": "APPLICABLE",
+      "reason": "The screen contains no commerce or coercive conversion, pending final human confirmation.",
+      "status": "PENDING",
+      "reviewer": null,
+      "reviewed_at": null,
+      "evidence": [
+        "docs/reviews/SCREEN-IH-PARENT-HOME_REVIEW.md"
+      ]
+    }
+  },
+  "human_visual_approval": {
+    "approval_authority": "HUMAN_ONLY",
+    "status": "PENDING",
+    "reviewer": null,
+    "reviewed_at": null,
+    "evidence": [
+      "Product Owner selected the Editorial Family Hub direction in the Codex task on 2026-07-29 by replying: ok triển khai màn code."
+    ],
+    "approved_baseline_files": []
+  },
+  "owner_decisions": [
+    "OD-043",
+    "OD-073",
+    "ODG-009"
+  ],
+  "blockers": [
+    "The aggregate Parent Home has no canonical F-* allocation; SCREEN-IH-PARENT-HOME remains provisional.",
+    "Accounts with multiple Household memberships need an approved active-Household selection and persistence contract; production currently fails closed.",
+    "Flutter implementation candidates need human parity review before visual-regression baseline approval."
+  ],
+  "status": "PENDING_HUMAN_REVIEW"
+}
